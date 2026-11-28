@@ -10,7 +10,7 @@
 
 Você está sendo convidado(a) como **avaliador(a) voluntário(a)** (adulto, 18 anos ou mais).
 
-**O que será pedido.** Ler textos explicativos produzidos por um modelo de linguagem a partir de resultados do Argos DataLab e pontuá-los em critérios simples (correção, clareza, neutralidade e fidelidade ao resultado), em uma planilha. Estimativa: `[?]` horas, em momentos de sua escolha. **Não serão avaliadas pessoas, e sim textos.**
+**O que será pedido.** Ler textos explicativos produzidos por um modelo de linguagem a partir de resultados do Argos DataLab e pontuá-los em critérios simples (correção, clareza, neutralidade e fidelidade ao resultado), em uma planilha. Estimativa: cerca de 2 a 3 horas, em momentos de sua escolha (60 textos por avaliador). **Não serão avaliadas pessoas, e sim textos.**
 
 **Riscos e benefícios.** Riscos mínimos (cansaço). Benefício indireto: contribuir para a qualidade da ferramenta e da pesquisa.
 

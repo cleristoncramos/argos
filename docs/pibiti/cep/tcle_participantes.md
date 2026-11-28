@@ -30,10 +30,10 @@ Você terá acesso ao material explicativo sobre os conceitos usados. Sua partic
 Suas respostas serão identificadas apenas por um **código** (por exemplo, P07). **Não anotaremos seu nome, CPF, e-mail ou telefone junto às respostas.** Este termo assinado ficará guardado separadamente, com o pesquisador responsável. Os dados serão guardados por **5 anos** `[S]` e depois descartados. Os resultados serão publicados de forma **agregada**, sem identificar ninguém. Durante a sessão, a ferramenta funciona no computador do pesquisador e **não envia seus dados para a internet**.
 
 **7. Custos e pagamento**
-Você não terá nenhum custo e não receberá pagamento. Se tiver alguma despesa comprovadamente decorrente da participação (por exemplo, transporte), ela será ressarcida `[?]`. Em caso de dano decorrente da pesquisa, você tem direito à indenização, conforme a lei.
+Você não terá nenhum custo e não receberá pagamento. A participação é presencial, no local da pesquisa, sem despesa prevista. Em caso de dano decorrente da pesquisa, você tem direito à indenização, conforme a lei.
 
 **8. Seus direitos**
-Participar é voluntário. Você pode recusar e retirar o consentimento a qualquer momento, sem nenhuma penalidade. Se desistir durante a sessão, suas respostas não serão usadas. Depois que a sessão terminar, as respostas ficam identificadas só por um código e não será possível localizá-las para excluí-las.
+Participar é voluntário. Você pode recusar e retirar o consentimento a qualquer momento, sem nenhuma penalidade. Se desistir durante a sessão, suas respostas não serão usadas. Depois que a sessão terminar, os dados são anonimizados e não será possível identificar ou excluir respostas individuais.
 
 **9. Contatos**
 Dúvidas sobre a pesquisa: pesquisador responsável e pesquisador participante (dados acima).

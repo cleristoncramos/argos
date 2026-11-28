@@ -27,6 +27,8 @@
 
 (As questões Q1 a Q10 estão em `instrumentos.md`; aplicar após cada tarefa, na ordem da tabela.)
 
+**Ativo e período (decisão de 28/11/2026):** definidos antes da coleta, não na submissão, sobre a versão congelada, usando o exemplo-âncora da demonstração (por exemplo, o Bitcoin). O gabarito das questões é conceitual e não depende dos valores exibidos.
+
 ## Frases neutras permitidas ao pesquisador
 
 - "Fique à vontade para explorar a tela."

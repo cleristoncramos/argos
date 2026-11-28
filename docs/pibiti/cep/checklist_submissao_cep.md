@@ -1,25 +1,29 @@
 # Submissão ao CEP — checklist, prazos e perguntas (Bloco 9)
 
+**Status em 28/11/2026:** minutas **revisadas pelo orientador**, com os ajustes pontuais aplicados (entrada CEP-1 em `docs/pibiti/decisoes_orientador.md`). Decisão: submeter o protocolo atual, sem a revisão estrutural da seção 6. Faltam os documentos da seção 2 marcados como pendentes e as respostas da secretaria do CEP/UFPI.
+
 **Status em 10/10/2026:** documentos-base redigidos (minutas); falta confirmar o procedimento com o orientador e com a secretaria do CEP/UFPI. Itens `[?]` dependem dessa confirmação; não os preenchi por suposição.
 
 > **Restauração em 07/11/2026.** Entre os commits `80bc485` e `241fde3`, este arquivo continha por engano uma cópia de `tests/test_edu_layer.py`. O conteúdo acima e abaixo foi restaurado da versão `34c0ce7` (10/10/2026), com a atualização dos itens T1 e T2 e a seção 6.
 
-> **Atenção (07/11/2026).** A reformulação discutida na reunião de 07/11/2026 pode incluir previsões e orientações experimentais no Argos. Se for confirmada, o protocolo, os TCLE e os instrumentos precisam ser revistos **antes** da submissão. Ver a seção 6 e [`../../plano_reformulacao_preditiva.md`](../../plano_reformulacao_preditiva.md).
+> **Atenção (07/11/2026), resolvida em 28/11/2026.** A reformulação de 07/11/2026 não chegou à tela: a linha preditiva foi encerrada (DV2) e a camada de linguagem experimental não é exibida aos participantes. O protocolo atual segue, com ajustes pontuais. Ver a seção 6.
 
 ## 1. Perguntas para o orientador e para a secretaria do CEP/UFPI (tarefa 9.1)
 
-**Ao orientador**
-1. O senhor pode figurar como **pesquisador responsável** e o aluno como pesquisador participante?
-2. Aprova o delineamento (dois grupos, 20 participantes, sessão presencial de ~60 min, modo demo)?
-3. Aprova os instrumentos (questionário de 10 questões, SUS, clareza, pergunta aberta)? Há itens a trocar?
-4. Aprova incluir os avaliadores especialistas da 7A neste mesmo protocolo?
-5. Há convidados que o senhor não deve recrutar (seus alunos diretos)?
+**Ao orientador** (respondidas em 28/11/2026)
+1. O senhor pode figurar como **pesquisador responsável** e o aluno como pesquisador participante? **Sim.**
+2. Aprova o delineamento (dois grupos, 20 participantes, sessão presencial de ~60 min, modo demo)? **Aprovado**, com até 24 participantes para reposição.
+3. Aprova os instrumentos (questionário de 10 questões, SUS, clareza, pergunta aberta)? Há itens a trocar? **Aprovados.** As questões Q1–Q10 estão corretas, e o gabarito é conceitual, não depende dos valores exibidos.
+4. Aprova incluir os avaliadores especialistas da 7A neste mesmo protocolo? **Confirmado:** não há segunda submissão.
+5. Há convidados que o senhor não deve recrutar (seus alunos diretos)? **Confirmado:** o orientador não recruta seus orientandos nem alunos diretos.
+
+Também confirmados pelo orientador: guarda dos dados por **5 anos** após o fim da pesquisa (Resolução CNS nº 466/2012), risco **mínimo** e pré-teste permitido, já descrito na seção 12 do protocolo.
 
 **À secretaria do CEP/UFPI**
 1. A pesquisa deve ser submetida pela **Plataforma Brasil**? Quais documentos o CEP exige para projetos de bolsistas PIBITI?
 2. Qual a **frequência das reuniões**, o prazo médio de apreciação e o calendário de recesso?
 3. Como proceder com o **registro do consentimento** (via impressa assinada é aceita)?
-4. A pesquisa pode ser dispensada de apreciação por alguma regra (por exemplo, pesquisa de opinião sem identificação)? Se sim, **exigir declaração por escrito**; a decisão do grupo (N14b) é pedir o parecer.
+4. A pesquisa pode ser dispensada de apreciação por alguma regra (por exemplo, pesquisa de opinião sem identificação)? Se sim, **exigir declaração por escrito**; a decisão do grupo (N14b) é pedir o parecer. **Posição mantida em 28/11/2026:** pedir o parecer, não a dispensa, porque a pesquisa envolve intervenção com a ferramenta e coleta de respostas.
 5. Qual o prazo mínimo de guarda dos dados exigido?
 6. Há modelo de TCLE ou de folha de rosto da UFPI?
 7. É permitido o **pré-teste** dos instrumentos, e deve ser descrito no protocolo?
@@ -68,7 +72,7 @@
 3. Registrar o parecer (número, data) em `docs/pibiti/decisoes_orientador.md` e na ficha de `versao_congelada.md`.
 4. Qualquer mudança no protocolo depois da aprovação exige **emenda** ao CEP.
 
-## 6. Impacto da reformulação de 07/11/2026 (pendente de confirmação)
+## 6. Impacto da reformulação de 07/11/2026 (resolvido em 28/11/2026)
 
 As minutas acima descrevem uma ferramenta **só descritiva**. Se a reformulação for confirmada pelo orientador, rever antes da submissão:
 
@@ -80,4 +84,12 @@ As minutas acima descrevem uma ferramenta **só descritiva**. Se a reformulaçã
 | `roteiro_aplicacao.md` | Definir qual versão os participantes usam (histórica congelada, experimental ou as duas) |
 | Seção 3 (datas) | Decidir se a submissão de 15/12/2026 mantém o protocolo atual (com emenda depois) ou espera a versão revista |
 
-**Decisão pendente:** submeter o protocolo atual e emendar depois, ou revisar antes da submissão. Registrar a resposta em `docs/pibiti/decisoes_orientador.md`.
+**Decisão (28/11/2026, entrada CEP-1):** submeter o **protocolo atual com ajustes menores**, sem a revisão estrutural da tabela acima. Motivo: a linha preditiva foi encerrada (DV2), e a camada de linguagem experimental fica restrita ao ambiente experimental com acesso nominal. Os participantes do O6 veem apenas gráficos, métricas e os textos educativos fixos, e o subestudo 7A avalia os textos do modelo de linguagem separadamente, com os avaliadores especialistas (seção 11 do protocolo).
+
+| Ajuste pontual | Onde foi aplicado |
+| --- | --- |
+| Camada de linguagem experimental não exibida aos participantes; avaliada só no subestudo 7A | `protocolo_pesquisa.md`, seção 6, condição "com camada" |
+| Direito de retirada: "após a sessão, os dados são anonimizados e não será possível identificar ou excluir respostas individuais" | `tcle_participantes.md`, item 8 |
+| Sem ressarcimento de transporte (participação local, sem despesa prevista); cláusula de indenização por dano mantida | `protocolo_pesquisa.md`, seção 13, e `tcle_participantes.md`, item 7 |
+| Estimativa dos avaliadores: cerca de 2 a 3 horas, em momentos de sua escolha (60 aplicações por avaliador) | `tcle_avaliadores.md` |
+| Ativo e período de T1–T5 definidos antes da coleta, na versão congelada, com o exemplo-âncora da demonstração (por exemplo, Bitcoin) | `roteiro_aplicacao.md`; preencher antes da coleta, não agora |

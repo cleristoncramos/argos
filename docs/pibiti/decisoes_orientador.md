@@ -1383,3 +1383,42 @@ Fluxo:
 4. **Pendente:** registrar a entrega das planilhas em 15/11/2026.
 
 Status: registrada em 13/11/2026, com autoria confirmada. Avaliadores designados e cópia de segurança feita. Entrega das planilhas prevista para 15/11/2026.
+
+## CEP-1 — Revisão das minutas e decisão de submissão (28/11/2026)
+
+**Origem:** texto do orientador recebido pelo desenvolvedor e registrado em 28/11/2026. **Pendente:** arquivar a mensagem original.
+
+**Decisão:** submeter o **protocolo atual com ajustes menores**, e não a revisão completa prevista na seção 6 de `cep/checklist_submissao_cep.md`. Responde à pergunta "submeter e emendar depois, ou revisar antes".
+
+**Motivo:** a reformulação de 07/11/2026 previa previsões e orientações experimentais na tela, e isso não aconteceu.
+- A linha preditiva foi encerrada (DV2).
+- A camada de linguagem experimental (Grok) fica restrita ao ambiente experimental com acesso nominal e não aparece na sessão do O6.
+- Os participantes veem apenas gráficos, métricas e os textos educativos fixos, e o protocolo mantém a descrição de ferramenta só descritiva.
+- O subestudo 7A avalia os textos do modelo de linguagem separadamente, com os três avaliadores especialistas, como já previa a seção 11 do protocolo.
+
+**Ajustes pontuais antes da submissão** (aplicados em 28/11/2026):
+
+| Item | Ajuste | Arquivo |
+| --- | --- | --- |
+| Seção 6, condição "com camada" | "A camada de linguagem experimental (modelo de linguagem) não é exibida aos participantes; ela é avaliada apenas no subestudo 7A" | `cep/protocolo_pesquisa.md` |
+| Direito de retirada | "Depois que a sessão terminar, os dados são anonimizados e não será possível identificar ou excluir respostas individuais", no lugar de "não será possível localizá-las" | `cep/tcle_participantes.md`, item 8 |
+| Ressarcimento | Sem ressarcimento de transporte: participação local, sem despesa prevista. A cláusula de indenização por dano, obrigatória, foi mantida | `cep/protocolo_pesquisa.md`, seção 13, e `cep/tcle_participantes.md`, item 7 |
+| Estimativa dos avaliadores | "Cerca de 2 a 3 horas, em momentos de sua escolha" (60 aplicações por avaliador) | `cep/tcle_avaliadores.md` |
+| Roteiro, T1–T5 | Ativo e período definidos na versão congelada, com o exemplo-âncora da demonstração (por exemplo, Bitcoin), **antes da coleta, não agora** | `cep/roteiro_aplicacao.md` |
+
+**Confirmações do orientador** (eram perguntas na seção 1 do checklist de submissão):
+
+| Ponto | Confirmação |
+| --- | --- |
+| Pesquisador responsável | O orientador figura como responsável; o bolsista, como pesquisador participante |
+| Delineamento | Aprovado: dois grupos, 20 participantes (até 24 para reposição), sessão presencial de cerca de 60 min, modo de demonstração |
+| Instrumentos | Aprovados: questionário de 10 questões, SUS, clareza e pergunta aberta. As questões Q1–Q10 estão corretas, e o gabarito é conceitual, não depende dos valores exibidos |
+| Avaliadores da 7A | No mesmo protocolo; não há segunda submissão |
+| Recrutamento | O orientador não recruta seus próprios orientandos nem alunos diretos |
+| Guarda dos dados | 5 anos após o fim da pesquisa, conforme a Resolução CNS nº 466/2012 |
+| Classificação de risco | Mínimo |
+| Pré-teste | Permitido e descrito no protocolo, seção 12 |
+
+**Para a secretaria do CEP:** a decisão do grupo é **pedir o parecer, não a dispensa** de apreciação, porque a pesquisa envolve intervenção com a ferramenta e coleta de respostas. Posição mantida.
+
+**Próximos passos:** documentos pendentes da seção 2 do checklist de submissão (folha de rosto, Lattes, declarações, PDF), respostas da secretaria do CEP/UFPI e submissão na Plataforma Brasil até 15/12/2026.

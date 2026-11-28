@@ -1,6 +1,6 @@
 # Protocolo de pesquisa — Avaliação da compreensão do Argos DataLab (objetivo O6)
 
-**Status:** minuta para revisão do orientador · **Elaborado em:** 10/10/2026 (Plano 2, Bloco 9, tarefa 9.2)
+**Status:** minuta **revisada pelo orientador em 28/11/2026**, com os ajustes pontuais aplicados; segue para os documentos finais e a submissão · **Elaborado em:** 10/10/2026 (Plano 2, Bloco 9, tarefa 9.2) · decisão registrada em `docs/pibiti/decisoes_orientador.md`, entrada CEP-1
 **Legenda:** `[D]` decidido neste protocolo · `[S]` sugestão a confirmar · `[?]` dado a preencher. Este texto deve ser adaptado ao formulário da Plataforma Brasil e às exigências do CEP da UFPI (`checklist_submissao_cep.md`).
 
 ---
@@ -11,10 +11,10 @@
 | --- | --- |
 | Título | Avaliação exploratória da compreensão de uma ferramenta de apoio à interpretação de dados históricos do mercado financeiro por pessoas sem formação em finanças |
 | Projeto de origem | PIBITI/UFPI 2026–2027, Argos DataLab |
-| Pesquisador responsável | Prof. Dr. Arlino Henrique Magalhães de Araújo (orientador) `[?]` confirmar com o CEP quem pode figurar como responsável |
+| Pesquisador responsável | Prof. Dr. Arlino Henrique Magalhães de Araújo (orientador) `[D]`, confirmado pelo orientador em 28/11/2026 |
 | Pesquisador participante | Clériston Ramos (bolsista PIBITI) `[?]` nome completo, curso, matrícula, Lattes |
 | Instituição proponente | Universidade Federal do Piauí (UFPI) `[?]` departamento/centro |
-| Classificação de risco | Mínimo `[S]` |
+| Classificação de risco | Mínimo `[D]` |
 | Participantes | 20 adultos (18 anos ou mais), previstos até 24 `[D]` |
 | Período previsto da coleta | maio a julho/2027, **somente após parecer favorável** `[D]` |
 
@@ -52,7 +52,7 @@ Estudo **exploratório, quantitativo e qualitativo**, com **dois grupos independ
 - Ter participado de pré-teste ou de versões anteriores desta avaliação.
 - Limitação visual não corrigida que impeça a leitura da tela.
 
-**Recrutamento.** Convite direto e por divulgação em ambientes da UFPI (cartaz ou mensagem a turmas de áreas não financeiras), `[?]` conforme autorização do CEP. Sem remuneração e sem pressão hierárquica: **o pesquisador responsável não convida seus próprios orientandos ou alunos diretos**. `[S]`
+**Recrutamento.** Convite direto e por divulgação em ambientes da UFPI (cartaz ou mensagem a turmas de áreas não financeiras), `[?]` conforme autorização do CEP. Sem remuneração e sem pressão hierárquica: **o pesquisador responsável não convida seus próprios orientandos ou alunos diretos**. `[D]`
 
 ## 6. Procedimento
 
@@ -68,7 +68,7 @@ Sessão individual de cerca de 60 minutos, em ambiente reservado, no computador 
 | 6. Comentário e encerramento | 5 min | Pergunta aberta, devolutiva e material educativo |
 
 **Condições.**
-- **Com camada educativa:** a versão completa (explicações "O que significa?", roteiro "Como ler este gráfico", glossário, documentação dos indicadores). `[D]` A explicação assistida por modelo de linguagem só entra se tiver sido aprovada na etapa 7A/7B; caso contrário, a camada avaliada é a de textos fixos.
+- **Com camada educativa:** a versão completa (explicações "O que significa?", roteiro "Como ler este gráfico", glossário, documentação dos indicadores). `[D]` A camada avaliada é a de **textos educativos fixos**. A camada de linguagem experimental (modelo de linguagem) **não é exibida aos participantes**; ela é avaliada apenas no subestudo 7A (seção 11).
 - **Sem camada educativa:** os mesmos gráficos e métricas, com os textos explicativos, o roteiro e o glossário ocultos. Os **avisos obrigatórios** (natureza histórica dos dados, ausência de recomendação, texto da simulação) **permanecem em ambas as condições**. `[D]`
 
 O pesquisador **não explica conteúdo** durante a sessão; só orienta a navegação, com frases neutras previstas no roteiro (`roteiro_aplicacao.md`). Ao final, **todos** recebem o material educativo da versão completa (devolutiva), para que ninguém saia sem acesso à explicação.
@@ -96,7 +96,7 @@ Descritos em `instrumentos.md`:
 - O TCLE assinado (que contém o nome) fica em **pasta física separada**, sob guarda do pesquisador responsável. A relação código–nome **não é registrada**. `[D]`
 - A ferramenta roda localmente, em modo de demonstração, **sem enviar dados** a servidores ou a serviços de modelo de linguagem durante a sessão.
 - Respostas são registradas em formulário impresso e transcritas para planilha local, em equipamento da UFPI ou do pesquisador, com senha e cópia de segurança.
-- Guarda por **5 anos** após o fim da pesquisa, com posterior descarte `[S]` (conferir a norma vigente com o CEP). Apenas dados anonimizados e agregados poderão ser divulgados.
+- Guarda por **5 anos** após o fim da pesquisa, com posterior descarte, conforme a Resolução CNS nº 466/2012 `[D]`. Apenas dados anonimizados e agregados poderão ser divulgados.
 - Base legal e cuidados conforme a LGPD (Lei 13.709/2018) `[S]`: finalidade de pesquisa, minimização, consentimento, direito de retirada.
 - Resultados divulgados em relatório, artigo ou apresentação, sempre de forma agregada e sem identificação.
 
@@ -129,7 +129,7 @@ Prazos do CEP são externos; se o parecer atrasar, aplica-se o plano alternativo
 
 ## 13. Orçamento
 
-Sem custos para os participantes. Material impresso e deslocamentos por conta dos pesquisadores `[?]` (informar se há financiamento: bolsa PIBITI).
+Sem custos para os participantes e sem despesa prevista: a participação é local, no ambiente da pesquisa, por isso **não há ressarcimento de transporte** `[D]`. Mantém-se o direito à **indenização por dano** decorrente da pesquisa, que é obrigatório. Material impresso por conta dos pesquisadores `[?]` (informar se há financiamento: bolsa PIBITI).
 
 ## 14. Referências normativas `[S]` (conferir versões vigentes)
 
