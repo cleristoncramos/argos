@@ -21,7 +21,9 @@ html, body { width: 1280px; height: 720px; overflow: hidden; color: var(--ink);
 /* barra superior */
 .top { height: 58px; display: flex; align-items: center; justify-content: space-between; padding: 0 36px; border-bottom: 1px solid var(--line); }
 .brand { display: flex; align-items: center; gap: 12px; font-weight: 800; letter-spacing: .18em; font-size: 15px; }
-.mark { width: 28px; height: 28px; background: linear-gradient(135deg, #E11D48, #B50E29); box-shadow: 0 4px 12px rgba(200,16,46,.3); color: #fff; display: grid; place-items: center; font-size: 15px; letter-spacing: 0; }
+/* Símbolo Argo Navis (marca do Argos, 28/11/2026), versão de traço reforçado */
+.mark { width: 28px; height: 28px; display: block; }
+.mark svg { display: block; }
 .counter { display: flex; border: 1px solid var(--line); background: #fff; box-shadow: 0 6px 14px rgba(17,17,17,.08); font: 700 13px/1 Consolas, monospace; }
 .counter span { padding: 7px 12px; }
 .counter span + span { border-left: 1px solid var(--line); color: var(--red); }
@@ -80,6 +82,7 @@ svg text { font-family: Consolas, monospace; font-size: 12px; fill: var(--muted)
 
 /* intro */
 .intro { display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; padding: 0; }
+.intro-mark { width: 150px; height: 150px; margin-bottom: 14px; }
 .intro h1 { font-size: 104px; font-weight: 800; letter-spacing: -.05em; line-height: 1; }
 .intro h1 .hl { background: linear-gradient(100deg, #B50E29, #E11D48 55%, #F97316); -webkit-background-clip: text; background-clip: text; color: transparent; }
 .intro .tag { margin-top: 16px; font-size: 26px; font-weight: 600; padding: 0 0 0 14px; border-left: 4px solid var(--red); }
@@ -115,15 +118,28 @@ svg text { font-family: Consolas, monospace; font-size: 12px; fill: var(--muted)
 <body>
 <div class="frame">
   <div class="top">
-    <div class="brand"><span class="mark">A</span>ARGOS</div>
+    <div class="brand"><span class="mark"><svg viewBox="0 0 120 120" width="28" height="28" aria-hidden="true"><line x1="60" y1="16" x2="24" y2="102" stroke="#111" stroke-width="11"/><line x1="60" y1="16" x2="96" y2="102" stroke="#111" stroke-width="11"/><line x1="10" y1="70" x2="110" y2="70" stroke="#111" stroke-width="11"/><path d="M60 0 L68 9 L78 16 L68 23 L60 32 L52 23 L42 16 L52 9 Z" fill="#C8102E"/></svg></span>ARGOS</div>
     <div class="counter"><span id="chapter">TOUR</span><span id="count">01 / 08</span></div>
   </div>
   <div class="stage" id="stage">
 
     <!-- 1. INTRO -->
     <section class="scene intro" data-name="Início">
+      <!-- Símbolo Argo Navis: os traços do A são riscados e as estrelas acendem, a estrela-guia por último -->
+      <svg class="intro-mark" viewBox="0 0 120 120" aria-hidden="true">
+        <line class="draw" style="--len:94;--dur:.9s;--delay:.1s" x1="60" y1="16" x2="24" y2="102" stroke="#111" stroke-width="2.6"/>
+        <line class="draw" style="--len:94;--dur:.9s;--delay:.25s" x1="60" y1="16" x2="96" y2="102" stroke="#111" stroke-width="2.6"/>
+        <line class="draw" style="--len:100;--dur:.9s;--delay:.5s" x1="10" y1="70" x2="110" y2="70" stroke="#111" stroke-width="2.6"/>
+        <circle class="pop" style="--d:.9s" cx="24" cy="102" r="5" fill="#C8102E"/>
+        <circle class="pop" style="--d:1s" cx="96" cy="102" r="5" fill="#C8102E"/>
+        <circle class="pop" style="--d:1.1s" cx="37.4" cy="70" r="4" fill="#E11D48"/>
+        <circle class="pop" style="--d:1.2s" cx="82.6" cy="70" r="4" fill="#E11D48"/>
+        <circle class="pop" style="--d:1.3s" cx="104" cy="30" r="2.6" fill="#F97316"/>
+        <circle class="pop" style="--d:1.35s" cx="14" cy="40" r="1.8" fill="#2A2A2A"/>
+        <path class="pop" style="--d:1.45s" d="M60 3 L64 12 L73 16 L64 20 L60 29 L56 20 L47 16 L56 12 Z" fill="#C8102E"/>
+      </svg>
       <h1 class="letters" id="logo"></h1>
-      <div class="tag fade" style="--d:1.1s">Plataforma de Análise Histórica de Ativos Financeiros</div>
+      <div class="tag fade" style="--d:2.2s">Plataforma de Análise Histórica de Ativos Financeiros</div>
       <svg class="sea" viewBox="0 0 1280 170" preserveAspectRatio="none">
         <path id="wave" class="draw" style="--len:1500;--dur:3s;--delay:.6s" fill="none" stroke="#111" stroke-width="2"></path>
       </svg>
@@ -286,7 +302,7 @@ const drawPath = (svg, d, color, width, dur, delay) => { const p = el("path", { 
 
 // ---------- intro ----------
 document.getElementById("logo").innerHTML = "Argos".split("").map((c, i) =>
-  `<span style="animation-delay:${.05 * i}s;${i >= 6 ? "color:#c8102e" : ""}">${c === " " ? "&nbsp;" : c}</span>`).join("");
+  `<span style="animation-delay:${1.5 + .05 * i}s;${i >= 6 ? "color:#c8102e" : ""}">${c === " " ? "&nbsp;" : c}</span>`).join("");
 const waveVals = walk(60, 100, .004, .09);
 const waveY = scaleTo(waveVals, 170, 40);
 document.getElementById("wave").setAttribute("d", pathOf(waveVals, 1280, waveY, 0));
