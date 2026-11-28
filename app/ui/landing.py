@@ -14,6 +14,8 @@ from html import escape
 from pathlib import Path
 from typing import Iterable, Mapping, Optional
 
+from app.ui.brand import symbol_svg
+
 ASSETS_DIR = Path(__file__).resolve().parents[1] / "assets"
 INSTITUTIONAL_DIR = ASSETS_DIR / "institucional"
 FEATURES_VIDEO = ASSETS_DIR / "video" / "argos_recursos.mp4"
@@ -131,7 +133,7 @@ def build_academic_header_html(logos: Mapping[str, Optional[str]]) -> str:
 </div>
 <div class="ac-title">
   <div class="ac-kicker">Trabalho acadêmico · {escape(info["year"])}</div>
-  <div class="ac-name">{escape(info["system"])}</div>
+  <div class="ac-name"><span class="ac-mark">{symbol_svg(None, detail="icon", title="Símbolo Argo Navis")}</span>{escape(info["system"])}</div>
   <div class="ac-summary">{escape(info["system_summary"])}.</div>
 </div>"""
 
@@ -192,7 +194,10 @@ div[role="dialog"] { background: #F7F6F2 !important; border: 1px solid #2a2a2a !
 .ac-course { color: #e2e0db; font-size: .86rem; }
 .ac-title { padding: 18px 0 8px; border-bottom: 1px solid #2a2a2a; margin-bottom: 4px; }
 .ac-kicker { color: #c8102e; font-size: .7rem; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; }
-.ac-name { font-size: 1.9rem; font-weight: 800; letter-spacing: -.03em; color: #111; line-height: 1.15; }
+.ac-name { font-size: 1.9rem; font-weight: 800; letter-spacing: -.03em; color: #111; line-height: 1.15;
+  display: flex; align-items: center; gap: .3em; }
+.ac-mark { display: inline-block; width: 1.05em; height: 1.05em; flex: none; vertical-align: -.15em; }
+.ac-mark svg { display: block; }
 .ac-summary { color: #5f5f5f; font-size: .95rem; margin-bottom: 10px; }
 .ac-table { width: 100%; border-collapse: collapse; border: 1px solid #2a2a2a; font-size: .88rem; margin: 6px 0 10px;
   background: #fff; box-shadow: 0 8px 20px rgba(17,17,17,.07); }

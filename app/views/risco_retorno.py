@@ -21,6 +21,7 @@ import pandas as pd
 import plotly.graph_objects as go
 import streamlit as st
 
+from app.ui.brand import page_icon
 from app.ui.catalog_state import analysis_defaults
 from app.ui.page_header import render_page_header
 from app.ui.charts import apply_custom_layout
@@ -135,7 +136,7 @@ def sync_risk_free_rate() -> None:
 # ==========================================================
 st.set_page_config(
     page_title="Argos",
-    page_icon="🛡️",
+    page_icon=page_icon(),
     layout="wide",
 )
 

@@ -12,6 +12,7 @@ from collections import Counter
 from html import escape
 from typing import Iterable, Mapping
 
+from app.ui.brand import SYMBOL_CONCEPT, SYMBOL_NAME, symbol_svg
 from app.ui.landing import ACADEMIC_INFO
 from app.ui.pages import ANALYSIS_PAGES
 
@@ -141,7 +142,7 @@ def build_hero_html(stats: Mapping[str, int]) -> str:
     return f"""
 <div class="ab-hero">
   <div class="ab-eyebrow">Sobre o projeto · PIBITI UFPI 2026–2027</div>
-  <h1 class="ab-name">Argos</h1>
+  <h1 class="ab-name"><span class="ab-mark">{symbol_svg(None, detail="medium", title="Símbolo Argo Navis")}</span>Argos</h1>
   <div class="ab-subtitle">{escape(SUBTITLE)}</div>
   <p class="ab-intro">Ferramenta acadêmica para estudar o comportamento histórico de ativos financeiros.
   Reúne dados de mercado, métricas de risco e retorno e indicadores técnicos em um só lugar, com
@@ -191,7 +192,14 @@ def build_name_html() -> str:
     cards = "".join(
         f'<div class="ab-card"><h3>{escape(title)}</h3><p>{escape(text)}</p></div>' for title, text in NAME_ANALOGIES
     )
-    return _section("Sobre o nome", "Por que Argos", story + f'<div class="ab-cards ab-cards-2">{cards}</div>')
+    symbol = (
+        f'<div class="ab-cards"><div class="ab-card ab-symbol"><div class="ab-symbol-art">'
+        f'{symbol_svg(None, detail="full")}</div><div><h3>O símbolo: {escape(SYMBOL_NAME)}</h3>'
+        f"<p>{escape(SYMBOL_CONCEPT)}</p></div></div></div>"
+    )
+    return _section(
+        "Sobre o nome", "Por que Argos", story + f'<div class="ab-cards ab-cards-2">{cards}</div>' + symbol
+    )
 
 
 # Versão curta para o modal Informações acadêmicas (16/11/2026): o espaço é menor, então cada
@@ -351,7 +359,12 @@ ABOUT_CSS = """
   box-shadow: 0 14px 34px rgba(17,17,17,.08); }
 .ab-eyebrow { color: #c8102e; font-size: .74rem; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; }
 .ab-name { margin: 6px 0 0 !important; padding: 0 !important; font-size: 3.2rem !important; font-weight: 800 !important;
-  letter-spacing: -.04em; line-height: 1 !important; color: #111; }
+  letter-spacing: -.04em; line-height: 1 !important; color: #111; display: flex; align-items: center; gap: .25em; }
+.ab-mark { display: inline-block; width: .95em; height: .95em; flex: none; vertical-align: -.12em; margin-right: .22em; }
+.ab-mark svg { display: block; }
+.ab-symbol { display: grid; grid-template-columns: 150px 1fr; gap: 22px; align-items: center; }
+.ab-symbol-art { width: 150px; height: 150px; background: #fff; border: 1px solid #e4e1da; padding: 12px; box-sizing: border-box; }
+@media (max-width: 760px) { .ab-symbol { grid-template-columns: 1fr; } }
 .ab-subtitle { margin-top: 10px; padding-left: 12px; border-left: 3px solid #c8102e; font-size: 1.3rem; font-weight: 650; color: #111; }
 .ab-intro { margin: 14px 0 0; max-width: 820px; color: #3f3f3f; font-size: 1rem; line-height: 1.7; }
 .ab-facts { display: grid; grid-template-columns: repeat(5, 1fr); margin-top: 20px; border: 1px solid #2a2a2a; background: #fff; }

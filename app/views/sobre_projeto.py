@@ -9,6 +9,7 @@ if PROJECT_ROOT not in sys.path:
 
 import streamlit as st
 
+from app.ui.brand import page_icon
 from app.ui.about import (
     ABOUT_CSS,
     build_context_html,
@@ -28,7 +29,7 @@ from core.assets import ASSET_GROUPS, ASSETS
 
 st.set_page_config(
     page_title="Argos",
-    page_icon="📊",
+    page_icon=page_icon(),
     layout="wide",
     initial_sidebar_state="expanded",
 )

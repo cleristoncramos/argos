@@ -8,6 +8,7 @@ if PROJECT_ROOT not in sys.path:
     sys.path.insert(0, PROJECT_ROOT)
 
 from app.ui.academic_dialog import show_academic_dialog  # noqa: E402
+from app.ui.brand import symbol_svg  # noqa: E402
 from app.ui.landing import FEATURES_VIDEO, catalog_stats  # noqa: E402
 from app.ui.mosaic import render_asset_mosaic  # noqa: E402
 from app.ui.pages import ANALYSIS_PAGES, INDIVIDUAL_PAGE, START_PAGE  # noqa: E402
@@ -50,9 +51,8 @@ st.markdown(
 .st-key-topbar [data-testid="stMarkdownContainer"] { margin-bottom: 0 !important; }
 .brand { display: flex; align-items: center; gap: 10px; color: #111; font-weight: 800; letter-spacing: .16em;
     font-size: .8rem; text-transform: uppercase; }
-.brand-mark { width: 26px; height: 26px; display: grid; place-items: center;
-    background: linear-gradient(135deg, #E11D48, #B50E29); box-shadow: 0 4px 12px rgba(200, 16, 46, .3); color: #fff;
-    font-size: .8rem; font-weight: 800; letter-spacing: 0; }
+.brand-mark { width: 30px; height: 30px; display: block; flex: none; }
+.brand-mark svg { display: block; }
 .top-meta { display: flex; border: 1px solid #e4e1da; font-size: .68rem; font-weight: 700; letter-spacing: .12em;
     text-transform: uppercase; color: #3a3a3a; background: #fff; box-shadow: 0 4px 14px rgba(17, 17, 17, .05); }
 .top-meta span { padding: 6px 12px; border-right: 1px solid #e4e1da; }
@@ -63,7 +63,11 @@ st.markdown(
 .eyebrow { margin-top: 28px; color: #c8102e; font-size: .74rem; font-weight: 700; letter-spacing: .22em;
     text-transform: uppercase; animation: rise .6s .05s ease both; }
 .hero-title { margin: 12px 0 0; font-size: clamp(3rem, 6vw, 5.2rem); line-height: .95; font-weight: 800;
-    letter-spacing: -.045em; color: #111; animation: rise .6s .12s ease both; }
+    letter-spacing: -.045em; color: #111; animation: rise .6s .12s ease both;
+    display: flex; align-items: center; gap: .22em; }
+/* Símbolo Argo Navis ao lado do nome (marca escolhida em 28/11/2026) */
+.hero-mark { display: inline-block; width: .92em; height: .92em; flex: none; }
+.hero-mark svg { display: block; }
 .hero-title span { background: linear-gradient(100deg, #B50E29 0%, #E11D48 55%, #F97316 100%);
     -webkit-background-clip: text; background-clip: text; color: transparent; }
 .hero-tagline { margin-top: 18px; padding-left: 14px; border-left: 3px solid #c8102e; font-size: clamp(1.2rem, 2vw, 1.5rem);
@@ -203,7 +207,11 @@ stats = catalog_stats(ASSETS)
 # BARRA SUPERIOR
 # ==========================================================
 with st.container(key="topbar", horizontal=True, horizontal_alignment="distribute", vertical_alignment="center"):
-    st.markdown('<div class="brand"><span class="brand-mark">A</span>Argos</div>', unsafe_allow_html=True, width="content")
+    st.markdown(
+        f'<div class="brand"><span class="brand-mark">{symbol_svg(30, detail="icon", title=None)}</span>Argos</div>',
+        unsafe_allow_html=True,
+        width="content",
+    )
     with st.container(key="topbar_right", horizontal=True, vertical_alignment="center", width="content"):
         st.markdown(
             '<div class="top-meta"><span><i class="live"></i>Online</span><span>PIBITI</span><span>UFPI · CEAD</span></div>',
@@ -223,7 +231,7 @@ with col_text:
     st.markdown(
         f"""
 <div class="eyebrow">Pesquisa e educação financeira · PIBITI UFPI</div>
-<div class="hero-title">Argos</div>
+<div class="hero-title"><span class="hero-mark">{symbol_svg(None, detail="medium", title="Símbolo Argo Navis")}</span>Argos</div>
 <div class="hero-tagline">Plataforma de Análise Histórica de Ativos Financeiros</div>
 <div class="hero-sub">
   Analise <b>milhares de ativos financeiros</b> com dados do Yahoo Finance. Comece pelos

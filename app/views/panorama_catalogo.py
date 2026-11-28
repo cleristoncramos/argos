@@ -16,6 +16,7 @@ if PROJECT_ROOT not in sys.path:
 
 import streamlit as st
 
+from app.ui.brand import page_icon
 from app.ui.data_cache import download_active_data
 from app.ui.data_info import DATA_SOURCE, render_catalog_notice
 from app.ui.disclaimers import render_footer_disclaimer
@@ -47,7 +48,7 @@ PANORAMA_PERIODS = ["1 ano", "3 anos", "5 anos"]
 
 st.set_page_config(
     page_title="Argos",
-    page_icon="📈",
+    page_icon=page_icon(),
     layout="wide",
 )
 

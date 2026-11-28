@@ -1,3 +1,5 @@
+<p align="center"><img src="app/assets/marca/argos-logotipo.svg" alt="Argos, Plataforma de Análise Histórica de Ativos Financeiros" width="520"></p>
+
 # Argos — Plataforma de Análise Histórica de Ativos Financeiros
 
 **Análise exploratória de ativos, comparação de desempenho, indicadores técnicos, métricas de risco, sazonalidade, eventos históricos e simulação de aportes, com finalidade educacional e de pesquisa.**
@@ -88,6 +90,12 @@ O nome vem da mitologia grega. Jasão recebeu a missão de buscar o velocino de 
 | O velocino | O entendimento dos dados, não um lucro: nenhum dado histórico oferece garantia de resultado |
 
 O nome completo, **Argos — Plataforma de Análise Histórica de Ativos Financeiros**, é o nome definitivo do sistema. A história completa está na página **Sobre o Projeto**, na seção "Por que Argos".
+
+### A marca: Argo Navis
+
+<img src="app/assets/marca/argos-navis.svg" alt="Símbolo Argo Navis" width="120" align="right">
+
+Argo Navis era a grande constelação do navio Argo, usada pelos navegadores antigos para se orientar. O símbolo forma a letra **A** com estrelas ligadas por traços finos: a estrela do topo é a estrela-guia, e a travessa do A se estende como a linha do horizonte. Como os navegadores com as estrelas, a plataforma se orienta por pontos de referência: os dados históricos. A marca foi escolhida entre seis propostas e usa a mesma paleta do sistema (carmim `#C8102E`, tinta `#111111`, papel `#F7F6F2`). Os arquivos estão em [`app/assets/marca/`](app/assets/marca/) e as regras de uso em [`docs/identidade_visual.md`](docs/identidade_visual.md).
 
 ---
 

@@ -52,6 +52,7 @@ argos/
 │   │   ├── about.py                 # Conteúdo da página Sobre o Projeto (testável)
 │   │   ├── academic_dialog.py       # Modal "Informações acadêmicas"
 │   │   ├── asset_cards.py           # Cards e logos dos ativos (com fallback)
+│   │   ├── brand.py                 # Marca Argo Navis: símbolo, logotipo e ícone (docs/identidade_visual.md)
 │   │   ├── chart_guide.py           # Botão "Como ler este gráfico"
 │   │   ├── charts.py                # Layout base dos gráficos Plotly das páginas de análise
 │   │   ├── colors.py                # Cores e ícones de retorno positivo/negativo
@@ -83,7 +84,7 @@ argos/
 ├── core/                        # Cálculos, regras e textos de domínio, sem dependência de interface
 ├── data/                        # Respostas salvas da explicação assistida e pacote da demonstração
 ├── experiments/                 # Experimento 7A (avaliação da explicação assistida)
-├── scripts/                     # Dados da demonstração, vídeo da página inicial e keep-alive
+├── scripts/                     # Dados da demonstração, vídeo da página inicial, keep-alive e arquivos da marca (gerar_marca.py)
 ├── tests/                       # Testes automatizados
 ├── docs/                        # Documentação técnica e acadêmica
 ├── .streamlit/config.toml       # Tema visual base

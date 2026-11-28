@@ -22,6 +22,7 @@ if PROJECT_ROOT not in sys.path:
 import pandas as pd
 import streamlit as st
 
+from app.ui.brand import page_icon
 from app.ui.catalog_state import (
     active_catalog,
     analysis_defaults,
@@ -52,7 +53,7 @@ from core.settings_info import (
 )
 from core.ticker_input import validate_ticker
 
-st.set_page_config(page_title="Argos", page_icon="📊", layout="wide", initial_sidebar_state="expanded")
+st.set_page_config(page_title="Argos", page_icon=page_icon(), layout="wide", initial_sidebar_state="expanded")
 
 st.markdown(
     '<header class="pg-head">'

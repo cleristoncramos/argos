@@ -16,6 +16,7 @@ from app.reload_guard import reload_if_changed
 # core/ continuariam na versão antiga. Se o código mudou, recarrega todos.
 reload_if_changed(Path(PROJECT_ROOT))
 
+from app.ui.brand import ICON_PATH, LOGO_PATH, page_icon
 from app.ui.demo_banner import render_demo_banner
 from app.ui.design import apply_global_style
 from app.ui.memory_monitor import render_memory_monitor
@@ -70,10 +71,14 @@ bloquear_tradutor_nativo()
 # ==========================================================
 st.set_page_config(
     page_title="Argos",
-    page_icon="📊",
+    page_icon=page_icon(),
     layout="wide",
     initial_sidebar_state="expanded",
 )
+
+
+# Marca Argo Navis no topo da barra lateral; recolhida, fica só o símbolo.
+st.logo(str(LOGO_PATH), size="large", icon_image=str(ICON_PATH))
 
 
 # ==========================================================

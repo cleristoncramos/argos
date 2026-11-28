@@ -20,6 +20,7 @@ import pandas as pd
 import plotly.graph_objects as go
 import streamlit as st
 
+from app.ui.brand import page_icon
 from app.ui.page_header import render_page_header
 from app.ui.data_info import render_analysis_summary, render_availability_messages
 from app.ui.colors import tone_of
@@ -66,7 +67,7 @@ from core.simulation import (
 
 st.set_page_config(
     page_title="Argos",
-    page_icon="📈",
+    page_icon=page_icon(),
     layout="wide",
 )
 

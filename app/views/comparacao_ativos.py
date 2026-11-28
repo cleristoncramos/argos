@@ -16,6 +16,7 @@ import plotly.express as px
 import plotly.graph_objects as go
 import streamlit as st
 
+from app.ui.brand import page_icon
 from app.ui.page_header import render_page_header
 from app.ui.charts import apply_custom_layout
 from app.ui.chart_guide import render_chart_guide
@@ -649,7 +650,7 @@ def render_correlation_heatmap(correlation_matrix: pd.DataFrame) -> None:
 # ==========================================================
 st.set_page_config(
     page_title="Argos",
-    page_icon="⚖️",
+    page_icon=page_icon(),
     layout="wide",
 )
 

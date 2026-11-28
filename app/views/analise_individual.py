@@ -27,6 +27,7 @@ import plotly.express as px
 import plotly.graph_objects as go
 import streamlit as st
 
+from app.ui.brand import page_icon
 from app.ui.asset_profile import render_asset_profile
 from app.ui.page_header import render_page_header
 from app.ui.charts import apply_custom_layout
@@ -143,7 +144,7 @@ from core.extreme_moves import (
 
 st.set_page_config(
     page_title="Argos",
-    page_icon="📊",
+    page_icon=page_icon(),
     layout="wide",
     initial_sidebar_state="expanded",
 )
