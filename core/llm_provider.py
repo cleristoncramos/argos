@@ -26,6 +26,20 @@ Provedor de referência (DL2-I, 13/11/2026): xAI, modelo `grok-4.3`.
   valor real, e a tentativa sem resposta fica com a reserva até a conferência no console.
 - A chave vem só da variável de ambiente XAI_API_KEY e nunca é gravada.
 
+Exploração do Gemini (DL2-I, decisão pós-fase 1 e ordem das tarefas, 29/11/2026), separada da fase 1:
+- Modelo `gemini-3.8-flash` (estável), API `generateContent` (`POST /v1beta/models/{modelo}:generateContent`),
+  chave no cabeçalho `x-goog-api-key`, vinda só de GEMINI_API_KEY. Só no nível pago, em que o conteúdo
+  não é usado para melhorar os produtos do Google.
+- Preço conferido na documentação em 29/11/2026: US$ 0,75 de entrada e US$ 3,75 de saída por milhão de
+  tokens até 31/12/2026; US$ 1,50 e US$ 7,50 a partir de 01/01/2027. A saída inclui os tokens de
+  raciocínio (`thoughtsTokenCount`), que o registro soma à saída.
+- A documentação não confirmou no texto a saída estruturada no `generateContent` (`responseJsonSchema`),
+  a temperatura (uma nota diz que um campo é ignorado a partir do 3.6 Flash), a seed e o nível de
+  raciocínio. O corpo envia temperatura 0 e raciocínio baixo, como no xAI; o aquecimento confere o que a
+  API aceita antes dos 8 casos, e o que ela recusar fica como restrição registrada do provedor.
+- Contador próprio (`logs/llm_custos_gemini.jsonl`), separado do contador da fase com o xAI, com teto
+  de US$ 2 e 40 tentativas para a exploração.
+
 Toda chamada de rede passa por `transport`, para os testes usarem um cliente simulado.
 Nenhuma chamada é feita sem um `BudgetLedger` com saldo (teto de US$ 16).
 """
@@ -38,7 +52,7 @@ import time
 import urllib.error
 import urllib.request
 from dataclasses import dataclass
-from datetime import datetime, timezone
+from datetime import date, datetime, timezone
 from pathlib import Path
 from typing import Callable, Optional
 
@@ -48,7 +62,13 @@ BUDGET_CAP_USD = 16.0
 MAX_CALLS = 200
 # Contador da rodada de avaliação: em logs/, pasta fora do git (.gitignore).
 LEDGER_FILE = Path(__file__).resolve().parent.parent / "logs" / "llm_custos_xai.jsonl"
+GEMINI_LEDGER_FILE = LEDGER_FILE.with_name("llm_custos_gemini.jsonl")
+GEMINI_CAP_USD = 2.0
+GEMINI_MAX_CALLS = 40
 RUNS_WITHOUT_SEED = 2
+
+API_RESPONSES = "responses"          # Responses API (xAI)
+API_GEMINI = "gemini_generate"      # generateContent (Google)
 
 
 @dataclass(frozen=True)
@@ -70,6 +90,9 @@ class Provider:
     # Saída usada na reserva de pior caso. Na xAI, os tokens de raciocínio contam como saída e
     # passam de `max_output_tokens` (aquecimento: 1.457 a 1.534 com limite de 1.400).
     reserve_output_tokens: int = 1400
+    api: str = API_RESPONSES
+    # Mudanças de preço com data: ((aaaa-mm-dd, entrada, saída), ...), valendo a partir da data.
+    price_schedule: tuple = ()
 
 
 XAI = Provider(
@@ -108,6 +131,33 @@ XAI_FALLBACK = Provider(
     reserve_output_tokens=3000,
 )
 
+GEMINI = Provider(
+    name="Google",
+    api_url="https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:generateContent",
+    model="gemini-3.8-flash",
+    key_env="GEMINI_API_KEY",
+    price_in=0.75,
+    price_out=3.75,
+    long_context_tokens=10**9,      # a página de preços não traz faixa de contexto longo para o 3.8 Flash
+    long_price_in=0.75,
+    long_price_out=3.75,
+    temperature=0.0,                # a conferir no aquecimento: pode ser ignorada a partir do 3.6 Flash
+    seed=None,                      # não confirmada na documentação; uma execução por caso (DL2-I)
+    reasoning_effort="low",         # enviado como thinkingConfig.thinkingLevel; a conferir no aquecimento
+    max_output_tokens=8192,         # folga para o raciocínio não cortar a resposta
+    timeout_s=120.0,
+    reserve_output_tokens=8192,
+    api=API_GEMINI,
+    price_schedule=(("2027-01-01", 1.50, 7.50),),
+)
+
+GEMINI_RESTRICTIONS = (
+    "Exploração separada da fase 1: uma execução por caso, desvio consciente da regra de duas execuções (DL2-I).",
+    "Só o nível pago: no gratuito, o conteúdo é usado para melhorar os produtos do Google.",
+    "Saída estruturada, temperatura, seed e nível de raciocínio não confirmados no texto da documentação: "
+    "o aquecimento confere o que a API aceita, e o que ela recusar fica registrado.",
+)
+
 PROVIDER_RESTRICTIONS = (
     "Seed não documentado: cada caso roda duas vezes e a variação entre as execuções é registrada.",
     "Sem snapshot datado do grok-4.3: o nome fica fixo e cada chamada registra o modelo devolvido pela API.",
@@ -127,17 +177,29 @@ def api_key(provider: Provider = XAI) -> Optional[str]:
     return key or None
 
 
-def estimate_cost(provider: Provider, input_tokens: int, output_tokens: int) -> float:
+def prices(provider: Provider, on: Optional[date] = None) -> tuple:
+    """(entrada, saída) por milhão de tokens na data `on` (padrão: hoje, em UTC)."""
+    on = on or datetime.now(timezone.utc).date()
+    price_in, price_out = provider.price_in, provider.price_out
+    for start, new_in, new_out in provider.price_schedule:
+        if on >= date.fromisoformat(start):
+            price_in, price_out = new_in, new_out
+    return price_in, price_out
+
+
+def estimate_cost(provider: Provider, input_tokens: int, output_tokens: int, on: Optional[date] = None) -> float:
     """Custo em US$. Pedido com contexto longo paga o preço maior em todos os tokens."""
     if input_tokens >= provider.long_context_tokens:
         price_in, price_out = provider.long_price_in, provider.long_price_out
     else:
-        price_in, price_out = provider.price_in, provider.price_out
+        price_in, price_out = prices(provider, on)
     return (input_tokens * price_in + output_tokens * price_out) / 1_000_000
 
 
 def build_payload(provider: Provider, messages: list, response_format: dict) -> dict:
-    """Corpo da Responses API a partir das mensagens e do esquema congelados."""
+    """Corpo da API do provedor a partir das mensagens e do esquema congelados."""
+    if provider.api == API_GEMINI:
+        return _gemini_payload(provider, messages, response_format)
     schema = response_format["json_schema"]
     payload = {
         "model": provider.model,
@@ -156,8 +218,49 @@ def build_payload(provider: Provider, messages: list, response_format: dict) -> 
     return payload
 
 
-def parse_response(data: dict) -> dict:
-    """Texto, motivo de término, tokens e modelo devolvido pela Responses API."""
+def _gemini_payload(provider: Provider, messages: list, response_format: dict) -> dict:
+    """Corpo do generateContent: instrução de sistema, conteúdo do usuário e o mesmo esquema."""
+    system = "\n\n".join(m["content"] for m in messages if m["role"] == "system")
+    contents = [{"role": "model" if m["role"] == "assistant" else "user", "parts": [{"text": m["content"]}]}
+                for m in messages if m["role"] != "system"]
+    config = {"responseMimeType": "application/json",
+              "responseJsonSchema": response_format["json_schema"]["schema"],
+              "maxOutputTokens": provider.max_output_tokens}
+    if provider.temperature is not None:
+        config["temperature"] = provider.temperature
+    if provider.seed is not None:
+        config["seed"] = provider.seed
+    if provider.reasoning_effort:
+        config["thinkingConfig"] = {"thinkingLevel": provider.reasoning_effort}
+    payload = {"contents": contents, "generationConfig": config}
+    if system:
+        payload["systemInstruction"] = {"parts": [{"text": system}]}
+    return payload
+
+
+def _parse_gemini(data: dict) -> dict:
+    """Texto (sem as partes de raciocínio), término, tokens e versão devolvidos pelo generateContent."""
+    candidate = (data.get("candidates") or [{}])[0]
+    parts = (candidate.get("content") or {}).get("parts") or []
+    text = "".join(p.get("text") or "" for p in parts if not p.get("thought"))
+    finish = candidate.get("finishReason") or ""
+    usage = data.get("usageMetadata") or {}
+    thoughts = int(usage.get("thoughtsTokenCount", 0))
+    return {
+        "raw": text,
+        "finish_reason": "stop" if finish == "STOP" else finish.lower(),
+        "input_tokens": int(usage.get("promptTokenCount", 0)),
+        "output_tokens": int(usage.get("candidatesTokenCount", 0)) + thoughts,   # raciocínio é cobrado como saída
+        "reasoning_tokens": thoughts,
+        "reasoning_effort": "",
+        "model_version": data.get("modelVersion") or "",
+    }
+
+
+def parse_response(data: dict, provider: Optional[Provider] = None) -> dict:
+    """Texto, motivo de término, tokens e modelo devolvido pela API do provedor (padrão: Responses API)."""
+    if provider is not None and provider.api == API_GEMINI:
+        return _parse_gemini(data)
     texts = []
     for item in data.get("output") or []:
         if item.get("type") != "message":
@@ -178,12 +281,18 @@ def parse_response(data: dict) -> dict:
     }
 
 
+def _headers(provider: Provider, key: str) -> dict:
+    if provider.api == API_GEMINI:
+        return {"Content-Type": "application/json", "x-goog-api-key": key}
+    return {"Content-Type": "application/json", "Authorization": f"Bearer {key}"}
+
+
 def http_transport(provider: Provider, payload: dict, key: str, timeout: Optional[float] = None) -> dict:
     """Chamada real (não usada nos testes)."""
     request = urllib.request.Request(
         provider.api_url,
         data=json.dumps(payload).encode("utf-8"),
-        headers={"Content-Type": "application/json", "Authorization": f"Bearer {key}"},
+        headers=_headers(provider, key),
         method="POST",
     )
     try:
@@ -337,7 +446,7 @@ def call_provider(
                 sleep(2 ** (attempts - 1))
                 continue
             break
-        result = {**parse_response(data), "latency_s": round(clock() - started, 3), "attempts": attempts}
+        result = {**parse_response(data, provider), "latency_s": round(clock() - started, 3), "attempts": attempts}
         result["log"] = ledger.settle(index, provider, result)
         return result
     raise CallFailed(last, attempts, round(clock() - started, 3))

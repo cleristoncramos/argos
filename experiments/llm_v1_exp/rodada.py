@@ -98,7 +98,7 @@ def executar(
 
             def gravando(prov, corpo, key, timeout, _cap=capturado):
                 resposta = transport(prov, corpo, key, timeout)
-                _cap["raw"] = lp.parse_response(resposta)["raw"]   # a última tentativa válida
+                _cap["raw"] = lp.parse_response(resposta, prov)["raw"]   # a última tentativa válida
                 return resposta
 
             resultado = explain_experimental(

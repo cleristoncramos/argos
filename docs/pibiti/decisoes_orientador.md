@@ -1579,3 +1579,25 @@ O preço do Gemini é o gargalo da cadeia de exploração e informa a próxima d
 1. **O que o autor confirma:** o acesso à conta (projeto com faturamento ativo e chave criada) depende do autor e não pode ser conferido pela documentação. A chave fica numa variável de usuário (`GEMINI_API_KEY`), sem passar pela conversa nem pelo repositório, como foi feito com a `XAI_API_KEY`.
 2. **Prazo de preço:** rodar antes de 31/12/2026 custa a metade, mas a diferença é de centavos e não deve apressar a construção do cliente.
 3. **Contador de custo:** é próprio do Gemini e separado do contador da fase com o xAI (`logs/llm_custos_xai.jsonl`).
+
+### DL2-I — Cliente do Gemini, sem chamadas (29/11/2026)
+
+**Registro do desenvolvedor.** O autor confirmou o projeto no nível pago e a chave em `GEMINI_API_KEY`, nas variáveis de usuário. A chave tem 53 caracteres, foi conferida sem ser exibida e não começa com `AIza`, o prefixo comum das chaves do Google; a primeira chamada confirma se ela é válida.
+
+**O que foi feito (nenhuma chamada à API):**
+- **`core/llm_provider.py`:** novo provedor `GEMINI` (`gemini-3.8-flash`, `generateContent`, cabeçalho `x-goog-api-key`), ao lado do xAI, que não muda.
+  - O corpo leva a instrução de sistema e a mensagem do usuário do prompt aprovado, o mesmo esquema em `responseJsonSchema` (com `responseMimeType: application/json`), temperatura 0, raciocínio baixo (`thinkingConfig.thinkingLevel: low`) e até 8.192 tokens de saída.
+  - A leitura da resposta descarta as partes de raciocínio, soma `thoughtsTokenCount` à saída (é cobrado como saída) e registra `modelVersion`.
+  - O preço muda com a data: US$ 0,75/3,75 até 31/12/2026 e US$ 1,50/7,50 a partir de 01/01/2027.
+- **Contador próprio:** `logs/llm_custos_gemini.jsonl`, com teto de US$ 2 e 40 tentativas, separado do contador da fase com o xAI.
+- **`experiments/llm_v1_exp/gemini.py`:** executor da exploração em duas etapas, `aquecimento` (S01 e G01) e `media` (M01 a M08), com uma execução por caso.
+  - Reaproveita `rodada.executar`: mesma política, mesmas 17 verificações e a mesma regeneração única da correção 1.
+  - Guarda a mensagem de erro da API, sem a chave, para registrar o que o provedor recusar (por exemplo, a temperatura).
+  - Aplica o critério de leitura da DL2-I: "passa" só com 8 de 8 aprovados; "parcial (k de 8)"; ou "falha".
+- **`rodada.executar`:** passou a ler a resposta bruta no formato do provedor da chamada. Para o xAI, nada muda.
+- **Protocolo:** os hashes do prompt, do esquema, da impressão e dos textos fixos continuam os aprovados. A troca de provedor é configuração, não protocolo.
+- **Testes:** 12 novos, com transporte simulado. A suíte tem 1.480 testes, com 100% de cobertura do `core/`.
+
+**Custo previsto:** o aquecimento custa cerca de US$ 0,02 a 0,06; os 8 casos de média, cerca de US$ 0,08 a 0,16, com regeneração.
+
+**Próximo passo:** o aquecimento, que confere se a API aceita a saída estruturada, a temperatura e o nível de raciocínio antes dos 8 casos. Uma recusa (HTTP 400) não é repetida e fica registrada com a mensagem da API.
