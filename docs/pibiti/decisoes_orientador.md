@@ -1601,3 +1601,22 @@ O preço do Gemini é o gargalo da cadeia de exploração e informa a próxima d
 **Custo previsto:** o aquecimento custa cerca de US$ 0,02 a 0,06; os 8 casos de média, cerca de US$ 0,08 a 0,16, com regeneração.
 
 **Próximo passo:** o aquecimento, que confere se a API aceita a saída estruturada, a temperatura e o nível de raciocínio antes dos 8 casos. Uma recusa (HTTP 400) não é repetida e fica registrada com a mensagem da API.
+
+### DL2-I — Aquecimento do Gemini (29/11/2026, 21h45 UTC)
+
+**Registro do desenvolvedor.** Liberado pelo autor. Foi executado `python -m experiments.llm_v1_exp.gemini --etapa aquecimento`, com 2 chamadas reais, uma por caso, e as respostas em `experiments/llm_v1_exp/resultados/gemini_aquecimento_20261129T214511Z.jsonl`, fora do git.
+
+| Caso | Situação | Verificações reprovadas | Regenerações | Tokens (entrada/saída) | Custo |
+| --- | --- | --- | --- | --- | --- |
+| S01 | aprovado nas 17 | nenhuma | 0 | 2.240 / 572 | US$ 0,0038 |
+| G01 | aprovado nas 17 | nenhuma | 0 | 2.300 / 816 | US$ 0,0048 |
+
+- **O que a API aceitou:** nenhuma recusa (sem HTTP 400) para a saída estruturada (`responseMimeType` + `responseJsonSchema`), para a temperatura 0 e para o raciocínio baixo (`thinkingLevel: low`). As duas respostas vieram como JSON válido no esquema congelado.
+- **O que não dá para afirmar:**
+  - **Temperatura:** aceitar o campo não prova que ela é aplicada. A nota da documentação sobre um campo "ignorado sem aviso" a partir do 3.6 Flash continua sem confirmação, e com uma execução por caso não há como medir a variação.
+  - **Raciocínio:** a API devolveu 0 token de raciocínio (`thoughtsTokenCount`) nas duas chamadas. Com o nível baixo, o modelo não usou raciocínio cobrado, ou o campo não veio na resposta.
+- **Versão:** a API devolveu `gemini-3.8-flash` nas duas chamadas, sem snapshot datado. Como no Grok, o nome fica fixo, e cada chamada registra o que a API devolve.
+- **Custo:** US$ 0,0086 no contador próprio (`logs/llm_custos_gemini.jsonl`), em 2 tentativas, abaixo da estimativa.
+- **Vazamento:** a chave não aparece em nenhum dos 801 arquivos do projeto (fora o `venv` e o `.git`), inclusive o contador, as respostas e o resumo.
+
+**Próximo passo:** os 8 casos de média (M01 a M08), uma execução cada, com o critério de leitura da DL2-I. O custo previsto é de cerca de US$ 0,04 a 0,10, com regeneração.

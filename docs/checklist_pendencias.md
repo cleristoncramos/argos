@@ -564,7 +564,7 @@ Etapa 0 — revisão de escopo:
   - [x] Exploração do Gemini: preço e acesso conferidos na documentação (29/11/2026): `gemini-3.8-flash`, US$ 0,75/3,75 por milhão até 31/12/2026 (dobra em 2027), nível pago com faturamento vinculado; custo previsto de cerca de US$ 0,18
   - [x] Exploração do Gemini: projeto no nível pago e `GEMINI_API_KEY` configurada pelo autor (29/11/2026)
   - [x] Exploração do Gemini: provedor `GEMINI` no `core/llm_provider.py`, contador próprio (US$ 2, 40 tentativas) e executor `experiments/llm_v1_exp/gemini.py`, sem chamadas (29/11/2026)
-  - [ ] Exploração do Gemini: no aquecimento, confirmar que a API aceita a saída estruturada, a temperatura e o nível de raciocínio
+  - [x] Aquecimento do Gemini (29/11/2026): S01 e G01 aprovados nas 17, sem regeneração e sem recusa da API (saída estruturada, temperatura 0 e raciocínio baixo aceitos); US$ 0,0086; chave ausente dos 801 arquivos
   - [ ] Exploração do Gemini: aquecimento (2–3 chamadas) e os 8 casos de média, uma execução cada; registrar se a limitação é do Grok ou do desenho da tarefa
   - [ ] Ligar o template v1.0 ao botão "Explicação assistida" no ambiente experimental com acesso nominal (a versão pública continua sem a camada)
   - [ ] Arquivar a mensagem original da decisão pós-fase 1
