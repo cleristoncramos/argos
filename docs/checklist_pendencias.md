@@ -503,7 +503,7 @@ Etapa 0 — revisão de escopo:
 - [ ] DL1-D fase 1: respostas em lote versionadas (Gemini Flash no job offline, teto de US$ 20, 200 chamadas por rodada)
 - [x] DL1-E: avaliação cega com dois avaliadores e relatório (29/11/2026); critério dos 70% não atendido
 - [x] Portão de ativação (29/11/2026): condições 1, 2, 3, 4 (com ressalva) e 6 atendidas; condição 5 não cumprida, e a camada com modelo continua em abstenção (DL2-I, "Portão de ativação: condições 4 e 6")
-- [ ] Antes do congelamento (ressalva da condição 4): conferir no console da xAI as reservas de US$ 0,1238 e trocá-las pelo valor real
+- [x] Antes do congelamento (ressalva da condição 4): reservas de US$ 0,1238 conferidas no console da xAI (29/11/2026) e trocadas por US$ 0, porque não foram cobradas; gasto real da fase de US$ 0,48878
 - [ ] Antes do congelamento (ressalva da condição 4): arquivar as mensagens originais do orientador citadas nas DL1-N e DL1-O
 - [ ] Arquivar a mensagem original da DL1
 - [x] DL1-J: regimes, janelas, ativos, recursos e adversariais de fluxo decididos (`docs/llm_v1_exp_fase1.md`, seção 3.1)
@@ -548,7 +548,7 @@ Etapa 0 — revisão de escopo:
   - [x] Tempo limite de 120 s só no provedor xAI; contador com reserva antes de cada tentativa (13/11/2026)
   - [x] 8 tentativas sem resposta lançadas no contador com reserva de pior caso (US$ 0,0904)
   - [x] G01 reexecutado com 120 s: aprovado nas 17, esforço `low` confirmado pela API, US$ 0,0080
-  - [ ] Conferir no console da xAI o gasto real da fase (contador: 16 tentativas, US$ 0,1504)
+  - [x] Gasto real da fase conferido no console da xAI (29/11/2026): US$ 0,48878 e 408.578 tokens, iguais aos das respostas do contador
   - [x] Rodada de 66 chamadas liberada pelo autor (13/11/2026), no mesmo contador da fase (16 tentativas, US$ 0,1504 antes do disparo)
   - [x] Rodada de 66 chamadas executada (13/11/2026): 50 aprovadas; 16 bloqueadas, todas M01–M08 por falta da ressalva de amostra limitada; desfecho igual nas 2 execuções em 33 de 33 casos; contador da fase em 102 tentativas e US$ 0,8044
   - [x] Decisões para a avaliação (13/11/2026): as duas execuções entram, com veredito por consenso; M01–M08 fora da rubrica, na contagem de abstenções

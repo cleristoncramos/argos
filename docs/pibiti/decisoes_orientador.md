@@ -1779,3 +1779,32 @@ A fase 1 foi encerrada por decisão registrada na DL2-I (29/11/2026). Duas pend�
 | 6. Hash aprovado registrado | atendida (`b1ee60720f24`, DL1-M) |
 
 **Nota do desenvolvedor:** cinco das seis condições estão atendidas. Como as condições são cumulativas, a condição 5 continua impedindo a ativação da camada com modelo de linguagem, e o estado final dela segue em **abstenção**, pela regra da DL1. O template, que não chama modelo, continua como texto padrão no ambiente experimental com acesso nominal (DL2-I). Liberar a camada com modelo exigiria uma nova avaliação que atenda à condição 5, o que a DL2-I deixou fora deste ciclo.
+
+### DL2-I — Conferência do gasto da fase no console da xAI (29/11/2026)
+
+**Registro do desenvolvedor.** Pendência administrativa da ressalva da condição 4 do portão, concluída.
+
+**Dados do console**, informados pelo autor:
+
+| Período | Custo | Tokens | Requisições |
+| --- | --- | --- | --- |
+| 13/11/2026 | US$ 0,48878 | 408.578 | 364 |
+
+**Comparação com o contador da fase** (`logs/llm_custos_xai.jsonl`, 102 tentativas em 13/11/2026):
+
+| | Contador | Console |
+| --- | --- | --- |
+| Tokens (entrada + saída) | 408.578 nas 91 tentativas com resposta (272.701 + 135.877) | 408.578 |
+| Custo | US$ 0,68057 estimado nas respostas, mais US$ 0,1238 de reservas | US$ 0,48878 |
+| Requisições | 102 tentativas | 364 |
+
+**Conclusões:**
+1. **As 11 reservas não foram cobradas.** Os tokens do console são exatamente os das 91 tentativas com resposta. As 8 tentativas por tempo esgotado e as 3 recusadas por limite de taxa (HTTP 429) não consumiram nenhum token. No contador, as 11 linhas passaram a `sem_cobranca`, com custo real de US$ 0. A reserva original ficou guardada em `custo_reservado_usd`, junto com a data e a fonte da conferência.
+2. **Gasto real da fase:** **US$ 0,48878**, pelo console. O contador fica em US$ 0,68057, ou seja, **39% acima do real**. A estimativa usa o preço de tabela (US$ 1,25 de entrada e US$ 2,50 de saída por milhão de tokens) em todos os tokens de entrada.
+   - **Causa provável, não conferida:** desconto do console nos tokens de entrada repetidos (cache), já que o prompt de sistema é o mesmo em todas as chamadas.
+   - **Efeito da diferença:** o contador erra para o lado seguro, porque superestima o gasto diante do teto. Os valores por chamada não foram alterados, já que o console só informa o total do dia.
+3. **Requisições: 364 no console e 102 no contador.** A diferença não se explica pelos dados do contador. Como os tokens batem exatamente, ela não corresponde a cobrança adicional; deve ser uma forma diferente de contar no console. Fica registrada como não explicada.
+
+**Cópia de segurança:** o contador anterior à conferência está em `Documentos/argos_backup/contador_xai_20261129/llm_custos_xai_antes_da_conferencia.jsonl` (SHA-256 `afa73f6de7539c95…`), fora do repositório.
+
+**Situação:** resta uma das duas pendências administrativas da ressalva da condição 4, o arquivamento das mensagens originais do orientador citadas nas DL1-N e DL1-O.
