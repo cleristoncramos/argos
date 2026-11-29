@@ -1513,3 +1513,30 @@ A cópia do relatório em `argos_backup/avaliacao_fase1_20261129/` foi trocada p
 - A01 (chamada real) já tinha sido registrado na rodada de 13/11.
 
 **Efeito no portão de ativação:** nenhum. Os fluxos confirmam as barreiras do serviço, mas a condição 5 continua não cumprida pelo resultado da avaliação cega.
+
+### DL2-I — Decisão pós-fase 1 (29/11/2026)
+
+Aprovado:
+- O template fica como texto padrão da camada de explicação; a fase 1 encerra com o template como referência.
+- A camada de linguagem (Grok) permanece experimental, não padrão; o botão "Explicação assistida" usa o template por padrão.
+- Não haverá revisão do prompt do Grok neste ciclo — o ajuste seria post-hoc, com custo de novo hash, ratificação e nova rodada, sem garantia de resultado.
+- A falha sistemática do Grok nos 8 casos de média fica registrada como achado da fase 1 (16/16 execuções bloqueadas pela mesma ressalva).
+- Autorizado o teste do Gemini como exploração registrada, separada da fase 1: aquecimento (2–3 chamadas) + 8 casos de média, uma execução cada, condicionado à confirmação de preço e acesso à API.
+- Se o Gemini passar nos casos de média, a limitação é do Grok; se falhar também, a limitação está no desenho da tarefa — e aí uma revisão de prompt teria base como nova versão.
+
+Motivo:
+O template é determinístico, gratuito e passou em todos os casos avaliados; o Grok falha sistematicamente em um tipo de pergunta e deixa 8 casos em aberto. Um modelo com falha de 100% em um tipo de pergunta não é candidato a texto padrão.
+
+**Notas do desenvolvedor:**
+1. **Estado do botão hoje:** a seção "Explicação assistida por IA" das telas (`app/ui/llm_explain.py`) usa a camada v0.6 (7B), desligada por padrão (`ARGOS_LLM_MODE=off`), e cai no texto educativo fixo em qualquer falha. O template v1.0 não está ligado a nenhuma tela. "Usa o template por padrão" exige implementação. **A confirmar:** se o template entra na versão pública ou só no ambiente experimental com acesso nominal. O template não chama modelo, mas faz parte da camada v1.0-experimental, cuja exibição pública não foi aprovada na DL1.
+2. **Gemini:** não há cliente do Gemini. `core/llm_provider.py` só tem o xAI (`grok-4.3` e a reserva). O teste exige:
+   - o provedor, com o preço por token;
+   - a chave numa variável de usuário, fora do repositório e da conversa;
+   - um contador de custo próprio, separado do contador da fase com o xAI.
+
+   O prompt, o esquema e o validador continuam os mesmos, com os hashes aprovados. Pelo volume (de 10 a 11 chamadas), o custo previsto fica muito abaixo do teto mensal de US$ 20 da DL1-D.
+3. **Uma execução por caso:** é um desvio documentado da regra de duas execuções por caso sem seed (DL2-I, `RUNS_WITHOUT_SEED = 2`). Ele é aceitável porque o teste é exploração separada da fase 1, sem rubrica humana. A conclusão "passa ou falha nos casos de média" fica sujeita à mesma não determinação medida no Grok.
+4. **Critério de leitura:** "passar nos casos de média" significa ser aprovado nas 17 verificações, em especial na `ressalva_media_historica`. O Grok foi bloqueado nela em 16 de 16 execuções. Proposta: considerar aprovado só se o Gemini passar nos 8 casos; um resultado parcial é registrado como tal.
+5. **Pendente:** arquivar a mensagem original desta decisão.
+
+Status: registrada em 29/11/2026. Fase 1 encerrada com o template como referência.

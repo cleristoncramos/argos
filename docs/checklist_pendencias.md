@@ -559,7 +559,12 @@ Etapa 0 — revisão de escopo:
   - [x] Planilhas entregues aos avaliadores em 28/11/2026 (prevista para 15/11/2026) e devolvidas preenchidas; entrega registrada na DL2-I
   - [x] Avaliação cega com template e Grok (29/11/2026): análise em `experiments/llm_v1_exp/analise.py`; Grok ≥ template em 0 de 20 casos (no máximo 7 de 20 após a resolução dos desacordos), critério dos 70% não atendido
   - [x] Desacordos resolvidos pela terceira avaliadora (29/11/2026): ficou com o avaliador 1 nos 9; notas finais com Grok ≥ template em 0 de 20 casos
-  - [ ] Decisão do orientador depois da fase 1: encerrar com o template, rever o prompt com nova rodada ou avaliar o Gemini
+  - [x] Decisão pós-fase 1 (DL2-I, 29/11/2026): template como texto padrão, fase 1 encerrada, sem revisão do prompt do Grok neste ciclo
+  - [ ] Ligar o template v1.0 ao botão "Explicação assistida" como padrão (a confirmar: versão pública ou só ambiente experimental)
+  - [ ] Exploração do Gemini (separada da fase 1): confirmar preço e acesso à API
+  - [ ] Exploração do Gemini: cliente no `core/llm_provider.py`, chave em variável de usuário e contador de custo próprio
+  - [ ] Exploração do Gemini: aquecimento (2–3 chamadas) e os 8 casos de média, uma execução cada; registrar se a limitação é do Grok ou do desenho da tarefa
+  - [ ] Arquivar a mensagem original da decisão pós-fase 1
   - [ ] Corrigir as casas decimais do contexto em `planilhas.py` (G02: -0,733 exibido como -0,73) antes de novas planilhas
   - [ ] Rever a escala da rubrica (efeito de teto em quatro itens) se houver nova rodada
 - [ ] Em paralelo: texto da submissão (Lorena), citações dos indicadores e opções de logo
