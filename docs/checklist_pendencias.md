@@ -2,7 +2,7 @@
 
 Lista consolidada das deliberações da reunião com o orientador, organizada por prioridade e fase de execução. Ver `docs/ata_reuniao_2026-09-30.md` para o contexto completo.
 
-**Última atualização:** 10/10/2026 (adendo do Plano 2 ao final; testes e cobertura da execução de 07/10) · **Testes:** 487 passando, cobertura de `core/` em 100% (execução de 10/10/2026, fim do Bloco 6).
+**Última atualização:** 29/11/2026 (limpeza dos itens obsoletos; ver o adendo ao final) · **Testes:** 1.516 passando, cobertura de `core/` em 100%.
 
 ## Como usar este checklist
 
@@ -52,11 +52,11 @@ Decisões já tomadas (registro):
 ## Prioridade baixa
 
 - [~] Revisar nome "Argos DataLab" (Fase 10) — 24/10/2026: adotado provisoriamente "Argos — Plataforma de Análise Histórica de Ativos Financeiros" (sem "DataLab" e sem mitologia); lista de nomes descritivos institucionais a apresentar ao orientador
-- [ ] Refinar identidade visual (Fase 10)
-- [ ] Adicionar mais classes e ativos (Fase 10)
-- [ ] Criar modelos avançados de previsão (fora do escopo atual)
-- [ ] Integrar dados fundamentais, sentimento ou on-chain (fora do escopo atual)
-- [ ] Expandir para recomendação personalizada — **não recomendado nesta fase**
+- [x] Refinar identidade visual (Fase 10) — **feito** (encerrado em 29/11/2026): marca Argo Navis aplicada em 28/11/2026 (`docs/identidade_visual.md`)
+- [x] Adicionar mais classes e ativos (Fase 10) — **feito** (encerrado em 29/11/2026): catálogo ampliado para 148 ativos, com catálogo editável na instalação local (etapa 4 da DL2)
+- [x] Criar modelos avançados de previsão (fora do escopo atual) — **não se aplica** (encerrado em 29/11/2026): linha preditiva encerrada (DV2, 08/11/2026)
+- [x] Integrar dados fundamentais, sentimento ou on-chain (fora do escopo atual) — **não se aplica** (encerrado em 29/11/2026): fora do escopo da pergunta A (`docs/fora_do_escopo.md`)
+- [x] Expandir para recomendação personalizada — **não recomendado nesta fase** — **não se aplica** (encerrado em 29/11/2026): recomendação fora do aprovado (DL1)
 
 ---
 
@@ -64,7 +64,7 @@ Decisões já tomadas (registro):
 
 ### 1. Direcionamento geral
 - [ ] Registrar no projeto que as funcionalidades atuais são um protótipo evolutivo (selo na interface e texto em "Sobre o Projeto")
-- [ ] Definir nome/identidade visual somente após nova conversa com o orientador
+- [x] Definir nome/identidade visual somente após nova conversa com o orientador — **feito** (encerrado em 29/11/2026): nome Argos e marca Argo Navis escolhidos (28/11/2026)
 
 ### 2. Seleção e catálogo de ativos
 - [~] Exibir nome amigável, ticker e descrição em toda seleção de ativo
@@ -106,7 +106,7 @@ Decisões já tomadas (registro):
 - [x] Limitações do indicador
 - [~] Não apresentar indicador como sinal automático de compra/venda
 - [x] Separar visualização de geração de sinal
-- [ ] Avaliar uso futuro como variável preditiva (depende de hipóteses e variáveis-alvo)
+- [x] Avaliar uso futuro como variável preditiva (depende de hipóteses e variáveis-alvo) — **não se aplica** (encerrado em 29/11/2026): linha preditiva encerrada (DV2)
 - [x] Criar tabela de features para modelos futuros (`core/features.py`)
 - [~] Documentar parâmetros (janelas, períodos)
 - [x] Auditar vazamento de informação futura (look-ahead bias) — testes de truncamento
@@ -115,12 +115,12 @@ Decisões já tomadas (registro):
 ### 6. Indicadores e modelos futuros
 - [x] Criar camada separada para features
 - [x] Não misturar visualização, sinal e variável preditiva
-- [ ] Definir indicadores de entrada dos modelos
-- [ ] Definir horizonte de previsão
-- [ ] Definir alvo (retorno, direção, volatilidade)
-- [ ] Priorizar modelos simples e benchmarks antes de complexos
-- [ ] Validação temporal (treino/validação/teste)
-- [ ] Não confundir acurácia com rentabilidade (registrar no relatório metodológico)
+- [x] Definir indicadores de entrada dos modelos — **não se aplica** (encerrado em 29/11/2026): tratado no piloto preditivo, encerrado (DV2)
+- [x] Definir horizonte de previsão — **não se aplica** (encerrado em 29/11/2026): tratado no piloto preditivo (R6), encerrado (DV2)
+- [x] Definir alvo (retorno, direção, volatilidade) — **não se aplica** (encerrado em 29/11/2026): tratado no piloto preditivo (R6), encerrado (DV2)
+- [x] Priorizar modelos simples e benchmarks antes de complexos — **não se aplica** (encerrado em 29/11/2026): tratado no piloto preditivo (referência pela média histórica), encerrado (DV2)
+- [x] Validação temporal (treino/validação/teste) — **não se aplica** (encerrado em 29/11/2026): tratada no protocolo do piloto preditivo, encerrado (DV2)
+- [x] Não confundir acurácia com rentabilidade (registrar no relatório metodológico) — **não se aplica** (encerrado em 29/11/2026): registrado no capítulo da linha preditiva (`docs/pibiti/capitulo_linha_preditiva.md`)
 
 ### 7-8. Risco/Retorno e Educação Financeira
 - [~] Exibir data do pior drawdown — `get_max_drawdown_date` integrada à página de risco e retorno em 07/10; falta conferir no navegador
@@ -187,8 +187,8 @@ Decisões já tomadas (registro):
 - [~] Registrar limitações e resultados negativos — estrutura em `docs/validacao_academica.md`, seção 6; resultados a registrar após a avaliação
 - [~] Relatório metodológico para o orientador — esqueleto em `docs/validacao_academica.md`, seção 7
 - [ ] Testes de valores de referência independentes (cálculo manual, planilha ou outra biblioteca) para SMA, EMA, RSI, retorno, drawdown e Sharpe
-- [ ] Questionário de interpretação e roteiro da avaliação com usuários (objetivo O6)
-- [ ] Confirmar com o orientador a necessidade de CEP/TCLE para a avaliação com usuários
+- [x] Questionário de interpretação e roteiro da avaliação com usuários (objetivo O6) — **feito** (encerrado em 29/11/2026): instrumentos e roteiro em `docs/pibiti/cep/`, aprovados pelo orientador na CEP-1 (28/11/2026)
+- [x] Confirmar com o orientador a necessidade de CEP/TCLE para a avaliação com usuários — **feito** (encerrado em 29/11/2026): confirmado em 09/10/2026 (N14b) e na CEP-1: pedir o parecer
 
 ### 15. Qualidade e testes
 - [x] Testes para novos indicadores
@@ -212,7 +212,7 @@ Fase 6 (comparação):
 - [x] Alinhamento por fim de período (`PeriodEnd`) em `data_processor.py` e `comparison.py` — aplicado e coberto por testes (393 passando em 07/10; 405 em 09/10)
 - [~] Usar `PeriodEnd` na página de comparação quando a frequência for semanal ou mensal — já aplicado na página; falta conferir no navegador
 - [~] Proteção do Base 100 na página: ativos com preços ≤ 0 são excluídos com aviso (`calculate_drawdown` levanta `ValueError`); falta conferir no navegador com `CL=F`
-- [ ] Commit da Fase 6 após aplicar e testar
+- [x] Commit da Fase 6 após aplicar e testar — **feito** (encerrado em 29/11/2026): alinhamento por `PeriodEnd` versionado e coberto por testes
 
 Fase 7 e navegação:
 - [~] Registrar a página "Simulação de Aportes" em `app/main.py` (arquivo entregue; conferir no navegador)
@@ -246,7 +246,7 @@ Qualidade (continuação da Fase 8):
 - [x] 2. Pergunta de pesquisa — **opção A escolhida em 07/10/2026**; B e C não foram adotadas; C (previsão) fica como trabalho futuro
 - [~] 3. Matriz de literatura (20 a 30 trabalhos) — colunas e pontos de partida em `docs/validacao_academica.md`, seções 3.4 e 3.5; busca a fazer
 - [~] 4. Hipóteses — reformuladas para a pergunta A (H1–H4); variáveis-alvo e horizontes de previsão passam a trabalho futuro
-- [ ] 5. Benchmarks e modelos simples (regressão, classificação, ARIMA, Random Forest) — trabalho futuro, fora do escopo da pergunta A
+- [x] 5. Benchmarks e modelos simples (regressão, classificação, ARIMA, Random Forest) — trabalho futuro, fora do escopo da pergunta A — **não se aplica** (encerrado em 29/11/2026): trabalho futuro; o piloto preditivo foi encerrado (DV2)
 - [~] 6. Protocolo de validação — reformulado em quatro frentes (técnica, conteúdo, usuários, neutralidade); validação temporal de modelos é trabalho futuro
 - [~] 7. Relatório metodológico para o orientador — esqueleto pronto; depende das demais pendências
 
@@ -255,15 +255,15 @@ Ordem de dependência: 2 define 4; 1 e 3 alimentam 4; 7 reúne tudo. Com a pergu
 ### C. Dúvidas para o orientador (registrar a resposta ao lado)
 
 - [~] Nome "Argos DataLab" e identidade visual: manter ou revisar? — nome provisório "Argos" em uso; decisão definitiva na próxima reunião com o orientador
-- [ ] As 13 classes/grupos bastam para a primeira versão?
+- [x] As 13 classes/grupos bastam para a primeira versão? — **feito** (encerrado em 29/11/2026): respondido: manter as 13 (seção 2 deste checklist)
 - [ ] O critério de seleção do catálogo está adequado como amostra inicial?
 - [ ] Incluir frequências semestral e anual? São estatisticamente adequadas?
 - [ ] Confirmar a convenção de anualização (√252 diário) e a taxa livre de risco do Sharpe
 - [ ] Aprovar RSI de Wilder, Bollinger com `ddof=1` e RSI plano = `NaN`
-- [ ] Quais indicadores serão features futuras de modelos? (trabalho futuro com a pergunta A)
-- [ ] Horizonte e alvo da previsão: retorno, direção ou volatilidade? (trabalho futuro com a pergunta A)
-- [ ] Confirmar que previsão e validação temporal de modelos ficam como trabalho futuro, fora do escopo da pergunta A
-- [ ] Avaliação da compreensão com usuários sem formação em finanças: aprovar o formato (questionário, SUS, versão com × sem camada educativa) ou a alternativa por especialistas
+- [x] Quais indicadores serão features futuras de modelos? (trabalho futuro com a pergunta A) — **não se aplica** (encerrado em 29/11/2026): linha preditiva encerrada (DV2)
+- [x] Horizonte e alvo da previsão: retorno, direção ou volatilidade? (trabalho futuro com a pergunta A) — **não se aplica** (encerrado em 29/11/2026): linha preditiva encerrada (DV2)
+- [x] Confirmar que previsão e validação temporal de modelos ficam como trabalho futuro, fora do escopo da pergunta A — **feito** (encerrado em 29/11/2026): a reformulação preditiva foi tentada e encerrada (D1, DV2); previsão volta a trabalho futuro
+- [x] Avaliação da compreensão com usuários sem formação em finanças: aprovar o formato (questionário, SUS, versão com × sem camada educativa) ou a alternativa por especialistas — **feito** (encerrado em 29/11/2026): delineamento e instrumentos aprovados na CEP-1 (28/11/2026)
 - [x] A avaliação com usuários exige parecer do CEP e TCLE? — **Sim** (09/10/2026): o CEP exige parecer favorável antes da coleta; o TCLE não o substitui; só adultos (18+)
 - [ ] Simulação de aportes: formato aprovado? (aporte único × periódico, valor hipotético, janelas históricas, sem recomendação)
 - [ ] Estrutura esperada do relatório metodológico
@@ -304,44 +304,44 @@ Bloco 1 — Consolidação e contribuições:
 - [~] Criar `docs/contribuicoes.md` sem trabalho colaborativo não confirmado — criado; o autor revisa papéis e a declaração de uso de IA
 
 Bloco 2 — Sazonalidade por anos, meses e janela (só Análise Individual):
-- [ ] `core/seasonality.py`: filtro da matriz, resumo (média geral, média do recorte, diferença em p.p., mediana, proporção de anos positivos, N), retorno de janela composta
-- [ ] Testes: regressão com todos os anos, subconjunto, N, janela de 1 mês = retorno mensal, janela de 3 meses = produto, virada de ano, fechamento ausente, mês em andamento, mediana e proporção de positivos
-- [ ] Bloco "Recorte por anos e meses" com "Aplicar filtro" e texto metodológico
+- [x] `core/seasonality.py`: filtro da matriz, resumo (média geral, média do recorte, diferença em p.p., mediana, proporção de anos positivos, N), retorno de janela composta — **feito** (encerrado em 29/11/2026): Bloco 2 entregue (commit `de32483`)
+- [x] Testes: regressão com todos os anos, subconjunto, N, janela de 1 mês = retorno mensal, janela de 3 meses = produto, virada de ano, fechamento ausente, mês em andamento, mediana e proporção de positivos — **feito** (encerrado em 29/11/2026): Bloco 2 entregue com testes (`tests/test_seasonality.py`)
+- [x] Bloco "Recorte por anos e meses" com "Aplicar filtro" e texto metodológico — **feito** (encerrado em 29/11/2026): Bloco 2 entregue (commit `de32483`)
 
 Bloco 3 — Comparação (apenas lacunas):
-- [ ] Sazonalidade geral comparada entre ativos, com N por ativo
-- [ ] Verificar legenda interativa e aviso de uso
-- [ ] Verificar a hierarquia Classe → Subclasse → Mercado → Ativos na seleção
-- [ ] Textos descritivos (sem "melhor/pior")
+- [x] Sazonalidade geral comparada entre ativos, com N por ativo — **feito** (encerrado em 29/11/2026): Bloco 3 entregue (commit `46eacf9`)
+- [x] Verificar legenda interativa e aviso de uso — **feito** (encerrado em 29/11/2026): Bloco 3 entregue (item 3.2)
+- [x] Verificar a hierarquia Classe → Subclasse → Mercado → Ativos na seleção — **feito** (encerrado em 29/11/2026): verificado e registrado no item 3.3; filtros de subclasse e mercado na Comparação desde 24/10/2026
+- [x] Textos descritivos (sem "melhor/pior") — **feito** (encerrado em 29/11/2026): Bloco 3 entregue (item 3.4)
 
 Bloco 4 — Simulação (revisão):
-- [ ] Texto obrigatório presente; "teria ocorrido"; sem "previsão" ou "quanto investir"
-- [ ] Renomear "pior/melhor janela" para rótulos descritivos
-- [ ] Avisos de preço sem dividendos, custos não incluídos e moeda
-- [ ] Teste de linguagem neutra na página
+- [x] Texto obrigatório presente; "teria ocorrido"; sem "previsão" ou "quanto investir" — **feito** (encerrado em 29/11/2026): Bloco 4 entregue (commit `3bedb95`)
+- [x] Renomear "pior/melhor janela" para rótulos descritivos — **feito** (encerrado em 29/11/2026): Bloco 4 entregue (item 4.3)
+- [x] Avisos de preço sem dividendos, custos não incluídos e moeda — **feito** (encerrado em 29/11/2026): Bloco 4 entregue (item 4.4)
+- [x] Teste de linguagem neutra na página — **feito** (encerrado em 29/11/2026): Bloco 4 entregue (item 4.6)
 
 Bloco 5 — Educação:
-- [ ] Inventário de gráficos sem texto e textos no roteiro (mede, mostra, cuidado, não permite concluir)
-- [ ] Botão "Como ler este gráfico" com texto fixo
-- [ ] Teste de linguagem neutra cobrindo todos os textos de `app/ui/`
-- [ ] Revisão por pessoa da área de educação
+- [x] Inventário de gráficos sem texto e textos no roteiro (mede, mostra, cuidado, não permite concluir) — **feito** (encerrado em 29/11/2026): Bloco 5 entregue (commit `7ee1526`, `docs/inventario_graficos.md`)
+- [x] Botão "Como ler este gráfico" com texto fixo — **feito** (encerrado em 29/11/2026): Bloco 5 entregue (`app/ui/chart_guide.py`)
+- [x] Teste de linguagem neutra cobrindo todos os textos de `app/ui/` — **feito** (encerrado em 29/11/2026): Bloco 5 entregue (item 5.7)
+- [x] Revisão por pessoa da área de educação — **consolidado** (encerrado em 29/11/2026): acompanhado no item 5.6 do Bloco 5 (depois do congelamento)
 
 Bloco 6 — Tendência:
-- [ ] `core/trend.py`: retorno móvel (3, 6 e 12 meses), razão de desempenho e diferença de retorno móvel
-- [ ] Janela visível, rótulo "tendência histórica" e aviso sobre a data inicial
+- [x] `core/trend.py`: retorno móvel (3, 6 e 12 meses), razão de desempenho e diferença de retorno móvel — **feito** (encerrado em 29/11/2026): Bloco 6 entregue (commit `5e620b8`)
+- [x] Janela visível, rótulo "tendência histórica" e aviso sobre a data inicial — **feito** (encerrado em 29/11/2026): Bloco 6 entregue
 
 Bloco 7 — LLM:
-- [ ] 7A: avaliação humana por 3 avaliadores (leigo, técnico, neutralidade), calibração e kappa ponderado ≥ 0,60; aprovação registrada em `docs/pibiti/decisoes_orientador.md`
+- [x] 7A: avaliação humana por 3 avaliadores (leigo, técnico, neutralidade), calibração e kappa ponderado ≥ 0,60; aprovação registrada em `docs/pibiti/decisoes_orientador.md` — **substituído** (encerrado em 29/11/2026): camada v1.0-experimental (DL1) e avaliação cega da fase 1 (DL1-E, 29/11/2026)
 - [x] 7A: `docs/protocolo_prompts_llm.md` (v0.1); `core/llm_context.py`, `llm_prompts.py`, `llm_validation.py`, `llm_eval.py` (puros, testados); 18 casos, 2 modelos, 3 repetições; script de experimento fora do app (`experiments/llm_7a/`); rubrica (`docs/llm_7a_plano_execucao.md`); casos negativos — **código pronto em 10/10/2026; falta rodar o experimento**
-- [ ] 7A: confirmar na primeira chamada os parâmetros (temperatura, tokens de raciocínio) e verificar preços na página oficial
-- [ ] 7A: relatório de validação (modelo em `docs/relatorio_validacao_7a.md`) e aprovação do orientador registrada por escrito em `docs/pibiti/decisoes_orientador.md`
-- [ ] 7A: definir os três avaliadores (N26), marcar a sessão de calibração e enviar o prompt v0.1 ao orientador para revisão
-- [ ] 7A: criar chave de API exclusiva (limite US$ 10), rodar `--probe` e depois o experimento completo
-- [ ] 7B (só com todos os limiares atingidos): prompts versionados, cliente com timeout e retentativas, auditoria, limites de uso, botão "✨ Explicar esta análise", fallback, segredos fora do Git, documentação
+- [x] 7A: confirmar na primeira chamada os parâmetros (temperatura, tokens de raciocínio) e verificar preços na página oficial — **substituído** (encerrado em 29/11/2026): camada v1.0-experimental; parâmetros conferidos no aquecimento do Grok e do Gemini
+- [x] 7A: relatório de validação (modelo em `docs/relatorio_validacao_7a.md`) e aprovação do orientador registrada por escrito em `docs/pibiti/decisoes_orientador.md` — **substituído** (encerrado em 29/11/2026): relatório da fase 1 (`relatorio_fase1.md`, DL1-E)
+- [x] 7A: definir os três avaliadores (N26), marcar a sessão de calibração e enviar o prompt v0.1 ao orientador para revisão — **substituído** (encerrado em 29/11/2026): avaliadores da fase 1 designados em 13/11/2026 (DL2-I)
+- [x] 7A: criar chave de API exclusiva (limite US$ 10), rodar `--probe` e depois o experimento completo — **substituído** (encerrado em 29/11/2026): provedores xAI e Gemini da camada v1.0 (DL2-C, DL2-I)
+- [x] 7B (só com todos os limiares atingidos): prompts versionados, cliente com timeout e retentativas, auditoria, limites de uso, botão "✨ Explicar esta análise", fallback, segredos fora do Git, documentação — **substituído** (encerrado em 29/11/2026): portão de ativação da DL1; a condição 5 não foi cumprida e a camada com modelo segue em abstenção
 
 Bloco 8 — Fechamento:
 - [ ] Atualizar metodologia, arquitetura, checkpoint de qualidade, validação acadêmica (LLM como apoio; O6 só adultos) e este checklist
-- [ ] Rodar a suíte com cobertura e registrar
+- [x] Rodar a suíte com cobertura e registrar — **feito** (encerrado em 29/11/2026): rodada a cada entrega; 1.516 testes e `core/` em 100% em 29/11/2026
 - [ ] Quadro de escopo para o Relatório Parcial (até 31/03/2027)
 - [ ] Registrar a versão (tag), preparar dados em cache, screencast de até 5 min e versão pública
 
@@ -365,11 +365,11 @@ Respondidas na terceira rodada (09/10/2026):
 
 Em aberto:
 - [ ] N16: trabalho colaborativo e autoria (Plano 3)
-- [ ] N25: os avaliadores humanos da 7A exigem tratamento ético próprio?
-- [ ] N26: quem são os três avaliadores; o técnico pode ser o desenvolvedor?
-- [ ] N27: procedimento, prazo e pesquisador responsável no CEP da UFPI
-- [ ] N28: como calcular o kappa ponderado com dimensões diferentes por avaliador (proposta: subconjunto de calibração avaliado por todos)
-- [ ] N29: regra por resposta (100% factual) × limiar agregado (≥ 95%): vale o mais rígido?
+- [x] N25: os avaliadores humanos da 7A exigem tratamento ético próprio? — **feito** (encerrado em 29/11/2026): respondido: no mesmo protocolo (item 9.5 e CEP-1)
+- [x] N26: quem são os três avaliadores; o técnico pode ser o desenvolvedor? — **feito** (encerrado em 29/11/2026): respondido: avaliadores designados em 13/11/2026; o desenvolvedor não avaliou
+- [x] N27: procedimento, prazo e pesquisador responsável no CEP da UFPI — **feito** (encerrado em 29/11/2026): respondido na CEP-1: o orientador é o responsável; pedir o parecer; submissão até 15/12/2026
+- [x] N28: como calcular o kappa ponderado com dimensões diferentes por avaliador (proposta: subconjunto de calibração avaliado por todos) — **feito** (encerrado em 29/11/2026): na fase 1, os dois avaliadores pontuaram todas as aplicações em todos os itens (DL1-E)
+- [x] N29: regra por resposta (100% factual) × limiar agregado (≥ 95%): vale o mais rígido? — **substituído** (encerrado em 29/11/2026): critérios de aceitação da DL1-E (zero violação das 17 verificações e 70% dos casos)
 - [ ] N30: confirmar que "depois" (N23) é depois do congelamento
 
 ---
@@ -382,21 +382,21 @@ Em aberto:
 - [x] `pytest`: 405 passando, 1081 instruções, `core/` em 100% (pandas 3.0.5)
 - [~] Roteiro de conferência no navegador (`docs/roteiro_conferencia_navegador.md`, S01–S20) — executar e registrar
 - [~] `docs/contribuicoes.md` — conferir o texto da seção de uso de IA ("a confirmar pelo autor")
-- [ ] Commit do Bloco 1
+- [x] Commit do Bloco 1 — **feito** (encerrado em 29/11/2026): commit `41800b2`
 
 ### Bloco 2 — Sazonalidade por anos, meses e janela (código entregue)
 - [~] `core/seasonality.py` (`filter_monthly_matrix`, `seasonal_summary`, `window_returns`, `window_summary`, `monthly_closes`, `exclude_month_in_progress`) — 20 testes em `tests/test_seasonality.py`; rodar a suíte real
 - [~] Bloco "Recorte por anos e meses" na Análise Individual (anos, meses, janela, botão "Aplicar filtro", texto metodológico obrigatório) — conferir no navegador (cenários S21–S24)
 - [~] Médias do gráfico "Média Consolidada por Mês" passam a excluir o mês em andamento (o mapa de calor continua mostrando o mês, com aviso)
 - [ ] Conferir no navegador o caso do orientador: Bitcoin, setembro → outubro
-- [ ] Commit do Bloco 2
+- [x] Commit do Bloco 2 — **feito** (encerrado em 29/11/2026): commit `de32483`
 
 ### Bloco 3 — Comparação ampliada (código entregue em 09/10/2026)
 - [~] 3.1 Sazonalidade comparada: `compare_monthly_averages` em `core/seasonality.py`, nova aba "Sazonalidade" em `comparacao_ativos.py` (gráfico por mês e ativo, tabela com média e N por ativo) — 4 testes em `tests/test_seasonality_compare.py`
 - [~] 3.2 Legenda: o gráfico Base 100 usa a legenda padrão do Plotly (clicar oculta/exibe a série, dois cliques isolam); adicionada uma linha de ajuda (`LEGEND_HINT`) — confirmar no navegador (S25)
 - [x] 3.3 Hierarquia do seletor — **achado:** a barra lateral oferece **Classe (13 grupos) → Ativos** (mais digitação livre de ticker). O catálogo (`core/assets.py`) já tem os campos `subcategory` e `market`; **desde 24/10/2026 eles são filtros opcionais na Comparação** (Grupo → Subclasse e Mercado → Ativos, com opções encadeadas). A hierarquia completa Classe → Subclasse → Mercado → Ativos **não está presente**. Proposta (não implementada, depende de decisão): dois filtros opcionais "Mercado" e "Subclasse" abaixo da classe, que apenas reduzem a lista do `multiselect`. Fica como candidato do Plano 3, para não mexer nos callbacks do seletor agora
 - [~] 3.4 Rótulos dos destaques em redação descritiva (`core/comparison_texts.py`): "Maior/Menor retorno acumulado no período analisado", "Menor queda máxima observada", "Maior Sharpe no período analisado"; teste de linguagem neutra
-- [ ] Commit do Bloco 3
+- [x] Commit do Bloco 3 — **feito** (encerrado em 29/11/2026): commit `46eacf9` (tag `plano2-bloco3`)
 
 ### Bloco 4 — Simulação histórica: revisão e texto (código entregue em 09/10/2026)
 - [~] 4.1 Texto obrigatório palavra por palavra (`SIMULATION_MANDATORY_TEXT`), exibido no topo da página; o aviso anterior continua abaixo e no rodapé
@@ -405,7 +405,7 @@ Em aberto:
 - [~] 4.4 Premissas explícitas (`SIMULATION_ASSUMPTIONS`): preço de fechamento, sem ajuste por dividendos, sem corretagem, taxas e impostos, valores na moeda do ativo
 - [x] 4.5 `^IRX`, `^FVX`, `^TNX`, `^TYX` seguem fora da simulação (teste novo)
 - [~] 4.6 Teste de linguagem neutra estendido à página (`tests/test_simulation_texts.py`, 6 testes; total esperado 435)
-- [ ] Commit do Bloco 4
+- [x] Commit do Bloco 4 — **feito** (encerrado em 29/11/2026): commit `3bedb95` (tag `plano2-bloco4`)
 
 ### Bloco 5 — Educação: textos por gráfico (código entregue em 09/10/2026)
 - [~] 5.1 Inventário dos gráficos: `docs/inventario_graficos.md` (22 gráficos/blocos; 24 com o Bloco 6)
@@ -415,14 +415,14 @@ Em aberto:
 - [~] 5.5 Botão "Como ler este gráfico" (`app/ui/chart_guide.py`) em todas as páginas com gráfico
 - [ ] 5.6 Revisão por pessoa da área de educação — depois do congelamento (N23); registro em `docs/pibiti/revisao_textos_educativos.md`
 - [~] 5.7 Teste de linguagem neutra em todos os textos de `app/ui/` e nos roteiros
-- [ ] Commit do Bloco 5
+- [x] Commit do Bloco 5 — **feito** (encerrado em 29/11/2026): commit `7ee1526` (tag `plano2-bloco5`)
 
 ### Bloco 6 — Tendência histórica: retorno móvel e razão de desempenho (código entregue em 09/10/2026)
 - [~] `core/trend.py` (`rolling_return`, `rolling_return_gap`, `performance_ratio`, `rebase_common_start`, `monthly_close_table`), em decimal — 19 testes em `tests/test_trend.py` (inclui: série que dobra em 12 meses = 1,0; razão de séries idênticas = 0; históricos diferentes; janela maior que a série = vazio; dependência da data inicial)
 - [~] Aba "📐 Tendência" na Comparação: janelas de 3, 6 e 12 meses, ativo de referência escolhido pelo usuário, gráfico de retorno móvel, gráfico de razão de desempenho e tabela com a diferença em pontos percentuais; roteiros `tendencia_retorno_movel` e `tendencia_razao`
 - [~] Rótulo "tendência histórica"; janela no título; aviso de que a razão depende da data inicial e de que a tendência passada pode mudar
 - [ ] Conferir no navegador com dois ativos (S38–S42)
-- [ ] Commit do Bloco 6
+- [x] Commit do Bloco 6 — **feito** (encerrado em 29/11/2026): commit `5e620b8`
 - Decisões minhas por delegação (N25–N30 em aberto): retorno móvel sobre **fechamentos mensais**; mês em andamento fora; razão calculada por par com início na primeira data em que os dois têm dados; sem regressão e sem detecção de cruzamentos [D N07]
 
 ### Bloco 8 — Documentação, relatórios e congelamento (entregue em 10/10/2026, em parte aguardando decisões)
@@ -440,7 +440,7 @@ Em aberto:
   - [x] Demo executada com a internet desativada, sem falhas (10/10/2026)
   - [ ] Pendentes: teste de memória (Streamlit Cloud), decisão sobre publicar os dados em repositório público e respostas de LLM salvas (após 7B)
 - [x] 8.7 O que ficou fora, com motivo: `docs/fora_do_escopo.md`
-- [ ] Commit do Bloco 8
+- [x] Commit do Bloco 8 — **feito** (encerrado em 29/11/2026): commit `0151f22`
 
 ---
 
@@ -453,21 +453,21 @@ Etapa 0 — revisão de escopo:
 - [x] Auditar `docs/pibiti/decisoes_orientador.md` quanto à evidência de cada decisão (seção "Auditoria de 07/11/2026")
 - [x] Restaurar `docs/pibiti/cep/checklist_submissao_cep.md`, que continha por engano uma cópia de `tests/test_edu_layer.py` desde o commit `80bc485`
 - [x] Registrar a proposta em `validacao_academica.md` (seção 10), `fora_do_escopo.md`, no checklist do CEP (seção 6) e em `pibiti/escopo_relatorios.md`
-- [ ] Obter a confirmação escrita do orientador sobre o que foi adotado (R1) e sobre as decisões R2 a R13
-- [ ] Encaminhar a consulta institucional ou jurídica sobre recomendação (R2)
+- [x] Obter a confirmação escrita do orientador sobre o que foi adotado (R1) e sobre as decisões R2 a R13 — **substituído** (encerrado em 29/11/2026): decisões registradas item a item (R6–R8, N1–N5, P1, D1, V2, DV2); linha preditiva encerrada
+- [x] Encaminhar a consulta institucional ou jurídica sobre recomendação (R2) — **não se aplica** (encerrado em 29/11/2026): recomendação fora do aprovado (DL1)
 - [ ] Criar a tag de referência da versão histórica atual (novembro de 2026; o congelamento formal segue em fevereiro de 2027)
 - [x] Incorporar ao plano os ajustes da revisão de 07/11/2026 (N07, piloto reduzido, habilitação operacional, preços, múltiplos testes, calendário e blocos de decisão)
 - [x] Redigir a minuta `docs/preditivo/protocolo_piloto_v1.md` (plano, seção 7.1), 07/11/2026
 - [x] Revisão 1 do protocolo (08/11/2026): alvo alinhado à entrada, reestimação sequencial, expurgo e embargo por datas, preços na mesma base de ajuste, caixa estimado, custos por lado, condição econômica e regra de versões
 - [x] Redigir a nota metodológica do teste estatístico (`docs/preditivo/nota_teste_estatistico.md`), 08/11/2026: Diebold-Mariano mantido, com revisão de adequação para a comparação aninhada
 - [x] Decisões N1 a N5 da nota aprovadas (08/11/2026) e ajustes incorporados à nota e ao protocolo
-- [ ] Arquivar a confirmação original da decisão sobre a nota (08/11/2026)
+- [x] Arquivar a confirmação original da decisão sobre a nota (08/11/2026) — **consolidado** (encerrado em 29/11/2026): no item "Arquivar as mensagens originais do orientador (R6–R8, …, DV2)" e no índice das mensagens
 - [x] Decisão do orientador sobre R6, R7, R8 e os critérios de elegibilidade (08/11/2026), incorporada ao protocolo consolidado
-- [ ] Arquivar a confirmação original da decisão de 08/11/2026 (mensagem com data e remetente)
+- [x] Arquivar a confirmação original da decisão de 08/11/2026 (mensagem com data e remetente) — **consolidado** (encerrado em 29/11/2026): no item "Arquivar as mensagens originais do orientador (R6–R8, …, DV2)" e no índice das mensagens
 - [x] Implementação local do piloto em `experiments/preditivo/` (08/11/2026), com 40 testes próprios e trava da avaliação final
 - [x] Verificações da coleta revistas (08/11/2026): OHLC em bases comparáveis, variações do fator sem evento, triagem de proventos com desdobramentos à parte, tolerância relativa da variância nula, registro do `alpha` e das previsões
-- [ ] Decidir, depois do desenvolvimento oficial, se a v1 é encerrada (por falha no critério 3) ou se o período final é aberto para completar o estudo, registrando a decisão antes de qualquer abertura
-- [ ] Arquivar os dados brutos coletados em armazenamento controlado, fora do Git (o manifesto só guarda hashes)
+- [x] Decidir, depois do desenvolvimento oficial, se a v1 é encerrada (por falha no critério 3) ou se o período final é aberto para completar o estudo, registrando a decisão antes de qualquer abertura — **feito** (encerrado em 29/11/2026): decisão D1 (08/11/2026): v1 encerrada sem avaliação final
+- [x] Arquivar os dados brutos coletados em armazenamento controlado, fora do Git (o manifesto só guarda hashes) — **feito** (encerrado em 29/11/2026): cópia de segurança do snapshot fora do Git, com hashes conferidos (08/11/2026)
 - [x] Coletor com snapshots identificados, sem sobrescrita, manifesto com commit, versões, parâmetros, conferência das séries e situação de integridade separada (08/11/2026)
 - [x] Coleta oficial: snapshot `snap-20261108-01` coletado e congelado em 08/11/2026 (relatório em `docs/preditivo/snapshot_snap-20261108-01.md`)
 - [x] Cópia de segurança dos arquivos do snapshot fora do Git, com hashes conferidos (08/11/2026)
@@ -475,32 +475,32 @@ Etapa 0 — revisão de escopo:
 - [x] Embargo nas reestimações confirmado pelo orientador e registrado na configuração e no protocolo
 - [x] Conferência externa pela B3 das três datas, arquivada; política de qualidade implementada e testada, com os dois tratamentos
 - [x] Decisão P1 (08/11/2026): substituição pontual pela B3 na visão derivada; condições cumpridas e política 1.0 com hash registrado
-- [ ] Arquivar a mensagem original da decisão P1
+- [x] Arquivar a mensagem original da decisão P1 — **consolidado** (encerrado em 29/11/2026): no item "Arquivar as mensagens originais do orientador (R6–R8, …, DV2)"
 - [x] Desenvolvimento oficial com a política 1.0 (08/11/2026): R² positivo em 3 de 8 dobras nos dois ativos; critério 3 não atendido (`docs/preditivo/desenvolvimento_oficial_v1.md`)
 - [x] Decisão D1 (08/11/2026): v1 encerrada por não elegibilidade, sem avaliação final (`docs/preditivo/encerramento_v1.md`); trava permanente no código
-- [ ] Arquivar as mensagens originais do orientador (R6–R8, N1–N5, snapshot, P1, D1)
+- [x] Arquivar as mensagens originais do orientador (R6–R8, N1–N5, snapshot, P1, D1) — **consolidado** (encerrado em 29/11/2026): no item seguinte, que inclui V2 e DV2
 - [x] Proposta documental da v2 (`docs/preditivo/proposta_piloto_v2.md`): grade de `alpha` ampliada até 10⁶ e critério 6 de ganho sobre a média histórica
 - [x] Decisão V2-1 a V2-7 (08/11/2026): v2 autorizada, com grade até 10⁶ e critério 6 obrigatório; protocolo consolidado em `docs/preditivo/protocolo_piloto_v2.md`
 - [x] Confirmação real da decisão da v2 (08/11/2026), com a conclusão confirmada na íntegra
-- [ ] Arquivar as mensagens originais da decisão e da confirmação da v2
+- [x] Arquivar as mensagens originais da decisão e da confirmação da v2 — **consolidado** (encerrado em 29/11/2026): no item "Arquivar as mensagens originais do orientador (R6–R8, …, DV2)"
 - [x] v2: separação por versão, testes sintéticos e reprodução da v1 com dados reais (aprovada)
 - [x] v2: congelamento (`378b0b9`, correção `cdf7eef`), desenvolvimento oficial e relatório (`docs/preditivo/desenvolvimento_oficial_v2.md`)
 - [x] Decisão DV2 (08/11/2026): v2 encerrada sem abertura final; PETR4 com filtros atendidos e não progressão, VALE3 pela V2-7 (`docs/preditivo/encerramento_v2.md`)
 - [ ] Arquivar as mensagens originais do orientador (R6–R8, N1–N5, snapshot, P1, D1, V2, confirmação da v2, DV2)
-- [ ] (Opcional, só se o orientador pedir) Proposta de referência sem variáveis com a mesma amostra de treino, calendário, datas e restrições de alvos. Não é repetição do critério 6: isola o efeito dos indicadores do efeito do procedimento de atualização da média. Sem proposta, sem código e sem execução enquanto não solicitado.
-- [ ] Arquivar a mensagem original da manifestação do orientador sobre o snapshot
-- [ ] Condições da seção 12 do protocolo antes de abrir a avaliação final: hash da versão consolidada, dados e configuração congelados, testes de alinhamento e expurgo, conferência de custos, caixa e referências
-- [ ] Revisar as minutas do CEP e do TCLE, conforme a decisão R9
+- [x] (Opcional, só se o orientador pedir) Proposta de referência sem variáveis com a mesma amostra de treino, calendário, datas e restrições de alvos. Não é repetição do critério 6: isola o efeito dos indicadores do efeito do procedimento de atualização da média. Sem proposta, sem código e sem execução enquanto não solicitado. — **não se aplica** (encerrado em 29/11/2026): não solicitado; linha preditiva encerrada (DV2)
+- [x] Arquivar a mensagem original da manifestação do orientador sobre o snapshot — **consolidado** (encerrado em 29/11/2026): no item "Arquivar as mensagens originais do orientador (R6–R8, …, DV2)"
+- [x] Condições da seção 12 do protocolo antes de abrir a avaliação final: hash da versão consolidada, dados e configuração congelados, testes de alinhamento e expurgo, conferência de custos, caixa e referências — **não se aplica** (encerrado em 29/11/2026): as versões v1 e v2 foram encerradas sem abrir a avaliação final (D1, DV2)
+- [x] Revisar as minutas do CEP e do TCLE, conforme a decisão R9 — **feito** (encerrado em 29/11/2026): revisão do orientador na CEP-1 (28/11/2026)
 - [ ] Atualizar a seção Pesquisa da página "Sobre o Projeto" depois de R5
 - [x] Remover a conta `claude` do quadro "Contributors" do GitHub: chamado de suporte #4973378, aberto em 08/11/2026 e atendido em 09/11/2026; a lateral do repositório mostra um único contribuidor (Clériston Ramos)
 - [x] DL1 (09/11/2026): protocolo v1.0-experimental aprovado com condições; R3 e R10 decididos; avaliação cega definida; portão de ativação com seis condições (`docs/pibiti/decisoes_orientador.md`, entrada DL1)
 - [x] DL1-B: correções 1 e 4 decididas pelo orientador em 09/11/2026 (`docs/protocolo_llm_v1.0-experimental.md`, seção 13.1)
 - [x] DL1-B: correções 1 e 4 aplicadas no código e hashes dos cinco textos registrados (protocolo, seção 13.3)
 - [x] Hashes ratificados pela DL1-H (09/11/2026) e registrados em `APPROVED_HASHES`; 16 → 17 verificações propagado no registro
-- [ ] Fase 1 (`docs/llm_v1_exp_fase1.md`): conjunto de casos congelado com hash, template com ressalva estrutural, respostas salvas com hash e primeiro relatório de avaliação cega
-- [ ] DL1: hashes separados de prompt, esquema e casos; interruptor de abstenção sem deploy; conjunto de casos congelado; template determinístico
+- [x] Fase 1 (`docs/llm_v1_exp_fase1.md`): conjunto de casos congelado com hash, template com ressalva estrutural, respostas salvas com hash e primeiro relatório de avaliação cega — **feito** (encerrado em 29/11/2026): conjunto, template, respostas e relatório da avaliação cega entregues; fase 1 encerrada (DL2-I)
+- [x] DL1: hashes separados de prompt, esquema e casos; interruptor de abstenção sem deploy; conjunto de casos congelado; template determinístico — **feito** (encerrado em 29/11/2026): hashes da DL1-M, conjunto e template congelados (DL1-N, DL1-O)
 - [x] DL1-C: acesso nominal (até cinco contas, registro de acessos sem e-mail), implantado em 29/11/2026 na instalação local; para uso remoto, configurar o login do Streamlit
-- [ ] DL1-D fase 1: respostas em lote versionadas (Gemini Flash no job offline, teto de US$ 20, 200 chamadas por rodada)
+- [x] DL1-D fase 1: respostas em lote versionadas (Gemini Flash no job offline, teto de US$ 20, 200 chamadas por rodada) — **substituído** (encerrado em 29/11/2026): Grok como primeiro provedor (DL2-C); Gemini só como exploração, encerrada (DL2-I)
 - [x] DL1-E: avaliação cega com dois avaliadores e relatório (29/11/2026); critério dos 70% não atendido
 - [x] Portão de ativação (29/11/2026): condições 1, 2, 3, 4 (com ressalva) e 6 atendidas; condição 5 não cumprida, e a camada com modelo continua em abstenção (DL2-I, "Portão de ativação: condições 4 e 6")
 - [x] Antes do congelamento (ressalva da condição 4): reservas de US$ 0,1238 conferidas no console da xAI (29/11/2026) e trocadas por US$ 0, porque não foram cobradas; gasto real da fase de US$ 0,48878
@@ -515,8 +515,8 @@ Etapa 0 — revisão de escopo:
 - [x] Conjunto de casos congelado: `experiments/llm_v1_exp/casos_fase1.json`, SHA-256 `6080cc05b30c2bb2…`, sem o valor alternativo de dezembro em M04 e M08 (testado)
 - [x] DL1-N: conjunto aceito (`6080cc05…`, commit `cfd6bd2`), com as quatro escolhas e duas limitações conhecidas registradas
 - [x] DL1-O: conjunto corrigido (`18e5eeee…`), template congelado (código `e0142ffb…`, respostas `960c6aef…`) e A05 montado, com registro de execução
-- [ ] Fase 1: cliente Gemini no job offline, rodada de aquecimento em 3 casos, respostas salvas e avaliação cega
-- [ ] Fase 1: template com ressalva estrutural, respostas salvas (Gemini Flash no job offline) e avaliação cega
+- [x] Fase 1: cliente Gemini no job offline, rodada de aquecimento em 3 casos, respostas salvas e avaliação cega — **substituído** (encerrado em 29/11/2026): rodada com o Grok (DL2-C); cliente Gemini usado na exploração de 29/11/2026
+- [x] Fase 1: template com ressalva estrutural, respostas salvas (Gemini Flash no job offline) e avaliação cega — **substituído** (encerrado em 29/11/2026): template congelado (DL1-O) e respostas do Grok (DL2-I)
 
 ## Plano da reunião de 10/11/2026 (DL2, 13/11/2026)
 
@@ -530,7 +530,7 @@ Etapa 0 — revisão de escopo:
 - [x] Eventos históricos nos gráficos de preço e de volatilidade, no período da barra lateral, trazido do projeto Previsão (13/11/2026; `docs/plano_reuniao_2026-11-10.md`, seção 8)
 - [x] Etapa 5 (13/11/2026): fonte em todos os eventos (DL2-D), base ampliada para 39 eventos e categoria "Do ativo" com eventos por ativo, inclusive o caso da NVIDIA (`docs/plano_reuniao_2026-11-10.md`, seção 10)
 - [ ] Revisar o evento "Caso de espionagem na NVIDIA" quando a apuração terminar (fatos ainda em andamento em 13/11/2026)
-- [ ] Etapa 6: LLM com o Grok primeiro (DL2-C), mantidas as regras do protocolo
+- [x] Etapa 6: LLM com o Grok primeiro (DL2-C), mantidas as regras do protocolo — **feito** (encerrado em 29/11/2026): rodada, avaliação cega e decisão pós-fase 1 concluídas (DL2-I)
   - [x] Provedor fixado e implementado sem chamadas: xAI `grok-4.3`, Responses API, temperatura 0, contador com teto de US$ 16 (DL2-I, 13/11/2026)
   - [x] Autoria da DL2-I confirmada pelo autor (13/11/2026)
   - [ ] Arquivar o texto original da DL2-I e do complemento
@@ -573,7 +573,23 @@ Etapa 0 — revisão de escopo:
   - [x] Template ligado à "Explicação assistida" da Análise Individual só com `ARGOS_AMBIENTE=experimental_restrito` (29/11/2026); versão pública sem a camada
   - [x] Condição 3 do portão atendida (29/11/2026): lista de acesso versionada fora do Git, 4 contas, hash `6ad03dc2c4e2…`; identidade no início da sessão, conferida a cada clique, e registro de acesso sem identidade
   - [ ] Arquivar a mensagem original da decisão pós-fase 1
-  - [ ] Corrigir as casas decimais do contexto em `planilhas.py` (G02: -0,733 exibido como -0,73) antes de novas planilhas
-  - [ ] Rever a escala da rubrica (efeito de teto em quatro itens) se houver nova rodada
-- [ ] Em paralelo: texto da submissão (Lorena), citações dos indicadores e opções de logo
+  - [x] Corrigir as casas decimais do contexto em `planilhas.py` (G02: -0,733 exibido como -0,73) antes de novas planilhas — **não se aplica** (encerrado em 29/11/2026): sem nova rodada de planilhas neste ciclo (DL2-I); reabrir se houver
+  - [x] Rever a escala da rubrica (efeito de teto em quatro itens) se houver nova rodada — **não se aplica** (encerrado em 29/11/2026): sem nova rodada neste ciclo (DL2-I); reabrir se houver
+- [ ] Em paralelo: texto da submissão (Lorrana) e citações dos indicadores (as opções de logo foram resolvidas: marca Argo Navis, 28/11/2026)
 - [ ] Arquivar a mensagem original da DL2
+
+---
+
+## Adendo de 29/11/2026 — limpeza dos itens obsoletos
+
+Revisão de todos os itens abertos, conferidos no repositório (código, testes, histórico do git e `docs/pibiti/decisoes_orientador.md`). Nenhum item foi apagado: cada item fechado ficou marcado com `[x]`, a categoria, a data e o motivo.
+
+| Categoria | Itens | Critério |
+| --- | --- | --- |
+| **feito** | 43 | A entrega existe e foi conferida (commit, arquivo, teste ou decisão registrada), mas o item tinha ficado aberto |
+| **substituído** | 11 | O caminho mudou por decisão registrada (por exemplo, 7A/7B → camada v1.0 e fase 1; Gemini Flash → Grok, DL2-C) |
+| **não se aplica** | 18 | Saiu do escopo (linha preditiva encerrada na DV2, recomendação fora do aprovado) ou depende de uma rodada que não haverá neste ciclo |
+| **consolidado** | 7 | Duplicava outro item, que continua aberto |
+| **Total fechado** | **79** | |
+
+**Continuam abertos: 48 itens**, entre eles a submissão ao CEP, o O6, o congelamento, os testes de valores de referência, as dúvidas ainda sem resposta do orientador, as conferências no navegador e os arquivamentos de mensagens. Os itens `[~]` (implementados, aguardando validação) não foram revistos nesta limpeza; a maior parte deles depende da conferência completa no navegador antes do congelamento. O retrato mais atual do que resta está no checklist do Claude Docs ("Argos — checklist para a conclusão do projeto").
