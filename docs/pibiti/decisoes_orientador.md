@@ -1429,6 +1429,12 @@ Status: registrada em 13/11/2026, com autoria confirmada. Avaliadores designados
 
 **Entrada:** as planilhas preenchidas dos dois avaliadores (`avaliador_1_preenchido.csv` e `avaliador_2_preenchido.csv`, de 28/11/2026) estão em `experiments/llm_v1_exp/resultados/avaliacao/`, fora do git. As planilhas foram conferidas antes de abrir a chave de cegamento: 60 linhas cada, os mesmos ids da chave, os textos iguais aos entregues e todas as notas inteiras de 0 a 5.
 
+**Cópia de segurança (29/11/2026):** as duas planilhas preenchidas, o relatório e a planilha de desacordos estão em `Documentos/argos_backup/avaliacao_fase1_20261129/`, fora do repositório. O SHA-256 de cada cópia confere com o do original:
+- `avaliador_1_preenchido.csv`: `7123cee7db148f06…`;
+- `avaliador_2_preenchido.csv`: `137fc571d96ff7da…`.
+
+A cópia de 13/11/2026 continua igual aos originais nos 6 arquivos.
+
 **Análise:** `python -m experiments.llm_v1_exp.analise` gera o relatório (`relatorio_fase1.md`) e a planilha cega de desacordos para a terceira avaliadora (`desacordos_terceira_avaliadora.csv`), as duas na mesma pasta. A nota de cada saída é a soma dos cinco itens (0 a 25). O veredito por caso segue a regra de consenso da DL2-I: o caso conta para o Grok só se as duas execuções empatam com o template ou o superam.
 
 **Resultado do critério** (o Grok igual ou superior ao template em pelo menos 70% dos casos):
