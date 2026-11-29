@@ -74,8 +74,12 @@ def test_serie_da_tela():
 
 ROTEIRO = """
 import pandas as pd
+import streamlit as st
 from experiments.llm_v1_exp import janelas
 from app.ui.llm_template import render_template_section
+identidade = {identidade!r}
+if identidade is not None:
+    st.session_state.setdefault("tpl_identidade", identidade)
 s = janelas.carregar_fechamento("PETR4.SA")
 s = s[s.index >= "2019-01-01"].iloc[:{n}]
 df = pd.DataFrame({{"Date": s.index, "Value": s.to_numpy()}})
@@ -83,29 +87,50 @@ render_template_section(df, "PETR4.SA", "{frequencia}", {taxa}, key="teste")
 """
 
 
-def _app(monkeypatch, ambiente="experimental_restrito", n=800, frequencia="Diário", taxa=False):
+@pytest.fixture
+def acesso(tmp_path, monkeypatch):
+    """Lista de acesso aprovada fora do repositório, com o registro de acesso num arquivo temporário."""
+    from core import llm_exp_access as acc
+    caminho = tmp_path / "acesso.json"
+    conteudo = acc.montar_lista(["ana@exemplo.org"], sal="0123456789abcdef0123")
+    caminho.write_bytes(conteudo)
+    monkeypatch.setenv(acc.LISTA_VAR, str(caminho))
+    monkeypatch.setattr(acc, "APPROVED_ACCESS_LIST_HASH", acc.sha256(conteudo))
+    monkeypatch.setattr(acc, "REGISTRO", tmp_path / "acesso.jsonl")
+    return SimpleNamespace(lista=caminho, registro=tmp_path / "acesso.jsonl", acc=acc)
+
+
+def _app(monkeypatch, ambiente="experimental_restrito", n=800, frequencia="Diário", taxa=False,
+         identidade="ana@exemplo.org"):
     if ambiente is None:
         monkeypatch.delenv("ARGOS_AMBIENTE", raising=False)
     else:
         monkeypatch.setenv("ARGOS_AMBIENTE", ambiente)
-    return AppTest.from_string(ROTEIRO.format(n=n, frequencia=frequencia, taxa=taxa), default_timeout=60).run()
+    roteiro = ROTEIRO.format(n=n, frequencia=frequencia, taxa=taxa, identidade=identidade)
+    return AppTest.from_string(roteiro, default_timeout=60).run()
 
 
-def test_versao_publica_nao_desenha_nada(monkeypatch):
+def _linhas(registro):
+    import json
+    return [json.loads(l) for l in registro.read_text(encoding="utf-8").splitlines()] if registro.exists() else []
+
+
+def test_versao_publica_nao_desenha_nada(monkeypatch, acesso):
     at = _app(monkeypatch, ambiente=None)
     assert not at.exception and len(at.subheader) == 0 and len(at.button) == 0
 
 
-def test_avisos_de_frequencia_taxa_e_dados(monkeypatch):
+def test_avisos_de_frequencia_taxa_e_dados(monkeypatch, acesso):
     from app.ui import llm_template as ui
     assert _app(monkeypatch, frequencia="Mensal").info[0].value == ui.SO_DIARIO
     assert _app(monkeypatch, taxa=True).info[0].value == ui.SO_PRECO
     assert _app(monkeypatch, n=1).info[0].value == ui.SEM_DADOS
 
 
-def test_explicacao_na_tela(monkeypatch):
+def test_explicacao_na_tela(monkeypatch, acesso):
     at = _app(monkeypatch, n=150)        # 150 pregões: sem médias de 200, as outras opções aparecem
     assert at.subheader[0].value == "Explicação assistida (ambiente experimental)"
+    assert any("conta P01 (identidade declarada)" in c.value for c in at.caption)
     assert at.selectbox[0].options == ["Síntese do ativo", "RSI e MACD", "Volatilidade", "Quedas (drawdown)"]
     at.button[0].click().run()
     textos = " ".join(m.value for m in at.markdown)
@@ -113,10 +138,85 @@ def test_explicacao_na_tela(monkeypatch):
     assert "Estimativa experimental" in textos and "O que não se pode concluir" in textos
     at.selectbox[0].set_value("volatilidade").run()        # contexto novo: resultado anterior some
     assert "Resumo." not in " ".join(m.value for m in at.markdown)
+    linha = _linhas(acesso.registro)[-1]
+    assert (linha["evento"], linha["resultado"], linha["conta"]) == ("explicacao", "permitido", "P01")
 
 
-def test_falha_mostra_aviso(monkeypatch):
+def test_falha_mostra_aviso(monkeypatch, acesso):
     monkeypatch.setattr(adversariais, "HASH_TEMPLATE_CODIGO", "0" * 64)
     at = _app(monkeypatch)
     at.button[0].click().run()
     assert "template_divergente" in at.warning[0].value
+
+
+# ---------------------------------------------------------------- acesso nominal (condição 3)
+
+
+def test_identificacao_declarada(monkeypatch, acesso):
+    at = _app(monkeypatch, identidade=None)
+    assert [b.label for b in at.button] == ["Entrar"] and len(at.selectbox) == 0
+    at.text_input[0].set_value("  ANA@exemplo.org ").run()
+    at.button[0].click().run()
+    assert len(at.selectbox) == 1 and any("conta P01" in c.value for c in at.caption)
+    linha = _linhas(acesso.registro)[-1]
+    assert (linha["evento"], linha["resultado"], linha["metodo"]) == ("identificacao", "permitido", "declarada")
+    assert "ana" not in acesso.registro.read_text(encoding="utf-8").replace("analise", "")
+
+
+def test_fora_da_lista_nao_ve_o_botao(monkeypatch, acesso):
+    from app.ui import llm_template as ui
+    at = _app(monkeypatch, identidade=None)
+    at.text_input[0].set_value("carla@exemplo.org").run()
+    at.button[0].click().run()
+    assert at.error[0].value == ui.FORA_DA_LISTA and len(at.selectbox) == 0
+    assert [b.label for b in at.button] == ["Trocar identidade"]
+    assert _linhas(acesso.registro)[-1]["resultado"] == "negado"
+    at.button[0].click().run()                               # volta a pedir a identidade
+    assert [b.label for b in at.button] == ["Entrar"]
+
+
+def test_lista_ausente_ou_alterada_bloqueia(monkeypatch, acesso):
+    from app.ui import llm_template as ui
+    acesso.lista.write_bytes(acesso.lista.read_bytes().replace(b"ana@", b"eva@"))
+    at = _app(monkeypatch)
+    assert "hash_da_lista_divergente" in at.warning[0].value and len(at.button) == 0
+    acesso.lista.unlink()
+    at = _app(monkeypatch)
+    assert at.warning[0].value == ui.SEM_LISTA.format(motivo="lista_ausente") and len(at.button) == 0
+
+
+def test_acesso_conferido_de_novo_no_clique(monkeypatch, acesso):
+    at = _app(monkeypatch)
+    acesso.lista.unlink()                                   # a lista some depois de a tela abrir
+    from app.ui import llm_template as ui
+    monkeypatch.setattr(ui.acc, "verificar", _verificar_so_na_acao(ui.acc.verificar))
+    at.button[0].click().run()
+    assert at.error[0].value == ui.FORA_DA_LISTA and "Resumo." not in " ".join(m.value for m in at.markdown)
+    assert _linhas(acesso.registro)[-1]["resultado"] == "negado"
+
+
+def _verificar_so_na_acao(original):
+    """Na abertura da tela, simula acesso liberado; no clique, usa a verificação real (lista já apagada)."""
+    from core import llm_exp_access as acc
+    chamadas = {"n": 0}
+
+    def verificar(identidade, metodo, *a, **k):
+        chamadas["n"] += 1
+        if chamadas["n"] == 1:
+            return acc.Decisao(True, "", "P01", metodo, "h")
+        return original(identidade, metodo, *a, **k)
+    return verificar
+
+
+def test_identidade_verificada_e_registro_somente_leitura(monkeypatch, acesso):
+    from app.ui import llm_template as ui
+    usuario = SimpleNamespace(is_logged_in=True, get=lambda k: "ana@exemplo.org" if k == "email" else None)
+    monkeypatch.setattr(ui.st, "user", usuario, raising=False)
+    assert ui._identidade() == ("ana@exemplo.org", "verificada")
+    monkeypatch.setattr(ui.st, "user", SimpleNamespace(is_logged_in=False, get=lambda k: None), raising=False)
+    assert ui._identidade()[1] == "declarada"
+
+    def falha(*a, **k):
+        raise OSError("somente leitura")
+    monkeypatch.setattr(ui.acc, "registrar", falha)
+    ui._registrar(ui.acc.Decisao(False, "fora_da_lista"), "explicacao", "teste")     # não levanta
