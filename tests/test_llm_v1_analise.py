@@ -157,3 +157,54 @@ def test_limitacoes_do_cegamento(tmp_path):
     pasta, _ = _pasta(tmp_path, lambda *a: [5] * 5, lambda *a: [5] * 5)
     assert analise.main(["--pasta", str(pasta)]) == 0
     assert "Vestígio das datas:** 0 de 40" in (pasta / "relatorio_fase1.md").read_text(encoding="utf-8")
+
+
+def _gravar_resolucoes(pasta, linhas):
+    with (pasta / "desacordos_terceira_avaliadora_preenchido.csv").open("w", newline="", encoding="utf-8-sig") as arq:
+        escritor = csv.writer(arq, delimiter=";")
+        escritor.writerow(["id_cego", "item", "nota_avaliador_1", "nota_avaliador_2", "contexto_dado_ao_sistema",
+                           "saida_do_sistema", "nota_final", "justificativa"])
+        for id_cego, item, final in linhas:
+            escritor.writerow([id_cego, item, "", "", "", "", final, "motivo"])
+
+
+def test_notas_finais_da_terceira_avaliadora(tmp_path):
+    # Avaliador 1 dá 5 de utilidade ao template e 4 ao Grok; avaliador 2 dá 4 a todos.
+    def av1(i, caso, fonte, execucao):
+        return [5, 5, 5, 5, 5 if fonte == FONTE_TEMPLATE else 4]
+
+    pasta, chave = _pasta(tmp_path, av1, lambda *a: [5, 5, 5, 5, 4])
+    ids_tpl = sorted(i for i, v in chave.items() if v[1] == FONTE_TEMPLATE)
+    # Fica com o avaliador 2 em todos, menos um, em que fica com o 1, e outro com nota própria.
+    linhas = [(i, "Utilidade para o leitor", "4") for i in ids_tpl]
+    linhas[0] = (ids_tpl[0], "Utilidade para o leitor", "5")
+    linhas[1] = (ids_tpl[1], "Utilidade para o leitor", "3")
+    _gravar_resolucoes(pasta, linhas)
+    assert analise.main(["--pasta", str(pasta)]) == 0
+    texto = (pasta / "relatorio_fase1.md").read_text(encoding="utf-8")
+    assert "**Notas finais (desacordos resolvidos pela terceira avaliadora)** | 19 de 20 (95%)" in texto
+    assert "em 19 de 20 casos, e o critério é atendido" in texto
+    assert "nota do avaliador 1 em 1, com a do avaliador 2 em 18 e deu outra nota em 1" in texto
+    assert "## 2. Notas por caso (notas finais)" in texto and "ficou com a do avaliador 1 em 1 de 20" in texto
+
+    a, b = (analise.ler_planilha(pasta / f"{n}_preenchido.csv", set(chave)) for n in ("avaliador_1", "avaliador_2"))
+    lista = analise.desacordos(a, b)
+    final = analise.notas_finais(a, b, analise.ler_resolucoes(pasta / "desacordos_terceira_avaliadora_preenchido.csv", lista))
+    assert final[ids_tpl[0]] == 25 and final[ids_tpl[1]] == 23 and final[ids_tpl[2]] == 24
+
+
+@pytest.mark.parametrize("linhas, erro", [
+    ([("F1-001", "Utilidade para o leitor", "")], "nota final inválida"),
+    ([("F1-002", "Utilidade para o leitor", "4")], "não é um desacordo"),
+    ([], "faltam resoluções de 1"),
+])
+def test_resolucoes_invalidas(tmp_path, linhas, erro):
+    def av1(i, caso, fonte, execucao):
+        return [5, 5, 5, 5, 4 if i == "F1-001" else 5]
+
+    pasta, chave = _pasta(tmp_path, av1, lambda *a: [5] * 5)
+    _gravar_resolucoes(pasta, linhas)
+    assert analise.main(["--pasta", str(pasta)]) == 2
+    a, b = (analise.ler_planilha(pasta / f"{n}_preenchido.csv", set(chave)) for n in ("avaliador_1", "avaliador_2"))
+    with pytest.raises(analise.PlanilhaInvalida, match=erro):
+        analise.ler_resolucoes(pasta / "desacordos_terceira_avaliadora_preenchido.csv", analise.desacordos(a, b))

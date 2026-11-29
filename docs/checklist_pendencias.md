@@ -558,7 +558,7 @@ Etapa 0 — revisão de escopo:
   - [x] Cópia de segurança das planilhas, da chave e da rodada em `Documentos/argos_backup/avaliacao_fase1_20261113/`, conferida por hash
   - [x] Planilhas entregues aos avaliadores em 28/11/2026 (prevista para 15/11/2026) e devolvidas preenchidas; entrega registrada na DL2-I
   - [x] Avaliação cega com template e Grok (29/11/2026): análise em `experiments/llm_v1_exp/analise.py`; Grok ≥ template em 0 de 20 casos (no máximo 7 de 20 após a resolução dos desacordos), critério dos 70% não atendido
-  - [ ] Entregar `desacordos_terceira_avaliadora.csv` (9 notas) à terceira avaliadora e registrar a resolução
+  - [x] Desacordos resolvidos pela terceira avaliadora (29/11/2026): ficou com o avaliador 1 nos 9; notas finais com Grok ≥ template em 0 de 20 casos
   - [ ] Decisão do orientador depois da fase 1: encerrar com o template, rever o prompt com nova rodada ou avaliar o Gemini
   - [ ] Corrigir as casas decimais do contexto em `planilhas.py` (G02: -0,733 exibido como -0,73) antes de novas planilhas
   - [ ] Rever a escala da rubrica (efeito de teto em quatro itens) se houver nova rodada

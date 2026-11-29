@@ -1476,8 +1476,14 @@ A cópia do relatório em `argos_backup/avaliacao_fase1_20261129/` foi trocada p
 
 **Efeito no portão de ativação:** a condição 5 (relatório com os critérios atendidos) **não é cumprida**. Pela regra do portão, o estado final da camada é **abstenção**, e nenhuma tela usa a camada.
 
+**Resolução dos desacordos (29/11/2026):** a terceira avaliadora, Lorrana Evelyn de Araújo Pereira, devolveu `desacordos_terceira_avaliadora_preenchido.csv` com as 9 notas finais e uma justificativa em cada uma. Ela não teve acesso à chave nem ao manifesto.
+- **Escolhas:** ficou com a nota do avaliador 1 nos 9 desacordos. Deu 5 de utilidade aos 8 textos de gráfico do template, porque a falta do período no corpo do texto não impede o leitor leigo de entender. Deu 4 de aderência às três camadas no F1-013, porque o resumo chama de "síntese experimental" uma descrição só histórica.
+- **Resultado final:** com essas notas, o Grok fica igual ou acima do template em **0 de 20 casos**, e o critério dos 70% **não é atendido**. Isso coincide com o extremo mais favorável ao template, já calculado.
+- **Limitação:** ela viu as duas notas de cada desacordo, o que pode ancorar a escolha. Isso foi registrado na seção 7 do relatório. Os dois extremos da resolução já davam o mesmo resultado.
+- **Arquivos:** o relatório foi regerado com as notas finais (SHA-256 `32bfcd498c34678d…`). A planilha resolvida (`2150357ca00383e5…`) e o relatório foram copiados para `argos_backup/avaliacao_fase1_20261129/`, com os hashes conferidos.
+
 **Para decidir:**
-1. Entregar a planilha de desacordos à terceira avaliadora (Lorrana Evelyn de Araújo Pereira), para cumprir o registro da DL1-E, mesmo sem efeito no resultado.
+1. ~~Entregar a planilha de desacordos à terceira avaliadora.~~ Feito em 29/11/2026, com os desacordos resolvidos.
 2. Decidir o que fazer depois da fase 1:
    - encerrar a fase com o template como texto padrão;
    - ou rever o prompt (glossário de termos, ticker e período, menos repetição de números) e fazer uma nova rodada com respostas novas, o que muda o hash e exige nova ratificação;

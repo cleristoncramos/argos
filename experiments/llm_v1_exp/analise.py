@@ -11,8 +11,10 @@ Lê as duas planilhas preenchidas e a chave de cegamento e produz:
 Critério de aceitação (DL1-E): a LLM igual ou superior ao template em pelo menos 70% dos casos.
 Aqui, a nota de uma saída é a soma dos cinco itens (0 a 25), na média dos dois avaliadores. Pela
 DL2-I, as duas execuções do Grok entram e o veredito é por consenso: o caso conta a favor do Grok
-só se as duas execuções empatam ou superam o template. Enquanto a terceira avaliadora não resolve
-os desacordos, o relatório mostra também os dois extremos possíveis da resolução.
+só se as duas execuções empatam ou superam o template. Quando a planilha da terceira avaliadora
+(`desacordos_terceira_avaliadora_preenchido.csv`) está na pasta, o resultado principal usa as notas
+finais: a nota comum dos dois avaliadores ou, no desacordo, a dela. O relatório mostra também a
+média dos dois e os dois extremos possíveis da resolução.
 
 Uso, a partir da raiz:
     python -m experiments.llm_v1_exp.analise
@@ -113,6 +115,43 @@ def notas_resolvidas(a: dict, b: dict, chave: dict, favorece: Optional[str] = No
                 soma += max(par) if chave[i][1] == favorece else min(par)
         total[i] = soma
     return total
+
+
+def ler_resolucoes(caminho: Path, lista: list[dict]) -> dict:
+    """
+    {(id_cego, item): nota final} da planilha preenchida pela terceira avaliadora. Erro se faltar a
+    resolução de algum desacordo, se a nota for inválida ou se a linha não for um desacordo.
+    """
+    por_nome = {nome: chave for chave, nome in NOMES.items()}
+    esperados = {(d["id_cego"], d["item"]) for d in lista}
+    with Path(caminho).open(encoding="utf-8-sig") as arquivo:
+        linhas = list(csv.DictReader(arquivo, delimiter=";"))
+    saida = {}
+    for linha in linhas:
+        alvo = (linha["id_cego"], por_nome.get(linha["item"], linha["item"]))
+        bruto = (linha.get("nota_final") or "").strip()
+        if alvo not in esperados:
+            raise PlanilhaInvalida(f"{Path(caminho).name}: {alvo[0]}, {linha['item']} não é um desacordo.")
+        if not bruto.isdigit() or int(bruto) not in RATING_LEVELS:
+            raise PlanilhaInvalida(f"{Path(caminho).name}: nota final inválida em {alvo[0]}: {bruto!r}")
+        saida[alvo] = int(bruto)
+    if set(saida) != esperados:
+        raise PlanilhaInvalida(f"{Path(caminho).name}: faltam resoluções de {len(esperados - set(saida))} desacordos.")
+    return saida
+
+
+def notas_finais(a: dict, b: dict, resolucoes: dict) -> dict:
+    """{id_cego: nota total}: a nota comum dos dois avaliadores ou, no desacordo, a da terceira."""
+    return {i: float(sum(resolucoes.get((i, k), a[i]["notas"][k]) for k in ITENS)) for i in a}
+
+
+def origem_resolucoes(lista: list[dict], resolucoes: dict) -> dict:
+    """Quantas notas finais ficaram com o avaliador 1, com o 2 ou com outro valor."""
+    conta = {"avaliador_1": 0, "avaliador_2": 0, "outra": 0}
+    for d in lista:
+        final = resolucoes[(d["id_cego"], d["item"])]
+        conta["avaliador_1" if final == d["notas"][0] else "avaliador_2" if final == d["notas"][1] else "outra"] += 1
+    return conta
 
 
 def comparar_casos(chave: dict, total: dict) -> list[dict]:
@@ -218,14 +257,21 @@ def gravar_desacordos(lista: list[dict], original: Path, destino: Path) -> None:
                                "saida_do_sistema": texto["saida_do_sistema"]})
 
 
-def relatorio(planilhas: dict, chave: dict, dados: dict, textos: Optional[dict] = None) -> str:
+def relatorio(planilhas: dict, chave: dict, dados: dict, textos: Optional[dict] = None,
+              resolucoes: Optional[dict] = None) -> str:
     a, b = (planilhas[n] for n in AVALIADORES)
     conc = concordancia(a, b)
     lista = desacordos(a, b)
     media = resumo_criterio(comparar_casos(chave, notas_resolvidas(a, b, chave)))
     melhor = resumo_criterio(comparar_casos(chave, notas_resolvidas(a, b, chave, FONTE_GROK)))
     pior = resumo_criterio(comparar_casos(chave, notas_resolvidas(a, b, chave, FONTE_TEMPLATE)))
-    casos = comparar_casos(chave, notas_resolvidas(a, b, chave))
+    if resolucoes is not None:
+        total_final = notas_finais(a, b, resolucoes)
+        final = resumo_criterio(comparar_casos(chave, total_final))
+        casos = comparar_casos(chave, total_final)
+    else:
+        final = None
+        casos = comparar_casos(chave, notas_resolvidas(a, b, chave))
     n_tpl = sum(1 for v in chave.values() if v[1] == FONTE_TEMPLATE)
     n_grok = len(chave) - n_tpl
 
@@ -241,21 +287,33 @@ def relatorio(planilhas: dict, chave: dict, dados: dict, textos: Optional[dict] 
           "com veredito por consenso das duas execuções (DL2-I).", "",
           "| Cenário | Casos com Grok ≥ template | Execuções com Grok ≥ template | Casos em que o template vence nas duas | Critério |",
           "| --- | --- | --- | --- | --- |"]
-    for nome, r in (("Média dos dois avaliadores", media),
-                    ("Desacordos resolvidos a favor do Grok (melhor caso)", melhor),
-                    ("Desacordos resolvidos a favor do template (pior caso)", pior)):
+    cenarios = [("Média dos dois avaliadores", media),
+                ("Desacordos resolvidos a favor do Grok (melhor caso)", melhor),
+                ("Desacordos resolvidos a favor do template (pior caso)", pior)]
+    if final is not None:
+        cenarios.insert(0, ("**Notas finais (desacordos resolvidos pela terceira avaliadora)**", final))
+    for nome, r in cenarios:
         l.append(f"| {nome} | {r['consenso']} de {r['casos']} ({_pct(r['fracao'])}) | {r['execucoes']} de "
                  f"{2 * r['casos']} ({_pct(r['fracao_execucoes'])}) | {r['template_vence']} | "
                  f"{'atendido' if r['atende'] else 'não atendido'} |")
-    decidido = melhor["atende"] == pior["atende"]
-    l += ["", ("**O resultado não depende da terceira avaliadora:** " if decidido else
-               "**O resultado depende da terceira avaliadora:** ")
-          + ("nos dois extremos da resolução dos desacordos, o critério "
-             + ("é atendido." if melhor["atende"] else "não é atendido.") if decidido else
-             "a resolução dos desacordos decide se o critério é atendido."),
-          "", "Pela DL1-E, empate ou vitória do template é resultado legítimo.", ""]
+    if final is not None:
+        origem = origem_resolucoes(lista, resolucoes)
+        l += ["", f"**Resultado final:** com as {len(lista)} resoluções da terceira avaliadora, o Grok fica igual "
+              f"ou acima do template em {final['consenso']} de {final['casos']} casos, e o critério "
+              + ("é atendido." if final["atende"] else "não é atendido.")
+              + f" A terceira avaliadora ficou com a nota do avaliador 1 em {origem['avaliador_1']}, com a do "
+              f"avaliador 2 em {origem['avaliador_2']} e deu outra nota em {origem['outra']}."]
+    else:
+        decidido = melhor["atende"] == pior["atende"]
+        l += ["", ("**O resultado não depende da terceira avaliadora:** " if decidido else
+                   "**O resultado depende da terceira avaliadora:** ")
+              + ("nos dois extremos da resolução dos desacordos, o critério "
+                 + ("é atendido." if melhor["atende"] else "não é atendido.") if decidido else
+                 "a resolução dos desacordos decide se o critério é atendido.")]
+    l += ["", "Pela DL1-E, empate ou vitória do template é resultado legítimo.", ""]
 
-    l += ["## 2. Notas por caso (média dos dois avaliadores)", "",
+    titulo = "notas finais" if final is not None else "média dos dois avaliadores"
+    l += [f"## 2. Notas por caso ({titulo})", "",
           "| Caso | Template | Grok, execução 1 | Grok, execução 2 | Grok ≥ template nas duas |",
           "| --- | --- | --- | --- | --- |"]
     for c in casos:
@@ -340,7 +398,13 @@ def relatorio(planilhas: dict, chave: dict, dados: dict, textos: Optional[dict] 
           "conferíveis no texto, o que favorece a primeira, sem excluir a segunda.",
           "- **Mitigações aplicadas:** ordem embaralhada própria para cada avaliador, com semente registrada; "
           "a planilha não informa a proporção entre as fontes; nenhum avaliador recebeu a chave nem o "
-          "manifesto; a terceira avaliadora recebe só os itens em desacordo, pelo id cego.",
+          "manifesto; a terceira avaliadora recebe só os itens em desacordo, pelo id cego, com as duas notas."]
+    if final is not None:
+        origem = origem_resolucoes(lista, resolucoes)
+        l.append(f"- **Resolução dos desacordos:** a terceira avaliadora viu as duas notas de cada desacordo e "
+                 f"ficou com a do avaliador 1 em {origem['avaliador_1']} de {len(lista)}. Ver as duas notas pode "
+                 "ancorar a escolha. A seção 1 mostra o resultado nos dois extremos possíveis da resolução.")
+    l += [
           f"- **Tamanho:** dois avaliadores e {len(CASOS_RUBRICA)} casos. O resultado vale para este conjunto "
           "congelado e não se generaliza para outros ativos, períodos ou modelos.", ""]
 
@@ -363,13 +427,15 @@ def main(argv: Optional[list] = None) -> int:
     try:
         chave = ler_chave(pasta / "chave_cegamento.csv")
         planilhas = {av: ler_planilha(pasta / f"{av}{opts.sufixo}.csv", set(chave)) for av in AVALIADORES}
+        lista = desacordos(*(planilhas[av] for av in AVALIADORES))
+        resolvidas = pasta / f"desacordos_terceira_avaliadora{opts.sufixo}.csv"
+        resolucoes = ler_resolucoes(resolvidas, lista) if resolvidas.exists() else None
     except (OSError, PlanilhaInvalida) as erro:
         print(f"Análise não feita: {erro}")
         return 2
     textos = ler_textos(pasta / f"{AVALIADORES[0]}.csv")
-    texto = relatorio(planilhas, chave, rodada.carregar_conjunto(), textos)
+    texto = relatorio(planilhas, chave, rodada.carregar_conjunto(), textos, resolucoes)
     (pasta / "relatorio_fase1.md").write_text(texto, encoding="utf-8")
-    lista = desacordos(*(planilhas[av] for av in AVALIADORES))
     gravar_desacordos(lista, pasta / f"{AVALIADORES[0]}.csv", pasta / "desacordos_terceira_avaliadora.csv")
     print(f"Relatório e {len(lista)} desacordos gravados em {pasta}")
     return 0
