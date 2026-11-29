@@ -560,10 +560,12 @@ Etapa 0 — revisão de escopo:
   - [x] Avaliação cega com template e Grok (29/11/2026): análise em `experiments/llm_v1_exp/analise.py`; Grok ≥ template em 0 de 20 casos (no máximo 7 de 20 após a resolução dos desacordos), critério dos 70% não atendido
   - [x] Desacordos resolvidos pela terceira avaliadora (29/11/2026): ficou com o avaliador 1 nos 9; notas finais com Grok ≥ template em 0 de 20 casos
   - [x] Decisão pós-fase 1 (DL2-I, 29/11/2026): template como texto padrão, fase 1 encerrada, sem revisão do prompt do Grok neste ciclo
-  - [ ] Ligar o template v1.0 ao botão "Explicação assistida" como padrão (a confirmar: versão pública ou só ambiente experimental)
-  - [ ] Exploração do Gemini (separada da fase 1): confirmar preço e acesso à API
-  - [ ] Exploração do Gemini: cliente no `core/llm_provider.py`, chave em variável de usuário e contador de custo próprio
+  - [x] Ordem das tarefas pós-fase 1 aprovada (DL2-I, 29/11/2026): Gemini primeiro; template no botão só no ambiente experimental, por último
+  - [x] Exploração do Gemini: preço e acesso conferidos na documentação (29/11/2026): `gemini-3.8-flash`, US$ 0,75/3,75 por milhão até 31/12/2026 (dobra em 2027), nível pago com faturamento vinculado; custo previsto de cerca de US$ 0,18
+  - [ ] Exploração do Gemini: o autor confirma o projeto com faturamento ativo e configura `GEMINI_API_KEY` na variável de usuário
+  - [ ] Exploração do Gemini: cliente no `core/llm_provider.py`, contador de custo próprio; confirmar no aquecimento a saída estruturada, a temperatura (talvez ignorada no 3.8) e a seed
   - [ ] Exploração do Gemini: aquecimento (2–3 chamadas) e os 8 casos de média, uma execução cada; registrar se a limitação é do Grok ou do desenho da tarefa
+  - [ ] Ligar o template v1.0 ao botão "Explicação assistida" no ambiente experimental com acesso nominal (a versão pública continua sem a camada)
   - [ ] Arquivar a mensagem original da decisão pós-fase 1
   - [ ] Corrigir as casas decimais do contexto em `planilhas.py` (G02: -0,733 exibido como -0,73) antes de novas planilhas
   - [ ] Rever a escala da rubrica (efeito de teto em quatro itens) se houver nova rodada

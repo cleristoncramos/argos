@@ -1540,3 +1540,42 @@ O template é determinístico, gratuito e passou em todos os casos avaliados; o 
 5. **Pendente:** arquivar a mensagem original desta decisão.
 
 Status: registrada em 29/11/2026. Fase 1 encerrada com o template como referência.
+
+### DL2-I — Ordem das tarefas pós-fase 1 (29/11/2026)
+
+Aprovado:
+- Primeiro: confirmar preço e acesso à API do Gemini (documentação).
+- Depois: cliente do Gemini, aquecimento + 8 casos de média, e só então ligar o template ao botão.
+- Decisão sobre o template: fica no ambiente experimental, não na versão pública — consistente com a DL1, que não aprovou exibição pública da camada v1.0.
+- O botão "Explicação assistida" usa o template no ambiente experimental com acesso nominal; a versão pública continua sem a camada.
+- Critério de leitura do Gemini: "passa" só se aprovado nas 17 verificações nos 8 casos de média, em especial na ressalva de amostra limitada; resultado parcial fica registrado como parcial.
+- Uma execução por caso no teste do Gemini é aceitável como exploração fora da rubrica, registrada como desvio consciente da regra de duas execuções.
+
+Motivo:
+O preço do Gemini é o gargalo da cadeia de exploração e informa a próxima decisão (revisão de prompt). A tarefa do botão depende de uma decisão que agora está resolvida (experimental, não público), mas não é urgente.
+
+**Conferência de preço e acesso (29/11/2026, documentação oficial):** as páginas `ai.google.dev/gemini-api/docs/…` redirecionam para `aistudio.google.com/docs/…`. Foram lidas as páginas de preços, modelos, saída estruturada, referência do `generateContent` e limites de uso.
+
+| Ponto | Resultado | Fonte |
+| --- | --- | --- |
+| Modelo | `gemini-3.8-flash`, estável. Também estáveis: `gemini-3.6-flash`, `gemini-3.5-flash-lite` e `gemini-3.1-flash-lite`. O `gemini-2.5-flash` está descontinuado e, a partir de 01/12/2026, é redirecionado ao `gemini-3.5-flash-lite`: não usar | Página de modelos e de preços |
+| Preço, nível pago (`gemini-3.8-flash`, por milhão de tokens) | **US$ 0,75 de entrada e US$ 3,75 de saída até 31/12/2026**; **US$ 1,50 e US$ 7,50 a partir de 01/01/2027**. A saída inclui os tokens de raciocínio. Os valores de 2026 batem com os informados pelo autor na DL2-I (tabela de custos), que agora estão conferidos | Página de preços |
+| Nível gratuito | Existe, mas o conteúdo é usado para melhorar os produtos do Google. No nível pago, não é. **Para a exploração, usar só o nível pago** | Página de preços |
+| Acesso | O nível 1 exige uma conta de faturamento ativa vinculada ao projeto. Teto de gasto do nível 1: US$ 10 a cada 10 minutos. RPM e RPD do `gemini-3.8-flash` não aparecem na página; ficam no AI Studio do projeto | Página de limites |
+| Resposta | `usageMetadata` com `promptTokenCount`, `candidatesTokenCount` e `thoughtsTokenCount`; a versão vem em `modelVersion`. Os dois servem para o registro de tokens e de versão já usado com o xAI | Referência do `generateContent` |
+
+**Estimativa de custo:** a estimativa usa os tokens do Grok nos casos de média, cerca de 3.100 de entrada e até 1.900 de saída por chamada.
+- **Por chamada:** cerca de US$ 0,01.
+- **Volume:** 3 chamadas de aquecimento e 8 casos de média. No pior caso, cada caso tem uma regeneração, o que dá 19 chamadas.
+- **Total:** cerca de **US$ 0,18 até 31/12/2026**, ou US$ 0,36 depois do aumento.
+- **Margem:** mesmo com o triplo de tokens de raciocínio, o custo fica abaixo de US$ 1, muito abaixo do teto de US$ 20 da DL1-D.
+
+**O que a documentação não confirmou** (fica para a construção do cliente, conferido com uma chamada de aquecimento antes dos 8 casos):
+1. **Saída estruturada:** a página de saída estruturada documenta a nova API de interações (`response_format` com `schema`). No `generateContent`, os campos `responseMimeType` e `responseJsonSchema` aparecem só em trecho resumido, sem confirmação no texto.
+2. **Temperatura:** o trecho resumido traz uma nota de que um campo "não é mais aceito e é ignorado sem aviso" a partir do Gemini 3.6 Flash. Se for a temperatura, a regra da DL1-D (temperatura baixa, fixa e registrada) não pode ser cumprida no Gemini 3.8. Isso deve ser registrado como restrição do provedor, como foi feito com o GPT-5 mini.
+3. **Seed e nível de raciocínio:** não foram confirmados no texto da documentação.
+
+**Notas do desenvolvedor:**
+1. **O que o autor confirma:** o acesso à conta (projeto com faturamento ativo e chave criada) depende do autor e não pode ser conferido pela documentação. A chave fica numa variável de usuário (`GEMINI_API_KEY`), sem passar pela conversa nem pelo repositório, como foi feito com a `XAI_API_KEY`.
+2. **Prazo de preço:** rodar antes de 31/12/2026 custa a metade, mas a diferença é de centavos e não deve apressar a construção do cliente.
+3. **Contador de custo:** é próprio do Gemini e separado do contador da fase com o xAI (`logs/llm_custos_xai.jsonl`).
