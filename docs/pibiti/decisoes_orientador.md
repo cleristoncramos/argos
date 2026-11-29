@@ -1665,3 +1665,51 @@ Os tokens de cada caso somam as duas tentativas quando houve regeneração.
 - **Vazamento:** a chave não aparece em nenhum dos 803 arquivos do projeto.
 
 **Para decidir (orientador):** o resultado parcial basta para fundamentar uma revisão do prompt como nova versão, centrada na "não repetição" e na dispersão, já que a amostra limitada o Gemini cumpre? Ou a exploração se encerra aqui, como achado registrado, e o template continua como padrão? A DL2-I já fixou que não haverá revisão do prompt do Grok neste ciclo.
+
+### DL2-I — Encerramento da exploração do Gemini (29/11/2026)
+
+Decisão:
+- A exploração do Gemini termina aqui como achado registrado.
+- O template permanece como texto padrão; nenhuma revisão de prompt neste ciclo (nem Grok, nem Gemini).
+- A falha da "amostra limitada" foi específica do Grok — o Gemini cumpriu esse elemento em 8/8 casos.
+- A dificuldade com "não repetição" e dispersão aponta para o desenho da tarefa (quatro elementos numa única ressalva), afetando os dois modelos.
+- Hipótese registrada para versão futura: se a camada LLM for promovida além do experimental, uma revisão de prompt focada em "não repetição" e dispersão seria o primeiro candidato — com novo hash, ratificação, duas execuções por caso e amostra maior que 8.
+
+Motivo:
+A amostra é pequena (8 casos, 1 execução), o resultado é parcial (4/8 após regeneração), e o template já cobre tudo deterministicamente. Não há base suficiente para justificar um novo ciclo de hash, ratificação e rodada completa.
+
+**Nota do desenvolvedor sobre a contagem:** pelo registro da rodada, o Gemini foi aprovado em **5 de 8** casos. O M07 passou na primeira tentativa, e M01, M03, M04 e M08 passaram depois da regeneração, que são os "4 após regeneração" do motivo. Os dois números descrevem o mesmo resultado, e a leitura pelo critério da DL2-I continua "parcial (5 de 8)".
+
+Status: registrada em 29/11/2026. Exploração do Gemini encerrada.
+
+### DL2-I — Template ligado ao botão no ambiente experimental (29/11/2026)
+
+**Registro do desenvolvedor**, conforme a ordem das tarefas e a decisão sobre o template (DL2-I, 29/11/2026).
+
+**O que foi feito:**
+- **Ambiente:** a seção "Explicação assistida (ambiente experimental)" da Análise Individual só aparece com a variável `ARGOS_AMBIENTE=experimental_restrito`. Sem a variável, o ambiente é o público e a seção não é desenhada. A versão publicada (Streamlit Community Cloud) não define a variável e continua sem a camada.
+- **Conteúdo:** o leitor escolhe o que explicar, entre a síntese do ativo, preço e médias móveis, RSI e MACD, volatilidade e quedas. Só aparecem os recursos que o período tem dados para calcular.
+  - **Origem do texto:** vem do template congelado (`template-v1`), sem modelo de linguagem e sem nenhuma alteração no arquivo do template.
+  - **Métricas:** usam as mesmas definições do conjunto congelado (`janelas.metricas_janela` e `conjunto._metricas_recurso`), sobre o período inteiro escolhido na tela.
+- **Proteções antes de exibir:**
+  1. o hash do código do template confere com o do congelamento (DL1-O);
+  2. a checagem de composição do próprio template não aponta defeito;
+  3. o texto passa nas 17 verificações do validador v1.0.
+
+  Se uma das três falhar, a tela mostra só o aviso com o motivo técnico, sem o texto.
+- **Limites:** a seção funciona só na frequência diária, porque o template descreve pregões, e não funciona em taxas de juros, porque o template descreve variação de preço. Nesses casos, a tela explica por quê.
+- **Arquivos:**
+  - `experiments/llm_v1_exp/tela.py`, a montagem do contexto e a composição;
+  - `app/ui/llm_template.py`, a seção na tela;
+  - a chamada na `app/views/analise_individual.py`.
+
+  A seção v0.6 ("Explicação assistida por IA", desligada por padrão) continua como estava.
+- **Testes:** 9 novos, com cobertura completa dos dois módulos, inclusive a versão pública sem a seção e os três bloqueios. A suíte tem 1.490 testes, com 100% de cobertura do `core/`.
+- **Conferência no navegador:** servidor local com o ambiente experimental, PETR4.SA, 5 anos, frequência diária.
+  - A síntese mostrou a variação de 42,36%, igual ao card "Retorno Total" da página, e a queda máxima de 43,08%.
+  - O recurso de quedas mostrou 54 dias corridos do pico ao fundo e 308 do fundo à recuperação.
+  - A estimativa e a conclusão ficaram em abstenção, com os textos fixos aprovados.
+
+**Pendências ligadas a esta entrega:**
+1. **Acesso nominal:** a variável liga o ambiente, mas não controla quem acessa. O acesso nominal (DL1-C: até cinco contas e registro de acessos sem e-mail) e a lista de acesso versionada (condição 3 do portão) continuam pendentes. Até lá, o ambiente experimental só deve rodar na instalação local do pesquisador.
+2. **Outras páginas:** a seção existe só na Análise Individual, onde estão os recursos que o template conhece. Levá-la a outras páginas exige novos tipos de contexto e de template, fora do congelamento.

@@ -43,6 +43,7 @@ from app.ui.catalog_state import active_catalog, find_asset, preferred_reference
 from app.ui.events_panel import add_events, render_events_panel
 from core.historical_events import monthly_event_notes
 from app.ui.llm_explain import asset_name, render_explain_section
+from app.ui.llm_template import render_template_section
 from app.ui.metric_card import render_metric_card
 from app.ui.season_explorer import (
     FULL_MONTH_NAMES,
@@ -452,6 +453,7 @@ render_explain_section(
     ),
     key="analise_individual",
 )
+render_template_section(df, symbol.upper(), frequency, currency.kind == "rate", key="analise_individual")
 
 # -------------------------------------------------------
 # Variação por prazo (A1): janelas fixas até a última observação
