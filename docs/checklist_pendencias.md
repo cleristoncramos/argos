@@ -504,7 +504,7 @@ Etapa 0 — revisão de escopo:
 - [x] DL1-E: avaliação cega com dois avaliadores e relatório (29/11/2026); critério dos 70% não atendido
 - [x] Portão de ativação (29/11/2026): condições 1, 2, 3, 4 (com ressalva) e 6 atendidas; condição 5 não cumprida, e a camada com modelo continua em abstenção (DL2-I, "Portão de ativação: condições 4 e 6")
 - [x] Antes do congelamento (ressalva da condição 4): reservas de US$ 0,1238 conferidas no console da xAI (29/11/2026) e trocadas por US$ 0, porque não foram cobradas; gasto real da fase de US$ 0,48878
-- [ ] Antes do congelamento (ressalva da condição 4): arquivar as mensagens originais do orientador citadas nas DL1-N e DL1-O
+- [x] Antes do congelamento (ressalva da condição 4): mensagens originais da DL1-N e da DL1-O arquivadas pelo autor em 29/11/2026, fora do repositório, com o SHA-256 no índice das mensagens
 - [ ] Arquivar a mensagem original da DL1
 - [x] DL1-J: regimes, janelas, ativos, recursos e adversariais de fluxo decididos (`docs/llm_v1_exp_fase1.md`, seção 3.1)
 - [x] DL1-K: definição de regime corrigida (só a variação), P1 imaterial após a reimplementação isolada e bloco de média definido

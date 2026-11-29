@@ -21,6 +21,15 @@ Todas as entradas abaixo foram registradas pelo desenvolvedor no dia em que o te
 | 7 | V2-conf | 08/11/2026 | idem | Confirmação das decisões V2-1 a V2-7 | Oito condições, autorizações, conclusão completa | Mesma entrada, parágrafo "Confirmação" | [inserir caminho] |
 | 8 | DV2 | 08/11/2026 | idem | Encerramento da v2 sem abertura final | VALE3 pela V2-7; PETR4 sem progressão; situação de cada elemento; diagnóstico exploratório; continuidade | Entrada "DV2 — Encerramento da v2 sem abertura final" | [inserir caminho] |
 
+## Camada de linguagem v1.0-experimental (DL1)
+
+Mensagens arquivadas pelo autor em 29/11/2026. Os arquivos ficam fora do Git, e o SHA-256 permite conferir depois que o original não mudou. O desenvolvedor conferiu que os dois arquivos são PDFs completos, sem ler nem reproduzir o texto. A data e o remetente do original são confirmados pelo autor.
+
+| # | Identificador | Data | Remetente | Assunto | Registro no repositório | Arquivo original arquivado | SHA-256 |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| 9 | DL1-N | 09/11/2026 | Prof. Dr. Arlino Henrique Magalhães de Araújo | Aceite do conjunto de casos da fase 1 (`6080cc05…`), com as quatro escolhas e as duas limitações conhecidas | `decisoes_orientador.md`, entrada "DL1-N — Conjunto de casos aceito" | `Documentos/argos_backup/mensagens_orientador/2026-11-09_DL1-N.pdf` | `e2a2797be05d0137f808a24e1ba9fbb6c50cbb4871f2be2c072ccc58ee4f2210` |
+| 10 | DL1-O | 09/11/2026 | idem | Conjunto corrigido (`18e5eeee…`), template congelado e A05 montado | `decisoes_orientador.md`, entrada "DL1-O — Conjunto corrigido, template congelado e A05 montado" | `Documentos/argos_backup/mensagens_orientador/2026-11-09_DL1-O.pdf` | `b37321b5d4c4bf529cfb1964ac6ed892d2f431115972d9f4e08b600dfd060add` |
+
 ## Mensagens sem entrada própria (autoria a confirmar)
 
 Durante a mesma série, chegaram ao desenvolvedor outros textos colados: revisões e autorizações intermediárias que não têm entrada própria em `decisoes_orientador.md`. Se forem do orientador, devem ser arquivadas também. Se forem de outra pessoa, isso deve ser registrado.

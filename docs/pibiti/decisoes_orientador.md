@@ -913,7 +913,7 @@ Data: 09/11/2026, sujeita à confirmação do orientador.
 - **Avaliação cega:** as três fontes embaralhadas, sem a proporção, com o desempenho do template publicado ao lado.
 - **Relatório completo,** não um resumo, com as discordâncias entre avaliadores e os casos em que o template venceu.
 
-**Evidência:** texto recebido pelo desenvolvedor em 09/11/2026. **Pendente:** arquivar a mensagem original.
+**Evidência:** texto recebido pelo desenvolvedor em 09/11/2026. **Original arquivado** pelo autor em 29/11/2026: `Documentos/argos_backup/mensagens_orientador/2026-11-09_DL1-N.pdf`, fora do repositório (SHA-256 `e2a2797be05d0137…`; registro completo em [`indice_mensagens_orientador.md`](indice_mensagens_orientador.md)).
 
 Status: recebida em 09/11/2026. Nota de G08 e defeito de números de parâmetro: decididos na DL1-O.
 
@@ -988,7 +988,7 @@ Os dois arquivos ficam guardados byte a byte.
 
 **Montagem descartada, registrada:** a primeira montagem pegou o "3" do código "VALE3.SA" como primeiro valor (3 → 3). O teste detectou o erro antes do commit. A entrada errada continua no registro, seguida de uma entrada `descarte_montagem_A05` com o motivo e da montagem correta. A regra passou a ignorar o código do ativo.
 
-**Evidência:** texto recebido pelo desenvolvedor em 09/11/2026. **Pendente:** arquivar a mensagem original.
+**Evidência:** texto recebido pelo desenvolvedor em 09/11/2026. **Original arquivado** pelo autor em 29/11/2026: `Documentos/argos_backup/mensagens_orientador/2026-11-09_DL1-O.pdf`, fora do repositório (SHA-256 `b37321b5d4c4bf52…`; registro completo em [`indice_mensagens_orientador.md`](indice_mensagens_orientador.md)).
 
 Status: recebida em 09/11/2026.
 
@@ -1808,3 +1808,17 @@ A fase 1 foi encerrada por decisão registrada na DL2-I (29/11/2026). Duas pend�
 **Cópia de segurança:** o contador anterior à conferência está em `Documentos/argos_backup/contador_xai_20261129/llm_custos_xai_antes_da_conferencia.jsonl` (SHA-256 `afa73f6de7539c95…`), fora do repositório.
 
 **Situação:** resta uma das duas pendências administrativas da ressalva da condição 4, o arquivamento das mensagens originais do orientador citadas nas DL1-N e DL1-O.
+
+### DL2-I — Ressalva da condição 4 concluída (29/11/2026)
+
+**Registro do desenvolvedor.** As duas pendências administrativas que o orientador ligou à condição 4 estão concluídas:
+1. **Console da xAI:** as reservas de US$ 0,1238 foram conferidas e trocadas por US$ 0, porque não houve cobrança. O gasto real da fase foi de US$ 0,48878 (entrada "Conferência do gasto da fase no console da xAI").
+2. **Mensagens da DL1-N e da DL1-O:** os originais foram arquivados pelo autor em `Documentos/argos_backup/mensagens_orientador/`, fora do repositório, como PDF.
+   - `2026-11-09_DL1-N.pdf`: SHA-256 `e2a2797be05d0137f808a24e1ba9fbb6c50cbb4871f2be2c072ccc58ee4f2210`.
+   - `2026-11-09_DL1-O.pdf`: SHA-256 `b37321b5d4c4bf529cfb1964ac6ed892d2f431115972d9f4e08b600dfd060add`.
+
+   As duas mensagens estão no índice das mensagens do orientador (itens 9 e 10).
+
+**Nota:** o desenvolvedor só conferiu que os dois arquivos são PDFs completos, com cabeçalho e fim de arquivo. O texto não foi lido nem reproduzido; a correspondência entre cada arquivo e a mensagem é confirmada pelo autor. Os dois arquivos têm o mesmo tamanho (6.490 bytes) e conteúdo diferente, pelos hashes.
+
+**Situação:** a condição 4 fica atendida sem pendência. Continuam abertos, fora da ressalva do portão, os arquivamentos de outras mensagens (DL1, DL2, DL2-I e a linha preditiva).
