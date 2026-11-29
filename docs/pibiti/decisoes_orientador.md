@@ -1422,3 +1422,51 @@ Status: registrada em 13/11/2026, com autoria confirmada. Avaliadores designados
 **Para a secretaria do CEP:** a decisão do grupo é **pedir o parecer, não a dispensa** de apreciação, porque a pesquisa envolve intervenção com a ferramenta e coleta de respostas. Posição mantida.
 
 **Próximos passos:** documentos pendentes da seção 2 do checklist de submissão (folha de rosto, Lattes, declarações, PDF), respostas da secretaria do CEP/UFPI e submissão na Plataforma Brasil até 15/12/2026.
+
+## DL1-E — Resultado da avaliação cega da fase 1 (29/11/2026)
+
+**Registro do desenvolvedor.** Não é decisão do orientador: os encaminhamentos no fim desta entrada aguardam decisão.
+
+**Entrada:** as planilhas preenchidas dos dois avaliadores (`avaliador_1_preenchido.csv` e `avaliador_2_preenchido.csv`, de 28/11/2026) estão em `experiments/llm_v1_exp/resultados/avaliacao/`, fora do git. As planilhas foram conferidas antes de abrir a chave de cegamento: 60 linhas cada, os mesmos ids da chave, os textos iguais aos entregues e todas as notas inteiras de 0 a 5.
+
+**Análise:** `python -m experiments.llm_v1_exp.analise` gera o relatório (`relatorio_fase1.md`) e a planilha cega de desacordos para a terceira avaliadora (`desacordos_terceira_avaliadora.csv`), as duas na mesma pasta. A nota de cada saída é a soma dos cinco itens (0 a 25). O veredito por caso segue a regra de consenso da DL2-I: o caso conta para o Grok só se as duas execuções empatam com o template ou o superam.
+
+**Resultado do critério** (o Grok igual ou superior ao template em pelo menos 70% dos casos):
+
+| Cenário | Casos com Grok ≥ template | Critério |
+| --- | --- | --- |
+| Média dos dois avaliadores | 0 de 20 (0%) | não atendido |
+| Todos os desacordos a favor do Grok (melhor caso) | 7 de 20 (35%) | não atendido |
+| Todos os desacordos a favor do template (pior caso) | 0 de 20 (0%) | não atendido |
+
+- **A terceira avaliadora não muda o resultado:** o critério não é atendido em nenhum dos dois extremos da resolução dos desacordos. Pela DL1-E, a vitória do template é resultado legítimo.
+- **A diferença está na utilidade para o leitor:** o template tem média 5,00 com o avaliador 1 e 4,60 com o avaliador 2; o Grok, 3,98 com os dois. Nos outros quatro itens, as duas fontes ficam em 4,95 a 5,00.
+- **Pontos fracos do Grok apontados pelos avaliadores, conferidos no texto das saídas:**
+  - o termo "drawdown" aparece sem explicação;
+  - os tópicos repetem os números;
+  - o ticker do ativo falta em parte das saídas;
+  - o identificador interno `rsi_macd` aparece no resumo do G06, execução 2.
+- **Ponto fraco do template:** o período não aparece no corpo das saídas de gráfico. Só o avaliador 2 descontou ponto por isso.
+
+**Concordância entre os avaliadores:**
+- **Geral:** kappa ponderado de 0,89 em todos os itens, com 97% de concordância exata.
+- **Desacordos:** 9 de 300 notas, todos de 1 ponto: 8 na utilidade das saídas de gráfico do template e 1 na aderência às três camadas.
+- **Efeito de teto (alerta):** em quatro dos cinco itens, 95% ou mais das notas são iguais. Calibração da incerteza e ausência de promessa têm 100% de notas 5, e o kappa fica indeterminado; na aderência às três camadas, o kappa é 0,00 com 98% de concordância. Nesses itens, a rubrica não mostrou que discrimina as saídas, e a concordância alta não demonstra calibração.
+- **Comentários padronizados:** são 14 e 13 comentários distintos em 60 saídas. Registrado como limitação.
+
+**Defeito de instrumento:** a planilha mostrou as métricas do contexto com duas casas (`_numero` em `planilhas.py`). No G02, o sistema recebeu o histograma do MACD como -0,733%, e a planilha mostrou -0,73%. Os dois avaliadores tiraram 1 ponto de fidelidade das três saídas do caso, que citam corretamente o valor recebido. O defeito atinge as três fontes por igual e não muda a comparação. As notas não foram alteradas.
+
+**Fora da rubrica:** a avaliação de cobertura (DL2-I) se mantém:
+- **Casos de média:** nos 8 casos (M01 a M08), o template responde e o Grok fica em abstenção. O template cobre 28 dos 28 casos S, G e M; o Grok, 20.
+- **Verificações:** nenhuma saída avaliada do Grok violou as 17 verificações.
+
+**Efeito no portão de ativação:** a condição 5 (relatório com os critérios atendidos) **não é cumprida**. Pela regra do portão, o estado final da camada é **abstenção**, e nenhuma tela usa a camada.
+
+**Para decidir:**
+1. Entregar a planilha de desacordos à terceira avaliadora (Lorrana Evelyn de Araújo Pereira), para cumprir o registro da DL1-E, mesmo sem efeito no resultado.
+2. Decidir o que fazer depois da fase 1:
+   - encerrar a fase com o template como texto padrão;
+   - ou rever o prompt (glossário de termos, ticker e período, menos repetição de números) e fazer uma nova rodada com respostas novas, o que muda o hash e exige nova ratificação;
+   - ou avaliar o Gemini, a alternativa registrada.
+3. Corrigir a exibição das casas decimais em `planilhas.py` antes de qualquer nova rodada de planilhas.
+4. Rever a escala da rubrica, por causa do efeito de teto em quatro itens, se houver nova rodada.

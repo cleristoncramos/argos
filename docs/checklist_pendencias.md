@@ -501,7 +501,7 @@ Etapa 0 — revisão de escopo:
 - [ ] DL1: hashes separados de prompt, esquema e casos; interruptor de abstenção sem deploy; conjunto de casos congelado; template determinístico
 - [ ] DL1-C: acesso nominal (rota isolada ou app privado, até cinco contas, registro de acessos sem e-mail)
 - [ ] DL1-D fase 1: respostas em lote versionadas (Gemini Flash no job offline, teto de US$ 20, 200 chamadas por rodada)
-- [ ] DL1-E: avaliação cega com ao menos dois avaliadores e relatório; portão de ativação
+- [ ] DL1-E: avaliação cega com ao menos dois avaliadores e relatório; portão de ativação (avaliação e relatório feitos em 29/11/2026, critério não atendido; portão em abstenção, ver DL1-E em `docs/pibiti/decisoes_orientador.md`)
 - [ ] Arquivar a mensagem original da DL1
 - [x] DL1-J: regimes, janelas, ativos, recursos e adversariais de fluxo decididos (`docs/llm_v1_exp_fase1.md`, seção 3.1)
 - [x] DL1-K: definição de regime corrigida (só a variação), P1 imaterial após a reimplementação isolada e bloco de média definido
@@ -552,11 +552,16 @@ Etapa 0 — revisão de escopo:
   - [x] Escopo da rubrica (13/11/2026): 20 casos S+G, 60 aplicações; A01 na checagem de política; R01–R04 só para a variação; M01–M08 na cobertura
   - [x] Planilhas cegas dos 20 casos S+G geradas (60 aplicações, fora do git)
   - [x] Datas normalizadas para dd/mm/aaaa só na exibição (13/11/2026); respostas gravadas com o hash igual antes e depois
-  - [ ] Entregar `avaliador_1.csv`, `avaliador_2.csv` e `instrucoes_avaliadores.md` aos dois avaliadores; reter a chave e o manifesto
+  - [x] Entregar `avaliador_1.csv`, `avaliador_2.csv` e `instrucoes_avaliadores.md` aos dois avaliadores; reter a chave e o manifesto
   - [x] Terceira avaliadora designada (13/11/2026): Lorrana Evelyn de Araújo Pereira, sem acesso à chave de cegamento
   - [x] Avaliadores designados (13/11/2026): Arlino Henrique Magalhães de Araújo (`avaliador_1.csv`) e José Jeovane Reges Cordeiro (`avaliador_2.csv`); entrega em 15/11/2026
   - [x] Cópia de segurança das planilhas, da chave e da rodada em `Documentos/argos_backup/avaliacao_fase1_20261113/`, conferida por hash
-  - [ ] Entregar as planilhas em 15/11/2026 e registrar a entrega na DL2-I
-  - [ ] Avaliação cega com template e Grok (Gemini como alternativa registrada)
+  - [x] Planilhas entregues e devolvidas preenchidas (arquivos de 28/11/2026)
+  - [ ] Registrar na DL2-I a data exata da entrega aos avaliadores
+  - [x] Avaliação cega com template e Grok (29/11/2026): análise em `experiments/llm_v1_exp/analise.py`; Grok ≥ template em 0 de 20 casos (no máximo 7 de 20 após a resolução dos desacordos), critério dos 70% não atendido
+  - [ ] Entregar `desacordos_terceira_avaliadora.csv` (9 notas) à terceira avaliadora e registrar a resolução
+  - [ ] Decisão do orientador depois da fase 1: encerrar com o template, rever o prompt com nova rodada ou avaliar o Gemini
+  - [ ] Corrigir as casas decimais do contexto em `planilhas.py` (G02: -0,733 exibido como -0,73) antes de novas planilhas
+  - [ ] Rever a escala da rubrica (efeito de teto em quatro itens) se houver nova rodada
 - [ ] Em paralelo: texto da submissão (Lorena), citações dos indicadores e opções de logo
 - [ ] Arquivar a mensagem original da DL2
