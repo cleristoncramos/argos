@@ -565,7 +565,8 @@ Etapa 0 — revisão de escopo:
   - [x] Exploração do Gemini: projeto no nível pago e `GEMINI_API_KEY` configurada pelo autor (29/11/2026)
   - [x] Exploração do Gemini: provedor `GEMINI` no `core/llm_provider.py`, contador próprio (US$ 2, 40 tentativas) e executor `experiments/llm_v1_exp/gemini.py`, sem chamadas (29/11/2026)
   - [x] Aquecimento do Gemini (29/11/2026): S01 e G01 aprovados nas 17, sem regeneração e sem recusa da API (saída estruturada, temperatura 0 e raciocínio baixo aceitos); US$ 0,0086; chave ausente dos 801 arquivos
-  - [ ] Exploração do Gemini: aquecimento (2–3 chamadas) e os 8 casos de média, uma execução cada; registrar se a limitação é do Grok ou do desenho da tarefa
+  - [x] Gemini nos 8 casos de média (29/11/2026): **parcial (5 de 8)**; amostra limitada presente nos 8 (falhou nas 16 do Grok); bloqueios por não repetição (3) e dispersão (1); 7 de 8 precisaram de regeneração; US$ 0,0872 na exploração inteira
+  - [ ] Decisão do orientador sobre o resultado parcial do Gemini: revisão do prompt como nova versão ou encerramento da exploração
   - [ ] Ligar o template v1.0 ao botão "Explicação assistida" no ambiente experimental com acesso nominal (a versão pública continua sem a camada)
   - [ ] Arquivar a mensagem original da decisão pós-fase 1
   - [ ] Corrigir as casas decimais do contexto em `planilhas.py` (G02: -0,733 exibido como -0,73) antes de novas planilhas

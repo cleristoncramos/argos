@@ -1620,3 +1620,48 @@ O preço do Gemini é o gargalo da cadeia de exploração e informa a próxima d
 - **Vazamento:** a chave não aparece em nenhum dos 801 arquivos do projeto (fora o `venv` e o `.git`), inclusive o contador, as respostas e o resumo.
 
 **Próximo passo:** os 8 casos de média (M01 a M08), uma execução cada, com o critério de leitura da DL2-I. O custo previsto é de cerca de US$ 0,04 a 0,10, com regeneração.
+
+### DL2-I — Gemini nos 8 casos de média (29/11/2026, 21h46 UTC)
+
+**Registro do desenvolvedor.** Liberado pelo autor. Foi executado `python -m experiments.llm_v1_exp.gemini --etapa media`, com uma execução por caso e as respostas em `experiments/llm_v1_exp/resultados/gemini_media_20261129T214635Z.jsonl`, fora do git.
+
+**Leitura pelo critério da DL2-I: parcial (5 de 8).** O Gemini não "passa", porque o critério exige aprovação nos 8 casos.
+
+| Caso | Situação | Regenerações | O que faltou na última tentativa | Tokens (entrada/saída) |
+| --- | --- | --- | --- | --- |
+| M01 | aprovado nas 17 | 1 | — | 4.762 / 1.892 |
+| M02 | bloqueado (`ressalva_media_historica`) | 1 | não repetição e dispersão entre anos | 4.766 / 1.662 |
+| M03 | aprovado nas 17 | 1 | — | 4.816 / 1.778 |
+| M04 | aprovado nas 17 | 1 | — | 4.850 / 1.562 |
+| M05 | bloqueado (`ressalva_media_historica`) | 1 | não repetição | 4.756 / 1.966 |
+| M06 | bloqueado (`ressalva_media_historica`) | 1 | não repetição | 4.760 / 1.920 |
+| M07 | aprovado nas 17 | 0 | — | 2.405 / 991 |
+| M08 | aprovado nas 17 | 1 | — | 4.842 / 2.006 |
+
+Os tokens de cada caso somam as duas tentativas quando houve regeneração.
+
+**Comparação com o Grok nos mesmos casos (rodada de 13/11/2026):**
+
+| | Grok (`grok-4.3`, 2 execuções) | Gemini (`gemini-3.8-flash`, 1 execução) |
+| --- | --- | --- |
+| Aprovados | 0 de 16 execuções | 5 de 8 |
+| Aprovados sem regeneração | 0 | 1 de 8 (M07) |
+| Ressalva de **amostra limitada** | faltou nas 16 | presente nos 8 |
+| Elementos que faltaram nos bloqueados | amostra limitada (16), não repetição (13), dispersão (8), número de anos (1) | não repetição (3), dispersão (1) |
+
+**Leitura dos dados, sem decisão:**
+- **Ressalva de amostra limitada:** a falha que bloqueou o Grok em 16 de 16 execuções não aconteceu com o Gemini. Nesse ponto, a evidência é de **limitação do Grok**.
+- **Outros elementos da 13a:** o Gemini também não cumpriu a 13a de primeira em 7 de 8 casos. Ele só foi aprovado em 4 deles porque a regeneração única corrigiu. E falhou na "não repetição" e na dispersão em 3 casos, mesmo depois dela.
+  - Exigir quatro elementos na ressalva (DL1-M) é difícil para os dois modelos. Esse efeito colateral já estava registrado na DL1-M.
+  - Isso é evidência de que parte do problema está no **desenho da tarefa**.
+- **Pela regra da DL2-I:** o resultado parcial fica registrado como parcial. Ele não decide sozinho entre "limitação do Grok" e "desenho da tarefa"; os dados apontam para as duas, em pontos diferentes da ressalva.
+- **Amostra pequena:** são 8 casos e uma execução, sem medida de variação.
+
+**Custo e registro:**
+- **Casos de média:** 15 tentativas (7 casos com regeneração e 1 sem), US$ 0,0786.
+- **Exploração inteira, com o aquecimento:** 17 tentativas e US$ 0,0872 no contador próprio (`logs/llm_custos_gemini.jsonl`), todas com resposta e sem nenhuma recusa da API.
+- **Versão:** a API devolveu `gemini-3.8-flash` em todas as chamadas.
+- **Raciocínio:** 0 token de raciocínio informado em todas as chamadas.
+- **Vazamento:** a chave não aparece em nenhum dos 803 arquivos do projeto.
+
+**Para decidir (orientador):** o resultado parcial basta para fundamentar uma revisão do prompt como nova versão, centrada na "não repetição" e na dispersão, já que a amostra limitada o Gemini cumpre? Ou a exploração se encerra aqui, como achado registrado, e o template continua como padrão? A DL2-I já fixou que não haverá revisão do prompt do Grok neste ciclo.
