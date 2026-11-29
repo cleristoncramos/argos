@@ -37,12 +37,15 @@ def test_usuario_fora_da_lista_e_sem_identidade(lista):
         assert acc.verificar(vazio, acc.METODO_DECLARADO, caminho, hash_).motivo == acc.MOTIVO_SEM_IDENTIDADE
 
 
-def test_lista_ausente_ou_sem_hash_registrado(lista, tmp_path):
+def test_lista_ausente_ou_sem_hash_registrado(lista, tmp_path, monkeypatch):
     caminho, hash_ = lista
     ausente = acc.verificar("ana@exemplo.org", acc.METODO_DECLARADO, tmp_path / "nao_existe.json", hash_)
     assert ausente.motivo == acc.MOTIVO_AUSENTE and ausente.problema_na_lista
-    # Sem hash aprovado (o padrão enquanto nenhuma lista foi registrada), ninguém entra.
-    assert acc.APPROVED_ACCESS_LIST_HASH is None
+    # O hash aprovado (DL2-I) não confere com uma lista qualquer.
+    assert acc.APPROVED_ACCESS_LIST_HASH and len(acc.APPROVED_ACCESS_LIST_HASH) == 64
+    assert acc.verificar("ana@exemplo.org", acc.METODO_DECLARADO, caminho).motivo == acc.MOTIVO_HASH
+    # Sem hash aprovado, ninguém entra.
+    monkeypatch.setattr(acc, "APPROVED_ACCESS_LIST_HASH", None)
     assert acc.verificar("ana@exemplo.org", acc.METODO_DECLARADO, caminho).motivo == acc.MOTIVO_SEM_HASH
 
 
@@ -132,6 +135,7 @@ def test_script_cria_e_confere(tmp_path, capsys, monkeypatch):
     assert "2 conta(s)" in saida and "ana@" not in saida
     hash_ = acc.sha256(caminho.read_bytes())
     assert hash_ in saida
+    monkeypatch.setattr(acc, "APPROVED_ACCESS_LIST_HASH", None)
     assert lista_acesso.main(["conferir", "--lista", str(caminho)]) == 1         # ainda não aprovado
     assert "nenhum registrado" in capsys.readouterr().out
     monkeypatch.setattr(acc, "APPROVED_ACCESS_LIST_HASH", hash_)

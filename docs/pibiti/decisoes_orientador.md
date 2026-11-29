@@ -1713,3 +1713,44 @@ Status: registrada em 29/11/2026. Exploração do Gemini encerrada.
 **Pendências ligadas a esta entrega:**
 1. **Acesso nominal:** a variável liga o ambiente, mas não controla quem acessa. O acesso nominal (DL1-C: até cinco contas e registro de acessos sem e-mail) e a lista de acesso versionada (condição 3 do portão) continuam pendentes. Até lá, o ambiente experimental só deve rodar na instalação local do pesquisador.
 2. **Outras páginas:** a seção existe só na Análise Individual, onde estão os recursos que o template conhece. Levá-la a outras páginas exige novos tipos de contexto e de template, fora do congelamento.
+
+### DL2-I — Condição 3 do portão: lista de acesso versionada (29/11/2026)
+
+Pedido do autor: implementar a condição 3 do portão de ativação da DL1 (lista de acesso versionada, verificação de identidade no início da sessão, registro de acesso e integração com o botão "Explicação assistida"), com a lista fora do Git e hash próprio registrado na DL2-I.
+
+**Condição 3 atendida em 29/11/2026.**
+
+| Item | Registro |
+| --- | --- |
+| Hash da lista aprovada (SHA-256) | `6ad03dc2c4e26d7a4f4a1da143d08c736a0375b4d8015adb6a477ff1f8b2061c` |
+| Contas | 4 (P01 a P04), dentro do limite de cinco da DL1-C |
+| Local da lista | `~/.argos/acesso_experimental.json`, na máquina do autor, fora do repositório (ou no caminho de `ARGOS_ACESSO_LISTA`) |
+| Data de implantação | 29/11/2026 |
+| Quem criou a lista | o autor, com `python -m scripts.lista_acesso criar`; as identidades não passaram pela conversa nem pelo repositório |
+
+**Como funciona:**
+- **`core/llm_exp_access.py`:** carrega a lista, confere o hash e o formato e decide o acesso.
+  - **Hash:** o hash do arquivo tem de ser igual a `APPROVED_ACCESS_LIST_HASH`. Editar a lista muda o hash e bloqueia todos até o novo valor ser registrado aqui e no código.
+  - **Formato:** versão, sal aleatório e de 1 a 5 contas com código P01 a P05, sem repetição.
+  - **Sal:** impede que o hash publicado permita adivinhar as identidades.
+- **Identidade:** é verificada pelo login do Streamlit, quando ele estiver configurado, ou declarada no início da sessão. Não há token nem credencial no repositório.
+- **Botão:** a seção "Explicação assistida (ambiente experimental)" só aparece com `ARGOS_AMBIENTE=experimental_restrito`. O botão "Explicar" só aparece para quem está na lista, e o acesso é conferido de novo a cada clique.
+  - Fora da lista: a tela mostra o aviso e a opção de trocar a identidade.
+  - Lista ausente, alterada ou corrompida: ninguém vê o botão, e a tela mostra o motivo técnico.
+- **Registro de acesso:** `logs/acesso_experimental.jsonl`, fora do Git. Cada evento (identificação e explicação) grava o horário, a página, o resultado, o motivo, o código da conta, o método de identificação e o hash da lista, **sem identidade nem e-mail**.
+- **Script:** `scripts/lista_acesso.py` cria a lista (recusa gravar dentro do repositório e mostra só o hash) e confere se ela bate com o hash aprovado.
+
+**Verificação:**
+- **Testes:** 26 novos ou refeitos.
+  - Pedidos: usuário na lista, fora da lista, lista ausente ou corrompida (12 formatos inválidos), registro de acesso sem identidade e mudança de hash na edição da lista.
+  - Além disso: conferência no clique, identidade verificada, registro em disco somente leitura e o script.
+  - A suíte tem 1.516 testes, com 100% de cobertura do `core/`.
+- **Lista real:** as 4 contas foram aceitas e uma identidade de fora foi negada. A conferência foi feita sem exibir nenhuma identidade.
+- **Navegador:** servidor local com o ambiente experimental, PETR4.SA na frequência diária.
+  - Sem identificação, a seção pede a identidade e não mostra o botão.
+  - Uma identidade de teste fora da lista foi negada, e o registro gravou `negado`, `fora_da_lista`, `declarada` e o hash da lista, sem a identidade.
+
+**Notas do desenvolvedor:**
+1. **Identidade declarada não é autenticação:** quem souber uma identidade da lista pode declará-la. Isso basta na instalação local do pesquisador. Para uso remoto, o login do Streamlit (`st.login`, com o provedor configurado nos segredos, fora do repositório) faz a verificação, e o código já usa a identidade verificada quando ela existe.
+2. **Situação do portão:** condições 1, 2 e 3 atendidas. A 4 (fase 1 concluída) e a 6 (hash aprovado registrado) dependem do orientador. A 5 não foi cumprida pelo resultado da avaliação cega (DL1-E), e o estado da camada de modelo continua em abstenção. O template, que não usa modelo, é o texto padrão (DL2-I).
+3. **Cópia de segurança:** a lista não tem cópia no repositório. Se o arquivo se perder, é preciso criar uma nova lista e registrar o novo hash.

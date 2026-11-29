@@ -37,8 +37,9 @@ LISTA_PADRAO = Path.home() / ".argos" / "acesso_experimental.json"
 REGISTRO = Path(__file__).resolve().parent.parent / "logs" / "acesso_experimental.jsonl"
 RAIZ_DO_REPOSITORIO = Path(__file__).resolve().parent.parent
 
-# Hash da lista aprovada (DL2-I). None: nenhuma lista registrada, e o acesso fica bloqueado.
-APPROVED_ACCESS_LIST_HASH: Optional[str] = None
+# Hash da lista aprovada (DL2-I, 29/11/2026: 4 contas, P01 a P04). Editar a lista muda o hash e
+# bloqueia o acesso até o novo valor ser registrado aqui e na DL2-I.
+APPROVED_ACCESS_LIST_HASH: Optional[str] = "6ad03dc2c4e26d7a4f4a1da143d08c736a0375b4d8015adb6a477ff1f8b2061c"
 
 METODO_VERIFICADO = "verificada"
 METODO_DECLARADO = "declarada"

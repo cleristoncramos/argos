@@ -499,7 +499,7 @@ Etapa 0 — revisão de escopo:
 - [x] Hashes ratificados pela DL1-H (09/11/2026) e registrados em `APPROVED_HASHES`; 16 → 17 verificações propagado no registro
 - [ ] Fase 1 (`docs/llm_v1_exp_fase1.md`): conjunto de casos congelado com hash, template com ressalva estrutural, respostas salvas com hash e primeiro relatório de avaliação cega
 - [ ] DL1: hashes separados de prompt, esquema e casos; interruptor de abstenção sem deploy; conjunto de casos congelado; template determinístico
-- [ ] DL1-C: acesso nominal (rota isolada ou app privado, até cinco contas, registro de acessos sem e-mail)
+- [x] DL1-C: acesso nominal (até cinco contas, registro de acessos sem e-mail), implantado em 29/11/2026 na instalação local; para uso remoto, configurar o login do Streamlit
 - [ ] DL1-D fase 1: respostas em lote versionadas (Gemini Flash no job offline, teto de US$ 20, 200 chamadas por rodada)
 - [ ] DL1-E: avaliação cega com ao menos dois avaliadores e relatório; portão de ativação (avaliação e relatório feitos em 29/11/2026, critério não atendido; portão em abstenção, ver DL1-E em `docs/pibiti/decisoes_orientador.md`)
 - [ ] Arquivar a mensagem original da DL1
@@ -568,7 +568,7 @@ Etapa 0 — revisão de escopo:
   - [x] Gemini nos 8 casos de média (29/11/2026): **parcial (5 de 8)**; amostra limitada presente nos 8 (falhou nas 16 do Grok); bloqueios por não repetição (3) e dispersão (1); 7 de 8 precisaram de regeneração; US$ 0,0872 na exploração inteira
   - [x] Exploração do Gemini encerrada como achado registrado (DL2-I, 29/11/2026); nenhuma revisão de prompt neste ciclo; hipótese para versão futura registrada
   - [x] Template ligado à "Explicação assistida" da Análise Individual só com `ARGOS_AMBIENTE=experimental_restrito` (29/11/2026); versão pública sem a camada
-  - [ ] Acesso nominal do ambiente experimental (DL1-C) e lista de acesso versionada (condição 3 do portão); até lá, o ambiente experimental só na instalação local
+  - [x] Condição 3 do portão atendida (29/11/2026): lista de acesso versionada fora do Git, 4 contas, hash `6ad03dc2c4e2…`; identidade no início da sessão, conferida a cada clique, e registro de acesso sem identidade
   - [ ] Arquivar a mensagem original da decisão pós-fase 1
   - [ ] Corrigir as casas decimais do contexto em `planilhas.py` (G02: -0,733 exibido como -0,73) antes de novas planilhas
   - [ ] Rever a escala da rubrica (efeito de teto em quatro itens) se houver nova rodada
