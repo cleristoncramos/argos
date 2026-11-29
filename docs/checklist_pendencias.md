@@ -501,7 +501,10 @@ Etapa 0 — revisão de escopo:
 - [ ] DL1: hashes separados de prompt, esquema e casos; interruptor de abstenção sem deploy; conjunto de casos congelado; template determinístico
 - [x] DL1-C: acesso nominal (até cinco contas, registro de acessos sem e-mail), implantado em 29/11/2026 na instalação local; para uso remoto, configurar o login do Streamlit
 - [ ] DL1-D fase 1: respostas em lote versionadas (Gemini Flash no job offline, teto de US$ 20, 200 chamadas por rodada)
-- [ ] DL1-E: avaliação cega com ao menos dois avaliadores e relatório; portão de ativação (avaliação e relatório feitos em 29/11/2026, critério não atendido; portão em abstenção, ver DL1-E em `docs/pibiti/decisoes_orientador.md`)
+- [x] DL1-E: avaliação cega com dois avaliadores e relatório (29/11/2026); critério dos 70% não atendido
+- [x] Portão de ativação (29/11/2026): condições 1, 2, 3, 4 (com ressalva) e 6 atendidas; condição 5 não cumprida, e a camada com modelo continua em abstenção (DL2-I, "Portão de ativação: condições 4 e 6")
+- [ ] Antes do congelamento (ressalva da condição 4): conferir no console da xAI as reservas de US$ 0,1238 e trocá-las pelo valor real
+- [ ] Antes do congelamento (ressalva da condição 4): arquivar as mensagens originais do orientador citadas nas DL1-N e DL1-O
 - [ ] Arquivar a mensagem original da DL1
 - [x] DL1-J: regimes, janelas, ativos, recursos e adversariais de fluxo decididos (`docs/llm_v1_exp_fase1.md`, seção 3.1)
 - [x] DL1-K: definição de regime corrigida (só a variação), P1 imaterial após a reimplementação isolada e bloco de média definido

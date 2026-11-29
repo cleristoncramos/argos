@@ -1754,3 +1754,28 @@ Pedido do autor: implementar a condição 3 do portão de ativação da DL1 (lis
 1. **Identidade declarada não é autenticação:** quem souber uma identidade da lista pode declará-la. Isso basta na instalação local do pesquisador. Para uso remoto, o login do Streamlit (`st.login`, com o provedor configurado nos segredos, fora do repositório) faz a verificação, e o código já usa a identidade verificada quando ela existe.
 2. **Situação do portão:** condições 1, 2 e 3 atendidas. A 4 (fase 1 concluída) e a 6 (hash aprovado registrado) dependem do orientador. A 5 não foi cumprida pelo resultado da avaliação cega (DL1-E), e o estado da camada de modelo continua em abstenção. O template, que não usa modelo, é o texto padrão (DL2-I).
 3. **Cópia de segurança:** a lista não tem cópia no repositório. Se o arquivo se perder, é preciso criar uma nova lista e registrar o novo hash.
+
+### DL2-I — Portão de ativação: condições 4 e 6 (29/11/2026)
+
+Decisões do orientador:
+
+Condição 6 (hash aprovado registrado): **ATENDIDA**.
+O APPROVED_FINGERPRINT contém a impressão b1ee60720f24, ratificada na DL1-M. A condição está cumprida.
+
+Condição 4 (fase 1 concluída): **ATENDIDA**, com ressalva.
+A fase 1 foi encerrada por decisão registrada na DL2-I (29/11/2026). Duas pendências de fechamento administrativo permanecem e devem ser concluídas antes do congelamento, mas não bloqueiam o portão:
+- Conferência no console da xAI das reservas de US$ 0,1238 (substituir reserva por valor real).
+- Arquivamento das mensagens originais do orientador citadas nas DL1-N e DL1-O.
+
+**Situação do portão depois desta decisão:**
+
+| Condição | Situação |
+| --- | --- |
+| 1. Protocolo congelado com hash | atendida (DL1-M) |
+| 2. Cinco textos corrigidos e aprovados com hash | atendida (`95845577dba9`) |
+| 3. Lista de acesso versionada | atendida em 29/11/2026 (`6ad03dc2c4e2…`) |
+| 4. Fase 1 concluída | atendida em 29/11/2026, com ressalva (duas pendências administrativas antes do congelamento) |
+| 5. Relatório de avaliação com os critérios atendidos | **não cumprida**: o Grok ficou abaixo do template nos 20 casos (DL1-E) |
+| 6. Hash aprovado registrado | atendida (`b1ee60720f24`, DL1-M) |
+
+**Nota do desenvolvedor:** cinco das seis condições estão atendidas. Como as condições são cumulativas, a condição 5 continua impedindo a ativação da camada com modelo de linguagem, e o estado final dela segue em **abstenção**, pela regra da DL1. O template, que não chama modelo, continua como texto padrão no ambiente experimental com acesso nominal (DL2-I). Liberar a camada com modelo exigiria uma nova avaliação que atenda à condição 5, o que a DL2-I deixou fora deste ciclo.
