@@ -1380,9 +1380,9 @@ Fluxo:
 1. **Planilha de cada avaliador:** seguindo a ordem da lista, `avaliador_1.csv` vai para Arlino Henrique Magalhães de Araújo e `avaliador_2.csv` para José Jeovane Reges Cordeiro. As duas têm as mesmas 60 aplicações, em ordens diferentes.
 2. **Limitação registrada:** o avaliador 1 é o orientador, que definiu o protocolo e acompanhou as decisões da fase 1, inclusive o desenho do template. Ele não escreveu nenhuma das saídas e não tem acesso à chave, então o cegamento se mantém. Mas a familiaridade com o desenho do template pode facilitar o reconhecimento pelo estilo. Fica registrada junto da limitação de estilo, para a discussão dos resultados.
 3. **Cópia de segurança (13/11/2026):** a pasta `experiments/llm_v1_exp/resultados/avaliacao/` e o arquivo bruto da rodada (`rodada_20261113T231816Z.jsonl`) foram copiados para `Documentos/argos_backup/avaliacao_fase1_20261113/`, fora do repositório. São 6 arquivos, e o SHA-256 de cada um confere com o do original.
-4. **Pendente:** registrar a entrega das planilhas em 15/11/2026.
+4. **Entrega das planilhas (informada pelo autor em 29/11/2026):** as planilhas foram entregues aos dois avaliadores em **28/11/2026**, e não na data prevista de 15/11/2026. As planilhas preenchidas voltaram com arquivos do mesmo dia (`avaliador_1_preenchido.csv` e `avaliador_2_preenchido.csv`). O resultado está na entrada DL1-E de 29/11/2026.
 
-Status: registrada em 13/11/2026, com autoria confirmada. Avaliadores designados e cópia de segurança feita. Entrega das planilhas prevista para 15/11/2026.
+Status: registrada em 13/11/2026, com autoria confirmada. Avaliadores designados e cópia de segurança feita. Entrega das planilhas prevista para 15/11/2026 e feita em 28/11/2026.
 
 ## CEP-1 — Revisão das minutas e decisão de submissão (28/11/2026)
 

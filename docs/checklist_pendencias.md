@@ -556,8 +556,7 @@ Etapa 0 — revisão de escopo:
   - [x] Terceira avaliadora designada (13/11/2026): Lorrana Evelyn de Araújo Pereira, sem acesso à chave de cegamento
   - [x] Avaliadores designados (13/11/2026): Arlino Henrique Magalhães de Araújo (`avaliador_1.csv`) e José Jeovane Reges Cordeiro (`avaliador_2.csv`); entrega em 15/11/2026
   - [x] Cópia de segurança das planilhas, da chave e da rodada em `Documentos/argos_backup/avaliacao_fase1_20261113/`, conferida por hash
-  - [x] Planilhas entregues e devolvidas preenchidas (arquivos de 28/11/2026)
-  - [ ] Registrar na DL2-I a data exata da entrega aos avaliadores
+  - [x] Planilhas entregues aos avaliadores em 28/11/2026 (prevista para 15/11/2026) e devolvidas preenchidas; entrega registrada na DL2-I
   - [x] Avaliação cega com template e Grok (29/11/2026): análise em `experiments/llm_v1_exp/analise.py`; Grok ≥ template em 0 de 20 casos (no máximo 7 de 20 após a resolução dos desacordos), critério dos 70% não atendido
   - [ ] Entregar `desacordos_terceira_avaliadora.csv` (9 notas) à terceira avaliadora e registrar a resolução
   - [ ] Decisão do orientador depois da fase 1: encerrar com o template, rever o prompt com nova rodada ou avaliar o Gemini
