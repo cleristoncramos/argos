@@ -23,6 +23,7 @@ from __future__ import annotations
 import argparse
 import csv
 import math
+import re
 import statistics
 import sys
 from pathlib import Path
@@ -160,6 +161,38 @@ def metricas_arredondadas(dados: dict) -> list[dict]:
     return saida
 
 
+def separacao_por_fonte(planilha: dict, chave: dict) -> float:
+    """
+    Fração das saídas cuja fonte sai certa só da nota total, com o melhor corte possível
+    ("template se a nota for pelo menos t"). 0,5 a 1,0: quanto mais perto de 1, mais as notas
+    separam as fontes, por qualidade percebida ou por reconhecimento do estilo.
+    """
+    pares = [(sum(planilha[i]["notas"].values()), chave[i][1] == FONTE_TEMPLATE) for i in planilha]
+    melhor = 0.0
+    for corte in {nota for nota, _ in pares} | {math.inf}:
+        acertos = sum((nota >= corte) == eh_template for nota, eh_template in pares) / len(pares)
+        melhor = max(melhor, acertos, 1 - acertos)
+    return melhor
+
+
+_DATA = re.compile(r"\b\d{2}/\d{2}/\d{4}\b")
+
+
+def saidas_com_data(textos: dict, chave: dict) -> dict:
+    """{fonte: (saídas com data dd/mm/aaaa no texto exibido, total)}."""
+    saida = {}
+    for fonte in (FONTE_TEMPLATE, FONTE_GROK):
+        ids = [i for i in textos if chave[i][1] == fonte]
+        saida[fonte] = (sum(bool(_DATA.search(textos[i])) for i in ids), len(ids))
+    return saida
+
+
+def ler_textos(caminho: Path) -> dict:
+    """{id_cego: saída exibida ao avaliador}, da planilha em branco."""
+    with Path(caminho).open(encoding="utf-8-sig") as arquivo:
+        return {r["id_cego"]: r["saida_do_sistema"] for r in csv.DictReader(arquivo, delimiter=";")}
+
+
 def _f(valor: float, casas: int = 2) -> str:
     return "n/d" if isinstance(valor, float) and math.isnan(valor) else f"{valor:.{casas}f}".replace(".", ",")
 
@@ -185,7 +218,7 @@ def gravar_desacordos(lista: list[dict], original: Path, destino: Path) -> None:
                                "saida_do_sistema": texto["saida_do_sistema"]})
 
 
-def relatorio(planilhas: dict, chave: dict, dados: dict) -> str:
+def relatorio(planilhas: dict, chave: dict, dados: dict, textos: Optional[dict] = None) -> str:
     a, b = (planilhas[n] for n in AVALIADORES)
     conc = concordancia(a, b)
     lista = desacordos(a, b)
@@ -284,7 +317,34 @@ def relatorio(planilhas: dict, chave: dict, dados: dict) -> str:
         l.append("Nenhuma métrica exibida com menos casas do que o sistema recebeu.")
     l.append("")
 
-    l += ["## 7. Fora da rubrica", "",
+    l += ["## 7. Limitações do cegamento", "",
+          "O cegamento escondeu a fonte, o caso e a execução, mas não o estilo dos textos. As notas devem ser "
+          "lidas com estas limitações:", "",
+          "- **Estilo das frases:** o template usa frases fixas, e o Grok tem redação variável. Corrigir isso "
+          "exigiria reescrever o texto avaliado, então ficou como limitação conhecida (DL2-I). O formato das "
+          "datas, que revelava a fonte, foi normalizado para dd/mm/aaaa só na exibição."]
+    if textos:
+        datas = saidas_com_data(textos, chave)
+        (t_com, t_n), (g_com, g_n) = datas[FONTE_TEMPLATE], datas[FONTE_GROK]
+        l.append(f"- **Vestígio das datas:** {g_com} de {g_n} saídas do Grok citam datas, contra {t_com} de {t_n} "
+                 "do template. É um sinal fraco, não certeiro, porque parte das saídas do template também tem "
+                 "data.")
+    l += ["- **Familiaridade do avaliador 1:** o avaliador 1 é o orientador, que definiu o protocolo e "
+          "acompanhou o desenho do template. Ele não escreveu nenhuma saída nem teve acesso à chave, mas pode "
+          "reconhecer o template pelo estilo (DL2-I, designação dos avaliadores)."]
+    sep = {av: separacao_por_fonte(planilhas[av], chave) for av in AVALIADORES}
+    l += ["- **O que as notas mostram:** só pela nota total, com o melhor corte, a fonte sai certa em "
+          + " e ".join(f"{_pct(sep[av])} das saídas no {av.replace('_', ' ')}" for av in AVALIADORES)
+          + ". Uma separação alta é compatível com duas leituras que os dados não distinguem: diferença real "
+          "de qualidade ou reconhecimento da fonte pelo estilo. Os comentários citam diferenças concretas e "
+          "conferíveis no texto, o que favorece a primeira, sem excluir a segunda.",
+          "- **Mitigações aplicadas:** ordem embaralhada própria para cada avaliador, com semente registrada; "
+          "a planilha não informa a proporção entre as fontes; nenhum avaliador recebeu a chave nem o "
+          "manifesto; a terceira avaliadora recebe só os itens em desacordo, pelo id cego.",
+          f"- **Tamanho:** dois avaliadores e {len(CASOS_RUBRICA)} casos. O resultado vale para este conjunto "
+          "congelado e não se generaliza para outros ativos, períodos ou modelos.", ""]
+
+    l += ["## 8. Fora da rubrica", "",
           "- **Cobertura:** nos 8 casos de média (M01 a M08), o template respondeu e o Grok foi bloqueado nas "
           "duas execuções, sempre pela falta da ressalva de amostra limitada (DL2-I). Nos 28 casos S, G e M, "
           "o template cobre 28 e o Grok 20.",
@@ -306,7 +366,8 @@ def main(argv: Optional[list] = None) -> int:
     except (OSError, PlanilhaInvalida) as erro:
         print(f"Análise não feita: {erro}")
         return 2
-    texto = relatorio(planilhas, chave, rodada.carregar_conjunto())
+    textos = ler_textos(pasta / f"{AVALIADORES[0]}.csv")
+    texto = relatorio(planilhas, chave, rodada.carregar_conjunto(), textos)
     (pasta / "relatorio_fase1.md").write_text(texto, encoding="utf-8")
     lista = desacordos(*(planilhas[av] for av in AVALIADORES))
     gravar_desacordos(lista, pasta / f"{AVALIADORES[0]}.csv", pasta / "desacordos_terceira_avaliadora.csv")

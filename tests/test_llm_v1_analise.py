@@ -129,3 +129,31 @@ def _minimo():
     chave = _chave()
     planilha = {i: {"notas": dict.fromkeys(analise.ITENS, 5), "comentario": ""} for i in chave}
     return {"avaliador_1": planilha, "avaliador_2": planilha}, chave
+
+
+def test_limitacoes_do_cegamento(tmp_path):
+    chave = _chave()
+
+    def planilha(regra):
+        return {i: {"notas": dict(zip(analise.ITENS, regra(*chave[i]))), "comentario": ""} for i in chave}
+
+    separa = planilha(lambda caso, fonte, ex: [5, 5, 5, 5, 5 if fonte == FONTE_TEMPLATE else 4])
+    igual = planilha(lambda caso, fonte, ex: [5] * 5)
+    assert analise.separacao_por_fonte(separa, chave) == 1.0
+    # Sem diferença nas notas, o melhor que se faz é chutar a fonte mais comum (40 de 60).
+    assert analise.separacao_por_fonte(igual, chave) == pytest.approx(40 / 60)
+
+    textos = {i: ("em 29/07/2016" if fonte == FONTE_GROK or caso == "S01" else "sem data")
+              for i, (caso, fonte, _) in chave.items()}
+    assert analise.saidas_com_data(textos, chave) == {FONTE_TEMPLATE: (1, 20), FONTE_GROK: (40, 40)}
+
+    texto = analise.relatorio({"avaliador_1": separa, "avaliador_2": igual}, chave, {"casos": []}, textos)
+    secao = texto.split("## 7. Limitações do cegamento")[1].split("## 8. Fora da rubrica")[0]
+    assert "40 de 40 saídas do Grok citam datas, contra 1 de 20 do template" in secao
+    assert "100% das saídas no avaliador 1 e 67% das saídas no avaliador 2" in secao
+    assert "Familiaridade do avaliador 1" in secao and "Mitigações aplicadas" in secao
+    assert "Vestígio das datas" not in analise.relatorio(*_minimo(), {"casos": []})
+
+    pasta, _ = _pasta(tmp_path, lambda *a: [5] * 5, lambda *a: [5] * 5)
+    assert analise.main(["--pasta", str(pasta)]) == 0
+    assert "Vestígio das datas:** 0 de 40" in (pasta / "relatorio_fase1.md").read_text(encoding="utf-8")

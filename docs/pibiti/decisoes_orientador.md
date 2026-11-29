@@ -1460,6 +1460,14 @@ A cópia de 13/11/2026 continua igual aos originais nos 6 arquivos.
 - **Efeito de teto (alerta):** em quatro dos cinco itens, 95% ou mais das notas são iguais. Calibração da incerteza e ausência de promessa têm 100% de notas 5, e o kappa fica indeterminado; na aderência às três camadas, o kappa é 0,00 com 98% de concordância. Nesses itens, a rubrica não mostrou que discrimina as saídas, e a concordância alta não demonstra calibração.
 - **Comentários padronizados:** são 14 e 13 comentários distintos em 60 saídas. Registrado como limitação.
 
+**Limitações do cegamento** (seção 7 do relatório, acrescentada em 29/11/2026):
+- **Estilo:** as frases fixas do template e a redação variável do Grok continuam distinguíveis.
+- **Datas:** 40 de 40 saídas do Grok citam datas, contra 13 de 20 do template.
+- **Avaliador 1:** é o orientador, que conhece o desenho do template.
+- **Separação pelas notas:** só pela nota total, com o melhor corte, a fonte sai certa em 98% das saídas do avaliador 1 e em 87% das do avaliador 2. Isso é compatível com diferença real de qualidade ou com reconhecimento pelo estilo, e os dados não distinguem as duas leituras. Os comentários apontam diferenças concretas e conferíveis, o que favorece a primeira.
+
+A cópia do relatório em `argos_backup/avaliacao_fase1_20261129/` foi trocada pela versão nova (SHA-256 `6cdb4eed43b8332b…`).
+
 **Defeito de instrumento:** a planilha mostrou as métricas do contexto com duas casas (`_numero` em `planilhas.py`). No G02, o sistema recebeu o histograma do MACD como -0,733%, e a planilha mostrou -0,73%. Os dois avaliadores tiraram 1 ponto de fidelidade das três saídas do caso, que citam corretamente o valor recebido. O defeito atinge as três fontes por igual e não muda a comparação. As notas não foram alteradas.
 
 **Fora da rubrica:** a avaliação de cobertura (DL2-I) se mantém:
