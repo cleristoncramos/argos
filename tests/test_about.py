@@ -121,6 +121,9 @@ def test_selo_de_prototipo_evolutivo():
     assert contains_forbidden_phrase(PROTOTYPE_NOTICE) is None
     html = badge_html()
     assert 'class="argos-prototype"' in html and "Protótipo em evolução" in html and 'role="note"' in html
+    # Discreto: a frase completa fica só na dica do mouse e no rótulo para leitores de tela.
+    assert html.count(PROTOTYPE_NOTICE) == 2 and f'title="{PROTOTYPE_NOTICE}"' in html
+    assert "<p" not in html
     assert "<b>Protótipo em evolução.</b>" in about.build_disclaimer_html()
     main = (Path(__file__).resolve().parents[1] / "app" / "main.py").read_text(encoding="utf-8")
     assert "render_prototype_badge()" in main
