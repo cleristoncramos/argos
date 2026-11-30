@@ -1950,3 +1950,37 @@ Com essa confirmação, a etapa de preparação documental para a submissão ao 
 2. **O que ainda falta:** a **submissão na Plataforma Brasil, até 15/12/2026**. Depois dela, registrar o número do CAAE e a data, e mais tarde o parecer (número e data), aqui e na ficha de `versao_congelada.md`, conforme a regra 3 do checklist do CEP.
 3. **Perguntas sem resposta registrada:** as perguntas 2 (reuniões e prazo de apreciação), 3 (registro do consentimento), 5 (guarda dos dados), 6 (modelos da UFPI) e 7 (pré-teste) não constam do retorno da secretaria. A guarda de 5 anos e o pré-teste já foram confirmados pelo orientador na CEP-1.
 4. **Coleta:** a regra continua a mesma: nenhuma coleta, nem de pré-teste, antes do parecer favorável.
+
+## CEP-3 — Conferência no navegador da condição sem camada educativa (T1, 29/11/2026)
+
+Registro do autor:
+
+Confirmado pela conferência:
+- "Sobre o ativo", dicas de sazonalidade, roteiro do gráfico, "O que significa?", glossário e fichas dos indicadores: todos respeitam o interruptor e somem com ARGOS_EDU_LAYER=off.
+- Eventos históricos: aparecem nas duas condições, de propósito (dados factuais com fonte, não texto educativo). Comportamento correto, mantido.
+
+Falha encontrada:
+- "📘 Termos desta tabela" (Variação por prazo) não respeita o interruptor — aparece mesmo com a camada desligada.
+
+Decisão:
+- Corrigir: esconder o glossário quando a camada estiver desligada.
+- Acrescentar o caso ao tests/test_edu_layer.py.
+- Refazer a conferência no navegador após a correção.
+- T1 só será marcado como concluído após a correção e a nova conferência confirmarem o comportamento.
+
+**Execução (29/11/2026), registro do desenvolvedor:**
+1. **Correção:** o glossário passou a ser o componente `render_trailing_glossary()`, em `app/ui/trailing_table.py`, que volta sem desenhar nada quando `ARGOS_EDU_LAYER=off`. A Análise Individual chama o componente. A página não consulta o interruptor diretamente, como exige o teste `test_pages_only_hide_education_through_the_components`.
+2. **Teste:** `tests/test_edu_layer.py` passou a incluir o glossário da Variação por prazo nos dois testes dos componentes. Com a camada ligada, o glossário é desenhado; com ela desligada, nenhum componente desenha nada. A suíte tem 1.524 testes, sem avisos.
+3. **Nova conferência no navegador:** dois servidores locais, um com `ARGOS_EDU_LAYER=off` e outro com a camada ligada. Nos dois, a PETR4.SA foi aberta pela logomarca do mosaico (Análise Individual, 5 anos, frequência mensal).
+
+| Elemento | Camada desligada | Camada ligada |
+| --- | --- | --- |
+| Variação por prazo (tabela) | aparece | aparece |
+| "📘 Termos desta tabela" | **não aparece** (corrigido) | aparece |
+| "📖 Sobre o ativo" | não aparece | aparece |
+| "ℹ️ Como ler este gráfico" | não aparece | aparece |
+| "💡 Como ler:" (dicas da sazonalidade) | não aparece | aparece |
+| Eventos históricos | aparecem | aparecem |
+| Aviso do rodapé ("finalidade educacional e de pesquisa") | aparece | aparece |
+
+**Resultado:** o comportamento confirmado pelo autor se mantém, e a falha foi corrigida. **T1 concluído em 29/11/2026.** A nova conferência cobriu a Análise Individual, onde estava a falha. Os componentes das outras páginas são os mesmos já conferidos pelo autor.

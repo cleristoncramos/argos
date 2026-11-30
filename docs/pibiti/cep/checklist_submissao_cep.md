@@ -61,7 +61,7 @@ Também confirmados pelo orientador: guarda dos dados por **5 anos** após o fim
 
 | ID | Item | Estado |
 | --- | --- | --- |
-| T1 | **Interruptor da condição "sem camada educativa"** (oculta explicações, roteiro "Como ler este gráfico", glossário e documentação dos indicadores; mantém os avisos obrigatórios e o texto da simulação). Variável `ARGOS_EDU_LAYER=off`, lida em `app/ui/` | **Implementado em 10/10/2026** (`core/edu_layer.py`); falta a conferência no navegador |
+| T1 | **Interruptor da condição "sem camada educativa"** (oculta explicações, roteiro "Como ler este gráfico", glossário e documentação dos indicadores; mantém os avisos obrigatórios e o texto da simulação). Variável `ARGOS_EDU_LAYER=off`, lida em `app/ui/` | **Concluído em 29/11/2026**: implementado em 10/10/2026 (`core/edu_layer.py`); a conferência no navegador achou o glossário "Termos desta tabela" fora do interruptor, corrigido e conferido de novo (entrada CEP-3) |
 | T2 | Teste automatizado: com a camada desligada, nenhum texto educativo aparece e os avisos obrigatórios permanecem | **Implementado** em `tests/test_edu_layer.py` |
 | T3 | Gabarito de eventuais itens de leitura da tela, calculado sobre a versão congelada | Opcional |
 | T4 | Lista de aleatorização (blocos de 4) com semente registrada | Antes da coleta |

@@ -6,7 +6,9 @@ app/ui/tables.py e reúne os textos que explicam a base e as colunas.
 """
 
 import pandas as pd
+import streamlit as st
 
+from core.edu_layer import edu_layer_enabled
 from core.formatters import format_number_br, format_return_pct
 
 NOT_APPLICABLE = "não se aplica"
@@ -39,6 +41,17 @@ def trailing_glossary_markdown() -> str:
     """Rodapé "Termos desta tabela", em linguagem simples."""
     linhas = "\n".join(f"- **{termo}:** {texto}" for termo, texto in TRAILING_GLOSSARY)
     return "📘 **Termos desta tabela**\n\n" + linhas
+
+
+def render_trailing_glossary() -> None:
+    """
+    Glossário "Termos desta tabela", parte da camada educativa: some com ARGOS_EDU_LAYER=off.
+    Corrigido em 29/11/2026, depois da conferência T1 no navegador, que achou o glossário
+    visível com a camada desligada.
+    """
+    if not edu_layer_enabled():
+        return
+    st.markdown(trailing_glossary_markdown())
 
 
 RATE_NOTE = (

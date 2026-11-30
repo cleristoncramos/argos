@@ -59,14 +59,18 @@ def _modules():
 
 
 def _run_all(fake):
+    from app.ui import trailing_table
+
     education, indicator_docs, chart_guide = _modules()
-    for module in (education, indicator_docs, chart_guide):
+    for module in (education, indicator_docs, chart_guide, trailing_table):
         module.st = fake
     education.render_what_it_means(next(iter(GLOSSARY)))
     education.render_glossary()
     indicator_docs.render_indicator_note(next(iter(INDICATOR_DOCS)))
     indicator_docs.render_indicator_glossary()
     chart_guide.render_chart_guide(next(iter(CHART_GUIDES)))
+    # Conferência T1 (29/11/2026): o "Termos desta tabela" da Variação por prazo escapava do interruptor.
+    trailing_table.render_trailing_glossary()
 
 
 def test_layer_is_enabled_by_default_and_off_values():
@@ -86,6 +90,7 @@ def test_components_render_when_layer_is_on():
         _run_all(fake)
     assert fake.calls.count("expander") == 4  # o que significa, glossário, fichas, roteiro
     assert "caption" in fake.calls  # nota curta do indicador
+    assert "markdown" in fake.calls  # "Termos desta tabela" da Variação por prazo
 
 
 def test_components_hidden_when_layer_is_off():
