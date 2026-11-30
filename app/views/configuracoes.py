@@ -28,8 +28,10 @@ from app.ui.catalog_state import (
     analysis_defaults,
     group_label,
     local_catalog,
+    preferred_provider,
     preferred_reference,
     set_analysis_defaults,
+    set_preferred_provider,
     set_preferred_reference,
 )
 from app.ui.sidebar import fetch_recent
@@ -51,7 +53,10 @@ from core.settings_info import (
     format_rate,
     local_assets_csv,
 )
+from core.llm_exp_policy import ENV_EXPERIMENTAL
+from core.llm_provider import MODEL_LAYER_ACTIVE, PROVIDERS, provider_label
 from core.ticker_input import validate_ticker
+from experiments.llm_v1_exp import tela
 
 st.set_page_config(page_title="Argos", page_icon=page_icon(), layout="wide", initial_sidebar_state="expanded")
 
@@ -455,3 +460,32 @@ with tab_env:
     )
     st.dataframe(pd.DataFrame(environment_status()), hide_index=True, use_container_width=True)
     st.caption("A descrição completa de cada variável está na seção Configuração do README do projeto.")
+
+    # Escolha do provedor (decisão de 29/11/2026): só no ambiente experimental, como preferência.
+    if tela.ambiente() == ENV_EXPERIMENTAL:
+        st.divider()
+        st.markdown("### Provedor da camada de linguagem (ambiente experimental)")
+        st.markdown(
+            "Escolha qual provedor a camada com modelo de linguagem usará **quando for reativada**. "
+            "Hoje a camada está **em abstenção** (portão de ativação da DL1): a escolha fica registrada "
+            "como preferência e **não chama o modelo**. O texto da Explicação assistida continua sendo "
+            "o template, sem modelo. Quando a camada voltar, por decisão futura, ela usará o mesmo prompt "
+            "e o mesmo validador já aprovados."
+        )
+        provider_keys = list(PROVIDERS)
+        choice = st.radio(
+            "Provedor preferido",
+            provider_keys,
+            index=provider_keys.index(preferred_provider()),
+            format_func=provider_label,
+            horizontal=True,
+            key="config_provedor_llm",
+        )
+        if choice != preferred_provider():
+            set_preferred_provider(choice)
+            st.success(f"Provedor preferido: {provider_label(choice)}. Nenhuma chamada foi feita.")
+        st.caption(
+            f"Em uso como preferência: {provider_label(preferred_provider())}. "
+            + ("Camada com modelo: ativa." if MODEL_LAYER_ACTIVE else "Camada com modelo: em abstenção, sem chamadas.")
+            + (" Fica salvo nesta instalação." if local else " Vale até você fechar o navegador.")
+        )

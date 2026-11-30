@@ -247,3 +247,46 @@ def test_pagina_local_padroes_consulta_e_arquivo(monkeypatch, tmp_path):
     next(b for b in at.button if b.label == "Apagar grupos e ativos acrescentados").click().run()
     assert not at.exception, [e.message for e in at.exception]
     assert LocalCatalog(path).groups() == []
+
+
+# ---------------------------------------------------------------- escolha do provedor (29/11/2026)
+
+def test_escolha_do_provedor_so_no_ambiente_experimental(monkeypatch):
+    monkeypatch.delenv(ENV_VAR, raising=False)
+    monkeypatch.delenv("ARGOS_AMBIENTE", raising=False)
+    at = _settings_page()
+    at.run()
+    assert not at.exception
+    assert not any(r.label == "Provedor preferido" for r in at.radio)
+
+
+def test_escolha_do_provedor_grava_preferencia_sem_chamar_o_modelo(monkeypatch, tmp_path):
+    from core import llm_provider as lp
+
+    def proibido(*a, **k):
+        raise AssertionError("a escolha do provedor não pode chamar o modelo")
+
+    monkeypatch.setattr(lp, "http_transport", proibido)
+    monkeypatch.setenv("ARGOS_AMBIENTE", "experimental_restrito")
+    monkeypatch.setenv(ENV_VAR, "on")
+    monkeypatch.delenv("ARGOS_DEMO_MODE", raising=False)
+    monkeypatch.setenv("ARGOS_CATALOGO_ARQUIVO", str(tmp_path / "catalogo.sqlite"))
+    at = _settings_page()
+    at.run()
+    assert not at.exception, [e.message for e in at.exception]
+    radio = next(r for r in at.radio if r.label == "Provedor preferido")
+    assert radio.value == "xai" and any("em abstenção, sem chamadas" in c.value for c in at.caption)
+    radio.set_value("gemini").run()
+    assert not at.exception, [e.message for e in at.exception]
+    assert any("Nenhuma chamada foi feita" in s.value for s in at.success)
+    assert LocalCatalog(tmp_path / "catalogo.sqlite").get_setting(lp.PROVIDER_SETTING) == "gemini"
+    assert at.session_state["provedor_llm_preferido"] == "gemini"
+
+
+def test_provedores_e_camada_em_abstencao():
+    from core import llm_provider as lp
+    assert lp.MODEL_LAYER_ACTIVE is False
+    assert set(lp.PROVIDERS) == {"xai", "gemini"} and lp.DEFAULT_PROVIDER == "xai"
+    assert lp.chosen_provider("gemini") == "gemini" and lp.chosen_provider("openai") == "xai"
+    assert lp.chosen_provider(None) == "xai"
+    assert lp.provider_label("gemini") == "Google · gemini-3.8-flash" and lp.provider_label("x") == "xAI · grok-4.3"

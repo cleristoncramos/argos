@@ -1876,3 +1876,32 @@ Decisões:
 2. **Aviso a mais encontrado e corrigido:** a suíte padrão ainda tinha um `ResourceWarning` de conexão SQLite não fechada, atribuído a outro teste. A origem foi localizada com `tracemalloc`: `tests/test_settings_info.py` abria a cópia de segurança do catálogo com `with sqlite3.connect(...)`, que só confirma a transação e não fecha a conexão. Passou a usar `closing(...)`. O arquivo é um teste, fora da área protegida por hash.
 3. **Resultado:** a suíte padrão tem **1.520 testes passando, sem nenhum aviso** (antes, 3 avisos: os 2 `SyntaxWarning` e o `ResourceWarning`). A cobertura do `core/` continua em 100%.
 4. **Limitação conhecida, conferida:** com `-W error`, falham exatamente os 7 testes de `tests/test_llm_experiment.py`, todos por `ResourceWarning` de CSVs abertos e não fechados pelo código de `experiments/llm_7a`. Os outros 1.513 passam. Registrado em `docs/checkpoint_qualidade.md`, seção 3, com a lista dos testes e a condição de correção futura.
+
+### DL2-I — Camada de provedores: escolha na página Configurações (29/11/2026)
+
+Decisão do orientador:
+- Implementar a escolha do provedor (xAI ou Gemini) na página Configurações, somente no ambiente experimental.
+- A escolha fica registrada como preferência, mas NÃO dispara chamada ao modelo enquanto a camada com modelo estiver em abstenção.
+- O texto exibido ao usuário continua sendo o template (padrão).
+- A chamada ao modelo só acontece quando a camada com modelo for reativada por decisão futura, usando o mesmo prompt e validador já aprovados.
+
+Motivo:
+A camada com modelo está em abstenção (Grok falhou sistematicamente nos casos de média; Gemini teve resultado parcial 5/8). Reativar chamadas agora seria usar um modelo com limitação conhecida sem nova decisão. A escolha na Configurações prepara a reativação futura sem violar o estado atual.
+
+**Execução (29/11/2026), registro do desenvolvedor:**
+- **`core/llm_provider.py`:**
+  - `PROVIDERS` (xAI `grok-4.3` e Google `gemini-3.8-flash`), com o padrão `xai`;
+  - `chosen_provider`, que leva qualquer valor desconhecido de volta ao padrão, e `provider_label`;
+  - a trava `MODEL_LAYER_ACTIVE = False`, que registra no código que a camada com modelo está em abstenção. Reativá-la exige mudar esse valor por decisão futura.
+- **Preferência:** em `app/ui/catalog_state.py`, `preferred_provider` e `set_preferred_provider` guardam a escolha na sessão e, na instalação local, no SQLite (tabela `preferencias`, chave `provedor_llm`), como as demais preferências.
+- **Página Configurações:** a seção "Provedor da camada de linguagem (ambiente experimental)" fica na aba Ambiente.
+  - **Quando aparece:** só com `ARGOS_AMBIENTE=experimental_restrito`; na versão pública, não aparece.
+  - **O que explica:** que a camada está em abstenção, que a escolha é só uma preferência e não chama o modelo, e que o texto exibido continua sendo o template.
+  - **O que mostra:** a preferência em uso e o estado da camada ("em abstenção, sem chamadas").
+- **Sem chamadas:** nenhum código lê a preferência para chamar um modelo. A Explicação assistida continua usando só o template, e o prompt, o esquema e o validador não mudaram.
+- **Testes:**
+  - a seção não aparece no ambiente público;
+  - no ambiente experimental, a escolha do Gemini fica gravada no SQLite e na sessão, com o transporte de rede trocado por uma função que falha se for chamada;
+  - testes de `chosen_provider`, `provider_label` e da trava.
+  - A suíte tem 1.523 testes, com 100% de cobertura do `core/` e sem avisos.
+- **Navegador:** a seção aparece na aba Ambiente, no ambiente experimental, com as duas opções e a legenda "Camada com modelo: em abstenção, sem chamadas".

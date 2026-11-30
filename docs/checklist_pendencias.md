@@ -572,6 +572,7 @@ Etapa 0 — revisão de escopo:
   - [x] Gemini nos 8 casos de média (29/11/2026): **parcial (5 de 8)**; amostra limitada presente nos 8 (falhou nas 16 do Grok); bloqueios por não repetição (3) e dispersão (1); 7 de 8 precisaram de regeneração; US$ 0,0872 na exploração inteira
   - [x] Exploração do Gemini encerrada como achado registrado (DL2-I, 29/11/2026); nenhuma revisão de prompt neste ciclo; hipótese para versão futura registrada
   - [x] Template ligado à "Explicação assistida" da Análise Individual só com `ARGOS_AMBIENTE=experimental_restrito` (29/11/2026); versão pública sem a camada
+  - [x] Escolha do provedor (xAI ou Gemini) na página Configurações, só no ambiente experimental e só como preferência, sem chamadas enquanto a camada com modelo estiver em abstenção (29/11/2026)
   - [x] Condição 3 do portão atendida (29/11/2026): lista de acesso versionada fora do Git, 4 contas, hash `6ad03dc2c4e2…`; identidade no início da sessão, conferida a cada clique, e registro de acesso sem identidade
   - [ ] Arquivar a mensagem original da decisão pós-fase 1
   - [x] Corrigir as casas decimais do contexto em `planilhas.py` (G02: -0,733 exibido como -0,73) antes de novas planilhas — **não se aplica** (encerrado em 29/11/2026): sem nova rodada de planilhas neste ciclo (DL2-I); reabrir se houver

@@ -158,6 +158,25 @@ GEMINI_RESTRICTIONS = (
     "o aquecimento confere o que a API aceita, e o que ela recusar fica registrado.",
 )
 
+# Escolha do provedor na página Configurações (decisão do orientador, 29/11/2026): só no ambiente
+# experimental, registrada como preferência. Enquanto a camada com modelo estiver em abstenção
+# (portão da DL1: condição 5 não cumprida), a escolha NÃO dispara chamada: o texto exibido continua
+# sendo o template. Reativar a camada exige decisão futura, com o mesmo prompt e o mesmo validador.
+MODEL_LAYER_ACTIVE = False
+PROVIDER_SETTING = "provedor_llm"
+PROVIDERS = {"xai": XAI, "gemini": GEMINI}
+DEFAULT_PROVIDER = "xai"
+
+
+def chosen_provider(key: Optional[str]) -> str:
+    """A chave do provedor escolhido; qualquer valor desconhecido volta ao padrão (xAI)."""
+    return key if key in PROVIDERS else DEFAULT_PROVIDER
+
+
+def provider_label(key: str) -> str:
+    provider = PROVIDERS[chosen_provider(key)]
+    return f"{provider.name} · {provider.model}"
+
 PROVIDER_RESTRICTIONS = (
     "Seed não documentado: cada caso roda duas vezes e a variação entre as execuções é registrada.",
     "Sem snapshot datado do grok-4.3: o nome fica fixo e cada chamada registra o modelo devolvido pela API.",

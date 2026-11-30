@@ -25,6 +25,7 @@ from core.settings_info import (
 )
 
 REFERENCE_KEY = "referencia_padrao"
+PROVIDER_KEY = "provedor_llm_preferido"
 DEFAULTS_KEY = "padroes_analise"
 SETTING_KEYS = (PERIOD_SETTING, FREQUENCY_SETTING, RISK_FREE_SETTING)
 
@@ -76,6 +77,24 @@ def set_preferred_reference(ticker: Optional[str]) -> None:
     local = local_catalog()
     if local:
         local.set_setting(REFERENCE_SETTING, ticker)
+
+
+def preferred_provider() -> str:
+    """Provedor da camada de linguagem escolhido em Configurações (só preferência; não chama o modelo)."""
+    from core.llm_provider import PROVIDER_SETTING, chosen_provider
+    if PROVIDER_KEY not in st.session_state:
+        local = local_catalog()
+        st.session_state[PROVIDER_KEY] = chosen_provider(local.get_setting(PROVIDER_SETTING) if local else None)
+    return st.session_state[PROVIDER_KEY]
+
+
+def set_preferred_provider(key: str) -> None:
+    from core.llm_provider import PROVIDER_SETTING, chosen_provider
+    key = chosen_provider(key)
+    st.session_state[PROVIDER_KEY] = key
+    local = local_catalog()
+    if local:
+        local.set_setting(PROVIDER_SETTING, key)
 
 
 def analysis_defaults() -> AnalysisDefaults:
