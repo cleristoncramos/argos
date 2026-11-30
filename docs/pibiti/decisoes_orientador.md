@@ -1919,3 +1919,12 @@ Comportamento de fallback (correto, manter quando implementar):
 1. **Contagem da base:** desde a revisão dos eventos da NVIDIA (29/11/2026), a base tem **41 eventos**, todos com fonte. O texto da decisão fala em 40, o número anterior à recondução de Jensen Huang. A implementação, no próximo ciclo, usa a base que estiver vigente e registra o número e o hash do arquivo de eventos na nova versão do protocolo.
 2. **Por que exige nova versão:** a regra atual do protocolo v1.0 proíbe o modelo de citar causas ou eventos que não estejam no contexto (`docs/plano_reuniao_2026-11-10.md`, conflito P3). Incluir os eventos no contexto muda o contexto e o prompt, e portanto os hashes aprovados.
 3. **Estado atual, sem mudança:** os eventos continuam só como marcações com fonte nos gráficos, e nenhum texto diz que um evento causou a variação do preço.
+
+### DL1-E — Casas decimais das planilhas corrigidas (29/11/2026)
+
+**Registro do desenvolvedor.** O item 3 do "Para decidir" da DL1-E foi feito, a pedido do autor, antes de qualquer nova planilha.
+- **Contexto:** em `experiments/llm_v1_exp/planilhas.py`, cada métrica do contexto passou a sair com as casas que declara (`decimals`). No G02, o histograma do MACD aparece como -0,733%, e não mais como -0,73%. As contagens de dias saem sem casas ("113 dias corridos").
+- **Saída do sistema:** havia um segundo ponto com o mesmo defeito. Os marcadores das métricas na saída também arredondavam o valor da resposta para duas casas: a resposta trazia -0,733, e o marcador mostrava -0,73. Agora o valor aparece como está, até 4 casas, sem zeros a mais.
+- **Relatório da fase 1:** a formatação antiga ficou guardada como `_numero_planilhas_v1`, usada só pelo relatório para descrever o que as planilhas entregues em 28/11/2026 mostraram. O relatório regerado tem o mesmo SHA-256 da cópia de segurança (`32bfcd498c34678d…`).
+- **Avaliação já feita:** as planilhas entregues e as notas dadas não mudam.
+- **Testes:** um teste novo cobre o G02 no contexto e na saída, as contagens sem casas e a formatação antiga. A suíte tem 1.524 testes, sem avisos.

@@ -127,3 +127,21 @@ def test_mesma_funcao_nas_duas_fontes_e_respostas_intactas(dados, template):
     contexto = dict(rodada.plano(dados))["S01"]
     assert "29/07/2016 a 31/01/2017" in planilhas.texto_contexto(contexto)
     assert contexto["filters"]["period_start"] == "2016-07-29"          # o contexto também não
+
+
+def test_casas_decimais_do_contexto_e_da_saida(dados, template):
+    """Correção de 29/11/2026: no G02, -0,733 aparecia como -0,73 e custou 1 ponto às três fontes."""
+    g02 = next(c["contexto"] for c in dados["casos"] if c["id"] == "G02")
+    contexto = planilhas.texto_contexto(g02)
+    assert "Histograma do MACD em relação ao fechamento: -0,733 %" in contexto
+    assert "RSI de 14 pregões no último pregão: 56,3 pontos" in contexto
+    saida = planilhas.texto_saida(template["G02"])
+    assert "-0,733 %" in saida and "-0,73 %" not in saida
+    g08 = next(c["contexto"] for c in dados["casos"] if c["id"] == "G08")
+    assert "pico ao fundo da maior queda: 113 dias corridos" in planilhas.texto_contexto(g08)
+
+    assert planilhas._numero(41.34, 2) == "41,34" and planilhas._numero(113.0, 0) == "113"
+    assert planilhas._numero(-0.733) == "-0,733" and planilhas._numero(2.5) == "2,5"
+    assert planilhas._numero(-0.00001) == "0" and planilhas._numero(14) == "14" and planilhas._numero(True) == "True"
+    # A formatação antiga continua disponível para o relatório descrever as planilhas entregues.
+    assert planilhas._numero_planilhas_v1(-0.733) == "-0,73" and planilhas._numero_planilhas_v1(14) == "14"

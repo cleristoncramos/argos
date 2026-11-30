@@ -576,7 +576,7 @@ Etapa 0 — revisão de escopo:
   - [ ] **Próximo ciclo** (decisão de 29/11/2026): explicação das maiores altas e quedas com os eventos curados, em nova versão do protocolo e com nova ratificação; sem evento correspondente, o texto diz "não há explicação curada"
   - [x] Condição 3 do portão atendida (29/11/2026): lista de acesso versionada fora do Git, 4 contas, hash `6ad03dc2c4e2…`; identidade no início da sessão, conferida a cada clique, e registro de acesso sem identidade
   - [ ] Arquivar a mensagem original da decisão pós-fase 1
-  - [x] Corrigir as casas decimais do contexto em `planilhas.py` (G02: -0,733 exibido como -0,73) antes de novas planilhas — **não se aplica** (encerrado em 29/11/2026): sem nova rodada de planilhas neste ciclo (DL2-I); reabrir se houver
+  - [x] Corrigir as casas decimais do contexto em `planilhas.py` (G02: -0,733 exibido como -0,73) antes de novas planilhas — **feito** (29/11/2026): o contexto usa as casas declaradas de cada métrica e a saída mostra o valor sem arredondar; o relatório da fase 1 continua descrevendo as planilhas entregues
   - [x] Rever a escala da rubrica (efeito de teto em quatro itens) se houver nova rodada — **não se aplica** (encerrado em 29/11/2026): sem nova rodada neste ciclo (DL2-I); reabrir se houver
 - [ ] Em paralelo: texto da submissão (Lorrana) e citações dos indicadores (as opções de logo foram resolvidas: marca Argo Navis, 28/11/2026)
 - [ ] Arquivar a mensagem original da DL2

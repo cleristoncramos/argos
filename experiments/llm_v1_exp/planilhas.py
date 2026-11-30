@@ -95,8 +95,27 @@ def normalizar_datas(texto: str) -> str:
     return _DATA_ISO.sub(lambda m: f"{m.group(3)}/{m.group(2)}/{m.group(1)}", texto)
 
 
-def _numero(valor) -> str:
+def _numero_planilhas_v1(valor) -> str:
+    """
+    Formatação das planilhas entregues em 28/11/2026 (sempre duas casas). Guardada só para o relatório
+    da fase 1 descrever o que os avaliadores viram; não usar em planilhas novas.
+    """
     return f"{valor:.2f}".replace(".", ",") if isinstance(valor, float) else str(valor)
+
+
+def _numero(valor, casas=None) -> str:
+    """
+    Número no padrão brasileiro, sem perder casas (correção de 29/11/2026). No G02, o contexto tinha
+    -0,733 e as planilhas antigas mostravam -0,73, o que custou 1 ponto de fidelidade às três fontes.
+    - `casas`: as casas declaradas da métrica (`decimals`); o número sai com exatamente essas casas;
+    - sem `casas` (valores da resposta): o valor como está, até 4 casas, sem zeros à direita inventados.
+    """
+    if isinstance(valor, bool) or not isinstance(valor, float):
+        return str(valor)
+    if isinstance(casas, int) and casas >= 0:
+        return f"{valor:.{casas}f}".replace(".", ",")
+    texto = f"{valor:.4f}".rstrip("0").rstrip(".")
+    return ("0" if texto in ("", "-0") else texto).replace(".", ",")
 
 
 def texto_contexto(contexto: dict) -> str:
@@ -104,7 +123,7 @@ def texto_contexto(contexto: dict) -> str:
     f = contexto["filters"]
     partes = [f"Ativo: {contexto['asset']} ({contexto.get('asset_name', '')}) | Período: {f['period_start']} a "
               f"{f['period_end']} | Frequência: {f['frequency']} | Observações: {contexto['n_observations']}"]
-    partes += [f"- {m['label']}: {_numero(m['value'])} {m.get('unit', '')}".rstrip()
+    partes += [f"- {m['label']}: {_numero(m['value'], m.get('decimals'))} {m.get('unit', '')}".rstrip()
                for m in contexto["historical"]["metrics"]]
     partes += [f"Nota: {n}" for n in contexto["historical"].get("notes", [])]
     return normalizar_datas("\n".join(partes))

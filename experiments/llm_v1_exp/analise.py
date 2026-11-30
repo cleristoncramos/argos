@@ -39,7 +39,7 @@ from experiments.llm_v1_exp.planilhas import (
     FONTE_GROK,
     FONTE_TEMPLATE,
     RUBRICA,
-    _numero,
+    _numero_planilhas_v1,
 )
 
 PASTA = rodada.PASTA / "avaliacao"
@@ -196,7 +196,7 @@ def metricas_arredondadas(dados: dict) -> list[dict]:
                     and round(m["value"], 2) != round(m["value"], casas)):
                 saida.append({"caso": caso["id"], "metrica": m["label"],
                               "recebido": f"{m['value']:.{casas}f}".replace(".", ","),
-                              "exibido": _numero(m["value"])})
+                              "exibido": _numero_planilhas_v1(m["value"])})
     return saida
 
 
