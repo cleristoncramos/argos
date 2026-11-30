@@ -112,6 +112,6 @@ def test_taxas_de_juros_e_casos_limite():
 def test_cifrao_nao_vira_formula_no_markdown():
     from app.ui.asset_profile import _md, _profile_markdown
 
-    assert _md("de R$ 10 a US$ 5") == "de R\$ 10 a US\$ 5"
+    assert _md("de R$ 10 a US$ 5") == r"de R\$ 10 a US\$ 5"
     text = _profile_markdown(PROFILES["AAPL"])
-    assert "US\$ 1 trilhão" in text and "##### Origem e história" in text
+    assert r"US\$ 1 trilhão" in text and "##### Origem e história" in text

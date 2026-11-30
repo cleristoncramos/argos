@@ -1,7 +1,7 @@
 # Checkpoint de Qualidade e Testes — Fase 8
 
 Referência: ata de 30/09/2026, item 15 ("Qualidade e testes").
-Última execução registrada (10/10/2026, fim do Bloco 6 do Plano 2): **487 testes passando; cobertura de `core/` em 100% (1251 instruções)**; pandas 3.0.5, Python 3.13.15, Windows.
+Última execução registrada (29/11/2026): **1.520 testes passando, sem nenhum aviso; cobertura de `core/` em 100% (4.258 instruções)**; Python 3.13.15, Windows. (Execução anterior registrada: 10/10/2026, 487 testes.)
 (mínimo exigido: 80%; meta do projeto: manter próximo ou acima de 95%).
 
 > Este documento é um checkpoint, não um relatório automático. Reexecute
@@ -63,6 +63,16 @@ Todos os módulos novos de `core/` (`returns_utils.py`, `seasonality.py`, `trend
   garantem a disponibilidade real do Yahoo Finance.
 - Cobertura alta não prova que a regra de negócio esteja correta; os
   valores esperados dos testes foram calculados à mão.
+- **Critério para o congelamento:** a suíte padrão (`python -m pytest`, sem `-W error`) passa sem falhas e,
+  desde 29/11/2026, sem nenhum aviso (decisão do orientador, 29/11/2026).
+- **Limitação conhecida com `-W error`:** 7 testes de `tests/test_llm_experiment.py` falham no modo estrito,
+  porque o código de `experiments/llm_7a` abre planilhas CSV e não as fecha (`ResourceWarning`). A área é
+  protegida por hash: corrigir exigiria mudar os arquivos e uma nova ratificação, por um aviso que só aparece
+  nesse modo. Fica registrada como limitação; a correção só entra se houver revisão da `llm_7a`, com novo hash
+  e ratificação. Os testes afetados: `test_sheets_and_analysis_end_to_end`, `test_analyze_validations_and_cli`,
+  `test_second_round_excludes_rated_items_and_is_all_calibration`, `test_expected_view_for_refusals_and_third_round_alias`,
+  `test_report_has_complementary_agreement_and_distribution`, `test_verificar_rodada_detects_problems_and_passes_clean_sheets`
+  e `test_exclude_sheets_removes_identical_responses`.
 
 ## 4. Checklist por fase
 

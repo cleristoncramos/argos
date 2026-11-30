@@ -1,6 +1,7 @@
 """Padrões da análise, situação do ambiente e resumo do arquivo SQLite (Configurações)."""
 
 import sqlite3
+from contextlib import closing
 
 import pytest
 
@@ -133,5 +134,6 @@ def test_copia_de_seguranca_e_um_banco_valido(tmp_path):
     cat.add_group("Tecnologia", "Ação")
     copy = tmp_path / "copia.sqlite"
     copy.write_bytes(cat.snapshot())
-    with sqlite3.connect(copy) as db:
+    # closing(): o "with" da conexão só confirma a transação; sem fechar, sobra um ResourceWarning.
+    with closing(sqlite3.connect(copy)) as db:
         assert db.execute("SELECT rotulo FROM grupos").fetchall() == [("Tecnologia",)]

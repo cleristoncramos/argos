@@ -1858,3 +1858,21 @@ Decisões:
 **Verificação:**
 - **Testes:** a suíte tem 1.520 testes, com 100% de cobertura do `core/`.
 - **Navegador:** conferi o selo no Sobre o Projeto e em Risco e Retorno.
+
+## Qualidade da suíte — decisões do orientador (29/11/2026)
+
+Decisões:
+
+1. SyntaxWarning em tests/test_asset_profiles.py: corrigir o cifrão escapado em string comum. Baixo risco, melhora a limpeza da suíte.
+   Prazo: antes do congelamento.
+
+2. 7 testes falhando com -W error por arquivos não fechados em experiments/llm_7a: registrar como limitação conhecida.
+   Motivo: a área é protegida por hash; corrigir exigiria tocar nos arquivos e nova ratificação, por um aviso que só aparece com -W error (modo de linting mais estrito que o padrão).
+   A suíte padrão (sem -W error) passa limpa — esse é o critério que vale para o congelamento.
+   Correção futura: somente se houver revisão de llm_7a, com novo hash e ratificação.
+
+**Execução (29/11/2026), registro do desenvolvedor:**
+1. **`SyntaxWarning` corrigido:** as duas strings esperadas em `tests/test_asset_profiles.py` passaram a ser strings cruas (`r"de R\$ 10 a US\$ 5"` e `r"US\$ 1 trilhão"`). O valor conferido é o mesmo, porque a função escapa o cifrão para o Markdown e o teste espera a barra invertida; só o aviso sumiu.
+2. **Aviso a mais encontrado e corrigido:** a suíte padrão ainda tinha um `ResourceWarning` de conexão SQLite não fechada, atribuído a outro teste. A origem foi localizada com `tracemalloc`: `tests/test_settings_info.py` abria a cópia de segurança do catálogo com `with sqlite3.connect(...)`, que só confirma a transação e não fecha a conexão. Passou a usar `closing(...)`. O arquivo é um teste, fora da área protegida por hash.
+3. **Resultado:** a suíte padrão tem **1.520 testes passando, sem nenhum aviso** (antes, 3 avisos: os 2 `SyntaxWarning` e o `ResourceWarning`). A cobertura do `core/` continua em 100%.
+4. **Limitação conhecida, conferida:** com `-W error`, falham exatamente os 7 testes de `tests/test_llm_experiment.py`, todos por `ResourceWarning` de CSVs abertos e não fechados pelo código de `experiments/llm_7a`. Os outros 1.513 passam. Registrado em `docs/checkpoint_qualidade.md`, seção 3, com a lista dos testes e a condição de correção futura.
