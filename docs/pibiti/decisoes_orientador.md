@@ -1928,3 +1928,25 @@ Comportamento de fallback (correto, manter quando implementar):
 - **Relatório da fase 1:** a formatação antiga ficou guardada como `_numero_planilhas_v1`, usada só pelo relatório para descrever o que as planilhas entregues em 28/11/2026 mostraram. O relatório regerado tem o mesmo SHA-256 da cópia de segurança (`32bfcd498c34678d…`).
 - **Avaliação já feita:** as planilhas entregues e as notas dadas não mudam.
 - **Testes:** um teste novo cobre o G02 no contexto e na saída, as contagens sem casas e a formatação antiga. A suíte tem 1.524 testes, sem avisos.
+
+## CEP-2 — Preparação documental concluída (29/11/2026)
+
+Registro do autor:
+
+A secretaria do CEP/UFPI foi contatada e confirmou que **todos os documentos exigidos para a submissão já estão completos**, incluindo os itens anteriormente marcados como `[?]` no checklist (declaração de ciência da instituição/anuência, declaração de não início da coleta e demais exigências para bolsista PIBITI).
+
+Com essa confirmação, a etapa de preparação documental para a submissão ao CEP está **finalizada**:
+- Protocolo atual com os ajustes menores já aplicados (entrada CEP-1).
+- Minutas revisadas pelo orientador em 28/11/2026.
+- Documentos da seção 2 do checklist confirmados como completos.
+- Posição mantida: pedir parecer, não dispensa.
+- Avaliadores da 7A incluídos no mesmo protocolo, sem segunda submissão.
+
+**Notas do desenvolvedor:**
+1. **Atualizações em `docs/pibiti/cep/checklist_submissao_cep.md`:**
+   - status de 29/11/2026;
+   - os 11 documentos da seção 2 marcados como completos, inclusive os dois antes marcados `[?]`;
+   - a meta de 05/12/2026 marcada como cumprida.
+2. **O que ainda falta:** a **submissão na Plataforma Brasil, até 15/12/2026**. Depois dela, registrar o número do CAAE e a data, e mais tarde o parecer (número e data), aqui e na ficha de `versao_congelada.md`, conforme a regra 3 do checklist do CEP.
+3. **Perguntas sem resposta registrada:** as perguntas 2 (reuniões e prazo de apreciação), 3 (registro do consentimento), 5 (guarda dos dados), 6 (modelos da UFPI) e 7 (pré-teste) não constam do retorno da secretaria. A guarda de 5 anos e o pré-teste já foram confirmados pelo orientador na CEP-1.
+4. **Coleta:** a regra continua a mesma: nenhuma coleta, nem de pré-teste, antes do parecer favorável.

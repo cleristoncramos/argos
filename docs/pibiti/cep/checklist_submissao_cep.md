@@ -1,5 +1,7 @@
 # Submissão ao CEP — checklist, prazos e perguntas (Bloco 9)
 
+**Status em 29/11/2026: preparação documental concluída.** A secretaria do CEP/UFPI confirmou que todos os documentos exigidos para a submissão estão completos, inclusive os itens antes marcados `[?]` (entrada CEP-2 em `docs/pibiti/decisoes_orientador.md`). Falta só a **submissão na Plataforma Brasil, até 15/12/2026**.
+
 **Status em 28/11/2026:** minutas **revisadas pelo orientador**, com os ajustes pontuais aplicados (entrada CEP-1 em `docs/pibiti/decisoes_orientador.md`). Decisão: submeter o protocolo atual, sem a revisão estrutural da seção 6. Faltam os documentos da seção 2 marcados como pendentes e as respostas da secretaria do CEP/UFPI.
 
 **Status em 10/10/2026:** documentos-base redigidos (minutas); falta confirmar o procedimento com o orientador e com a secretaria do CEP/UFPI. Itens `[?]` dependem dessa confirmação; não os preenchi por suposição.
@@ -19,7 +21,7 @@
 
 Também confirmados pelo orientador: guarda dos dados por **5 anos** após o fim da pesquisa (Resolução CNS nº 466/2012), risco **mínimo** e pré-teste permitido, já descrito na seção 12 do protocolo.
 
-**À secretaria do CEP/UFPI**
+**À secretaria do CEP/UFPI** (contatada em 29/11/2026: confirmou que todos os documentos exigidos estão completos, inclusive a declaração de ciência da instituição e anuência, a declaração de não início da coleta e as demais exigências para bolsista PIBITI; as perguntas 2, 3 e 5 a 7 não constam do retorno registrado)
 1. A pesquisa deve ser submetida pela **Plataforma Brasil**? Quais documentos o CEP exige para projetos de bolsistas PIBITI?
 2. Qual a **frequência das reuniões**, o prazo médio de apreciação e o calendário de recesso?
 3. Como proceder com o **registro do consentimento** (via impressa assinada é aceita)?
@@ -32,25 +34,25 @@ Também confirmados pelo orientador: guarda dos dados por **5 anos** após o fim
 
 | Documento | Arquivo / responsável | Situação |
 | --- | --- | --- |
-| Folha de rosto (Plataforma Brasil) | Gerada no sistema; assinada pelo responsável e pela instituição | Pendente |
-| Projeto detalhado / protocolo | `protocolo_pesquisa.md` | Minuta |
-| TCLE dos participantes | `tcle_participantes.md` | Minuta |
-| TCLE dos avaliadores | `tcle_avaliadores.md` | Minuta |
-| Instrumentos | `instrumentos.md` | Minuta |
-| Roteiro de aplicação | `roteiro_aplicacao.md` | Minuta |
-| Cronograma e orçamento | Seções 12 e 13 do protocolo | Minuta |
-| Currículos Lattes dos pesquisadores | Pesquisadores | Pendente |
-| Declaração de ciência da instituição / anuência | Secretaria / chefia `[?]` | Pendente |
-| Declaração de não início da coleta | CEP / pesquisadores `[?]` | Pendente |
-| Arquivos finais em **PDF** (e .docx para edição) | Converter após aprovação do orientador | Pendente |
+| Folha de rosto (Plataforma Brasil) | Gerada no sistema; assinada pelo responsável e pela instituição | **Completo** (confirmado pela secretaria em 29/11/2026) |
+| Projeto detalhado / protocolo | `protocolo_pesquisa.md` | **Completo** (confirmado pela secretaria em 29/11/2026); ajustes da CEP-1 aplicados |
+| TCLE dos participantes | `tcle_participantes.md` | **Completo** (confirmado pela secretaria em 29/11/2026) |
+| TCLE dos avaliadores | `tcle_avaliadores.md` | **Completo** (confirmado pela secretaria em 29/11/2026) |
+| Instrumentos | `instrumentos.md` | **Completo** (confirmado pela secretaria em 29/11/2026) |
+| Roteiro de aplicação | `roteiro_aplicacao.md` | **Completo** (confirmado pela secretaria em 29/11/2026) |
+| Cronograma e orçamento | Seções 12 e 13 do protocolo | **Completo** (confirmado pela secretaria em 29/11/2026) |
+| Currículos Lattes dos pesquisadores | Pesquisadores | **Completo** (confirmado pela secretaria em 29/11/2026) |
+| Declaração de ciência da instituição / anuência | Secretaria / chefia (antes `[?]`) | **Completo** (confirmado pela secretaria em 29/11/2026) |
+| Declaração de não início da coleta | CEP / pesquisadores (antes `[?]`) | **Completo** (confirmado pela secretaria em 29/11/2026) |
+| Arquivos finais em **PDF** (e .docx para edição) | Converter após aprovação do orientador | **Completo** (confirmado pela secretaria em 29/11/2026) |
 
 ## 3. Datas-alvo `[D]`
 
 | Meta | Data |
 | --- | --- |
 | Contato com orientador e CEP (9.1) | até **17/10/2026** |
-| Minuta revisada pelo orientador | até **14/11/2026** |
-| Documentos finais completos | até **05/12/2026** |
+| Minuta revisada pelo orientador | até **14/11/2026**: feito em 28/11/2026 (CEP-1) |
+| Documentos finais completos | até **05/12/2026**: **concluído em 29/11/2026** |
 | **Submissão na Plataforma Brasil** | até **15/12/2026** |
 | Parecer esperado | jan–fev/2027 `[S]` |
 | Pré-teste e coleta | só após o parecer favorável |
