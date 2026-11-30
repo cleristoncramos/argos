@@ -25,6 +25,13 @@ INVESTMENT_DISCLAIMER = (
     "desempenho futuro."
 )
 
+# Selo de protótipo evolutivo (ata de 30/09/2026; decisão do orientador de 29/11/2026).
+PROTOTYPE_BADGE = "Protótipo em evolução"
+PROTOTYPE_NOTICE = (
+    "O Argos é um protótipo evolutivo de pesquisa: funcionalidades, textos e cálculos podem mudar "
+    "entre versões, e cada mudança fica registrada na documentação do projeto."
+)
+
 # DL2-G (13/11/2026): redação obrigatória, definida pelo orientador.
 NON_DETERMINISM_WARNING = (
     "Os resultados podem variar entre execuções. "

@@ -1,6 +1,7 @@
 """Conteúdo da página Sobre o Projeto (app/ui/about.py)."""
 
 import re
+from pathlib import Path
 
 from app.ui import about
 from app.ui.landing import ACADEMIC_INFO, catalog_stats
@@ -110,3 +111,16 @@ def test_aba_por_que_argos_no_modal_academico():
     assert "sem prever" in dict(NAME_ANALOGIES_SHORT)["O navio"]
     for text in (NAME_ORIGIN_SHORT, *dict(NAME_ANALOGIES_SHORT).values()):
         assert contains_forbidden_phrase(text) is None
+
+
+def test_selo_de_prototipo_evolutivo():
+    """Ata de 30/09 e decisão do orientador de 29/11/2026: selo na interface e texto no Sobre o Projeto."""
+    from app.ui.prototype_badge import badge_html
+    from core.disclaimers import PROTOTYPE_BADGE, PROTOTYPE_NOTICE, contains_forbidden_phrase
+    assert PROTOTYPE_BADGE == "Protótipo em evolução" and "protótipo evolutivo" in PROTOTYPE_NOTICE
+    assert contains_forbidden_phrase(PROTOTYPE_NOTICE) is None
+    html = badge_html()
+    assert 'class="argos-prototype"' in html and "Protótipo em evolução" in html and 'role="note"' in html
+    assert "<b>Protótipo em evolução.</b>" in about.build_disclaimer_html()
+    main = (Path(__file__).resolve().parents[1] / "app" / "main.py").read_text(encoding="utf-8")
+    assert "render_prototype_badge()" in main

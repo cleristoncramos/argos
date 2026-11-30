@@ -1822,3 +1822,38 @@ A fase 1 foi encerrada por decisão registrada na DL2-I (29/11/2026). Duas pend�
 **Nota:** o desenvolvedor só conferiu que os dois arquivos são PDFs completos, com cabeçalho e fim de arquivo. O texto não foi lido nem reproduzido; a correspondência entre cada arquivo e a mensagem é confirmada pelo autor. Os dois arquivos têm o mesmo tamanho (6.490 bytes) e conteúdo diferente, pelos hashes.
 
 **Situação:** a condição 4 fica atendida sem pendência. Continuam abertos, fora da ressalva do portão, os arquivamentos de outras mensagens (DL1, DL2, DL2-I e a linha preditiva).
+
+## Itens antigos — decisões do orientador (29/11/2026)
+
+Decisões:
+
+1. Volatilidade e retorno médio sem dados: trocar 0.0 por NaN.
+   Motivo: 0.0 é enganoso (sugere ausência de variação); NaN comunica corretamente "não calculável". Correção de honestidade dos dados.
+   Prazo: antes do congelamento.
+
+2. MACD com controles próprios: fica para depois do congelamento.
+   Motivo: melhoria de usabilidade, não correção; não bloqueia nada.
+   Documentar a limitação atual (usa períodos das EMAs) no README ou na página do indicador.
+
+3. Selo de "protótipo evolutivo": implementar antes do congelamento.
+   Motivo: previsto na ata de 30/09 e alinhado ao princípio de transparência — o usuário deve saber que a ferramenta está em evolução.
+
+**Execução (29/11/2026), registro do desenvolvedor:**
+
+1. **NaN sem dados.**
+   - **O que mudou:** em `core/risk_metrics.py`, `calculate_volatility` devolve `NaN` sem retornos ou com um só retorno, quando o desvio-padrão amostral não existe. O retorno médio de `build_risk_summary` devolve `NaN` sem retornos.
+   - **O que não mudou:** uma série constante, com dois retornos ou mais, continua com volatilidade 0,0. Ali a variação observada é de fato zero, e não falta de dado. O Sharpe já devolvia `NaN` nesses casos.
+   - **Exibição:** os cards de Risco e Retorno mostram "N/A", as tabelas da Comparação mostram "—", e o contexto da camada de linguagem descarta valores não finitos. Nenhuma tela precisou de ajuste.
+   - **Documentação e testes:** a metodologia (`docs/metodologia_de_calculo.md`) e as fontes e tratamento de dados (`docs/fontes_e_tratamento_de_dados.md`) foram atualizadas. O teste antigo, que esperava 0,0, foi trocado por um que cobre série vazia, um só retorno e série constante, e há um teste novo do resumo com um único preço.
+2. **Limitação do MACD documentada.** O texto aparece em três lugares, e os controles próprios ficam para depois do congelamento:
+   - na nota do indicador (`core/indicator_docs.py`, campo de limitações);
+   - na legenda do gráfico de Indicadores Técnicos;
+   - na tabela de convenções do README.
+3. **Selo de protótipo evolutivo.**
+   - **Barra lateral:** o selo "Protótipo em evolução" aparece abaixo do menu em todas as páginas, inclusive na inicial e nas de análise, acima dos parâmetros. Ele vem com a frase "O Argos é um protótipo evolutivo de pesquisa: funcionalidades, textos e cálculos podem mudar entre versões, e cada mudança fica registrada na documentação do projeto."
+   - **Sobre o Projeto:** a mesma frase abre o quadro final, antes do aviso legal.
+   - **Código:** os textos ficam em `core/disclaimers.py`, sujeitos ao teste de frases proibidas; o componente está em `app/ui/prototype_badge.py`.
+
+**Verificação:**
+- **Testes:** a suíte tem 1.520 testes, com 100% de cobertura do `core/`.
+- **Navegador:** conferi o selo no Sobre o Projeto e em Risco e Retorno.

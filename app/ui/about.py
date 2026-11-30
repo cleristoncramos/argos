@@ -15,6 +15,7 @@ from typing import Iterable, Mapping
 from app.ui.brand import SYMBOL_CONCEPT, SYMBOL_NAME, symbol_svg
 from app.ui.landing import ACADEMIC_INFO
 from app.ui.pages import ANALYSIS_PAGES
+from core.disclaimers import PROTOTYPE_BADGE, PROTOTYPE_NOTICE
 
 SUBTITLE = "Plataforma de Análise Histórica de Ativos Financeiros"
 
@@ -341,6 +342,7 @@ def build_team_html() -> str:
 
 def build_disclaimer_html() -> str:
     return (
+        f'<div class="ab-disclaimer"><b>{escape(PROTOTYPE_BADGE)}.</b> {escape(PROTOTYPE_NOTICE)}</div>'
         '<div class="ab-disclaimer"><b>Aviso legal e metodológico.</b> O Argos tem finalidade '
         "exclusivamente acadêmica, educacional e de desenvolvimento tecnológico. As análises "
         "descrevem dados históricos; resultados passados não garantem resultados futuros, e "

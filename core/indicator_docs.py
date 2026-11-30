@@ -77,7 +77,11 @@ INDICATOR_DOCS: dict[str, IndicatorDoc] = {
         measures="A diferença entre duas médias exponenciais, indicando mudanças de ritmo da tendência.",
         formula="MACD = EMA_curta - EMA_longa; Sinal = EMA_9(MACD); Histograma = MACD - Sinal",
         parameters={"EMA curta": "12", "EMA longa": "26", "sinal": "9"},
-        limitations="É derivado de médias móveis, portanto herda o atraso delas; cruzamentos não indicam resultado futuro.",
+        limitations=(
+            "É derivado de médias móveis, portanto herda o atraso delas; cruzamentos não indicam resultado futuro. "
+            "Nesta versão, o MACD não tem controles próprios: usa as EMAs curta e longa escolhidas na barra lateral "
+            "(padrão 12 e 26) e a linha de sinal fixa de 9 períodos."
+        ),
     ),
     "atr": IndicatorDoc(
         key="atr",

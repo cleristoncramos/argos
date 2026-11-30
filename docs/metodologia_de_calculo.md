@@ -272,7 +272,7 @@ Sharpe         = média(excesso) / desvio-padrão(excesso, ddof=1) × √k
 
 **Entradas inválidas.** `calculate_drawdown` e `build_risk_summary` exigem valores numéricos maiores que zero e levantam `ValueError` caso contrário. As páginas capturam o erro e explicam o motivo (por exemplo, o petróleo WTI fechou negativo em 20/04/2020).
 
-**Volatilidade sem dados.** Para série vazia ou constante, a função devolve 0,0. Na interface, isso significa "sem dados suficientes ou série constante", e não ausência de risco.
+**Volatilidade e retorno médio sem dados.** Sem retornos, ou com um só retorno, quando o desvio-padrão amostral não existe, as funções devolvem `NaN`, que a interface mostra como valor não calculável ("N/A" ou "—"). Até 29/11/2026, devolviam 0,0, o que sugeria ausência de variação; a troca é uma decisão do orientador. Uma série constante, com dois retornos ou mais, continua com volatilidade 0,0, porque a variação observada é de fato zero.
 
 **Anualização.** O mesmo `k` vale para todas as classes de ativos. Para criptoativos, que negociam todos os dias, 365 poderia ser usado; o projeto mantém 252 por comparabilidade.
 

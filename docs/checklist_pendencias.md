@@ -63,7 +63,7 @@ Decisões já tomadas (registro):
 ## Detalhamento por seção da ata
 
 ### 1. Direcionamento geral
-- [ ] Registrar no projeto que as funcionalidades atuais são um protótipo evolutivo (selo na interface e texto em "Sobre o Projeto")
+- [x] Registrar no projeto que as funcionalidades atuais são um protótipo evolutivo (selo na interface e texto em "Sobre o Projeto") — feito em 29/11/2026 (selo na barra lateral de todas as páginas e texto no Sobre o Projeto)
 - [x] Definir nome/identidade visual somente após nova conversa com o orientador — **feito** (encerrado em 29/11/2026): nome Argos e marca Argo Navis escolhidos (28/11/2026)
 
 ### 2. Seleção e catálogo de ativos
@@ -225,16 +225,16 @@ Correções da revisão de 07/10 (`risk_metrics.py`, `analyzer.py`, `visualizati
 - [~] Passar a moeda do ativo (`price_label`) aos gráficos de preço — feito em Indicadores Técnicos; conferir no navegador
 - [~] Capturar `ValueError` de valores ≤ 0 nas páginas de risco e de comparação (ex.: petróleo WTI negativo em abril de 2020) com mensagem clara — feito; conferir com `CL=F`
 - [ ] Conferir no navegador as 5 páginas alteradas em 07/10 (Análise Individual, Risco e Retorno, Indicadores Técnicos, Comparação, Simulação de Aportes) e os 4 downloads de CSV
-- [ ] Decidir se volatilidade e retorno médio sem dados passam a retornar `NaN` em vez de `0.0` (exige ajustar testes e exibição)
+- [x] Decidir se volatilidade e retorno médio sem dados passam a retornar `NaN` em vez de `0.0` — decidido e feito em 29/11/2026: `NaN` sem dados; série constante continua 0,0
 - [x] Confirmar com `Select-String` se `sync_asset_widget_state` e `persist_asset_widget_state` são usadas; remover se não forem — nenhum uso encontrado; removidas de `app/ui/state.py`
 - [ ] Decidir sobre o símbolo padrão (`BTC-USD` no estado × placeholder vazio na seleção)
 - [ ] Tema: fundos claros fixos em `core/visualizations.py` num app de tema escuro; `COLORS` duplicado em `app/ui/colors.py`
 
 Interface e conteúdo:
-- [ ] MACD com controles próprios (hoje reutiliza os períodos das EMAs)
+- [ ] MACD com controles próprios (hoje reutiliza os períodos das EMAs) — **depois do congelamento** (decisão de 29/11/2026); limitação documentada no README, na nota do indicador e na legenda do gráfico
 - [ ] Contagens automáticas (ativos, grupos, classes) em "Sobre o Projeto"
 - [x] Padronizar a terminologia "grupos" × "classes" — feito em 24/10/2026: a interface usa "Grupo de ativos" para os 13 itens do menu (campo `group`) e "classe" para os 9 tipos (campo `class`)
-- [ ] Selo "protótipo evolutivo"
+- [x] Selo "protótipo evolutivo" — feito em 29/11/2026
 
 Qualidade (continuação da Fase 8):
 - [x] Cobrir as 9 linhas restantes (`test_coverage_gaps.py`, 12 testes; `core/` em 100%): `assets.py` (331, 343, 351), `data_loader.py` (96, 119, 157), `indicator_docs.py` (114), `indicators_extra.py` (43), `data_availability.py` (107)

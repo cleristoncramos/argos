@@ -91,15 +91,19 @@ def calculate_volatility(
     as métricas sejam comparáveis. O fator é um parâmetro, não uma verdade
     universal: criptoativos negociam todos os dias e poderiam usar 365.
 
-    Retorna 0.0 quando não há retornos ou não há variabilidade; a interface
-    deve explicar que 0% aqui significa "sem dados suficientes ou série
-    constante" e não ausência de risco.
+    Sem dados suficientes (nenhum retorno ou um só, quando o desvio-padrão
+    amostral não existe), retorna NaN, que a interface mostra como valor não
+    calculável. Decisão do orientador (29/11/2026): 0.0 sugeria ausência de
+    variação. Uma série constante, com dois retornos ou mais, continua com
+    0.0, porque aí a variação observada é de fato zero.
     """
     if returns.empty:
-        return 0.0
+        return float("nan")
 
     std = returns.std(ddof=1)
-    if pd.isna(std) or std == 0:
+    if pd.isna(std):
+        return float("nan")
+    if std == 0:
         return 0.0
 
     return float(std * np.sqrt(annualization_factor))
@@ -179,10 +183,11 @@ def build_risk_summary(
         (last_value / first_value) - 1
     )
 
+    # Sem retornos, a média não é calculável: NaN, não 0.0 (decisão de 29/11/2026).
     mean_return = (
         float(returns.mean())
         if not returns.empty
-        else 0.0
+        else float("nan")
     )
 
     volatility = calculate_volatility(

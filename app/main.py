@@ -21,6 +21,7 @@ from app.ui.demo_banner import render_demo_banner
 from app.ui.design import apply_global_style
 from app.ui.memory_monitor import render_memory_monitor
 from app.ui.pages import HOME_PAGE, MENU_PAGES
+from app.ui.prototype_badge import render_prototype_badge
 
 # ==========================================================
 # 0. Bloqueio do tradutor via injeção JS no documento pai
@@ -146,6 +147,9 @@ if pg != home_page:
 # 5. Aviso do modo de demonstração (versão congelada, dados salvos)
 # ==========================================================
 render_demo_banner()
+
+# Selo de protótipo evolutivo na barra lateral, em todas as páginas.
+render_prototype_badge()
 
 # Monitor de RAM (limite do Streamlit Cloud). Fica antes de pg.run() porque as
 # páginas podem interromper a execução com st.stop(); fica fixo no canto inferior esquerdo.

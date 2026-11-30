@@ -99,7 +99,7 @@ As tolerâncias de 10 e 7 dias evitam falsos avisos causados por fins de semana 
 | RSI de série sem variação | Indefinido (vazio) |
 | Preço ≤ 0 | `calculate_drawdown` e `build_risk_summary` levantam `ValueError`; as páginas exibem mensagem clara. Na comparação, o ativo é excluído e listado em aviso |
 | Ativo com menos de 2 pontos na comparação | Excluído e listado em aviso |
-| Volatilidade sem retornos ou série constante | Devolve 0,0; a interface deve explicar que isso significa "sem dados suficientes ou série constante", e não ausência de risco |
+| Volatilidade e retorno médio sem dados | Devolvem `NaN` (não calculável), exibido como "N/A" ou "—". Antes devolviam 0,0, que sugeria ausência de variação (decisão do orientador, 29/11/2026). A volatilidade de uma série constante, com dois retornos ou mais, continua 0,0, porque a variação observada é de fato zero |
 
 O sistema **não preenche lacunas por interpolação** nem inventa observações. Para a análise individual e o risco, retorno e drawdown são calculados sobre a sequência de observações disponíveis.
 

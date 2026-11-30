@@ -191,11 +191,17 @@ def test_calculate_volatility_annualizes_returns():
     assert result == pytest.approx(expected)
 
 
-def test_calculate_volatility_returns_zero_for_empty_or_constant_series():
+def test_calculate_volatility_without_data_is_nan_and_constant_series_is_zero():
+    # Decisão do orientador (29/11/2026): sem dados, a volatilidade não é calculável (NaN),
+    # e não 0.0, que sugeria ausência de variação.
     empty_result = calculate_volatility(
         returns=pd.Series(dtype="float64"),
     )
+    single_result = calculate_volatility(
+        returns=pd.Series([0.02]),
+    )
 
+    # Série constante com dois ou mais retornos: a variação observada é de fato zero.
     constant_result = calculate_volatility(
         returns=pd.Series(
             [
@@ -206,8 +212,14 @@ def test_calculate_volatility_returns_zero_for_empty_or_constant_series():
         ),
     )
 
-    assert empty_result == pytest.approx(0.0)
+    assert np.isnan(empty_result) and np.isnan(single_result)
     assert constant_result == pytest.approx(0.0)
+
+
+def test_build_risk_summary_with_a_single_price_has_no_mean_or_volatility():
+    summary = build_risk_summary(pd.DataFrame({"Value": [100.0]}))
+    assert np.isnan(summary["Retorno médio"]) and np.isnan(summary["Volatilidade"])
+    assert np.isnan(summary["Sharpe"]) and summary["Retorno total"] == pytest.approx(0.0)
 
 
 def test_build_risk_summary_returns_expected_metrics():

@@ -748,7 +748,8 @@ if show_macd:
     st.caption(
         f"O MACD desta análise usa EMA curta de {ema_short_window} e EMA longa "
         f"de {ema_long_window} períodos (as mesmas definidas na barra lateral) "
-        "e linha de sinal de 9 períodos."
+        "e linha de sinal de 9 períodos. Limitação desta versão: o MACD não tem controles próprios; "
+        "para mudar os períodos dele, mude as EMAs."
     )
     render_indicator_note("macd")
 

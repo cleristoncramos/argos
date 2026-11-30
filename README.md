@@ -7,7 +7,7 @@
 [![Aplicação online](https://img.shields.io/badge/app-online-C8102E)](https://argos-datalab.streamlit.app)
 ![Python](https://img.shields.io/badge/Python-3.12%2B-3776AB?logo=python&logoColor=white)
 ![Streamlit](https://img.shields.io/badge/Streamlit-1.63-FF4B4B?logo=streamlit&logoColor=white)
-![Testes](https://img.shields.io/badge/testes-1.517%20aprovados-2E7D32)
+![Testes](https://img.shields.io/badge/testes-1.520%20aprovados-2E7D32)
 ![Cobertura](https://img.shields.io/badge/cobertura%20do%20core-100%25-2E7D32)
 ![PIBITI UFPI](https://img.shields.io/badge/PIBITI-UFPI%202026%E2%80%932027-1F1F1F)
 
@@ -283,7 +283,7 @@ Resumo das principais convenções. A descrição completa, com fórmulas, unida
 | SMA / EMA | Janelas padrão 20 e 50 (SMA) e 12 e 26 (EMA) |
 | Bandas de Bollinger | `SMA_20 ± 2 × desvio-padrão amostral` |
 | RSI | Janela 14, suavização de Wilder, níveis de referência 30 e 70 |
-| MACD | `EMA_12 − EMA_26`, linha de sinal `EMA_9` |
+| MACD | `EMA_12 − EMA_26`, linha de sinal `EMA_9`. **Limitação desta versão:** o MACD não tem controles próprios e usa as EMAs curta e longa escolhidas na barra lateral; controles próprios ficam para depois do congelamento |
 | Sem informação futura | Cada indicador em uma data usa apenas dados até essa data (verificado por testes) |
 | Variação por prazo | `valor final / valor no início da janela − 1`; taxa anual `(1 + variação)^(1/anos) − 1` só para prazos de 1 ano ou mais; "Neste ano" vai do último dia do ano anterior à última data disponível |
 | Sazonalidade | Fechamento de cada mês = último valor do mês; variação entre dois meses = composta; o mês em andamento não entra nas médias; "anos fora do padrão" = anos com sentido contrário ao da maioria |
@@ -505,7 +505,7 @@ Estratégia completa em [`docs/demonstracao.md`](docs/demonstracao.md) e [`docs/
 
 ## Testes e qualidade
 
-A suíte possui **1.517 testes automatizados**, com **100% de cobertura no pacote `core/`**. Ela verifica, entre outros pontos:
+A suíte possui **1.520 testes automatizados**, com **100% de cobertura no pacote `core/`**. Ela verifica, entre outros pontos:
 
 - integridade do catálogo, do catálogo local e da base de eventos (inclusive a fonte de cada evento);
 - validação de tickers, datas e do período disponível de cada ativo;
