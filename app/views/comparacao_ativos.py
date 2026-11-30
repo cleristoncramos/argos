@@ -82,7 +82,7 @@ from core.data_processor import (
 )
 from core.date_validation import validate_date_range
 from core.disclaimers import NON_DETERMINISM_WARNING
-from core.exports import csv_filename, dataframe_to_csv_bytes
+from core.exports import csv_filename, dataframe_to_csv_bytes, with_sharpe_parameters
 from core.llm_builders import comparison_context
 from core.formatters import format_number_br
 from core.periods import (
@@ -1605,6 +1605,13 @@ with tab_trend:
 with tab_data:
     st.markdown("### Resumo Comparativo")
     render_summary_table(summary_display)
+    # Métricas com a taxa livre de risco e o fator efetivamente usados (decisão de 29/11/2026).
+    st.download_button(
+        label="⬇️ Baixar resumo comparativo em CSV",
+        data=dataframe_to_csv_bytes(with_sharpe_parameters(summary, risk_free_rate_pct, annualization_factor)),
+        file_name=csv_filename("comparacao_ativos_resumo"),
+        mime="text/csv",
+    )
 
     st.markdown("### Dados Normalizados (Base 100)")
     render_normalized_data_table(base_100_table)

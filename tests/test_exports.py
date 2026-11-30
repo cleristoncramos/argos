@@ -79,3 +79,20 @@ def test_filename_single_part_keeps_underscores():
         csv_filename("comparacao_ativos_base_100")
         == "comparacao_ativos_base_100.csv"
     )
+
+def test_taxa_e_fator_usados_vao_na_exportacao():
+    """Decisão de 29/11/2026: padrão 0%, com outra taxa possível; o valor usado vai no arquivo."""
+    import pandas as pd
+    from core.exports import (FACTOR_COLUMN, RISK_FREE_COLUMN, dataframe_to_csv_bytes, risk_metrics_frame,
+                              with_sharpe_parameters)
+    resumo = pd.DataFrame({"Ativo": ["PETR4.SA", "VALE3.SA"], "Sharpe": [0.4, 0.7]})
+    tabela = with_sharpe_parameters(resumo, 10.5, 252)
+    assert list(tabela[RISK_FREE_COLUMN]) == [10.5, 10.5] and list(tabela[FACTOR_COLUMN]) == [252.0, 252.0]
+    assert RISK_FREE_COLUMN not in resumo.columns                     # não altera a tabela original
+    metricas = {"Retorno total": 0.12, "Sharpe": 0.5}
+    frame = risk_metrics_frame(metricas, 0.0, 12, context=[("Ativo", "PETR4.SA"), ("Frequência", "Mensal")])
+    assert list(frame["Item"]) == ["Ativo", "Frequência", "Retorno total", "Sharpe", RISK_FREE_COLUMN, FACTOR_COLUMN]
+    assert list(frame["Valor"])[-2:] == [0.0, 12.0]
+    texto = dataframe_to_csv_bytes(frame).decode("utf-8")
+    assert "Taxa livre de risco anual usada no Sharpe (%),0.0" in texto
+    assert list(risk_metrics_frame({}, 5, 52)["Item"]) == [RISK_FREE_COLUMN, FACTOR_COLUMN]

@@ -71,7 +71,7 @@ from core.data_processor import (
     prepare_dataframe,
     select_primary_variable,
 )
-from core.exports import csv_filename, dataframe_to_csv_bytes
+from core.exports import csv_filename, dataframe_to_csv_bytes, risk_metrics_frame
 from core.llm_builders import risk_context
 from core.drawdown_episodes import DEFAULT_TOP, episode_spans, largest_drawdowns
 from core.risk_metrics import (
@@ -694,6 +694,17 @@ st.download_button(
     label="⬇️ Baixar dados de risco e retorno em CSV",
     data=dataframe_to_csv_bytes(df_risk),
     file_name=csv_filename(symbol.upper(), "risco_retorno"),
+    mime="text/csv",
+)
+# Métricas com a taxa livre de risco e o fator efetivamente usados (decisão de 29/11/2026).
+st.download_button(
+    label="⬇️ Baixar métricas e parâmetros em CSV",
+    data=dataframe_to_csv_bytes(risk_metrics_frame(
+        metrics, risk_free_rate_pct, annualization_factor,
+        context=[("Ativo", symbol.upper()), ("Frequência", frequency),
+                 ("Início", str(df_risk["Date"].min())[:10]), ("Fim", str(df_risk["Date"].max())[:10])],
+    )),
+    file_name=csv_filename(symbol.upper(), "risco_retorno_metricas"),
     mime="text/csv",
 )
 

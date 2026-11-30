@@ -235,7 +235,7 @@ Os indicadores são **transformações matemáticas do histórico**. O Argos os 
 
 - **RSI de Wilder** (padrão clássico), com média inicializada no primeiro valor; por isso os primeiros pontos podem diferir de outras plataformas. Medida nos testes de referência: comparado ao Wilder com a média inicial pela média simples das N primeiras variações, a diferença chega a cerca de 2,5 pontos nas primeiras dezenas de observações e cai abaixo de 0,01 ponto ao fim de 120.
 - **Bollinger com `ddof = 1`** (desvio-padrão amostral, correto para amostras finitas). Algumas plataformas usam `ddof = 0`.
-- **RSI de série sem variação** é indefinido (vazio), e não 50 nem 100.
+- **RSI de série sem variação** é indefinido (vazio), e não 50 nem 100. Convenção confirmada pelo orientador em 29/11/2026: sem variação não há ganho nem perda, o denominador zera, e devolver um número seria artificial.
 - **ATR** e **volatilidade móvel** só aparecem depois de completada a janela (`min_periods = N`). No primeiro período, `TR = H − L`, pois não há fechamento anterior.
 - **Aquecimento.** Os primeiros valores de EMAs e MACD dependem do ponto inicial da série e são menos confiáveis.
 - A janela mínima de ATR e volatilidade móvel é 2; valores menores levantam erro.
@@ -271,7 +271,10 @@ Sharpe         = média(excesso) / desvio-padrão(excesso, ddof=1) × √k
 ```
 
 - **Convenção do projeto: taxa livre de risco de 0% ao ano** (confirmada pelo orientador em 29/11/2026). É simples, comum em comparações relativas entre ativos e evita depender de uma taxa externa. Com 0%, o excesso de cada período é o próprio retorno.
-- A página Configurações e o Risco e Retorno permitem informar outra taxa, em % ao ano, para quem quiser explorar. Nesse caso, o Sharpe muda, e o fator `k` e a taxa usados aparecem na página.
+- **0% é a convenção base, não uma taxa fixa** (decisão complementar de 29/11/2026). A página Configurações, o Risco e Retorno e a Comparação permitem informar outra taxa, em % ao ano; nesse caso, o Sharpe muda.
+- **A taxa efetivamente usada fica registrada no resultado e na exportação:**
+  - na tela, em "Detalhes do processamento" do Risco e Retorno e na metodologia da Comparação, junto com o fator `k`;
+  - nos arquivos, nos CSVs de métricas: "Baixar métricas e parâmetros em CSV", no Risco e Retorno, e "Baixar resumo comparativo em CSV", na Comparação. Os dois levam as colunas "Taxa livre de risco anual usada no Sharpe (%)" e "Fator de anualização".
 - O resultado é **vazio** quando há menos de 2 retornos ou quando o desvio-padrão é zero.
 - Depende diretamente do período, da frequência, da taxa e do fator `k`; alterar qualquer um altera o resultado.
 

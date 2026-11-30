@@ -49,3 +49,29 @@ def csv_filename(*parts: str) -> str:
             cleaned.append(text)
 
     return ("_".join(cleaned) or "dados") + ".csv"
+
+
+# Parâmetros do Sharpe registrados junto das métricas exportadas (decisão do orientador, 29/11/2026):
+# o padrão é 0%, mas o usuário pode informar outra taxa, e o valor efetivamente usado vai no arquivo.
+RISK_FREE_COLUMN = "Taxa livre de risco anual usada no Sharpe (%)"
+FACTOR_COLUMN = "Fator de anualização"
+
+
+def with_sharpe_parameters(df: pd.DataFrame, risk_free_pct: float, annualization_factor: float) -> pd.DataFrame:
+    """Cópia da tabela de métricas com a taxa livre de risco e o fator usados, em cada linha."""
+    result = df.copy()
+    result[RISK_FREE_COLUMN] = float(risk_free_pct)
+    result[FACTOR_COLUMN] = float(annualization_factor)
+    return result
+
+
+def risk_metrics_frame(metrics, risk_free_pct: float, annualization_factor: float, context=()) -> pd.DataFrame:
+    """
+    Métricas de risco e retorno de um ativo em duas colunas (Item, Valor), em decimal como no cálculo,
+    seguidas da taxa livre de risco e do fator usados. `context`: pares (rótulo, valor) que vão antes,
+    como ativo, período e frequência.
+    """
+    rows = [(str(label), value) for label, value in context]
+    rows += [(str(name), value) for name, value in metrics.items()]
+    rows += [(RISK_FREE_COLUMN, float(risk_free_pct)), (FACTOR_COLUMN, float(annualization_factor))]
+    return pd.DataFrame(rows, columns=["Item", "Valor"])

@@ -259,7 +259,7 @@ Ordem de dependência: 2 define 4; 1 e 3 alimentam 4; 7 reúne tudo. Com a pergu
 - [ ] O critério de seleção do catálogo está adequado como amostra inicial?
 - [ ] Incluir frequências semestral e anual? São estatisticamente adequadas?
 - [x] Confirmar a convenção de anualização (√252 diário) e a taxa livre de risco do Sharpe — confirmadas em 29/11/2026: √252 e taxa de 0%
-- [ ] Aprovar RSI de Wilder, Bollinger com `ddof=1` e RSI plano = `NaN` — RSI de Wilder e `ddof=1` confirmados em 29/11/2026; falta o RSI plano = `NaN`
+- [x] Aprovar RSI de Wilder, Bollinger com `ddof=1` e RSI plano = `NaN` — os três confirmados em 29/11/2026 e registrados na metodologia
 - [x] Quais indicadores serão features futuras de modelos? (trabalho futuro com a pergunta A) — **não se aplica** (encerrado em 29/11/2026): linha preditiva encerrada (DV2)
 - [x] Horizonte e alvo da previsão: retorno, direção ou volatilidade? (trabalho futuro com a pergunta A) — **não se aplica** (encerrado em 29/11/2026): linha preditiva encerrada (DV2)
 - [x] Confirmar que previsão e validação temporal de modelos ficam como trabalho futuro, fora do escopo da pergunta A — **feito** (encerrado em 29/11/2026): a reformulação preditiva foi tentada e encerrada (D1, DV2); previsão volta a trabalho futuro

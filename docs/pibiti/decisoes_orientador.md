@@ -2018,3 +2018,26 @@ Decisões:
 3. **Taxa livre de risco no sistema:** o padrão do Argos já era 0% (`DEFAULT_RISK_FREE_PCT = 0.0`), e não houve mudança de código. A página Configurações e o Risco e Retorno continuam permitindo informar outra taxa. **A confirmar com o orientador:** se essa opção deve continuar ou se a taxa fica fixa em 0%.
 4. **Fora da decisão:** o "RSI de série plana = indefinido (NaN)", que estava na mesma lista de convenções a aprovar, não foi tratado na decisão e continua pendente.
 5. **Suíte:** 1.533 testes, com 100% de cobertura do `core/` e sem avisos.
+
+### Validação dos cálculos — confirmação e decisões complementares (29/11/2026)
+
+Confirmado pelo orientador:
+- Commit b4255eb: 9 testes com referência independente (à mão e em Python puro, sem pandas), todos batendo com o código na tolerância de 10⁻⁹.
+- Cobre SMA, EMA, RSI, retorno, drawdown, Sharpe, MACD, Bollinger e volatilidade.
+- Achado do RSI (início pela primeira variação, diferença medida e documentada) registrado corretamente.
+
+Decisões complementares:
+1. Taxa livre de risco do Sharpe: padrão 0%, com opção de o usuário informar outra taxa. O valor efetivamente usado deve ficar registrado no resultado/exportação. O 0% é convenção base, não taxa fixa imutável.
+2. RSI de série plana: confirmado como NaN (indefinido). Sem variação não há ganho nem perda; o denominador zera e retornar um número seria artificial. Registrar a convenção e fechar o item pendente.
+
+**Execução (29/11/2026), registro do desenvolvedor:**
+1. **Taxa usada no resultado e na exportação.**
+   - **Na tela:** as duas páginas já mostravam a taxa: o quadro "Detalhes do processamento" do Risco e Retorno e a metodologia da Comparação.
+   - **Nos arquivos:** **a exportação não tinha a taxa**. O CSV do Risco e Retorno trazia só a série (preço, retornos e drawdown), e o da Comparação, só a Base 100. Foram acrescentados:
+     - no Risco e Retorno, o botão "⬇️ Baixar métricas e parâmetros em CSV", com ativo, frequência, início, fim, as métricas (inclusive o Sharpe), a taxa livre de risco usada e o fator de anualização;
+     - na Comparação, o botão "⬇️ Baixar resumo comparativo em CSV", com o resumo de cada ativo e as colunas "Taxa livre de risco anual usada no Sharpe (%)" e "Fator de anualização".
+   - **Código:** as funções estão em `core/exports.py` (`risk_metrics_frame` e `with_sharpe_parameters`), com testes. Os CSVs que já existiam continuam iguais.
+   - **Conferência:** as duas páginas, analisadas com os dados do modo de demonstração (PETR4.SA; PETR4.SA e VALE3.SA), mostram os botões novos sem erro.
+2. **RSI de série plana:** a convenção está registrada na metodologia com o motivo da decisão. O comportamento já era esse, com teste (`test_rsi_wilder_a_mao` e os testes de indicadores), e o item pendente foi fechado.
+3. **Metodologia:** registra que 0% é a convenção base, não uma taxa fixa, e onde a taxa usada aparece.
+4. **Suíte:** 1.534 testes, com 100% de cobertura do `core/` e sem avisos.
