@@ -5,7 +5,8 @@ Componente st.components.v2, sem iframe: as logomarcas são botões, e o clique 
 ao Python na mesma sessão, sem recarregar a página. A página inicial então abre a
 Análise Individual do ativo com 5 anos e frequência mensal.
 
-- "Todos": quatro faixas que deslizam em sentidos alternados (pausam com o mouse).
+- "Todos": quatro faixas que deslizam em sentidos alternados. Pausam com o mouse em cima ou com o
+  botão "Pausar as faixas", que funciona também com toque (celular e tablet) e teclado.
 - Uma categoria ou uma busca: grade fixa, para escolher com calma.
 
 Os dados (logos, categorias, ordem) vêm de core/mosaic.py.
@@ -47,7 +48,7 @@ CSS = """
           mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
 .lane{overflow:hidden;padding:3px 0 7px}
 .track{display:flex;gap:10px;width:max-content;animation:slide var(--d) linear infinite;animation-direction:var(--dir)}
-.lanes:hover .track,.lanes:focus-within .track{animation-play-state:paused}
+.lanes:hover .track,.lanes:focus-within .track,.lanes.paused .track{animation-play-state:paused}
 @keyframes slide{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(212px,1fr));gap:10px;padding:3px 0 7px}
 .tile{appearance:none;cursor:pointer;position:relative;display:flex;align-items:center;gap:12px;width:228px;
@@ -79,6 +80,10 @@ CSS = """
 .gp{font-size:.66rem;line-height:1;color:#9A968D;text-transform:uppercase;letter-spacing:.08em;white-space:nowrap}
 .foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 16px;margin-top:10px;font-size:.8rem;color:#6A665E}
 .foot b{color:#111;font-weight:700}
+.pause{appearance:none;cursor:pointer;margin-left:8px;padding:3px 9px;font:600 .76rem/1.2 inherit;font-family:inherit;
+  color:#2A2A2A;background:#FFFFFF;border:1px solid #D9D5CC;vertical-align:baseline}
+.pause:hover,.pause:focus-visible{border-color:#111;outline:none}
+.pause[aria-pressed="true"]{background:#111;color:#F7F6F2;border-color:#111}
 .empty{padding:28px 0;text-align:center;color:#6A665E;font-size:.9rem;border:1px dashed #D9D5CC;background:#FFFFFF}
 @media (max-width:640px){.tile{width:200px}.search{flex:1 1 100%}}
 @media (prefers-reduced-motion:reduce){.track{animation:none}}
@@ -89,7 +94,7 @@ export default function (component) {
   const { data, parentElement, setTriggerValue } = component;
   const root = parentElement.querySelector("[data-root]");
   if (!root || !data) return;
-  const state = root.__mz || (root.__mz = { cat: "todos", q: "" });
+  const state = root.__mz || (root.__mz = { cat: "todos", q: "", paused: false });
   const norm = (s) => String(s).normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
   const el = (tag, cls, text) => {
     const node = document.createElement(tag);
@@ -156,7 +161,7 @@ export default function (component) {
     if (!tiles.length) {
       stage.append(el("div", "empty", "Nenhum ativo encontrado. Tente outro nome ou ticker."));
     } else if (state.cat === "todos" && !state.q.trim()) {
-      const lanes = el("div", "lanes");
+      const lanes = el("div", "lanes" + (state.paused ? " paused" : ""));
       for (let i = 0; i < data.lanes; i++) {
         const items = tiles.filter((t) => t.lane === i);
         const lane = el("div", "lane");
@@ -180,9 +185,23 @@ export default function (component) {
       tiles.forEach((t) => grid.append(tileNode(t)));
       stage.append(grid);
     }
-    foot.firstChild.replaceChildren(
-      el("b", "", String(tiles.length)),
-      document.createTextNode(` de ${data.tiles.length} ativos` + (state.cat === "todos" && !state.q.trim() ? " · passe o mouse para pausar" : "")));
+    const moving = state.cat === "todos" && !state.q.trim() && tiles.length > 0;
+    foot.firstChild.replaceChildren(el("b", "", String(tiles.length)), document.createTextNode(` de ${data.tiles.length} ativos`));
+    if (moving) {
+      // Pausa por botão: funciona com toque, mouse e teclado (no celular não há "passar o mouse").
+      const btn = el("button", "pause", state.paused ? "Retomar as faixas" : "Pausar as faixas");
+      btn.type = "button";
+      btn.setAttribute("aria-pressed", String(state.paused));
+      btn.addEventListener("click", () => {
+        // Só alterna a classe nas faixas que já existem: redesenhar faria as faixas voltarem ao início.
+        state.paused = !state.paused;
+        const lanes = stage.querySelector(".lanes");
+        if (lanes) lanes.classList.toggle("paused", state.paused);
+        btn.textContent = state.paused ? "Retomar as faixas" : "Pausar as faixas";
+        btn.setAttribute("aria-pressed", String(state.paused));
+      });
+      foot.firstChild.append(btn);
+    }
   }
 
   root.replaceChildren();
@@ -192,7 +211,7 @@ export default function (component) {
   chips.setAttribute("aria-label", "Filtrar por categoria");
   const stage = el("div", "stage");
   const foot = el("div", "foot");
-  foot.append(el("span"), el("span", "", `Clique em um ativo para abrir a Análise Individual (${data.period}, frequência ${data.frequency.toLowerCase()}).`));
+  foot.append(el("span"), el("span", "", `Clique ou toque em um ativo para abrir a Análise Individual (${data.period}, frequência ${data.frequency.toLowerCase()}).`));
 
   for (const c of data.categories) {
     const chip = el("button", "chip", c.label);

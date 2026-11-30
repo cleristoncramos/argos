@@ -124,3 +124,11 @@ def test_fundos_sem_logo_proprio_mostram_quem_e_a_gestora(ticker):
     asset = next(a for a in ASSETS if a["ticker"] == ticker)
     spec = logo_spec(asset, demo=False)
     assert spec["kind"] == "img" and spec["note"].startswith("Logomarca da gestora ou emissora")
+
+
+def test_pausa_serve_para_toque():
+    """No celular e no tablet não há "passar o mouse": a pausa é um botão, e o texto não pede o mouse."""
+    from app.ui import mosaic as ui
+    assert "passe o mouse" not in ui.JS
+    assert "Pausar as faixas" in ui.JS and "Retomar as faixas" in ui.JS and 'aria-pressed' in ui.JS
+    assert ".lanes.paused .track" in ui.CSS and "Clique ou toque em um ativo" in ui.JS
