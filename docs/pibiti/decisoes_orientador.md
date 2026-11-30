@@ -1984,3 +1984,37 @@ Decisão:
 | Aviso do rodapé ("finalidade educacional e de pesquisa") | aparece | aparece |
 
 **Resultado:** o comportamento confirmado pelo autor se mantém, e a falha foi corrigida. **T1 concluído em 29/11/2026.** A nova conferência cobriu a Análise Individual, onde estava a falha. Os componentes das outras páginas são os mesmos já conferidos pelo autor.
+
+## Validação dos cálculos — decisões do orientador (29/11/2026)
+
+Decisões:
+
+1. Testes com valores de referência independentes (SMA, EMA, RSI, retorno, drawdown, Sharpe): FAZER antes do congelamento/coleta.
+   Motivo: exigência da validação acadêmica; sem eles não há como afirmar que os cálculos estão corretos além de "o código roda".
+   Fonte de referência: cálculo manual, planilha ou biblioteca consolidada (pandas/ta).
+
+2. Convenções confirmadas:
+   - RSI de Wilder: confirmado (padrão clássico).
+   - Bollinger com ddof=1: confirmado (desvio padrão amostral, correto para amostras finitas).
+   - Anualização por √252: confirmado (padrão de mercado).
+   - Taxa livre de risco do Sharpe: definida como 0% — simples, comum em comparações relativas, evita depender de taxa externa. Registrar explicitamente na metodologia.
+
+**Execução (29/11/2026), registro do desenvolvedor:**
+1. **Testes de valores de referência:** `tests/test_valores_referencia.py`, com 9 testes.
+   - **Fonte da referência:** cálculo manual e implementações em Python puro (`math` e `statistics`), escritas a partir da definição de cada indicador, sem pandas e sem o código conferido. A biblioteca `ta` não está instalada, e não foi acrescentada dependência.
+   - **Casos à mão, com a conta no próprio teste:**
+     - SMA e EMA sobre 1 a 5;
+     - RSI de Wilder sobre 1, 2, 1, 3 (50 e 83,33…), só altas (100), só quedas (0) e série plana (indefinido);
+     - Bollinger amostral sobre 2, 4, 6;
+     - drawdown, retorno total e médio e volatilidade sobre 100, 120, 90, 130, 65;
+     - Sharpe sobre quatro retornos, com taxa de 0% (7,348…) e de 10% ao ano.
+   - **Comparação com as referências:** numa série de 120 preços, SMA 20 e 50, EMA 12 e 26, MACD 12/26/9 (linha, sinal e histograma), RSI 14, Bollinger 20 e as métricas de risco são iguais às referências, com tolerância de 10⁻⁹.
+   - **Achado registrado:** o RSI do Argos começa a média de Wilder pela primeira variação, como a documentação já dizia. Comparado ao Wilder clássico, que começa pela média simples das 14 primeiras variações, ele chega a diferir **cerca de 2,5 pontos** nas primeiras 40 observações e fica abaixo de **0,01 ponto** ao fim das 120. O teste guarda essa propriedade.
+2. **Convenções na metodologia** (`docs/metodologia_de_calculo.md`):
+   - as "decisões de implementação" passaram de "aprovação pendente" a "confirmadas pelo orientador em 29/11/2026";
+   - a taxa livre de risco de 0% está escrita como convenção do projeto, com o motivo;
+   - o √252 está registrado como confirmado;
+   - há um parágrafo novo sobre a validação por valores de referência.
+3. **Taxa livre de risco no sistema:** o padrão do Argos já era 0% (`DEFAULT_RISK_FREE_PCT = 0.0`), e não houve mudança de código. A página Configurações e o Risco e Retorno continuam permitindo informar outra taxa. **A confirmar com o orientador:** se essa opção deve continuar ou se a taxa fica fixa em 0%.
+4. **Fora da decisão:** o "RSI de série plana = indefinido (NaN)", que estava na mesma lista de convenções a aprovar, não foi tratado na decisão e continua pendente.
+5. **Suíte:** 1.533 testes, com 100% de cobertura do `core/` e sem avisos.

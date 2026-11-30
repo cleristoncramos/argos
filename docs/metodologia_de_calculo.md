@@ -23,6 +23,10 @@ Este documento descreve **o que cada número significa e como é calculado**. Os
 
 **Sem informação futura.** Cada indicador, em cada data `t`, usa apenas dados até `t`. Isso é verificado por testes automatizados.
 
+**Validação por valores de referência independentes** (decisão do orientador, 29/11/2026). `tests/test_valores_referencia.py` confere SMA, EMA, MACD, RSI de Wilder, Bandas de Bollinger, retorno total e médio, volatilidade anualizada, drawdown e Sharpe de duas formas, sem usar o código conferido:
+- **casos calculados à mão:** por exemplo, a EMA de 3 sobre 1 a 5 vale 1; 1,5; 2,25; 3,125; 4,0625, e o drawdown de 100, 120, 90, 130, 65 vale 0; 0; −25%; 0; −50%;
+- **implementações de referência em Python puro**, sem pandas, escritas a partir da definição de cada indicador e comparadas com o `core/` numa série de 120 preços, com tolerância de 10⁻⁹.
+
 ---
 
 ## 2. Retorno e estatísticas da análise individual (`analyzer.py`)
@@ -227,10 +231,10 @@ Os indicadores são **transformações matemáticas do histórico**. O Argos os 
 | Volatilidade móvel | Volatilidade | `Vol_t = desvio-padrão(r_{t-N+1..t}) × √k`, `r` = retorno simples (fração) | janela 20; `k` conforme a frequência |
 | Volume | Volume | Soma das quantidades negociadas no período agregado | — |
 
-**Decisões de implementação (aprovação do orientador pendente):**
+**Decisões de implementação (confirmadas pelo orientador em 29/11/2026):**
 
-- **RSI de Wilder**, com média inicializada no primeiro valor; por isso os primeiros pontos podem diferir levemente de outras plataformas.
-- **Bollinger com `ddof = 1`** (desvio-padrão amostral). Algumas plataformas usam `ddof = 0`.
+- **RSI de Wilder** (padrão clássico), com média inicializada no primeiro valor; por isso os primeiros pontos podem diferir de outras plataformas. Medida nos testes de referência: comparado ao Wilder com a média inicial pela média simples das N primeiras variações, a diferença chega a cerca de 2,5 pontos nas primeiras dezenas de observações e cai abaixo de 0,01 ponto ao fim de 120.
+- **Bollinger com `ddof = 1`** (desvio-padrão amostral, correto para amostras finitas). Algumas plataformas usam `ddof = 0`.
 - **RSI de série sem variação** é indefinido (vazio), e não 50 nem 100.
 - **ATR** e **volatilidade móvel** só aparecem depois de completada a janela (`min_periods = N`). No primeiro período, `TR = H − L`, pois não há fechamento anterior.
 - **Aquecimento.** Os primeiros valores de EMAs e MACD dependem do ponto inicial da série e são menos confiáveis.
@@ -266,7 +270,8 @@ excesso_t      = r_t − taxa_periódica
 Sharpe         = média(excesso) / desvio-padrão(excesso, ddof=1) × √k
 ```
 
-- A taxa livre de risco é informada pelo usuário em % ao ano (padrão 0%); o fator `k` e a taxa usados aparecem na página.
+- **Convenção do projeto: taxa livre de risco de 0% ao ano** (confirmada pelo orientador em 29/11/2026). É simples, comum em comparações relativas entre ativos e evita depender de uma taxa externa. Com 0%, o excesso de cada período é o próprio retorno.
+- A página Configurações e o Risco e Retorno permitem informar outra taxa, em % ao ano, para quem quiser explorar. Nesse caso, o Sharpe muda, e o fator `k` e a taxa usados aparecem na página.
 - O resultado é **vazio** quando há menos de 2 retornos ou quando o desvio-padrão é zero.
 - Depende diretamente do período, da frequência, da taxa e do fator `k`; alterar qualquer um altera o resultado.
 
@@ -274,7 +279,7 @@ Sharpe         = média(excesso) / desvio-padrão(excesso, ddof=1) × √k
 
 **Volatilidade e retorno médio sem dados.** Sem retornos, ou com um só retorno, quando o desvio-padrão amostral não existe, as funções devolvem `NaN`, que a interface mostra como valor não calculável ("N/A" ou "—"). Até 29/11/2026, devolviam 0,0, o que sugeria ausência de variação; a troca é uma decisão do orientador. Uma série constante, com dois retornos ou mais, continua com volatilidade 0,0, porque a variação observada é de fato zero.
 
-**Anualização.** O mesmo `k` vale para todas as classes de ativos. Para criptoativos, que negociam todos os dias, 365 poderia ser usado; o projeto mantém 252 por comparabilidade.
+**Anualização.** O fator `√252` para dados diários (padrão de mercado) foi confirmado pelo orientador em 29/11/2026. O mesmo `k` vale para todas as classes de ativos. Para criptoativos, que negociam todos os dias, 365 poderia ser usado; o projeto mantém 252 por comparabilidade.
 
 **Distribuição de retornos.** Histograma dos retornos por período em faixas de 5 pontos percentuais (de "abaixo de −30%" a "acima de 30%"). Descreve o passado, não projeta resultados.
 

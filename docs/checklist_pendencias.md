@@ -176,7 +176,7 @@ Decisões já tomadas (registro):
 - [x] Decisões sobre frequência — `docs/fontes_e_tratamento_de_dados.md`, seção 4
 - [~] Hipóteses para previsão futura — rascunho em `docs/metodologia_de_calculo.md`, seção 7; com a pergunta A, previsão passou a trabalho futuro (`docs/validacao_academica.md`, seção 8)
 - [x] Reforço de que histórico não é previsão — `docs/fontes_e_tratamento_de_dados.md`, seção 9, e `docs/metodologia_de_calculo.md`, seção 8
-- [ ] Revisar os 3 documentos com o orientador e conferir os pontos marcados como convenção (RSI de Wilder, Bollinger `ddof=1`, √252, taxa livre de risco)
+- [x] Revisar os 3 documentos com o orientador e conferir os pontos marcados como convenção (RSI de Wilder, Bollinger `ddof=1`, √252, taxa livre de risco) — convenções confirmadas em 29/11/2026 e registradas na metodologia (taxa livre de risco de 0%)
 
 ### 14. Validação acadêmica
 - [~] Revisão teórica sobre análise técnica — estrutura e plano de busca em `docs/validacao_academica.md`, seção 3; capítulo a escrever
@@ -186,7 +186,7 @@ Decisões já tomadas (registro):
 - [~] Protocolo de validação — técnica, de conteúdo, com usuários e de neutralidade em `docs/validacao_academica.md`, seção 5; validação temporal de modelos mantida como trabalho futuro (seção 8)
 - [~] Registrar limitações e resultados negativos — estrutura em `docs/validacao_academica.md`, seção 6; resultados a registrar após a avaliação
 - [~] Relatório metodológico para o orientador — esqueleto em `docs/validacao_academica.md`, seção 7
-- [ ] Testes de valores de referência independentes (cálculo manual, planilha ou outra biblioteca) para SMA, EMA, RSI, retorno, drawdown e Sharpe
+- [x] Testes de valores de referência independentes (cálculo manual, planilha ou outra biblioteca) para SMA, EMA, RSI, retorno, drawdown e Sharpe — feito em 29/11/2026 (`tests/test_valores_referencia.py`, cálculo manual e referências em Python puro; inclui MACD, Bollinger e volatilidade)
 - [x] Questionário de interpretação e roteiro da avaliação com usuários (objetivo O6) — **feito** (encerrado em 29/11/2026): instrumentos e roteiro em `docs/pibiti/cep/`, aprovados pelo orientador na CEP-1 (28/11/2026)
 - [x] Confirmar com o orientador a necessidade de CEP/TCLE para a avaliação com usuários — **feito** (encerrado em 29/11/2026): confirmado em 09/10/2026 (N14b) e na CEP-1: pedir o parecer
 
@@ -258,8 +258,8 @@ Ordem de dependência: 2 define 4; 1 e 3 alimentam 4; 7 reúne tudo. Com a pergu
 - [x] As 13 classes/grupos bastam para a primeira versão? — **feito** (encerrado em 29/11/2026): respondido: manter as 13 (seção 2 deste checklist)
 - [ ] O critério de seleção do catálogo está adequado como amostra inicial?
 - [ ] Incluir frequências semestral e anual? São estatisticamente adequadas?
-- [ ] Confirmar a convenção de anualização (√252 diário) e a taxa livre de risco do Sharpe
-- [ ] Aprovar RSI de Wilder, Bollinger com `ddof=1` e RSI plano = `NaN`
+- [x] Confirmar a convenção de anualização (√252 diário) e a taxa livre de risco do Sharpe — confirmadas em 29/11/2026: √252 e taxa de 0%
+- [ ] Aprovar RSI de Wilder, Bollinger com `ddof=1` e RSI plano = `NaN` — RSI de Wilder e `ddof=1` confirmados em 29/11/2026; falta o RSI plano = `NaN`
 - [x] Quais indicadores serão features futuras de modelos? (trabalho futuro com a pergunta A) — **não se aplica** (encerrado em 29/11/2026): linha preditiva encerrada (DV2)
 - [x] Horizonte e alvo da previsão: retorno, direção ou volatilidade? (trabalho futuro com a pergunta A) — **não se aplica** (encerrado em 29/11/2026): linha preditiva encerrada (DV2)
 - [x] Confirmar que previsão e validação temporal de modelos ficam como trabalho futuro, fora do escopo da pergunta A — **feito** (encerrado em 29/11/2026): a reformulação preditiva foi tentada e encerrada (D1, DV2); previsão volta a trabalho futuro
