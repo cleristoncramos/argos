@@ -21,6 +21,7 @@ Plano 2, item 8.7. Atualizado em 10/10/2026.
 | Trabalho colaborativo e autoria compartilhada | Adiado (Plano 3) | Decisão N16: nada confirmado; fora de `docs/contribuicoes.md` por enquanto |
 | ⟳ Chamadas ao modelo de linguagem na versão pública (decidir para o ambiente experimental) | Fora | Decisão N22: evita custo e abuso de chave exposta; a versão pública usa respostas salvas e validadas ou o texto fixo |
 | Revisão dos textos por pessoa da área de educação | Adiado (depois do congelamento) | Decisão N23; entra em versão posterior de correção de textos |
+| Explicação das maiores altas e quedas com os eventos curados | Adiado (próximo ciclo) | Decisão de 29/11/2026: exige nova versão do protocolo e nova ratificação. Ao implementar, manter o comportamento sem evento correspondente: o texto diz "não há explicação curada", sem inventar causa |
 | Integração com a API de modelo de linguagem (7B) | Condicionado | Só se a validação de prompts (7A) cumprir todos os limiares e o orientador aprovar |
 | Coleta de dados com usuários (O6) | Condicionado | Exige parecer favorável do CEP antes de começar; apenas adultos, com TCLE |
 | Testes automatizados de renderização da interface | Parcial (25/10/2026) | Teste de fumaça com Streamlit AppTest (`tests/test_app_smoke.py`): a página inicial e o estado inicial de cada página abrem sem exceção. Interações e conferência visual seguem por roteiro (`docs/verificacao_publicacao.md`) |

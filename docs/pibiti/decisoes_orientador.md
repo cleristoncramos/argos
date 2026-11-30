@@ -1905,3 +1905,17 @@ A camada com modelo está em abstenção (Grok falhou sistematicamente nos casos
   - testes de `chosen_provider`, `provider_label` e da trava.
   - A suíte tem 1.523 testes, com 100% de cobertura do `core/` e sem avisos.
 - **Navegador:** a seção aparece na aba Ambiente, no ambiente experimental, com as duas opções e a legenda "Camada com modelo: em abstenção, sem chamadas".
+
+### DL2-I — Explicação de altas e quedas com eventos curados (29/11/2026)
+
+Decisão do orientador — fica para o próximo ciclo:
+- Explicação das maiores altas e quedas usando lista curada de 40 eventos, cada um com fonte.
+- Requer nova versão do protocolo e nova ratificação — não cabe no congelamento atual.
+
+Comportamento de fallback (correto, manter quando implementar):
+- Sem evento curado correspondente, o texto diz "não há explicação curada" — evita inventar causalidade sem fonte.
+
+**Notas do desenvolvedor:**
+1. **Contagem da base:** desde a revisão dos eventos da NVIDIA (29/11/2026), a base tem **41 eventos**, todos com fonte. O texto da decisão fala em 40, o número anterior à recondução de Jensen Huang. A implementação, no próximo ciclo, usa a base que estiver vigente e registra o número e o hash do arquivo de eventos na nova versão do protocolo.
+2. **Por que exige nova versão:** a regra atual do protocolo v1.0 proíbe o modelo de citar causas ou eventos que não estejam no contexto (`docs/plano_reuniao_2026-11-10.md`, conflito P3). Incluir os eventos no contexto muda o contexto e o prompt, e portanto os hashes aprovados.
+3. **Estado atual, sem mudança:** os eventos continuam só como marcações com fonte nos gráficos, e nenhum texto diz que um evento causou a variação do preço.
