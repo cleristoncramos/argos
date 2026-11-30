@@ -28,13 +28,13 @@ from core.historical_events import (
 )
 
 
-def test_base_do_sistema_tem_40_eventos_com_fonte():
+def test_base_do_sistema_tem_41_eventos_com_fonte():
     events = load_events()
-    assert len(events) == 40
+    assert len(events) == 41
     assert events["data"].min() == pd.Timestamp("2016-06-23")
-    assert events["data"].max() == pd.Timestamp("2026-11-12")
+    assert events["data"].max() == pd.Timestamp("2026-11-23")
     assert events["categoria"].value_counts().to_dict() == {
-        "Política": 9, "Do ativo": 10, "Mundo": 8, "Mercado e crises": 8, "Saúde": 5,
+        "Política": 9, "Do ativo": 11, "Mundo": 8, "Mercado e crises": 8, "Saúde": 5,
     }
     assert available_categories(events) == ["Mercado e crises", "Saúde", "Política", "Mundo", ASSET_CATEGORY]
     circuit = events[events["titulo"].str.contains("Circuit breaker")]
@@ -52,13 +52,18 @@ def test_eventos_por_ativo():
     events = load_events()
     nvda = events[events["ativos"].str.contains("NVDA")]
     assert list(nvda["titulo"]) == [
-        "DeepSeek", "Caso de espionagem na NVIDIA", "Jensen Huang deixa o comando da NVIDIA",
+        "DeepSeek", "Alegação de espionagem e investigação na NVIDIA", "Jensen Huang renuncia ao comando da NVIDIA",
+        "Conselho reconduz Jensen Huang na NVIDIA",
     ]
+    # Revisão de 29/11/2026: a alegação fica como alegação, e a renúncia aponta a recondução.
+    espionagem, renuncia = nvda.iloc[1]["descricao"], nvda.iloc[2]["descricao"]
+    assert "aponta como suspeita" in espionagem and "A China nega" in espionagem
+    assert "revertida em 23/11" in renuncia and str(nvda["data"].iloc[-1].date()) == "2026-11-23"
     todos = list(events["categoria"].unique())
     period = (date(2016, 1, 1), date(2026, 12, 31))
     so_nvda = filter_events(events, todos, *period, ticker="nvda")
     assert set(so_nvda[so_nvda["categoria"] == ASSET_CATEGORY]["ativos"]) == {"NVDA"}
-    assert len(so_nvda) == 30 + 3                       # 30 gerais + 3 da NVIDIA
+    assert len(so_nvda) == 30 + 4                       # 30 gerais + 4 da NVIDIA
     sem_ativo = filter_events(events, todos, *period)
     assert ASSET_CATEGORY not in set(sem_ativo["categoria"]) and len(sem_ativo) == 30
     cripto = filter_events(events, todos, *period, ticker="ETH-USD")
@@ -80,7 +85,7 @@ def test_eventos_do_usuario_e_combinacao():
 
     assert combine_events(empty_events(), empty_events()).empty
     both = combine_events(load_events(), mine)
-    assert len(both) == 41 and available_categories(both)[-1] == USER_CATEGORY
+    assert len(both) == 42 and available_categories(both)[-1] == USER_CATEGORY
     assert mine.iloc[0]["fonte"] == "" and mine.iloc[0]["ativos"] == ""
     assert pd.api.types.is_datetime64_any_dtype(combine_events(empty_events(), mine)["data"])
 

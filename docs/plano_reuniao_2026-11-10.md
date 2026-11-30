@@ -275,3 +275,50 @@ Registro completo na DL2-I (`docs/pibiti/decisoes_orientador.md`). Resumo:
 5. fazer o aquecimento em 3 casos, conferindo custo real e formato da saída;
 6. fazer as 66 chamadas da rodada.
    
+
+## 12. Revisão dos eventos da NVIDIA (29/11/2026)
+
+**Pedido do autor:** revisar os eventos de novembro de 2026, porque a situação mudou desde a escrita inicial.
+- **Caso de espionagem:** manter como alegação, com a negativa da China e sem conclusão de comprometimento pela NVIDIA.
+- **Saída de Huang:** registrar como fato, mas não como definitiva.
+- **Retorno:** criar o evento da recondução.
+- **Regras:** neutralidade, datas precisas, fonte citada e nenhuma previsão de preço.
+
+**Fatos conferidos pelo desenvolvedor em fontes públicas, antes da edição:**
+
+| Data | Fato | Onde foi conferido |
+| --- | --- | --- |
+| 29/10/2026 | Reportagem do New York Times: a inteligência dos EUA teria concluído que uma executiva da Megaspeed, próxima de Huang, repassava informações a Pequim. O próprio Huang não é acusado | Reprodução da reportagem (The Hill, GV Wire) |
+| 30/10 e 09/11/2026 | O Ministério das Relações Exteriores da China nega e chama a alegação de "difamação" | Euronews (30/10), ITV e Boston Globe (09/11) |
+| 08/11/2026 | Huang admite o relacionamento em e-mail aos funcionários e pede desculpas; o conselho abre investigação independente e diz não ter motivo para crer que a segurança nacional ou segredos da empresa foram comprometidos | SCMP, Al Jazeera e outros |
+| 09/11/2026 | As ações caem no dia | Al Jazeera |
+| 12/11/2026 | Huang renuncia como presidente, CEO e conselheiro, com efeito imediato; Colette Kress assume como CEO interina e continua diretora financeira | Comunicado da NVIDIA |
+| **17/11/2026** | O presidente do conselho, Harvey Jones, diz na teleconferência de resultados que não pretende reconduzir Huang | CNBC e Reuters (via outras reproduções) |
+| 23/11/2026 | O conselho reconduz Huang como presidente, CEO e membro do conselho, por unanimidade e com efeito imediato; a investigação independente continua até a conclusão | Comunicado da NVIDIA e formulário 8-K à SEC |
+
+**Divergências com o texto recebido:**
+1. **Data da declaração do conselho:** o texto dizia 18/11. As fontes dão **17/11**, na teleconferência de resultados; há também uma reportagem da CNBC de 16/11 que atribui a posição a uma fonte. O evento usa 17/11.
+2. **"Reuters, 25/11: o DOJ não abriu investigação formal antes da recondução":** essa reportagem não foi encontrada. O que apareceu foi o contrário: a Semafor informou em 12/11, citando dois funcionários do governo, investigações do DOJ que podem alcançar a NVIDIA, sem confirmação da empresa nem do DOJ. Como o fato não foi confirmado e as fontes divergem, **ele não entrou em nenhum evento**.
+
+**Eventos depois da revisão** (`data/eventos_historicos.csv`, categoria "Do ativo", ativo NVDA):
+
+| Data | Título | Fonte |
+| --- | --- | --- |
+| 09/11/2026 | Alegação de espionagem e investigação na NVIDIA (antes "Caso de espionagem na NVIDIA") | Al Jazeera |
+| 12/11/2026 | Jensen Huang renuncia ao comando da NVIDIA (antes "Jensen Huang deixa o comando da NVIDIA") | Comunicado da NVIDIA (antes TechCrunch) |
+| 23/11/2026 | Conselho reconduz Jensen Huang na NVIDIA (**novo**) | Comunicado da NVIDIA |
+
+**Cuidados de redação:**
+- **Alegação:** a espionagem fica como alegação, sempre atribuída à reportagem e com a negativa da China.
+- **Comprometimento:** a afirmação de que não houve comprometimento é atribuída ao conselho, não ao Argos.
+- **Renúncia:** o texto registra que a saída foi revertida.
+- **Preço e causa:** a recondução não cita a variação das ações. Como em todos os eventos, nenhum texto diz que o evento causou o movimento do preço.
+
+**Verificação:**
+- **Base:** passou de 40 para **41 eventos**, e a NVIDIA tem 4 (DeepSeek e os três de novembro).
+- **Testes:** os de eventos foram atualizados. Eles conferem títulos, contagens, a data mais recente, a atribuição da alegação, a negativa da China e a menção à reversão.
+- **Gráfico:** a nota de novembro de 2026 no gráfico de volatilidade mostra os três eventos, em ordem e com a data.
+
+## 13. Conferência da fonte do "Sobre o ativo" da Sony (29/11/2026)
+
+**Conferido pelo autor:** o link `https://www.sony.com/en/SonyInfo/IR/` abre normalmente e é a página oficial de Relações com Investidores da Sony Group, e os fatos do texto estão corretos. **Nenhuma correção é necessária.** O desenvolvedor conferiu que esse é exatamente o link registrado como fonte do perfil `SONY`, em `data/perfis_ativos/europe_asia_stocks.json`.
