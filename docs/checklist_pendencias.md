@@ -579,8 +579,11 @@ Etapa 0 — revisão de escopo:
   - [x] Prompt v1.1 no código como versão alternativa, só em rodada de avaliação (hash `53f74e552b5b`), e runner `calibracao.py` com contador próprio
   - [x] Suíte isolada das chaves reais e da rede (`tests/conftest.py`), depois das chamadas reais acidentais de 01/12/2026
   - [ ] Conferir no console do Google o gasto acidental dos testes em 01/12/2026 (cerca de US$ 0,05)
-  - [ ] Âncoras da rubrica (notas 3, 4 e 5 por item) revisadas antes das planilhas da validação
-  - [ ] Calibração (até 3 iterações nos 28 casos da fase1-v2), congelamento e ratificação do prompt, com novos hashes em `APPROVED_HASHES`
+  - [x] Âncoras da rubrica propostas (`docs/rubrica_ancoras_rodada2.md`), 01/12/2026
+  - [ ] Orientador aprova as âncoras e decide sobre o exercício de treinamento; depois, levar às planilhas da validação
+  - [x] Calibração, iteração 1 (01/12/2026): S 12/12, G 2/8, M 6/8; só a 13a reprovou; cerca de US$ 0,19
+  - [ ] Iteração 2 (proposta registrada: "média" fora do sentido histórico nos gráficos e ressalva no resumo das médias), após autorização
+  - [ ] Calibração concluída (até 3 iterações), congelamento e ratificação do prompt, com novos hashes em `APPROVED_HASHES`
   - [ ] Conjunto de validação `fase2-v1` montado e congelado com hash antes de qualquer chamada
   - [ ] Validação: respostas novas (2 execuções), avaliação cega com os mesmos avaliadores, relatório e veredito da condição 5
   - [ ] Se a condição 5 for cumprida: ícone de explicação ao lado de cada gráfico, só no ambiente experimental

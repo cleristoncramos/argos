@@ -2094,3 +2094,47 @@ Caminho:
    - Contador próprio `logs/llm_custos_calibracao_r2.jsonl`, teto de US$ 2 e 180 tentativas para as 3 iterações, dentro da DL1-D.
 3. **Incidente nos testes (01/12/2026), corrigido.** Com as chaves do xAI e do Gemini agora nas variáveis do usuário, o teste `test_exploracao_plano_e_chave`, que esperava "sem chave", fez **chamadas reais ao Gemini** em três execuções da suíte. Foram 10 respostas reais, cerca de US$ 0,051, mais 3 tentativas interrompidas (reservas de cerca de US$ 0,033 cada, que podem não ter sido cobradas). Tudo ficou só nos contadores temporários do pytest, fora de `logs/llm_custos_gemini.jsonl`, e nada foi exibido. **Correção:** `tests/conftest.py` agora apaga `XAI_API_KEY` e `GEMINI_API_KEY`, impede a leitura do registro do Windows e bloqueia `urllib.request.urlopen` em todos os testes. A suíte inteira (1544 testes) passou com as chaves reais presentes no ambiente, sem nenhuma conexão. Conferir no console do Google o gasto de 01/12/2026, cerca de 22h13 a 22h23 UTC.
 4. **Ainda não feito:** nenhuma iteração de calibração rodou. As âncoras da rubrica ficam para antes da validação.
+
+## DL3 — Incidente e liberação da calibração (01/12/2026)
+
+**Incidente confirmado pelo orientador:** chamadas acidentais ao Gemini nos testes (10 chamadas, cerca de US$ 0,051, mais 3 interrompidas com reservas de cerca de US$ 0,033 cada). A correção em `tests/conftest.py` foi considerada adequada: remove as chaves, bloqueia a leitura do registro e bloqueia a rede; 1544 testes passam sem conexão, com cobertura de 100%.
+
+Decisões:
+1. **Iteração 1 da calibração: autorizada.** Estimativa de cerca de US$ 0,25, dentro do limite de US$ 2 e 180 chamadas.
+2. **Âncoras da rubrica (notas 3 a 5):** redigir em paralelo, antes do envio das planilhas de validação. Não bloqueiam a calibração.
+3. **Checklist do Claude Docs:** atualizar na próxima rodada.
+
+**Nota do desenvolvedor (01/12/2026):** a proposta de âncoras está em `docs/rubrica_ancoras_rodada2.md`. Cumprir a regra vale 3, e as notas 4 e 5 exigem qualidades que a verificação automática não mede. Os itens, a escala e o kappa não mudam. Ainda não está nas planilhas; aguarda a aprovação do texto e a decisão sobre um exercício de treinamento dos avaliadores.
+
+## DL3 — Calibração, iteração 1: resultado (01/12/2026)
+
+**Execução.** Gemini (`gemini-3.8-flash`), prompt v1.1 (hash `53f74e552b5b`), 28 casos, uma execução por caso. Registro em `experiments/llm_v1_exp/calibracao_r2.jsonl`; respostas em `resultados/calibracao_r2_it1_20261201T223236Z.jsonl` (fora do Git).
+- **Interrupção técnica:** a execução parou no caso M02, por um limite de tempo que eu mesmo pus no comando (25 minutos), depois de 21 casos. Ela foi concluída com a nova opção `--retomar`, **na mesma iteração e com o mesmo prompt**, só nos 7 casos que faltavam (linha "retomada" no registro). Não conta como nova iteração.
+- **Custo:** US$ 0,221 no contador próprio, em 38 tentativas. Esse valor inclui a reserva de US$ 0,033 da chamada interrompida em M02, que provavelmente não foi cobrada; o gasto real fica em cerca de US$ 0,19.
+
+**Resultado.**
+
+| Grupo | Aprovados nas 17 verificações | Fase 1 (Gemini, v1.0) |
+| --- | --- | --- |
+| Sínteses (S) | 12 de 12 | — |
+| Gráficos (G) | **2 de 8** | 1 de 1 (G01, aquecimento) |
+| Médias (M) | **6 de 8** (meta da validação: 7 de 8) | 5 de 8 |
+
+A única verificação reprovada foi a `ressalva_media_historica` (13a), nas 8 saídas bloqueadas. Indicadores de didática (heurísticos): ativo e período no resumo em 28 de 28; nenhum identificador interno; nenhum "isso sugere/indica"; nenhuma "leitura" acima de 20 palavras; 11 de 103 leituras ainda trazem número; drawdown explicado em todas as menções. *(O registro mostra "drawdown_sem_explicacao: 5". Era um falso positivo da heurística, que só aceitava "queda máxima" e não aceitava "maior queda a partir de um pico"; a heurística foi corrigida, e o recálculo dá 0.)*
+
+**Leitura.**
+1. **Melhorou o que o v1.1 mirava.** Os casos de média passaram de 5 para 6 de 8. O termo técnico é explicado e o ativo aparece no resumo.
+2. **Efeito colateral nos gráficos.** Ao explicar os termos (regra 11) e o significado (regra 2b), o modelo usou "média" fora do sentido de média histórica, e a 13a, corretamente rígida, bloqueou:
+   - G01: "patamar superior aos preços médios";
+   - G02: "frente à média mais longa" (MACD);
+   - G03: "intensidade média das oscilações";
+   - G05: "em relação à média dos últimos 50 pregões";
+   - G06: "relação de médias passadas";
+   - G07: "em relação à média de todo o intervalo".
+   A 13a não é afrouxada (DL1-M).
+3. **Médias M07 e M08:** o parágrafo da observação tinha os quatro elementos. A falha estava **no resumo**, que citou "frequência histórica" (M07) e "médias históricas" (M08) sem a ressalva.
+
+**Proposta para a iteração 2** (ainda não aplicada; sem chamadas):
+- **Regra 11 (didática):** ao explicar um termo, não usar "média", "médio", "superior/inferior a", "em comparação com" nem "em relação à média". Média móvel sempre como "média móvel de N pregões", com o número. Volatilidade como "intensidade das oscilações", sem "média".
+- **Resumo:** não citar média, mediana, frequência ou proporção histórica, nem comparação entre períodos. Esses números ficam só no parágrafo da observação, com os quatro elementos da 9a.
+- **Leituras:** reforçar que a "leitura" não traz número (11 de 103 ainda trazem).

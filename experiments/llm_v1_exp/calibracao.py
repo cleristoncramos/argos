@@ -45,6 +45,7 @@ PRIMEIRA_MUDANCA = "Prompt v1.1 como proposto em docs/prompt_v1.1_proposta.md, s
 PRIMEIRO_MOTIVO = "Primeira iteração da calibração (DL3, 01/12/2026)."
 
 _IDENTIFICADOR = re.compile(r"\b[a-z0-9]+(?:_[a-z0-9]+)+\b")
+_DRAWDOWN_EXPLICADO = re.compile(r"queda máxima|a partir de (um|uma|o|a) (pico|máxima|topo)")
 _FUTURO = re.compile(r"\bisso (sugere|indica)\b", re.IGNORECASE)
 _SEM_TEXTO = {"id", "rotulo", "unidade", "tratamento_do_pedido", "filtros_aplicados", "situacao", "codigo"}
 
@@ -70,6 +71,16 @@ def proxima_iteracao(registro: list, prompt_hash: str) -> int:
     if any(l["prompt_hash"] == prompt_hash for l in iniciadas):
         raise CalibracaoRecusada(f"o prompt {prompt_hash} já rodou numa iteração; mude o texto antes")
     return len(iniciadas) + 1
+
+
+def iteracao_aberta(registro: list) -> Optional[dict]:
+    """A última iteração iniciada sem linha de conclusão (interrompida), se houver."""
+    iniciadas = [l for l in registro if l["situacao"] == "iniciada"]
+    if not iniciadas:
+        return None
+    ultima = iniciadas[-1]
+    concluida = any(l["situacao"] == "concluida" and l["iteracao"] == ultima["iteracao"] for l in registro)
+    return None if concluida else ultima
 
 
 def _textos(no, chave: str = "") -> list:
@@ -101,7 +112,7 @@ def didatica(bruto: Optional[str], contexto: dict) -> Optional[dict]:
     return {
         "ativo_no_resumo": bool(codigo) and codigo in resumo and str(contexto.get("asset_name", "")) in resumo,
         "identificadores_internos": sorted(set(_IDENTIFICADOR.findall(textos))),
-        "drawdown_sem_explicacao": usa_drawdown and "queda máxima" not in textos.lower(),
+        "drawdown_sem_explicacao": usa_drawdown and not _DRAWDOWN_EXPLICADO.search(textos.lower()),
         "leituras": len(leituras),
         "leituras_com_numero": sum(bool(re.search(r"\d", l)) for l in leituras),
         "leituras_acima_de_20_palavras": sum(len(l.split()) > 20 for l in leituras),
@@ -150,6 +161,8 @@ def main(argv: Optional[list] = None, transport: Callable = lp.http_transport,
     args.add_argument("--plano", action="store_true", help="só mostra o plano, sem chamar")
     args.add_argument("--mudanca", help="o que mudou no prompt desde a iteração anterior")
     args.add_argument("--motivo", help="por que mudou (falha observada na iteração anterior)")
+    args.add_argument("--retomar", action="store_true",
+                      help="conclui a iteração interrompida, só nos casos que faltam, com o mesmo prompt")
     args.add_argument("--registro", default=str(REGISTRO))
     args.add_argument("--ledger", default=str(LEDGER))
     args.add_argument("--saida", default=str(rodada.PASTA))
@@ -160,14 +173,30 @@ def main(argv: Optional[list] = None, transport: Callable = lp.http_transport,
         dados = rodada.carregar_conjunto()
         rodada.conferir_protocolo()
         registro = ler_registro(registro_arq)
-        n = proxima_iteracao(registro, hash_atual)
-        if n > 1 and not (opts.mudanca and opts.motivo):
+        aberta = iteracao_aberta(registro)
+        if opts.retomar:
+            if not aberta:
+                raise CalibracaoRecusada("não há iteração interrompida para retomar")
+            if aberta["prompt_hash"] != hash_atual:
+                raise CalibracaoRecusada("o prompt mudou desde o início da iteração; não dá para retomar")
+            n = aberta["iteracao"]
+        elif aberta:
+            raise CalibracaoRecusada(f"a iteração {aberta['iteracao']} foi interrompida; conclua-a com --retomar")
+        else:
+            n = proxima_iteracao(registro, hash_atual)
+        if n > 1 and not opts.retomar and not (opts.mudanca and opts.motivo):
             raise CalibracaoRecusada("da segunda iteração em diante, --mudanca e --motivo são obrigatórios")
     except (rodada.RodadaRecusada, CalibracaoRecusada, ValueError) as erro:
         print(f"Calibração recusada: {erro}")
         return 2
-    lista = itens(dados)
-    print(f"Plano: iteração {n} de {ITERACOES_MAX}, {len(lista)} casos x 1 execução, {lp.GEMINI.model}, "
+    lista = todos = itens(dados)
+    feitas: list = []
+    if opts.retomar:
+        saida = Path(opts.saida) / aberta["respostas"]
+        if saida.exists():
+            feitas = [json.loads(l) for l in saida.read_text(encoding="utf-8").splitlines() if l.strip()]
+        lista = [item for item in todos if item[0] not in {l["caso"] for l in feitas}]
+    print(f"Plano: iteração {n} de {ITERACOES_MAX}{' (retomada)' if opts.retomar else ''}, {len(lista)} casos x 1 execução, {lp.GEMINI.model}, "
           f"prompt {VERSAO} ({hash_atual})")
     if opts.plano:
         return 0
@@ -176,18 +205,23 @@ def main(argv: Optional[list] = None, transport: Callable = lp.http_transport,
         print(f"Calibração recusada: {lp.GEMINI.key_env} ausente.")
         return 2
     carimbo = agora()
-    saida = Path(opts.saida) / f"calibracao_r2_it{n}_{carimbo:%Y%m%dT%H%M%SZ}.jsonl"
+    if not opts.retomar:
+        saida = Path(opts.saida) / f"calibracao_r2_it{n}_{carimbo:%Y%m%dT%H%M%SZ}.jsonl"
     base = {"iteracao": n, "prompt_version": VERSAO, "prompt_hash": hash_atual,
             "prompt_fingerprint": ep.prompt_fingerprint(VERSAO), "provedor": lp.GEMINI.name,
             "modelo": lp.GEMINI.model, "respostas": saida.name}
-    _gravar(registro_arq, {**base, "situacao": "iniciada", "horario": carimbo.isoformat(timespec="seconds"),
-                           "mudanca": opts.mudanca or PRIMEIRA_MUDANCA, "motivo": opts.motivo or PRIMEIRO_MOTIVO})
+    if opts.retomar:
+        _gravar(registro_arq, {**base, "situacao": "retomada", "horario": carimbo.isoformat(timespec="seconds"),
+                               "casos_ja_feitos": len(feitas), "casos_restantes": [c for c, _ in lista]})
+    else:
+        _gravar(registro_arq, {**base, "situacao": "iniciada", "horario": carimbo.isoformat(timespec="seconds"),
+                               "mudanca": opts.mudanca or PRIMEIRA_MUDANCA, "motivo": opts.motivo or PRIMEIRO_MOTIVO})
     ledger = lp.BudgetLedger(opts.ledger, cap_usd=CAP_USD, max_calls=MAX_TENTATIVAS)
     erros: list = []
     linhas = rodada.executar(lista, 1, chave, ledger, saida, transport=gemini.transporte_com_erros(erros, transport),
                              provider=lp.GEMINI, agora=agora, prompt_version=VERSAO)
     del chave
-    resultado = {**metricas(linhas, dict(lista)), "erros_da_api": erros,
+    resultado = {**metricas(feitas + linhas, dict(todos)), "erros_da_api": erros,
                  "gasto_no_contador_usd": round(ledger.spent(), 6), "tentativas_no_contador": len(ledger.entries())}
     _gravar(registro_arq, {**base, "situacao": "concluida", "horario": agora().isoformat(timespec="seconds"),
                            "metricas": resultado})

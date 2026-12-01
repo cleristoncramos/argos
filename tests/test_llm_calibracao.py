@@ -79,8 +79,9 @@ def test_limites_de_iteracao():
 
 
 def test_segunda_iteracao_exige_mudanca_e_motivo(tmp_path, capsys):
-    (tmp_path / "reg.jsonl").write_text(json.dumps({"situacao": "iniciada", "prompt_hash": "antigo"}) + "\n",
-                                        encoding="utf-8")
+    (tmp_path / "reg.jsonl").write_text(
+        json.dumps({"iteracao": 1, "situacao": "iniciada", "prompt_hash": "antigo"}) + "\n"
+        + json.dumps({"iteracao": 1, "situacao": "concluida", "prompt_hash": "antigo"}) + "\n", encoding="utf-8")
     assert calibracao.main(_args(tmp_path), ler_chave=lambda p: "k") == 2
     assert "obrigatórios" in capsys.readouterr().out
 
@@ -111,3 +112,31 @@ def test_indicadores_de_didatica():
     assert (d["leituras_com_numero"], d["leituras_acima_de_20_palavras"]) == (1, 1)
     assert calibracao.didatica("não é json", ctx) is None and calibracao.didatica("[1]", ctx) is None
     assert calibracao.didatica(None, ctx) is None
+
+
+def test_retomada_de_iteracao_interrompida(tmp_path, capsys):
+    respostas = adversariais.respostas_congeladas()
+    assert calibracao.main(_args(tmp_path, "--retomar"), ler_chave=lambda p: "k") == 2
+    assert "não há iteração interrompida" in capsys.readouterr().out
+    assert calibracao.main(_args(tmp_path), transport=_simulado(respostas), ler_chave=lambda p: "k") == 0
+    # Simula a interrupção: tira a conclusão e os 7 últimos casos.
+    reg = tmp_path / "reg.jsonl"
+    inicio = reg.read_text(encoding="utf-8").splitlines()[0]
+    reg.write_text(inicio + "\n", encoding="utf-8")
+    arquivo = next(tmp_path.glob("calibracao_r2_it1_*.jsonl"))
+    arquivo.write_text("\n".join(arquivo.read_text(encoding="utf-8").splitlines()[:21]) + "\n", encoding="utf-8")
+    assert calibracao.main(_args(tmp_path, "--mudanca", "x", "--motivo", "y"), ler_chave=lambda p: "k") == 2
+    assert "conclua-a com --retomar" in capsys.readouterr().out
+    assert calibracao.main(_args(tmp_path, "--retomar"), transport=_simulado(respostas), ler_chave=lambda p: "k") == 0
+    registro = calibracao.ler_registro(reg)
+    assert [l["situacao"] for l in registro] == ["iniciada", "retomada", "concluida"]
+    assert registro[1]["casos_ja_feitos"] == 21 and registro[1]["casos_restantes"] == [f"M{n:02d}" for n in range(2, 9)]
+    assert registro[2]["metricas"]["casos"] == 28 and len(arquivo.read_text(encoding="utf-8").splitlines()) == 28
+    assert calibracao.iteracao_aberta(registro) is None
+
+
+def test_retomada_recusa_prompt_mudado(tmp_path, capsys):
+    (tmp_path / "reg.jsonl").write_text(json.dumps({"iteracao": 1, "situacao": "iniciada", "prompt_hash": "outro",
+                                                    "respostas": "x.jsonl"}) + "\n", encoding="utf-8")
+    assert calibracao.main(_args(tmp_path, "--retomar"), ler_chave=lambda p: "k") == 2
+    assert "o prompt mudou" in capsys.readouterr().out
