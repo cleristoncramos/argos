@@ -582,7 +582,8 @@ Etapa 0 — revisão de escopo:
   - [x] Âncoras da rubrica propostas (`docs/rubrica_ancoras_rodada2.md`), 01/12/2026
   - [ ] Orientador aprova as âncoras e decide sobre o exercício de treinamento; depois, levar às planilhas da validação
   - [x] Calibração, iteração 1 (01/12/2026): S 12/12, G 2/8, M 6/8; só a 13a reprovou; cerca de US$ 0,19
-  - [ ] Iteração 2 (proposta registrada: "média" fora do sentido histórico nos gráficos e ressalva no resumo das médias), após autorização
+  - [x] Calibração, iteração 2 (01/12/2026): S 12/12, G 7/8, M 8/8; só G06 bloqueado (MACD como "médias" sem "móveis"); cerca de US$ 0,15
+  - [ ] Decidir: encerrar a calibração na iteração 2 ou rodar a 3a e última (MACD, número por extenso na leitura, datas)
   - [ ] Calibração concluída (até 3 iterações), congelamento e ratificação do prompt, com novos hashes em `APPROVED_HASHES`
   - [ ] Conjunto de validação `fase2-v1` montado e congelado com hash antes de qualquer chamada
   - [ ] Validação: respostas novas (2 execuções), avaliação cega com os mesmos avaliadores, relatório e veredito da condição 5

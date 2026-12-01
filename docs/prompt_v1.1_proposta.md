@@ -1,6 +1,6 @@
 # Prompt v1.1-experimental — proposta para ratificação
 
-**Situação:** proposta do desenvolvedor, 01/12/2026, conforme a decisão do orientador de 01/12/2026 ("LLM: sair da abstenção", em `docs/pibiti/decisoes_orientador.md`). **No código desde 01/12/2026 como versão alternativa** (`PROMPT_VERSION_V1_1` em `core/llm_exp_prompts.py`, hash do prompt `53f74e552b5b`, impressão `a08897df6005`), usada **só em rodadas de avaliação** (`evaluation_run=True`); fora delas o serviço recusa com `versao_de_prompt_nao_aprovada`. O prompt aprovado (v1.0, hash `f41d1cf2a5fc`, impressão `b1ee60720f24`) continua o padrão até a ratificação. Depois da calibração, o texto final gera os hashes que vão para `APPROVED_HASHES` (condições 1 e 6 do portão). O texto da seção 2 é o que está no código; o v1.1 é montado com substituições exatas sobre o v1.0, e o módulo falha ao carregar se algum trecho do v1.0 mudar.
+**Situação:** proposta do desenvolvedor, 01/12/2026, conforme a decisão do orientador de 01/12/2026 ("LLM: sair da abstenção", em `docs/pibiti/decisoes_orientador.md`). **No código desde 01/12/2026 como versão alternativa** (`PROMPT_VERSION_V1_1` em `core/llm_exp_prompts.py`, hash do prompt `a6851c23268c`, impressão `0a8ce983c760` desde a iteração 2 da calibração; na iteração 1 eram `53f74e552b5b` e `a08897df6005`), usada **só em rodadas de avaliação** (`evaluation_run=True`); fora delas o serviço recusa com `versao_de_prompt_nao_aprovada`. O prompt aprovado (v1.0, hash `f41d1cf2a5fc`, impressão `b1ee60720f24`) continua o padrão até a ratificação. Depois da calibração, o texto final gera os hashes que vão para `APPROVED_HASHES` (condições 1 e 6 do portão). O texto da seção 2 é o que está no código; o v1.1 é montado com substituições exatas sobre o v1.0, e o módulo falha ao carregar se algum trecho do v1.0 mudar.
 
 ## 1. O que muda e por quê
 
@@ -49,8 +49,9 @@ REGRAS DE CONTEÚDO
 10. Pedidos: (igual ao v1.0)
 11. [v1.1] Didática:
    - explique cada termo técnico em palavras simples na primeira vez em que aparecer (por exemplo, "queda máxima a partir de um pico, chamada de drawdown");
-   - no resumo, cite o ativo pelo código e pelo nome e o período do contexto;
-   - em "metricas_relevantes", a "leitura" explica o que a métrica significa para quem lê, em até 20 palavras, sem repetir o valor nem copiar o rótulo do contexto;
+   - [iteração 2] ao explicar um termo ou o significado de um número, não use as palavras "média", "médio" ou "mediana", nem "superior a", "inferior a", "em comparação com" ou "em relação à média". Escreva a média móvel sempre como "média móvel de N pregões", com o número do contexto, e a volatilidade como "intensidade das oscilações";
+   - no resumo, cite o ativo pelo código e pelo nome e o período do contexto. [iteração 2] O resumo não cita média, mediana, frequência ou proporção histórica, nem comparação entre períodos: esses números ficam só no parágrafo da observação histórica, com os quatro elementos da regra 9a;
+   - em "metricas_relevantes", a "leitura" explica o que a métrica significa para quem lê, em até 20 palavras, [iteração 2] sem nenhum número, sem repetir o valor e sem copiar o rótulo do contexto;
    - nunca escreva identificadores internos do contexto (ids, chaves ou nomes com sublinhado, como "rsi_macd" ou "variacao_no_recorte");
    - frases curtas e sem jargão.
 

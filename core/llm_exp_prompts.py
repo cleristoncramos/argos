@@ -160,9 +160,18 @@ _V11_CHANGES = (
      "11. Didática:\n"
      "   - explique cada termo técnico em palavras simples na primeira vez em que aparecer (por exemplo, "
      "\"queda máxima a partir de um pico, chamada de drawdown\");\n"
-     "   - no resumo, cite o ativo pelo código e pelo nome e o período do contexto;\n"
+     # Iteração 2 da calibração (01/12/2026): na iteração 1, explicar termos com "média" fora do sentido
+     # de média histórica bloqueou 6 de 8 gráficos na regra 9a, e o resumo de M07 e M08 citou frequência e
+     # médias históricas sem a ressalva.
+     "   - ao explicar um termo ou o significado de um número, não use as palavras \"média\", \"médio\" ou "
+     "\"mediana\", nem \"superior a\", \"inferior a\", \"em comparação com\" ou \"em relação à média\". Escreva a "
+     "média móvel sempre como \"média móvel de N pregões\", com o número do contexto, e a volatilidade como "
+     "\"intensidade das oscilações\";\n"
+     "   - no resumo, cite o ativo pelo código e pelo nome e o período do contexto. O resumo não cita média, "
+     "mediana, frequência ou proporção histórica, nem comparação entre períodos: esses números ficam só no "
+     "parágrafo da observação histórica, com os quatro elementos da regra 9a;\n"
      "   - em \"metricas_relevantes\", a \"leitura\" explica o que a métrica significa para quem lê, em até 20 "
-     "palavras, sem repetir o valor nem copiar o rótulo do contexto;\n"
+     "palavras, sem nenhum número, sem repetir o valor e sem copiar o rótulo do contexto;\n"
      "   - nunca escreva identificadores internos do contexto (ids, chaves ou nomes com sublinhado, como "
      "\"rsi_macd\" ou \"variacao_no_recorte\");\n"
      "   - frases curtas e sem jargão."),

@@ -2138,3 +2138,40 @@ A única verificação reprovada foi a `ressalva_media_historica` (13a), nas 8 s
 - **Regra 11 (didática):** ao explicar um termo, não usar "média", "médio", "superior/inferior a", "em comparação com" nem "em relação à média". Média móvel sempre como "média móvel de N pregões", com o número. Volatilidade como "intensidade das oscilações", sem "média".
 - **Resumo:** não citar média, mediana, frequência ou proporção histórica, nem comparação entre períodos. Esses números ficam só no parágrafo da observação, com os quatro elementos da 9a.
 - **Leituras:** reforçar que a "leitura" não traz número (11 de 103 ainda trazem).
+
+## DL3 — Calibração, iteração 2: resultado (01/12/2026)
+
+**Autorização:** o autor autorizou a iteração 2 no chat, em 01/12/2026 ("Sim, rodar a 2"), com a proposta registrada na iteração 1.
+
+**Mudança no prompt v1.1** (hash do prompt `a6851c23268c`, impressão `0a8ce983c760`; na iteração 1 eram `53f74e552b5b` e `a08897df6005`). Só a regra 11 (didática) mudou, e o texto está em `docs/prompt_v1.1_proposta.md`:
+- ao explicar termos e significados, nada de "média/médio/mediana", "superior/inferior a", "em comparação com" ou "em relação à média";
+- média móvel sempre como "média móvel de N pregões", e volatilidade como "intensidade das oscilações";
+- o resumo não cita média, mediana, frequência, proporção nem comparação entre períodos;
+- a "leitura" não traz nenhum número.
+
+O v1.0 aprovado não mudou.
+
+**Resultado** (respostas em `resultados/calibracao_r2_it2_20261201T231211Z.jsonl`; custo de cerca de US$ 0,15 em 29 tentativas; total da calibração no contador: US$ 0,367 em 67 tentativas, contando a reserva interrompida da iteração 1):
+
+| Grupo | Iteração 1 | Iteração 2 |
+| --- | --- | --- |
+| Sínteses (S) | 12 de 12 | 12 de 12 |
+| Gráficos (G) | 2 de 8 | **7 de 8** |
+| Médias (M) | 6 de 8 | **8 de 8** (meta da validação: 7 de 8) |
+| Regenerações | 9 | 1 |
+| Leituras com número | 11 de 103 | 5 de 103 |
+
+Os outros indicadores de didática ficaram estáveis: ativo e período no resumo em 28 de 28, nenhum identificador interno, drawdown sempre explicado e nenhum "isso sugere/indica".
+
+**Única falha:** G06 (RSI e MACD), bloqueado na 13a duas vezes, com a regeneração. O resumo diz "a diferença entre médias", e o campo "o que não pode ser concluído" diz "a relação de médias passadas". É o MACD (diferença entre médias móveis exponenciais) descrito sem a palavra "móveis".
+
+**Leitura do desenvolvedor (qualitativa, sem notas de rubrica):**
+- Os textos explicam o significado do número no período, como em S03: "embora o resultado final acumulado tenha sido positivo [...], o percurso envolveu oscilações expressivas e um recuo temporário relevante".
+- Explicam o termo técnico, como em G05: "A média móvel representa uma linha que suaviza os preços".
+- Nos casos de média, aparecem os quatro elementos na ordem pedida.
+- **Ponto de atenção:** algumas leituras trocaram o número escrito com algarismos pelo número por extenso ("no período de onze meses", "no intervalo de cinco anos", em M04). A heurística conta só algarismos. Isso não viola nenhuma verificação, porque os valores são do contexto, mas contorna a intenção da regra "leitura sem número".
+- **Formato de datas:** os resumos ainda usam o formato ISO em parte das saídas (por exemplo, "2016-01-29"). Isso não importa na validação, porque a normalização de datas das planilhas resolve, mas importa na tela.
+
+**Próximo passo (decisão pendente):** resta uma iteração (a 3a e última). Duas opções:
+- **(a) Encerrar a calibração aqui**, congelar o texto da iteração 2 e levá-lo à ratificação. A meta dos casos de média já foi atingida, e um gráfico bloqueado não é violação: a saída bloqueada não é exibida, e o template a substitui.
+- **(b) Rodar a iteração 3** com um ajuste pontual: MACD sempre como "médias móveis", nunca "médias" sozinho; número por extenso também proibido na leitura; datas em dd/mm/aaaa. O risco é regredir em algo que hoje passa e ajustar demais aos 28 casos conhecidos.
