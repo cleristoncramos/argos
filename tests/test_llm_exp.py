@@ -883,3 +883,39 @@ def test_media_de_periodo_continua_disparando_a_13a():
     data["observacao_historica"]["texto"] = "A média de outubro foi positiva no período."
     data["observacao_historica"]["limite_da_evidencia"] = "O resultado depende do recorte escolhido."
     assert "ressalva_media_historica" in check(data, context).failed
+
+
+# --- Prompt v1.1-experimental (DL3, 01/12/2026) ---------------------------------------------
+
+
+def test_prompt_v1_1_e_alternativo_e_o_v1_0_segue_aprovado():
+    assert es.current_hashes() == es.APPROVED_HASHES
+    assert ep.prompt_hash() == ep.prompt_hash(ep.PROMPT_VERSION)
+    assert ep.prompt_hash(ep.PROMPT_VERSION_V1_1) != ep.prompt_hash()
+    assert ep.prompt_fingerprint(ep.PROMPT_VERSION_V1_1) != ep.prompt_fingerprint()
+    sistema, usuario = ep.build_messages(ctx(), ep.PROMPT_VERSION_V1_1)
+    assert ep.PROMPT_VERSION_V1_1 in sistema["content"] and "Você é um educador" in sistema["content"]
+    assert "A amostra é limitada, e isso não indica que o próximo período repetirá o resultado." in sistema["content"]
+    assert "para uma pessoa leiga" in usuario["content"]
+    assert ep.build_messages(ctx())[0]["content"] == ep.SYSTEM_PROMPT
+
+
+def test_versao_de_prompt_desconhecida_e_trecho_ausente():
+    with pytest.raises(ValueError, match="desconhecida"):
+        ep.prompt_hash("v9")
+    with pytest.raises(RuntimeError, match="uma única vez"):
+        ep._replace_once("abc abc", "abc", "x")
+
+
+def test_v1_1_so_roda_em_rodada_de_avaliacao():
+    context = ctx()
+    bloqueado = explain(context, prompt_version=ep.PROMPT_VERSION_V1_1,
+                        transport=_transport(json.dumps(resposta(context), ensure_ascii=False)))
+    assert bloqueado.reason == "versao_de_prompt_nao_aprovada" and not bloqueado.shown
+    transport = _transport(json.dumps(resposta(context), ensure_ascii=False))
+    result = explain(context, prompt_version=ep.PROMPT_VERSION_V1_1, transport=transport, evaluation_run=True,
+                     approved_fingerprint=None)
+    assert result.status == es.STATUS_EVALUATION and not result.shown
+    assert "Você é um educador" in transport.payload["messages"][0]["content"]
+    assert result.log["prompt_version"] == ep.PROMPT_VERSION_V1_1
+    assert result.log["prompt_hash"] == ep.prompt_hash(ep.PROMPT_VERSION_V1_1)

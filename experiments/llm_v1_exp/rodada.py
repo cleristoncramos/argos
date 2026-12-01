@@ -86,6 +86,7 @@ def executar(
     transport: Callable = lp.http_transport,
     provider: lp.Provider = lp.XAI,
     agora: Callable = lambda: datetime.now(timezone.utc),
+    prompt_version: Optional[str] = None,
 ) -> list[dict]:
     """Uma linha por chamada em `saida` (JSONL): caso, execução, situação, versão, tokens e resposta."""
     conhecidos = [a["ticker"] for a in ASSETS]
@@ -104,7 +105,7 @@ def executar(
             resultado = explain_experimental(
                 contexto, mode=MODE_LIVE, api_key=chave, transport=gravando, known_tickers=conhecidos,
                 limiter=limiter, evaluation_run=True, provider=provider, ledger=ledger,
-                case_id=f"{caso}#{execucao}", now=agora)
+                case_id=f"{caso}#{execucao}", now=agora, **({"prompt_version": prompt_version} if prompt_version else {}))
             log = resultado.log
             chamadas = log.get("calls", [])
             linha = {

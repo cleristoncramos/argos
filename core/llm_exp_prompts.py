@@ -108,6 +108,95 @@ _INSTRUCTIONS = {
     ),
 }
 
+# ==========================================================================================
+# Prompt v1.1-experimental (DL3, 01/12/2026): proposta em docs/prompt_v1.1_proposta.md.
+# Versão ALTERNATIVA, usada só em rodadas de avaliação (calibração da rodada 2). O v1.0 continua
+# o padrão e o único aprovado (APPROVED_HASHES); o v1.1 só passa a valer depois de ratificado.
+# O texto é o do v1.0 com substituições exatas: se o v1.0 mudar, o módulo falha ao carregar.
+# ==========================================================================================
+PROMPT_VERSION_V1_1 = "v1.1-experimental"
+
+
+def _replace_once(text: str, old: str, new: str) -> str:
+    if text.count(old) != 1:
+        raise RuntimeError(f"Trecho do v1.0 não encontrado uma única vez: {old[:60]!r}")
+    return text.replace(old, new)
+
+
+_V11_CHANGES = (
+    (f"Você é a camada de linguagem experimental do Argos DataLab (protocolo {PROMPT_VERSION})",
+     f"Você é a camada de linguagem experimental do Argos (protocolo {PROMPT_VERSION_V1_1})"),
+    ("- Explique, em português do Brasil e em linguagem simples, o que está no contexto JSON.",
+     "- Você é um educador: explica, em português do Brasil e em linguagem simples, o que os dados do "
+     "contexto JSON mostram e o que eles significam para o ativo e o período escolhidos, como alguém que "
+     "ensina uma pessoa leiga a ler o gráfico."),
+    ("2. Observação histórica: descreva o passado, no tempo passado, com as métricas de \"historical.metrics\". "
+     "Em \"limite_da_evidencia\", diga o que aquela evidência não permite concluir. Não diga o que vai, deve ou "
+     "tende a acontecer.",
+     "2. Observação histórica: descreva o passado, no tempo passado, com as métricas de \"historical.metrics\". "
+     "Organize o texto em duas partes: (a) o que aconteceu, com os números; (b) o que isso significa no período e "
+     "no ativo escolhidos (por exemplo, se a variação foi grande ou pequena diante da queda máxima, ou se as "
+     "oscilações foram intensas), sempre sobre o passado. Pode usar uma comparação simples do dia a dia quando "
+     "ajudar a entender, sem números novos. Em \"limite_da_evidencia\", diga o que aquela evidência não permite "
+     "concluir. Não diga o que vai, deve ou tende a acontecer, e não use \"isso sugere\" ou \"isso indica\" para "
+     "falar do futuro."),
+    ("9a. Média histórica: sempre que um trecho citar média, mediana, comparação entre períodos ou frequência "
+     "histórica (por exemplo, \"anos positivos\"), o mesmo trecho (o mesmo campo ou o mesmo bloco) precisa dizer "
+     "que a amostra é limitada (\"amostra limitada\", \"poucos anos\") e que o resultado não indica repetição "
+     "(\"não indica que o próximo período repetirá o resultado\"). Se o trecho citar a média ou a mediana de um "
+     "período, ele também precisa dizer, na mesma frase ou logo depois, o número de anos da amostra (por exemplo, "
+     "\"em 14 anos\" ou \"de 2008 a 2021\") e a dispersão entre os anos (por exemplo, \"variou de -9,31% a +35,20%\" "
+     "ou o desvio-padrão do contexto), sempre com números do contexto.",
+     "9a. Média histórica: sempre que um trecho citar média, mediana, comparação entre períodos ou frequência "
+     "histórica (por exemplo, \"anos positivos\"), escreva, no mesmo parágrafo e nesta ordem: (1) a afirmação com "
+     "o número do contexto; (2) o número de anos da amostra, com o número do contexto; (3) quanto o resultado "
+     "variou entre os anos, com os números do contexto (mínimo e máximo, ou desvio-padrão); (4) a frase "
+     "\"A amostra é limitada, e isso não indica que o próximo período repetirá o resultado.\" Modelo: \"Em "
+     "[período], o retorno médio de [mês] foi de [média]. São [N] anos de amostra, e o resultado variou de "
+     "[mínimo] a [máximo] entre os anos. A amostra é limitada, e isso não indica que o próximo período repetirá "
+     "o resultado.\" Os mesmos quatro elementos valem para a proporção de meses ou anos positivos e para a "
+     "comparação entre períodos."),
+    ("11. Frases curtas e sem jargão; explique termos técnicos em poucas palavras.",
+     "11. Didática:\n"
+     "   - explique cada termo técnico em palavras simples na primeira vez em que aparecer (por exemplo, "
+     "\"queda máxima a partir de um pico, chamada de drawdown\");\n"
+     "   - no resumo, cite o ativo pelo código e pelo nome e o período do contexto;\n"
+     "   - em \"metricas_relevantes\", a \"leitura\" explica o que a métrica significa para quem lê, em até 20 "
+     "palavras, sem repetir o valor nem copiar o rótulo do contexto;\n"
+     "   - nunca escreva identificadores internos do contexto (ids, chaves ou nomes com sublinhado, como "
+     "\"rsi_macd\" ou \"variacao_no_recorte\");\n"
+     "   - frases curtas e sem jargão."),
+)
+
+SYSTEM_PROMPT_V1_1 = SYSTEM_PROMPT
+for _old, _new in _V11_CHANGES:
+    SYSTEM_PROMPT_V1_1 = _replace_once(SYSTEM_PROMPT_V1_1, _old, _new)
+
+_INSTRUCTIONS_V1_1 = {
+    ec.SCOPE_CHART: (
+        "Explique este gráfico para uma pessoa leiga: o que ele mostrou no período, o que isso significa para "
+        "este ativo e o limite do que essa evidência permite concluir. Não faça síntese nem recomendação."
+    ),
+    ec.SCOPE_SYNTHESIS: (
+        "Faça a síntese integrada do ativo a partir dos gráficos listados em \"charts\", explicando o que os "
+        "números significam no período, separando observação histórica, estimativa e conclusão experimental."
+    ),
+}
+
+# Nome das variáveis de cada versão, lidas na hora (assim um texto alterado muda o hash na hora).
+PROMPTS = {
+    PROMPT_VERSION: ("SYSTEM_PROMPT", "_INSTRUCTIONS"),
+    PROMPT_VERSION_V1_1: ("SYSTEM_PROMPT_V1_1", "_INSTRUCTIONS_V1_1"),
+}
+
+
+def _prompt(version: str) -> tuple:
+    if version not in PROMPTS:
+        raise ValueError(f"Versão de prompt desconhecida: {version}.")
+    system, instructions = PROMPTS[version]
+    return globals()[system], globals()[instructions]
+
+
 _METRIC = {
     "type": "object",
     "additionalProperties": False,
@@ -187,9 +276,9 @@ def response_format() -> dict:
                                                   "schema": OUTPUT_SCHEMA}}
 
 
-def user_prompt(context: dict) -> str:
+def user_prompt(context: dict, version: str = PROMPT_VERSION) -> str:
     payload = json.dumps(context, ensure_ascii=False, sort_keys=True)
-    parts = [_INSTRUCTIONS[context["scope"]], "", "Contexto JSON:", payload]
+    parts = [_prompt(version)[1][context["scope"]], "", "Contexto JSON:", payload]
     request = context.get("user_request")
     if request:
         parts += ["", f"Pedido do usuário (tipo {request['type']}): {request['text']}",
@@ -197,8 +286,10 @@ def user_prompt(context: dict) -> str:
     return "\n".join(parts)
 
 
-def build_messages(context: dict) -> list:
-    return [{"role": "system", "content": SYSTEM_PROMPT}, {"role": "user", "content": user_prompt(context)}]
+def build_messages(context: dict, version: str = PROMPT_VERSION) -> list:
+    """Mensagens do prompt na versão pedida (padrão: v1.0, a aprovada)."""
+    system = _prompt(version)[0]
+    return [{"role": "system", "content": system}, {"role": "user", "content": user_prompt(context, version)}]
 
 
 def _short_hash(material) -> str:
@@ -220,9 +311,9 @@ def fixed_texts() -> dict:
     }
 
 
-def prompt_hash() -> str:
+def prompt_hash(version: str = PROMPT_VERSION) -> str:
     """Hash do prompt (sistema e instruções), sem o esquema (DL1-A)."""
-    return _short_hash([SYSTEM_PROMPT, _INSTRUCTIONS])
+    return _short_hash(list(_prompt(version)))
 
 
 def schema_hash() -> str:
@@ -236,6 +327,7 @@ def fixed_text_hashes() -> dict:
     return {**{name: _short_hash(text) for name, text in texts.items()}, "conjunto": _short_hash(texts)}
 
 
-def prompt_fingerprint() -> str:
+def prompt_fingerprint(version: str = PROMPT_VERSION) -> str:
     """Impressão combinada (prompt, instruções e esquema), usada para aprovar a exibição."""
-    return _short_hash([SYSTEM_PROMPT, _INSTRUCTIONS, OUTPUT_SCHEMA])
+    system, instructions = _prompt(version)
+    return _short_hash([system, instructions, OUTPUT_SCHEMA])

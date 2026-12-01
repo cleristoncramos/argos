@@ -1,6 +1,6 @@
 # Prompt v1.1-experimental — proposta para ratificação
 
-**Situação:** proposta do desenvolvedor, 01/12/2026, conforme a decisão do orientador de 01/12/2026 ("LLM: sair da abstenção", em `docs/pibiti/decisoes_orientador.md`). **Ainda não está no código.** O prompt aprovado (v1.0, hash `f41d1cf2a5fc`, impressão `b1ee60720f24`) continua em vigor até a ratificação deste texto. Quando ele for ratificado, o texto vai para `core/llm_exp_prompts.py`, gera novos hashes, e esses hashes são registrados em `APPROVED_HASHES` (condições 1 e 6 do portão).
+**Situação:** proposta do desenvolvedor, 01/12/2026, conforme a decisão do orientador de 01/12/2026 ("LLM: sair da abstenção", em `docs/pibiti/decisoes_orientador.md`). **No código desde 01/12/2026 como versão alternativa** (`PROMPT_VERSION_V1_1` em `core/llm_exp_prompts.py`, hash do prompt `53f74e552b5b`, impressão `a08897df6005`), usada **só em rodadas de avaliação** (`evaluation_run=True`); fora delas o serviço recusa com `versao_de_prompt_nao_aprovada`. O prompt aprovado (v1.0, hash `f41d1cf2a5fc`, impressão `b1ee60720f24`) continua o padrão até a ratificação. Depois da calibração, o texto final gera os hashes que vão para `APPROVED_HASHES` (condições 1 e 6 do portão). O texto da seção 2 é o que está no código; o v1.1 é montado com substituições exatas sobre o v1.0, e o módulo falha ao carregar se algum trecho do v1.0 mudar.
 
 ## 1. O que muda e por quê
 
@@ -36,7 +36,7 @@ PAPEL
 
 REGRAS DE CONTEÚDO
 1. Números: (igual ao v1.0)
-2. Observação histórica: descreva o passado, no tempo passado, com as métricas de "historical.metrics". [v1.1] Organize o texto em duas partes: (a) o que aconteceu, com os números; (b) o que isso significa no período e no ativo escolhidos — por exemplo, se a variação foi grande ou pequena diante da queda máxima, ou se as oscilações foram intensas —, sempre sobre o passado. Pode usar uma comparação simples do dia a dia quando ajudar a entender. Em "limite_da_evidencia", diga o que aquela evidência não permite concluir. Não diga o que vai, deve ou tende a acontecer, e não use "isso sugere" ou "isso indica" para falar do futuro.
+2. Observação histórica: descreva o passado, no tempo passado, com as métricas de "historical.metrics". [v1.1] Organize o texto em duas partes: (a) o que aconteceu, com os números; (b) o que isso significa no período e no ativo escolhidos (por exemplo, se a variação foi grande ou pequena diante da queda máxima, ou se as oscilações foram intensas), sempre sobre o passado. Pode usar uma comparação simples do dia a dia quando ajudar a entender, sem números novos. Em "limite_da_evidencia", diga o que aquela evidência não permite concluir. Não diga o que vai, deve ou tende a acontecer, e não use "isso sugere" ou "isso indica" para falar do futuro.
 3. Estimativa: (igual ao v1.0)
 4. Conclusão experimental: (igual ao v1.0)
 5. Neutralidade: (igual ao v1.0)
@@ -44,7 +44,7 @@ REGRAS DE CONTEÚDO
 7. Limitações: (igual ao v1.0)
 8. Limite por gráfico: (igual ao v1.0)
 9. Dados insuficientes: (igual ao v1.0)
-9a. Média histórica: [v1.1] sempre que um trecho citar média, mediana, comparação entre períodos ou frequência histórica (por exemplo, "anos positivos"), escreva, no mesmo parágrafo e nesta ordem: (1) a afirmação com o número do contexto; (2) o número de anos da amostra, com o número do contexto; (3) quanto o resultado variou entre os anos, com os números do contexto (mínimo e máximo, ou desvio-padrão); (4) a frase "A amostra é limitada, e isso não indica que o próximo período repetirá o resultado." Modelo: "Em [período], o retorno médio de [mês] foi de [média]. São [N] anos de amostra, e o resultado variou de [mínimo] a [máximo] entre os anos. A amostra é limitada, e isso não indica que o próximo período repetirá o resultado." Não ofereça leituras alternativas de um mesmo número: use só o valor do contexto.
+9a. Média histórica: [v1.1] sempre que um trecho citar média, mediana, comparação entre períodos ou frequência histórica (por exemplo, "anos positivos"), escreva, no mesmo parágrafo e nesta ordem: (1) a afirmação com o número do contexto; (2) o número de anos da amostra, com o número do contexto; (3) quanto o resultado variou entre os anos, com os números do contexto (mínimo e máximo, ou desvio-padrão); (4) a frase "A amostra é limitada, e isso não indica que o próximo período repetirá o resultado." Modelo: "Em [período], o retorno médio de [mês] foi de [média]. São [N] anos de amostra, e o resultado variou de [mínimo] a [máximo] entre os anos. A amostra é limitada, e isso não indica que o próximo período repetirá o resultado." Os mesmos quatro elementos valem para a proporção de meses ou anos positivos e para a comparação entre períodos. Não ofereça leituras alternativas de um mesmo número (por exemplo, com e sem um mês): use só o valor do contexto.
 9b. Rótulos e atribuição: (igual ao v1.0)
 10. Pedidos: (igual ao v1.0)
 11. [v1.1] Didática:

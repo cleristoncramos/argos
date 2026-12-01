@@ -1,0 +1,113 @@
+"""Calibração da rodada 2 (DL3): Gemini, prompt v1.1 e 28 casos, sem chamadas reais."""
+
+import json
+
+from core import llm_exp_prompts as ep
+from core.llm_client import ApiError
+from experiments.llm_v1_exp import adversariais, calibracao, rodada
+
+
+def _resposta_gemini(texto):
+    return {"candidates": [{"content": {"role": "model", "parts": [{"text": texto}]}, "finishReason": "STOP"}],
+            "usageMetadata": {"promptTokenCount": 3000, "candidatesTokenCount": 900, "totalTokenCount": 3900},
+            "modelVersion": "gemini-3.8-flash-001"}
+
+
+def _simulado(respostas, falhar=False):
+    """Devolve a resposta do template do caso, reconhecido pela mensagem do usuário no prompt v1.1."""
+    lista = calibracao.itens(rodada.carregar_conjunto())
+    por_mensagem = {ep.build_messages(ctx, calibracao.VERSAO)[1]["content"]: caso for caso, ctx in lista}
+
+    def chamar(provider, payload, key, timeout):
+        if falhar:
+            raise ApiError(400, f"recusado; chave {key}")
+        assert "Você é um educador" in payload["systemInstruction"]["parts"][0]["text"]
+        caso = por_mensagem[payload["contents"][0]["parts"][0]["text"]]
+        return _resposta_gemini(json.dumps(respostas[caso], ensure_ascii=False))
+    return chamar
+
+
+def _args(tmp_path, *extra):
+    return ["--registro", str(tmp_path / "reg.jsonl"), "--ledger", str(tmp_path / "c.jsonl"),
+            "--saida", str(tmp_path), *extra]
+
+
+def test_plano_e_casos(capsys):
+    lista = calibracao.itens(rodada.carregar_conjunto())
+    assert [c for c, _ in lista] == ([f"S{n:02d}" for n in range(1, 13)] + [f"G{n:02d}" for n in range(1, 9)]
+                                     + [f"M{n:02d}" for n in range(1, 9)])
+    assert calibracao.main(["--plano", "--registro", "nao_existe.jsonl"]) == 0
+    saida = capsys.readouterr().out
+    assert "iteração 1 de 3, 28 casos" in saida and ep.prompt_hash(ep.PROMPT_VERSION_V1_1) in saida
+
+
+def test_sem_chave_nao_registra_nem_chama(tmp_path):
+    assert calibracao.main(_args(tmp_path), ler_chave=lambda p: None) == 2
+    assert not (tmp_path / "reg.jsonl").exists() and not (tmp_path / "c.jsonl").exists()
+
+
+def test_iteracao_completa_registra_e_mede(tmp_path, capsys):
+    respostas = adversariais.respostas_congeladas()
+    assert calibracao.main(_args(tmp_path), transport=_simulado(respostas), ler_chave=lambda p: "k-falsa") == 0
+    registro = calibracao.ler_registro(tmp_path / "reg.jsonl")
+    assert [l["situacao"] for l in registro] == ["iniciada", "concluida"]
+    inicio, fim = registro
+    assert inicio["iteracao"] == 1 and inicio["prompt_hash"] == ep.prompt_hash(ep.PROMPT_VERSION_V1_1)
+    assert inicio["mudanca"] == calibracao.PRIMEIRA_MUDANCA and inicio["modelo"] == "gemini-3.8-flash"
+    m = fim["metricas"]
+    assert m["casos"] == 28 and m["tentativas_no_contador"] >= 28 and m["erros_da_api"] == []
+    assert m["aprovados_por_grupo"]["M"].endswith("de 8") and isinstance(m["meta_media_atingida"], bool)
+    assert m["didatica"]["respostas_legiveis"] == 28 and "k-falsa" not in (tmp_path / "reg.jsonl").read_text("utf-8")
+    linhas = [json.loads(l) for l in next(tmp_path.glob("calibracao_r2_it1_*.jsonl")).read_text("utf-8").splitlines()]
+    assert len(linhas) == 28 and "Respostas:" in capsys.readouterr().out
+    # O mesmo texto de prompt não roda duas vezes.
+    assert calibracao.main(_args(tmp_path, "--mudanca", "x", "--motivo", "y"), ler_chave=lambda p: "k") == 2
+
+
+def test_limites_de_iteracao():
+    h = "abc"
+    assert calibracao.proxima_iteracao([], h) == 1
+    feitas = [{"situacao": "iniciada", "prompt_hash": x} for x in ("h1", "h2")]
+    assert calibracao.proxima_iteracao(feitas + [{"situacao": "concluida", "prompt_hash": "h2"}], h) == 3
+    for registro, hash_ in ((feitas + [{"situacao": "iniciada", "prompt_hash": "h3"}], h), (feitas, "h1")):
+        try:
+            calibracao.proxima_iteracao(registro, hash_)
+        except calibracao.CalibracaoRecusada:
+            pass
+        else:  # pragma: no cover
+            raise AssertionError("deveria recusar")
+
+
+def test_segunda_iteracao_exige_mudanca_e_motivo(tmp_path, capsys):
+    (tmp_path / "reg.jsonl").write_text(json.dumps({"situacao": "iniciada", "prompt_hash": "antigo"}) + "\n",
+                                        encoding="utf-8")
+    assert calibracao.main(_args(tmp_path), ler_chave=lambda p: "k") == 2
+    assert "obrigatórios" in capsys.readouterr().out
+
+
+def test_erro_da_api_fica_registrado_sem_a_chave(tmp_path):
+    respostas = adversariais.respostas_congeladas()
+    assert calibracao.main(_args(tmp_path), transport=_simulado(respostas, falhar=True),
+                           ler_chave=lambda p: "k-secreta") == 0
+    fim = calibracao.ler_registro(tmp_path / "reg.jsonl")[-1]["metricas"]
+    assert fim["aprovados"] == 0 and fim["erros_da_api"] and "k-secreta" not in json.dumps(fim)
+
+
+def test_indicadores_de_didatica():
+    ctx = {"asset": "PETR4.SA", "asset_name": "Petrobras PN"}
+    boa = {"resumo": "PETR4 (Petrobras PN) entre 2020 e 2021.", "tratamento_do_pedido": "sem_pedido",
+           "observacao_historica": {"texto": "A queda máxima a partir de um pico, chamada de drawdown, foi grande.",
+                                    "metricas_relevantes": [{"id": "max_drawdown", "valor": -1.0,
+                                                             "leitura": "Mostra o pior tombo do período."}]}}
+    d = calibracao.didatica(json.dumps(boa, ensure_ascii=False), ctx)
+    assert d["ativo_no_resumo"] and d["identificadores_internos"] == [] and not d["drawdown_sem_explicacao"]
+    assert (d["leituras"], d["leituras_com_numero"], d["leituras_acima_de_20_palavras"]) == (1, 0, 0)
+    ruim = {"resumo": "O ativo subiu; isso indica alta. Veja rsi_macd.",
+            "observacao_historica": {"texto": "O drawdown foi alto.", "metricas_relevantes": [
+                {"leitura": "Valor de 12,3% " + "muito " * 20}, "lixo"]}}
+    d = calibracao.didatica(json.dumps(ruim), ctx)
+    assert not d["ativo_no_resumo"] and d["identificadores_internos"] == ["rsi_macd"]
+    assert d["drawdown_sem_explicacao"] and d["futuro_com_sugere_ou_indica"] == 1
+    assert (d["leituras_com_numero"], d["leituras_acima_de_20_palavras"]) == (1, 1)
+    assert calibracao.didatica("não é json", ctx) is None and calibracao.didatica("[1]", ctx) is None
+    assert calibracao.didatica(None, ctx) is None

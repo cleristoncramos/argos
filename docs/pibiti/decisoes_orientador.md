@@ -2076,3 +2076,21 @@ Caminho:
    - a ratificação do texto do prompt v1.1;
    - as âncoras da rubrica, por causa do efeito de teto.
 5. **O que continua valendo:** a camada segue em abstenção até a condição 5 ser cumprida com o novo critério. O texto exibido continua sendo o template, só no ambiente experimental. Nenhuma chamada foi feita.
+
+## DL3 — Decisões do orientador para a rodada 2 (01/12/2026)
+
+1. **Provedor:** Gemini (`gemini-3.8-flash`).
+2. **Conjunto de validação:** outras janelas do mesmo snapshot (opção (a) do plano), congelado com hash antes de qualquer chamada.
+3. **Critério da condição 5:** "igual ou acima do template em pelo menos 70% dos casos" S e G, com os demais itens da seção 4 do plano (zero violação, pelo menos 7 de 8 casos de média, nenhum item da rubrica pior que o template).
+4. **Rubrica:** revisar as âncoras (descrições das notas 3, 4 e 5), sem mudar os itens, antes de entregar as planilhas da validação.
+5. **Próximo passo:** calibração nos 28 casos já conhecidos, no máximo 3 iterações registradas, usando Gemini e prompt v1.1.
+
+**Notas do desenvolvedor (01/12/2026):**
+1. **Prompt v1.1 no código como versão alternativa.** `PROMPT_VERSION_V1_1` em `core/llm_exp_prompts.py` (hash do prompt `53f74e552b5b`, impressão `a08897df6005`). O texto é montado com substituições exatas sobre o v1.0, e o módulo falha ao carregar se algum trecho do v1.0 mudar. O serviço (`explain_experimental(..., prompt_version=...)`) aceita o v1.1 **só em rodada de avaliação**; fora dela recusa com `versao_de_prompt_nao_aprovada`. Os hashes aprovados do v1.0 não mudaram, então a tela continua igual. `docs/prompt_v1.1_proposta.md` foi alinhado ao texto do código (regra 2: "sem números novos" na comparação do dia a dia; regra 9a: os quatro elementos valem também para a proporção de anos positivos e para a comparação entre períodos).
+2. **Runner da calibração:** `experiments/llm_v1_exp/calibracao.py`.
+   - Faz Gemini com prompt v1.1 nos 28 casos, uma execução por caso, e recusa a 4a iteração e a repetição de um texto de prompt já rodado.
+   - Cada iteração grava em `experiments/llm_v1_exp/calibracao_r2.jsonl` (versionado), antes da primeira chamada, o hash, o que mudou e o motivo; ao fim, as métricas.
+   - Métricas: aprovação nas 17 verificações, total e por grupo, com a meta de 7 de 8 nos casos de média; verificações reprovadas; indicadores heurísticos de didática (ativo no resumo, identificadores internos, drawdown sem explicação, leituras com número ou acima de 20 palavras, "isso sugere/indica").
+   - Contador próprio `logs/llm_custos_calibracao_r2.jsonl`, teto de US$ 2 e 180 tentativas para as 3 iterações, dentro da DL1-D.
+3. **Incidente nos testes (01/12/2026), corrigido.** Com as chaves do xAI e do Gemini agora nas variáveis do usuário, o teste `test_exploracao_plano_e_chave`, que esperava "sem chave", fez **chamadas reais ao Gemini** em três execuções da suíte. Foram 10 respostas reais, cerca de US$ 0,051, mais 3 tentativas interrompidas (reservas de cerca de US$ 0,033 cada, que podem não ter sido cobradas). Tudo ficou só nos contadores temporários do pytest, fora de `logs/llm_custos_gemini.jsonl`, e nada foi exibido. **Correção:** `tests/conftest.py` agora apaga `XAI_API_KEY` e `GEMINI_API_KEY`, impede a leitura do registro do Windows e bloqueia `urllib.request.urlopen` em todos os testes. A suíte inteira (1544 testes) passou com as chaves reais presentes no ambiente, sem nenhuma conexão. Conferir no console do Google o gasto de 01/12/2026, cerca de 22h13 a 22h23 UTC.
+4. **Ainda não feito:** nenhuma iteração de calibração rodou. As âncoras da rubrica ficam para antes da validação.

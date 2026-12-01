@@ -575,7 +575,11 @@ Etapa 0 — revisão de escopo:
   - [x] Escolha do provedor (xAI ou Gemini) na página Configurações, só no ambiente experimental e só como preferência, sem chamadas enquanto a camada com modelo estiver em abstenção (29/11/2026)
   - [x] DL3 (01/12/2026): sair da abstenção autorizado, com as sete correções; LLM só no ambiente experimental até nova decisão depois do O6
   - [x] Prompt v1.1 proposto (`docs/prompt_v1.1_proposta.md`) e desenho da rodada 2 (`docs/llm_rodada2_plano.md`), 01/12/2026, sem chamadas
-  - [ ] Orientador decide: provedor, conjunto de validação, critério da condição 5, âncoras da rubrica e ratificação do prompt v1.1
+  - [x] Orientador decidiu (01/12/2026): Gemini; outras janelas do mesmo snapshot; "igual ou acima" em pelo menos 70%; revisar as âncoras da rubrica
+  - [x] Prompt v1.1 no código como versão alternativa, só em rodada de avaliação (hash `53f74e552b5b`), e runner `calibracao.py` com contador próprio
+  - [x] Suíte isolada das chaves reais e da rede (`tests/conftest.py`), depois das chamadas reais acidentais de 01/12/2026
+  - [ ] Conferir no console do Google o gasto acidental dos testes em 01/12/2026 (cerca de US$ 0,05)
+  - [ ] Âncoras da rubrica (notas 3, 4 e 5 por item) revisadas antes das planilhas da validação
   - [ ] Calibração (até 3 iterações nos 28 casos da fase1-v2), congelamento e ratificação do prompt, com novos hashes em `APPROVED_HASHES`
   - [ ] Conjunto de validação `fase2-v1` montado e congelado com hash antes de qualquer chamada
   - [ ] Validação: respostas novas (2 execuções), avaliação cega com os mesmos avaliadores, relatório e veredito da condição 5
