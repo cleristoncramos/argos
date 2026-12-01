@@ -2041,3 +2041,38 @@ Decisões complementares:
 2. **RSI de série plana:** a convenção está registrada na metodologia com o motivo da decisão. O comportamento já era esse, com teste (`test_rsi_wilder_a_mao` e os testes de indicadores), e o item pendente foi fechado.
 3. **Metodologia:** registra que 0% é a convenção base, não uma taxa fixa, e onde a taxa usada aparece.
 4. **Suíte:** 1.534 testes, com 100% de cobertura do `core/` e sem avisos.
+
+## DL3 — LLM: sair da abstenção (01/12/2026)
+
+**Nova decisão do orientador.** Ela revoga a restrição de 29/11/2026 ("nenhuma revisão de prompt neste ciclo") e autoriza a melhoria da LLM no Argos.
+
+**Objetivo** (proposta apresentada pelo autor e aceita): sair da abstenção e ter a LLM ativa, com explicação aprofundada e didática acionada pelo usuário. O desenho da funcionalidade é um ícone discreto ao lado de cada gráfico, que ativa a explicação sob demanda, interpretando a análise do período e do ativo em linguagem para leigos.
+
+Correções aceitas (vinculantes):
+1. Revogação confirmada — autoriza revisão do prompt.
+2. Separar utilidade (20 casos) da ressalva de amostra (8 casos).
+3. Prompt compatível com protocolo: sem futuro fora da estimativa, sem sinais, só JSON. Item 3 vira "o que os dados não permitem concluir".
+4. Validação com conjunto novo, congelado antes, avaliação cega.
+5. Critério da condição 5 fixado antes de rodar.
+6. Novo prompt reabre o portão (hash, ratificação, condições 1, 2, 6, 5).
+7. LLM experimental-only por enquanto — evita emenda ao CEP.
+
+Caminho:
+1. Prompt v1.1 compatível com protocolo.
+2. Nova rodada com casos separados (calibração e validação), critério fixado antes, avaliação cega.
+3. LLM experimental-only até nova decisão após o O6.
+
+**Notas do desenvolvedor (01/12/2026):**
+1. **Origem das correções:** as sete correções respondem aos pontos levantados na análise da proposta. Os "20 casos que falharam" eram, na verdade, 20 casos aprovados nas 17 verificações em que o Grok perdeu em utilidade; os 8 casos de média foram os bloqueados. O item "o que observar daqui em diante" falaria do futuro fora da estimativa. Calibrar e validar nos mesmos casos seria ajuste sob medida. E o protocolo do CEP diz que a camada não é exibida aos participantes do O6.
+2. **Prompt v1.1 proposto:** `docs/prompt_v1.1_proposta.md`, com cada mudança ligada a uma falha observada na avaliação cega. **Ainda não está no código.** O prompt v1.0 aprovado continua em vigor até a ratificação, porque trocá-lo no código muda o hash e bloqueia o serviço (`protocolo_nao_aprovado`). O esquema e os textos fixos não mudam, então a condição 2 deve ser só reconfirmada.
+3. **Desenho da rodada 2:** `docs/llm_rodada2_plano.md`.
+   - **Conjuntos:** a calibração usa os 28 casos da fase1-v2, com até 3 iterações registradas. A validação usa um conjunto novo, `fase2-v1`, congelado com hash antes de qualquer chamada.
+   - **Critério proposto para a condição 5:** zero violação; pelo menos 7 de 8 casos de média aprovados; o modelo igual ou acima do template em pelo menos 70% dos casos S e G; e nenhum item da rubrica pior que o template.
+   - **Custo estimado:** abaixo de US$ 3.
+4. **Pontos que o orientador precisa decidir antes de começar** (seção 6 do plano):
+   - o provedor (Grok ou Gemini);
+   - o conjunto de validação (outras janelas do mesmo snapshot ou outros ativos);
+   - o critério da condição 5, incluindo o que "superar" quer dizer;
+   - a ratificação do texto do prompt v1.1;
+   - as âncoras da rubrica, por causa do efeito de teto.
+5. **O que continua valendo:** a camada segue em abstenção até a condição 5 ser cumprida com o novo critério. O texto exibido continua sendo o template, só no ambiente experimental. Nenhuma chamada foi feita.

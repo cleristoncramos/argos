@@ -573,6 +573,13 @@ Etapa 0 — revisão de escopo:
   - [x] Exploração do Gemini encerrada como achado registrado (DL2-I, 29/11/2026); nenhuma revisão de prompt neste ciclo; hipótese para versão futura registrada
   - [x] Template ligado à "Explicação assistida" da Análise Individual só com `ARGOS_AMBIENTE=experimental_restrito` (29/11/2026); versão pública sem a camada
   - [x] Escolha do provedor (xAI ou Gemini) na página Configurações, só no ambiente experimental e só como preferência, sem chamadas enquanto a camada com modelo estiver em abstenção (29/11/2026)
+  - [x] DL3 (01/12/2026): sair da abstenção autorizado, com as sete correções; LLM só no ambiente experimental até nova decisão depois do O6
+  - [x] Prompt v1.1 proposto (`docs/prompt_v1.1_proposta.md`) e desenho da rodada 2 (`docs/llm_rodada2_plano.md`), 01/12/2026, sem chamadas
+  - [ ] Orientador decide: provedor, conjunto de validação, critério da condição 5, âncoras da rubrica e ratificação do prompt v1.1
+  - [ ] Calibração (até 3 iterações nos 28 casos da fase1-v2), congelamento e ratificação do prompt, com novos hashes em `APPROVED_HASHES`
+  - [ ] Conjunto de validação `fase2-v1` montado e congelado com hash antes de qualquer chamada
+  - [ ] Validação: respostas novas (2 execuções), avaliação cega com os mesmos avaliadores, relatório e veredito da condição 5
+  - [ ] Se a condição 5 for cumprida: ícone de explicação ao lado de cada gráfico, só no ambiente experimental
   - [ ] **Próximo ciclo** (decisão de 29/11/2026): explicação das maiores altas e quedas com os eventos curados, em nova versão do protocolo e com nova ratificação; sem evento correspondente, o texto diz "não há explicação curada"
   - [x] Condição 3 do portão atendida (29/11/2026): lista de acesso versionada fora do Git, 4 contas, hash `6ad03dc2c4e2…`; identidade no início da sessão, conferida a cada clique, e registro de acesso sem identidade
   - [ ] Arquivar a mensagem original da decisão pós-fase 1
