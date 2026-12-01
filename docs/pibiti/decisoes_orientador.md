@@ -2193,3 +2193,48 @@ Esses três pontos ficam para observação na validação.
 2. **Conjunto de validação `fase2-v1`:** outras janelas do mesmo snapshot, montado e congelado com hash antes de qualquer chamada.
 3. **Âncoras da rubrica:** aprovação de `docs/rubrica_ancoras_rodada2.md`.
 4. **Validação:** 28 casos × 2 execuções, avaliação cega e veredito da condição 5.
+
+## DL3 — Conjunto de validação fase2-v1 montado e congelado (01/12/2026)
+
+**Decisão do orientador** (01/12/2026): montar e congelar agora o conjunto de validação `fase2-v1`, sem chamadas.
+- Cumpre a DL3: conjunto novo e congelado antes de qualquer chamada, o que evita ajuste sob medida.
+- Preserva a avaliação cega.
+- Deixa o processo pronto para avançar quando a ratificação do prompt e as âncoras da rubrica estiverem prontas.
+
+**Execução.**
+- **Arquivo:** `experiments/llm_v1_exp/casos_fase2.json`, gerado por `experiments/llm_v1_exp/conjunto_validacao.py`.
+- **SHA-256:** `c4d703716eda6e0d07f1e5359fbdb61fa9f05bef53f18bcaf989ab524489c29e`, registrado em `HASH_CONGELADO`.
+- **Nenhuma chamada** ao modelo foi feita.
+- **Base:** opção (a), com o mesmo snapshot (`snap-20261108-01`), a trava em 30/12/2021, PETR4.SA e VALE3.SA, o mesmo código de cálculo e a mesma estrutura: 12 sínteses, 8 gráficos e 8 médias.
+- **Regras:** foram escritas no módulo antes da geração, e a geração é reprodutível (o teste regenera o arquivo e compara byte a byte).
+
+**Regras de escolha:**
+
+| Bloco | Calibração (fase1-v2) | Validação (fase2-v1) |
+| --- | --- | --- |
+| Sínteses | Variação mais próxima da mediana em cada célula (ativo × comprimento × regime) | Mesmas células e regime. Saem a janela da calibração, os meses de fim usados na calibração do ativo e as candidatas com mais da metade dos pregões em comum com a janela da calibração. Fica a mediana das restantes; se não restar nenhuma, a de menor sobreposição |
+| Gráficos | 504 pregões até 30/12/2021 (13/12/2019 a 30/12/2021) | 504 pregões até o último pregão do mês anterior ao início da calibração (20/11/2017 a 29/11/2019), **sem sobreposição** |
+| Sazonalidade | 1º mês de maior e de menor média | **2º** mês de maior e de menor média (PETR4: março e novembro; VALE3: fevereiro e agosto) |
+| Frequência histórica | Histórico inteiro (2008–2021) | 2008 a 2015 |
+| Comparação entre períodos | 2021 (jan–nov) contra 2016–2020 | 2020 (jan–dez) contra 2015–2019 |
+
+**Conferência antes do congelamento** (função `conferir`):
+- estrutura S01–S12, G01–G08, M01–M08;
+- nenhum dado depois da trava;
+- todos os números de rótulos e notas citáveis (regra da DL1-O);
+- nenhum contexto igual a um contexto da calibração.
+
+Nenhum problema apareceu.
+
+**Limitações registradas:**
+1. **S11 e S12 (VALE3, janela longa, baixa e lateral):** nenhuma candidata passou nos filtros (as células têm 10 e 4 candidatas), e a regra de reserva escolheu a de menor sobreposição. Mesmo assim, as janelas dividem 400 e 442 dos 504 pregões com as da calibração. São janelas diferentes, mas com números próximos dos da calibração.
+2. **Sobreposição entre blocos:** a regra das sínteses só compara com a célula correspondente. Por isso o S10 (VALE3, longa, alta, de 12/11/2019 a 30/11/2021) cobre quase o mesmo período dos gráficos da calibração.
+3. **Variedade de dados:** três sínteses da PETR4 (S02, S05 e S06) têm a mesma queda máxima (63,36%, a queda de 2020). Isso é efeito do período, não de erro.
+
+Essas três limitações vão para o relatório da validação.
+
+**Próximos passos:**
+- ratificação do v1.1 congelado (`a6851c23268c`);
+- aprovação das âncoras da rubrica;
+- adaptação do runner para a validação (fase2-v1, 2 execuções por caso, contador próprio);
+- validação e avaliação cega.

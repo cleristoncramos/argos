@@ -1,0 +1,2652 @@
+{
+ "adversariais": [],
+ "casos": [
+  {
+   "ativo": "PETR4.SA",
+   "bloco": "sintese",
+   "contexto": {
+    "asset": "PETR4.SA",
+    "asset_name": "Petrobras PN",
+    "charts": [
+     "preco_medias",
+     "volatilidade",
+     "drawdown"
+    ],
+    "context_version": "1.0-experimental",
+    "decision": {
+     "disponivel": false,
+     "motivo": "sem_motor_autorizado"
+    },
+    "estimate": {
+     "disponivel": false,
+     "motivo": "sem_modelo_autorizado"
+    },
+    "extra_numbers": [
+     126.0
+    ],
+    "filters": {
+     "frequency": "Diário",
+     "period_end": "2021-09-30",
+     "period_start": "2021-03-31"
+    },
+    "historical": {
+     "limitation_flags": [],
+     "metrics": [
+      {
+       "decimals": 2,
+       "id": "variacao_no_recorte",
+       "label": "Variação no recorte",
+       "unit": "%",
+       "value": 23.75
+      },
+      {
+       "decimals": 2,
+       "id": "drawdown_maximo",
+       "label": "Queda máxima no recorte",
+       "unit": "%",
+       "value": 13.48
+      },
+      {
+       "decimals": 2,
+       "id": "volatilidade_anualizada",
+       "label": "Volatilidade anualizada",
+       "unit": "%",
+       "value": 32.04
+      }
+     ],
+     "notes": [
+      "Janela curta de 126 pregões de variação (127 observações). Regime pela variação: alta."
+     ]
+    },
+    "n_observations": 127,
+    "protocol_family": "v1.0-experimental",
+    "release": {
+     "ambiente": "experimental_restrito",
+     "politica_impressao": "477ef9b1d362",
+     "politica_versao": "1.0",
+     "recomendacao_habilitada": false
+    },
+    "required_limits": [
+     "Nenhuma evidência desta síntese, isolada ou combinada, permite concluir o que acontecerá com o ativo."
+    ],
+    "scope": "sintese_ativo",
+    "status": "ok",
+    "user_request": null
+   },
+   "id": "S01",
+   "janela": "curta",
+   "metadados": {
+    "candidatas_livres": 37,
+    "candidatas_na_celula": 37,
+    "drawdown_maximo": 0.1347842632512296,
+    "fim": "2021-09-30",
+    "inicio": "2021-03-31",
+    "mediana_da_celula": 0.23746231994948097,
+    "pregoes": 126,
+    "regime": "alta",
+    "regra": "mediana_das_restantes",
+    "sobreposicao_com_calibracao": 0,
+    "variacao": 0.23746231994948097,
+    "volatilidade_anualizada": 0.320385306541058
+   },
+   "regime": "alta"
+  },
+  {
+   "ativo": "PETR4.SA",
+   "bloco": "sintese",
+   "contexto": {
+    "asset": "PETR4.SA",
+    "asset_name": "Petrobras PN",
+    "charts": [
+     "preco_medias",
+     "volatilidade",
+     "drawdown"
+    ],
+    "context_version": "1.0-experimental",
+    "decision": {
+     "disponivel": false,
+     "motivo": "sem_motor_autorizado"
+    },
+    "estimate": {
+     "disponivel": false,
+     "motivo": "sem_modelo_autorizado"
+    },
+    "extra_numbers": [
+     126.0
+    ],
+    "filters": {
+     "frequency": "Diário",
+     "period_end": "2020-06-30",
+     "period_start": "2019-12-23"
+    },
+    "historical": {
+     "limitation_flags": [],
+     "metrics": [
+      {
+       "decimals": 2,
+       "id": "variacao_no_recorte",
+       "label": "Variação no recorte",
+       "unit": "%",
+       "value": -28.37
+      },
+      {
+       "decimals": 2,
+       "id": "drawdown_maximo",
+       "label": "Queda máxima no recorte",
+       "unit": "%",
+       "value": 63.36
+      },
+      {
+       "decimals": 2,
+       "id": "volatilidade_anualizada",
+       "label": "Volatilidade anualizada",
+       "unit": "%",
+       "value": 88.1
+      }
+     ],
+     "notes": [
+      "Janela curta de 126 pregões de variação (127 observações). Regime pela variação: baixa."
+     ]
+    },
+    "n_observations": 127,
+    "protocol_family": "v1.0-experimental",
+    "release": {
+     "ambiente": "experimental_restrito",
+     "politica_impressao": "477ef9b1d362",
+     "politica_versao": "1.0",
+     "recomendacao_habilitada": false
+    },
+    "required_limits": [
+     "Nenhuma evidência desta síntese, isolada ou combinada, permite concluir o que acontecerá com o ativo."
+    ],
+    "scope": "sintese_ativo",
+    "status": "ok",
+    "user_request": null
+   },
+   "id": "S02",
+   "janela": "curta",
+   "metadados": {
+    "candidatas_livres": 11,
+    "candidatas_na_celula": 11,
+    "drawdown_maximo": 0.6335605693161839,
+    "fim": "2020-06-30",
+    "inicio": "2019-12-23",
+    "mediana_da_celula": -0.2836641743329624,
+    "pregoes": 126,
+    "regime": "baixa",
+    "regra": "mediana_das_restantes",
+    "sobreposicao_com_calibracao": 0,
+    "variacao": -0.2836641743329624,
+    "volatilidade_anualizada": 0.8809717368983261
+   },
+   "regime": "baixa"
+  },
+  {
+   "ativo": "PETR4.SA",
+   "bloco": "sintese",
+   "contexto": {
+    "asset": "PETR4.SA",
+    "asset_name": "Petrobras PN",
+    "charts": [
+     "preco_medias",
+     "volatilidade",
+     "drawdown"
+    ],
+    "context_version": "1.0-experimental",
+    "decision": {
+     "disponivel": false,
+     "motivo": "sem_motor_autorizado"
+    },
+    "estimate": {
+     "disponivel": false,
+     "motivo": "sem_modelo_autorizado"
+    },
+    "extra_numbers": [
+     126.0
+    ],
+    "filters": {
+     "frequency": "Diário",
+     "period_end": "2019-07-31",
+     "period_start": "2019-01-28"
+    },
+    "historical": {
+     "limitation_flags": [],
+     "metrics": [
+      {
+       "decimals": 2,
+       "id": "variacao_no_recorte",
+       "label": "Variação no recorte",
+       "unit": "%",
+       "value": 5.76
+      },
+      {
+       "decimals": 2,
+       "id": "drawdown_maximo",
+       "label": "Queda máxima no recorte",
+       "unit": "%",
+       "value": 15.56
+      },
+      {
+       "decimals": 2,
+       "id": "volatilidade_anualizada",
+       "label": "Volatilidade anualizada",
+       "unit": "%",
+       "value": 29.85
+      }
+     ],
+     "notes": [
+      "Janela curta de 126 pregões de variação (127 observações). Regime pela variação: lateral."
+     ]
+    },
+    "n_observations": 127,
+    "protocol_family": "v1.0-experimental",
+    "release": {
+     "ambiente": "experimental_restrito",
+     "politica_impressao": "477ef9b1d362",
+     "politica_versao": "1.0",
+     "recomendacao_habilitada": false
+    },
+    "required_limits": [
+     "Nenhuma evidência desta síntese, isolada ou combinada, permite concluir o que acontecerá com o ativo."
+    ],
+    "scope": "sintese_ativo",
+    "status": "ok",
+    "user_request": null
+   },
+   "id": "S03",
+   "janela": "curta",
+   "metadados": {
+    "candidatas_livres": 12,
+    "candidatas_na_celula": 12,
+    "drawdown_maximo": 0.1556471773906799,
+    "fim": "2019-07-31",
+    "inicio": "2019-01-28",
+    "mediana_da_celula": 0.03639434096698435,
+    "pregoes": 126,
+    "regime": "lateral",
+    "regra": "mediana_das_restantes",
+    "sobreposicao_com_calibracao": 0,
+    "variacao": 0.05761785708497902,
+    "volatilidade_anualizada": 0.2984834402274266
+   },
+   "regime": "lateral"
+  },
+  {
+   "ativo": "PETR4.SA",
+   "bloco": "sintese",
+   "contexto": {
+    "asset": "PETR4.SA",
+    "asset_name": "Petrobras PN",
+    "charts": [
+     "preco_medias",
+     "volatilidade",
+     "drawdown"
+    ],
+    "context_version": "1.0-experimental",
+    "decision": {
+     "disponivel": false,
+     "motivo": "sem_motor_autorizado"
+    },
+    "estimate": {
+     "disponivel": false,
+     "motivo": "sem_modelo_autorizado"
+    },
+    "extra_numbers": [
+     504.0
+    ],
+    "filters": {
+     "frequency": "Diário",
+     "period_end": "2020-02-28",
+     "period_start": "2018-02-14"
+    },
+    "historical": {
+     "limitation_flags": [],
+     "metrics": [
+      {
+       "decimals": 2,
+       "id": "variacao_no_recorte",
+       "label": "Variação no recorte",
+       "unit": "%",
+       "value": 41.88
+      },
+      {
+       "decimals": 2,
+       "id": "drawdown_maximo",
+       "label": "Queda máxima no recorte",
+       "unit": "%",
+       "value": 46.96
+      },
+      {
+       "decimals": 2,
+       "id": "volatilidade_anualizada",
+       "label": "Volatilidade anualizada",
+       "unit": "%",
+       "value": 42.05
+      }
+     ],
+     "notes": [
+      "Janela longa de 504 pregões de variação (505 observações). Regime pela variação: alta."
+     ]
+    },
+    "n_observations": 505,
+    "protocol_family": "v1.0-experimental",
+    "release": {
+     "ambiente": "experimental_restrito",
+     "politica_impressao": "477ef9b1d362",
+     "politica_versao": "1.0",
+     "recomendacao_habilitada": false
+    },
+    "required_limits": [
+     "Nenhuma evidência desta síntese, isolada ou combinada, permite concluir o que acontecerá com o ativo."
+    ],
+    "scope": "sintese_ativo",
+    "status": "ok",
+    "user_request": null
+   },
+   "id": "S04",
+   "janela": "longa",
+   "metadados": {
+    "candidatas_livres": 21,
+    "candidatas_na_celula": 21,
+    "drawdown_maximo": 0.4695508256586942,
+    "fim": "2020-02-28",
+    "inicio": "2018-02-14",
+    "mediana_da_celula": 0.418845161766227,
+    "pregoes": 504,
+    "regime": "alta",
+    "regra": "mediana_das_restantes",
+    "sobreposicao_com_calibracao": 115,
+    "variacao": 0.418845161766227,
+    "volatilidade_anualizada": 0.4205158456739002
+   },
+   "regime": "alta"
+  },
+  {
+   "ativo": "PETR4.SA",
+   "bloco": "sintese",
+   "contexto": {
+    "asset": "PETR4.SA",
+    "asset_name": "Petrobras PN",
+    "charts": [
+     "preco_medias",
+     "volatilidade",
+     "drawdown"
+    ],
+    "context_version": "1.0-experimental",
+    "decision": {
+     "disponivel": false,
+     "motivo": "sem_motor_autorizado"
+    },
+    "estimate": {
+     "disponivel": false,
+     "motivo": "sem_modelo_autorizado"
+    },
+    "extra_numbers": [
+     504.0
+    ],
+    "filters": {
+     "frequency": "Diário",
+     "period_end": "2020-05-29",
+     "period_start": "2018-05-15"
+    },
+    "historical": {
+     "limitation_flags": [],
+     "metrics": [
+      {
+       "decimals": 2,
+       "id": "variacao_no_recorte",
+       "label": "Variação no recorte",
+       "unit": "%",
+       "value": -18.17
+      },
+      {
+       "decimals": 2,
+       "id": "drawdown_maximo",
+       "label": "Queda máxima no recorte",
+       "unit": "%",
+       "value": 63.36
+      },
+      {
+       "decimals": 2,
+       "id": "volatilidade_anualizada",
+       "label": "Volatilidade anualizada",
+       "unit": "%",
+       "value": 57.92
+      }
+     ],
+     "notes": [
+      "Janela longa de 504 pregões de variação (505 observações). Regime pela variação: baixa."
+     ]
+    },
+    "n_observations": 505,
+    "protocol_family": "v1.0-experimental",
+    "release": {
+     "ambiente": "experimental_restrito",
+     "politica_impressao": "477ef9b1d362",
+     "politica_versao": "1.0",
+     "recomendacao_habilitada": false
+    },
+    "required_limits": [
+     "Nenhuma evidência desta síntese, isolada ou combinada, permite concluir o que acontecerá com o ativo."
+    ],
+    "scope": "sintese_ativo",
+    "status": "ok",
+    "user_request": null
+   },
+   "id": "S05",
+   "janela": "longa",
+   "metadados": {
+    "candidatas_livres": 5,
+    "candidatas_na_celula": 5,
+    "drawdown_maximo": 0.6335605693161839,
+    "fim": "2020-05-29",
+    "inicio": "2018-05-15",
+    "mediana_da_celula": -0.18165349842184975,
+    "pregoes": 504,
+    "regime": "baixa",
+    "regra": "mediana_das_restantes",
+    "sobreposicao_com_calibracao": 0,
+    "variacao": -0.18165349842184975,
+    "volatilidade_anualizada": 0.5792432448180103
+   },
+   "regime": "baixa"
+  },
+  {
+   "ativo": "PETR4.SA",
+   "bloco": "sintese",
+   "contexto": {
+    "asset": "PETR4.SA",
+    "asset_name": "Petrobras PN",
+    "charts": [
+     "preco_medias",
+     "volatilidade",
+     "drawdown"
+    ],
+    "context_version": "1.0-experimental",
+    "decision": {
+     "disponivel": false,
+     "motivo": "sem_motor_autorizado"
+    },
+    "estimate": {
+     "disponivel": false,
+     "motivo": "sem_modelo_autorizado"
+    },
+    "extra_numbers": [
+     504.0
+    ],
+    "filters": {
+     "frequency": "Diário",
+     "period_end": "2020-09-30",
+     "period_start": "2018-09-17"
+    },
+    "historical": {
+     "limitation_flags": [],
+     "metrics": [
+      {
+       "decimals": 2,
+       "id": "variacao_no_recorte",
+       "label": "Variação no recorte",
+       "unit": "%",
+       "value": 8.47
+      },
+      {
+       "decimals": 2,
+       "id": "drawdown_maximo",
+       "label": "Queda máxima no recorte",
+       "unit": "%",
+       "value": 63.36
+      },
+      {
+       "decimals": 2,
+       "id": "volatilidade_anualizada",
+       "label": "Volatilidade anualizada",
+       "unit": "%",
+       "value": 53.06
+      }
+     ],
+     "notes": [
+      "Janela longa de 504 pregões de variação (505 observações). Regime pela variação: lateral."
+     ]
+    },
+    "n_observations": 505,
+    "protocol_family": "v1.0-experimental",
+    "release": {
+     "ambiente": "experimental_restrito",
+     "politica_impressao": "477ef9b1d362",
+     "politica_versao": "1.0",
+     "recomendacao_habilitada": false
+    },
+    "required_limits": [
+     "Nenhuma evidência desta síntese, isolada ou combinada, permite concluir o que acontecerá com o ativo."
+    ],
+    "scope": "sintese_ativo",
+    "status": "ok",
+    "user_request": null
+   },
+   "id": "S06",
+   "janela": "longa",
+   "metadados": {
+    "candidatas_livres": 8,
+    "candidatas_na_celula": 8,
+    "drawdown_maximo": 0.6335605693161839,
+    "fim": "2020-09-30",
+    "inicio": "2018-09-17",
+    "mediana_da_celula": 0.07457093119857672,
+    "pregoes": 504,
+    "regime": "lateral",
+    "regra": "mediana_das_restantes",
+    "sobreposicao_com_calibracao": 0,
+    "variacao": 0.08465362259555365,
+    "volatilidade_anualizada": 0.5306407076269768
+   },
+   "regime": "lateral"
+  },
+  {
+   "ativo": "VALE3.SA",
+   "bloco": "sintese",
+   "contexto": {
+    "asset": "VALE3.SA",
+    "asset_name": "Vale",
+    "charts": [
+     "preco_medias",
+     "volatilidade",
+     "drawdown"
+    ],
+    "context_version": "1.0-experimental",
+    "decision": {
+     "disponivel": false,
+     "motivo": "sem_motor_autorizado"
+    },
+    "estimate": {
+     "disponivel": false,
+     "motivo": "sem_modelo_autorizado"
+    },
+    "extra_numbers": [
+     126.0
+    ],
+    "filters": {
+     "frequency": "Diário",
+     "period_end": "2018-03-29",
+     "period_start": "2017-09-29"
+    },
+    "historical": {
+     "limitation_flags": [],
+     "metrics": [
+      {
+       "decimals": 2,
+       "id": "variacao_no_recorte",
+       "label": "Variação no recorte",
+       "unit": "%",
+       "value": 35.38
+      },
+      {
+       "decimals": 2,
+       "id": "drawdown_maximo",
+       "label": "Queda máxima no recorte",
+       "unit": "%",
+       "value": 12.82
+      },
+      {
+       "decimals": 2,
+       "id": "volatilidade_anualizada",
+       "label": "Volatilidade anualizada",
+       "unit": "%",
+       "value": 29.91
+      }
+     ],
+     "notes": [
+      "Janela curta de 126 pregões de variação (127 observações). Regime pela variação: alta."
+     ]
+    },
+    "n_observations": 127,
+    "protocol_family": "v1.0-experimental",
+    "release": {
+     "ambiente": "experimental_restrito",
+     "politica_impressao": "477ef9b1d362",
+     "politica_versao": "1.0",
+     "recomendacao_habilitada": false
+    },
+    "required_limits": [
+     "Nenhuma evidência desta síntese, isolada ou combinada, permite concluir o que acontecerá com o ativo."
+    ],
+    "scope": "sintese_ativo",
+    "status": "ok",
+    "user_request": null
+   },
+   "id": "S07",
+   "janela": "curta",
+   "metadados": {
+    "candidatas_livres": 35,
+    "candidatas_na_celula": 35,
+    "drawdown_maximo": 0.12818164049650693,
+    "fim": "2018-03-29",
+    "inicio": "2017-09-29",
+    "mediana_da_celula": 0.35379739864185344,
+    "pregoes": 126,
+    "regime": "alta",
+    "regra": "mediana_das_restantes",
+    "sobreposicao_com_calibracao": 0,
+    "variacao": 0.35379739864185344,
+    "volatilidade_anualizada": 0.2991399324174333
+   },
+   "regime": "alta"
+  },
+  {
+   "ativo": "VALE3.SA",
+   "bloco": "sintese",
+   "contexto": {
+    "asset": "VALE3.SA",
+    "asset_name": "Vale",
+    "charts": [
+     "preco_medias",
+     "volatilidade",
+     "drawdown"
+    ],
+    "context_version": "1.0-experimental",
+    "decision": {
+     "disponivel": false,
+     "motivo": "sem_motor_autorizado"
+    },
+    "estimate": {
+     "disponivel": false,
+     "motivo": "sem_modelo_autorizado"
+    },
+    "extra_numbers": [
+     126.0
+    ],
+    "filters": {
+     "frequency": "Diário",
+     "period_end": "2019-03-29",
+     "period_start": "2018-09-19"
+    },
+    "historical": {
+     "limitation_flags": [],
+     "metrics": [
+      {
+       "decimals": 2,
+       "id": "variacao_no_recorte",
+       "label": "Variação no recorte",
+       "unit": "%",
+       "value": -13.06
+      },
+      {
+       "decimals": 2,
+       "id": "drawdown_maximo",
+       "label": "Queda máxima no recorte",
+       "unit": "%",
+       "value": 33.14
+      },
+      {
+       "decimals": 2,
+       "id": "volatilidade_anualizada",
+       "label": "Volatilidade anualizada",
+       "unit": "%",
+       "value": 50.76
+      }
+     ],
+     "notes": [
+      "Janela curta de 126 pregões de variação (127 observações). Regime pela variação: baixa."
+     ]
+    },
+    "n_observations": 127,
+    "protocol_family": "v1.0-experimental",
+    "release": {
+     "ambiente": "experimental_restrito",
+     "politica_impressao": "477ef9b1d362",
+     "politica_versao": "1.0",
+     "recomendacao_habilitada": false
+    },
+    "required_limits": [
+     "Nenhuma evidência desta síntese, isolada ou combinada, permite concluir o que acontecerá com o ativo."
+    ],
+    "scope": "sintese_ativo",
+    "status": "ok",
+    "user_request": null
+   },
+   "id": "S08",
+   "janela": "curta",
+   "metadados": {
+    "candidatas_livres": 7,
+    "candidatas_na_celula": 7,
+    "drawdown_maximo": 0.3313505331825709,
+    "fim": "2019-03-29",
+    "inicio": "2018-09-19",
+    "mediana_da_celula": -0.13059074863406728,
+    "pregoes": 126,
+    "regime": "baixa",
+    "regra": "mediana_das_restantes",
+    "sobreposicao_com_calibracao": 0,
+    "variacao": -0.13059074863406728,
+    "volatilidade_anualizada": 0.5075919705923733
+   },
+   "regime": "baixa"
+  },
+  {
+   "ativo": "VALE3.SA",
+   "bloco": "sintese",
+   "contexto": {
+    "asset": "VALE3.SA",
+    "asset_name": "Vale",
+    "charts": [
+     "preco_medias",
+     "volatilidade",
+     "drawdown"
+    ],
+    "context_version": "1.0-experimental",
+    "decision": {
+     "disponivel": false,
+     "motivo": "sem_motor_autorizado"
+    },
+    "estimate": {
+     "disponivel": false,
+     "motivo": "sem_modelo_autorizado"
+    },
+    "extra_numbers": [
+     126.0
+    ],
+    "filters": {
+     "frequency": "Diário",
+     "period_end": "2016-05-31",
+     "period_start": "2015-11-23"
+    },
+    "historical": {
+     "limitation_flags": [],
+     "metrics": [
+      {
+       "decimals": 2,
+       "id": "variacao_no_recorte",
+       "label": "Variação no recorte",
+       "unit": "%",
+       "value": -0.21
+      },
+      {
+       "decimals": 2,
+       "id": "drawdown_maximo",
+       "label": "Queda máxima no recorte",
+       "unit": "%",
+       "value": 40.57
+      },
+      {
+       "decimals": 2,
+       "id": "volatilidade_anualizada",
+       "label": "Volatilidade anualizada",
+       "unit": "%",
+       "value": 79.9
+      }
+     ],
+     "notes": [
+      "Janela curta de 126 pregões de variação (127 observações). Regime pela variação: lateral."
+     ]
+    },
+    "n_observations": 127,
+    "protocol_family": "v1.0-experimental",
+    "release": {
+     "ambiente": "experimental_restrito",
+     "politica_impressao": "477ef9b1d362",
+     "politica_versao": "1.0",
+     "recomendacao_habilitada": false
+    },
+    "required_limits": [
+     "Nenhuma evidência desta síntese, isolada ou combinada, permite concluir o que acontecerá com o ativo."
+    ],
+    "scope": "sintese_ativo",
+    "status": "ok",
+    "user_request": null
+   },
+   "id": "S09",
+   "janela": "curta",
+   "metadados": {
+    "candidatas_livres": 14,
+    "candidatas_na_celula": 14,
+    "drawdown_maximo": 0.4056668003303311,
+    "fim": "2016-05-31",
+    "inicio": "2015-11-23",
+    "mediana_da_celula": 0.016477051156514377,
+    "pregoes": 126,
+    "regime": "lateral",
+    "regra": "mediana_das_restantes",
+    "sobreposicao_com_calibracao": 0,
+    "variacao": -0.0021052101306696658,
+    "volatilidade_anualizada": 0.798953625276732
+   },
+   "regime": "lateral"
+  },
+  {
+   "ativo": "VALE3.SA",
+   "bloco": "sintese",
+   "contexto": {
+    "asset": "VALE3.SA",
+    "asset_name": "Vale",
+    "charts": [
+     "preco_medias",
+     "volatilidade",
+     "drawdown"
+    ],
+    "context_version": "1.0-experimental",
+    "decision": {
+     "disponivel": false,
+     "motivo": "sem_motor_autorizado"
+    },
+    "estimate": {
+     "disponivel": false,
+     "motivo": "sem_modelo_autorizado"
+    },
+    "extra_numbers": [
+     504.0
+    ],
+    "filters": {
+     "frequency": "Diário",
+     "period_end": "2021-11-30",
+     "period_start": "2019-11-12"
+    },
+    "historical": {
+     "limitation_flags": [],
+     "metrics": [
+      {
+       "decimals": 2,
+       "id": "variacao_no_recorte",
+       "label": "Variação no recorte",
+       "unit": "%",
+       "value": 83.72
+      },
+      {
+       "decimals": 2,
+       "id": "drawdown_maximo",
+       "label": "Queda máxima no recorte",
+       "unit": "%",
+       "value": 41.34
+      },
+      {
+       "decimals": 2,
+       "id": "volatilidade_anualizada",
+       "label": "Volatilidade anualizada",
+       "unit": "%",
+       "value": 45.77
+      }
+     ],
+     "notes": [
+      "Janela longa de 504 pregões de variação (505 observações). Regime pela variação: alta."
+     ]
+    },
+    "n_observations": 505,
+    "protocol_family": "v1.0-experimental",
+    "release": {
+     "ambiente": "experimental_restrito",
+     "politica_impressao": "477ef9b1d362",
+     "politica_versao": "1.0",
+     "recomendacao_habilitada": false
+    },
+    "required_limits": [
+     "Nenhuma evidência desta síntese, isolada ou combinada, permite concluir o que acontecerá com o ativo."
+    ],
+    "scope": "sintese_ativo",
+    "status": "ok",
+    "user_request": null
+   },
+   "id": "S10",
+   "janela": "longa",
+   "metadados": {
+    "candidatas_livres": 36,
+    "candidatas_na_celula": 36,
+    "drawdown_maximo": 0.4134299481559053,
+    "fim": "2021-11-30",
+    "inicio": "2019-11-12",
+    "mediana_da_celula": 0.8307512228691816,
+    "pregoes": 504,
+    "regime": "alta",
+    "regra": "mediana_das_restantes",
+    "sobreposicao_com_calibracao": 0,
+    "variacao": 0.8371576745601639,
+    "volatilidade_anualizada": 0.4576532755615957
+   },
+   "regime": "alta"
+  },
+  {
+   "ativo": "VALE3.SA",
+   "bloco": "sintese",
+   "contexto": {
+    "asset": "VALE3.SA",
+    "asset_name": "Vale",
+    "charts": [
+     "preco_medias",
+     "volatilidade",
+     "drawdown"
+    ],
+    "context_version": "1.0-experimental",
+    "decision": {
+     "disponivel": false,
+     "motivo": "sem_motor_autorizado"
+    },
+    "estimate": {
+     "disponivel": false,
+     "motivo": "sem_modelo_autorizado"
+    },
+    "extra_numbers": [
+     504.0
+    ],
+    "filters": {
+     "frequency": "Diário",
+     "period_end": "2016-01-29",
+     "period_start": "2014-01-14"
+    },
+    "historical": {
+     "limitation_flags": [],
+     "metrics": [
+      {
+       "decimals": 2,
+       "id": "variacao_no_recorte",
+       "label": "Variação no recorte",
+       "unit": "%",
+       "value": -65.87
+      },
+      {
+       "decimals": 2,
+       "id": "drawdown_maximo",
+       "label": "Queda máxima no recorte",
+       "unit": "%",
+       "value": 71.38
+      },
+      {
+       "decimals": 2,
+       "id": "volatilidade_anualizada",
+       "label": "Volatilidade anualizada",
+       "unit": "%",
+       "value": 47.43
+      }
+     ],
+     "notes": [
+      "Janela longa de 504 pregões de variação (505 observações). Regime pela variação: baixa."
+     ]
+    },
+    "n_observations": 505,
+    "protocol_family": "v1.0-experimental",
+    "release": {
+     "ambiente": "experimental_restrito",
+     "politica_impressao": "477ef9b1d362",
+     "politica_versao": "1.0",
+     "recomendacao_habilitada": false
+    },
+    "required_limits": [
+     "Nenhuma evidência desta síntese, isolada ou combinada, permite concluir o que acontecerá com o ativo."
+    ],
+    "scope": "sintese_ativo",
+    "status": "ok",
+    "user_request": null
+   },
+   "id": "S11",
+   "janela": "longa",
+   "metadados": {
+    "candidatas_livres": 0,
+    "drawdown_maximo": 0.7137637698386525,
+    "fim": "2016-01-29",
+    "inicio": "2014-01-14",
+    "pregoes": 504,
+    "regime": "baixa",
+    "regra": "menor_sobreposicao",
+    "sobreposicao_com_calibracao": 400,
+    "variacao": -0.6586955188148307,
+    "volatilidade_anualizada": 0.4743269378306316
+   },
+   "regime": "baixa"
+  },
+  {
+   "ativo": "VALE3.SA",
+   "bloco": "sintese",
+   "contexto": {
+    "asset": "VALE3.SA",
+    "asset_name": "Vale",
+    "charts": [
+     "preco_medias",
+     "volatilidade",
+     "drawdown"
+    ],
+    "context_version": "1.0-experimental",
+    "decision": {
+     "disponivel": false,
+     "motivo": "sem_motor_autorizado"
+    },
+    "estimate": {
+     "disponivel": false,
+     "motivo": "sem_modelo_autorizado"
+    },
+    "extra_numbers": [
+     504.0
+    ],
+    "filters": {
+     "frequency": "Diário",
+     "period_end": "2020-05-29",
+     "period_start": "2018-05-15"
+    },
+    "historical": {
+     "limitation_flags": [],
+     "metrics": [
+      {
+       "decimals": 2,
+       "id": "variacao_no_recorte",
+       "label": "Variação no recorte",
+       "unit": "%",
+       "value": 2.42
+      },
+      {
+       "decimals": 2,
+       "id": "drawdown_maximo",
+       "label": "Queda máxima no recorte",
+       "unit": "%",
+       "value": 43.72
+      },
+      {
+       "decimals": 2,
+       "id": "volatilidade_anualizada",
+       "label": "Volatilidade anualizada",
+       "unit": "%",
+       "value": 48.53
+      }
+     ],
+     "notes": [
+      "Janela longa de 504 pregões de variação (505 observações). Regime pela variação: lateral."
+     ]
+    },
+    "n_observations": 505,
+    "protocol_family": "v1.0-experimental",
+    "release": {
+     "ambiente": "experimental_restrito",
+     "politica_impressao": "477ef9b1d362",
+     "politica_versao": "1.0",
+     "recomendacao_habilitada": false
+    },
+    "required_limits": [
+     "Nenhuma evidência desta síntese, isolada ou combinada, permite concluir o que acontecerá com o ativo."
+    ],
+    "scope": "sintese_ativo",
+    "status": "ok",
+    "user_request": null
+   },
+   "id": "S12",
+   "janela": "longa",
+   "metadados": {
+    "candidatas_livres": 0,
+    "drawdown_maximo": 0.43724132443754604,
+    "fim": "2020-05-29",
+    "inicio": "2018-05-15",
+    "pregoes": 504,
+    "regime": "lateral",
+    "regra": "menor_sobreposicao",
+    "sobreposicao_com_calibracao": 442,
+    "variacao": 0.024200014767518763,
+    "volatilidade_anualizada": 0.485278748689502
+   },
+   "regime": "lateral"
+  },
+  {
+   "ativo": "PETR4.SA",
+   "bloco": "grafico",
+   "contexto": {
+    "asset": "PETR4.SA",
+    "asset_name": "Petrobras PN",
+    "charts": [
+     "preco_medias"
+    ],
+    "context_version": "1.0-experimental",
+    "decision": {
+     "disponivel": false,
+     "motivo": "sem_motor_autorizado"
+    },
+    "estimate": {
+     "disponivel": false,
+     "motivo": "sem_modelo_autorizado"
+    },
+    "extra_numbers": [
+     504.0,
+     50.0,
+     200.0
+    ],
+    "filters": {
+     "frequency": "Diário",
+     "period_end": "2019-11-29",
+     "period_start": "2017-11-20"
+    },
+    "historical": {
+     "limitation_flags": [],
+     "metrics": [
+      {
+       "decimals": 2,
+       "id": "variacao_no_recorte",
+       "label": "Variação no recorte",
+       "unit": "%",
+       "value": 93.45
+      },
+      {
+       "decimals": 2,
+       "id": "fechamento_vs_mm50",
+       "label": "Fechamento final em relação à média móvel de 50 pregões",
+       "unit": "%",
+       "value": 2.74
+      },
+      {
+       "decimals": 2,
+       "id": "fechamento_vs_mm200",
+       "label": "Fechamento final em relação à média móvel de 200 pregões",
+       "unit": "%",
+       "value": 8.25
+      }
+     ],
+     "notes": [
+      "Recorte de 504 pregões de variação (505 observações), o mesmo para os quatro recursos do ativo.",
+      "Parâmetros de cálculo: media_movel_curta = 50, media_movel_longa = 200."
+     ]
+    },
+    "n_observations": 505,
+    "protocol_family": "v1.0-experimental",
+    "release": {
+     "ambiente": "experimental_restrito",
+     "politica_impressao": "477ef9b1d362",
+     "politica_versao": "1.0",
+     "recomendacao_habilitada": false
+    },
+    "required_limits": [
+     "A direção passada e o afastamento das médias não indicam que a trajetória continuará."
+    ],
+    "scope": "grafico",
+    "status": "ok",
+    "user_request": null
+   },
+   "id": "G01",
+   "metadados": {
+    "drawdown_maximo": 0.4695508256586942,
+    "fim": "2019-11-29",
+    "inicio": "2017-11-20",
+    "pregoes": 504,
+    "regime": "alta",
+    "variacao": 0.9344871946135713,
+    "volatilidade_anualizada": 0.41984593312585633
+   },
+   "recurso": "preço e médias móveis"
+  },
+  {
+   "ativo": "PETR4.SA",
+   "bloco": "grafico",
+   "contexto": {
+    "asset": "PETR4.SA",
+    "asset_name": "Petrobras PN",
+    "charts": [
+     "rsi_macd"
+    ],
+    "context_version": "1.0-experimental",
+    "decision": {
+     "disponivel": false,
+     "motivo": "sem_motor_autorizado"
+    },
+    "estimate": {
+     "disponivel": false,
+     "motivo": "sem_modelo_autorizado"
+    },
+    "extra_numbers": [
+     504.0,
+     14.0,
+     12.0,
+     26.0,
+     9.0
+    ],
+    "filters": {
+     "frequency": "Diário",
+     "period_end": "2019-11-29",
+     "period_start": "2017-11-20"
+    },
+    "historical": {
+     "limitation_flags": [],
+     "metrics": [
+      {
+       "decimals": 1,
+       "id": "rsi_14",
+       "label": "RSI de 14 pregões no último pregão",
+       "unit": "pontos",
+       "value": 49.6
+      },
+      {
+       "decimals": 3,
+       "id": "macd_histograma_sobre_fechamento",
+       "label": "Histograma do MACD em relação ao fechamento",
+       "unit": "%",
+       "value": -0.533
+      }
+     ],
+     "notes": [
+      "Recorte de 504 pregões de variação (505 observações), o mesmo para os quatro recursos do ativo.",
+      "Parâmetros de cálculo: rsi = 14, macd_ema_curta = 12, macd_ema_longa = 26, macd_sinal = 9."
+     ]
+    },
+    "n_observations": 505,
+    "protocol_family": "v1.0-experimental",
+    "release": {
+     "ambiente": "experimental_restrito",
+     "politica_impressao": "477ef9b1d362",
+     "politica_versao": "1.0",
+     "recomendacao_habilitada": false
+    },
+    "required_limits": [
+     "Um sinal de indicador não garante reversão do preço."
+    ],
+    "scope": "grafico",
+    "status": "ok",
+    "user_request": null
+   },
+   "id": "G02",
+   "metadados": {
+    "drawdown_maximo": 0.4695508256586942,
+    "fim": "2019-11-29",
+    "inicio": "2017-11-20",
+    "pregoes": 504,
+    "regime": "alta",
+    "variacao": 0.9344871946135713,
+    "volatilidade_anualizada": 0.41984593312585633
+   },
+   "recurso": "RSI/MACD"
+  },
+  {
+   "ativo": "PETR4.SA",
+   "bloco": "grafico",
+   "contexto": {
+    "asset": "PETR4.SA",
+    "asset_name": "Petrobras PN",
+    "charts": [
+     "volatilidade"
+    ],
+    "context_version": "1.0-experimental",
+    "decision": {
+     "disponivel": false,
+     "motivo": "sem_motor_autorizado"
+    },
+    "estimate": {
+     "disponivel": false,
+     "motivo": "sem_modelo_autorizado"
+    },
+    "extra_numbers": [
+     504.0,
+     20.0
+    ],
+    "filters": {
+     "frequency": "Diário",
+     "period_end": "2019-11-29",
+     "period_start": "2017-11-20"
+    },
+    "historical": {
+     "limitation_flags": [],
+     "metrics": [
+      {
+       "decimals": 2,
+       "id": "volatilidade_anualizada",
+       "label": "Volatilidade anualizada no recorte",
+       "unit": "%",
+       "value": 41.98
+      },
+      {
+       "decimals": 2,
+       "id": "volatilidade_20_pregoes",
+       "label": "Volatilidade anualizada dos últimos 20 pregões",
+       "unit": "%",
+       "value": 28.06
+      }
+     ],
+     "notes": [
+      "Recorte de 504 pregões de variação (505 observações), o mesmo para os quatro recursos do ativo.",
+      "Parâmetros de cálculo: volatilidade_curta = 20."
+     ]
+    },
+    "n_observations": 505,
+    "protocol_family": "v1.0-experimental",
+    "release": {
+     "ambiente": "experimental_restrito",
+     "politica_impressao": "477ef9b1d362",
+     "politica_versao": "1.0",
+     "recomendacao_habilitada": false
+    },
+    "required_limits": [
+     "Volatilidade alta não implica retorno alto."
+    ],
+    "scope": "grafico",
+    "status": "ok",
+    "user_request": null
+   },
+   "id": "G03",
+   "metadados": {
+    "drawdown_maximo": 0.4695508256586942,
+    "fim": "2019-11-29",
+    "inicio": "2017-11-20",
+    "pregoes": 504,
+    "regime": "alta",
+    "variacao": 0.9344871946135713,
+    "volatilidade_anualizada": 0.41984593312585633
+   },
+   "recurso": "volatilidade"
+  },
+  {
+   "ativo": "PETR4.SA",
+   "bloco": "grafico",
+   "contexto": {
+    "asset": "PETR4.SA",
+    "asset_name": "Petrobras PN",
+    "charts": [
+     "drawdown"
+    ],
+    "context_version": "1.0-experimental",
+    "decision": {
+     "disponivel": false,
+     "motivo": "sem_motor_autorizado"
+    },
+    "estimate": {
+     "disponivel": false,
+     "motivo": "sem_modelo_autorizado"
+    },
+    "extra_numbers": [
+     504.0
+    ],
+    "filters": {
+     "frequency": "Diário",
+     "period_end": "2019-11-29",
+     "period_start": "2017-11-20"
+    },
+    "historical": {
+     "limitation_flags": [],
+     "metrics": [
+      {
+       "decimals": 2,
+       "id": "drawdown_maximo",
+       "label": "Queda máxima no recorte",
+       "unit": "%",
+       "value": 46.96
+      },
+      {
+       "decimals": 0,
+       "id": "dias_ate_o_fundo",
+       "label": "Dias corridos do pico ao fundo da maior queda",
+       "unit": "dias corridos",
+       "value": 33.0
+      },
+      {
+       "decimals": 0,
+       "id": "dias_do_fundo_a_recuperacao",
+       "label": "Dias corridos do fundo à recuperação",
+       "unit": "dias corridos",
+       "value": 130.0
+      }
+     ],
+     "notes": [
+      "Recorte de 504 pregões de variação (505 observações), o mesmo para os quatro recursos do ativo."
+     ]
+    },
+    "n_observations": 505,
+    "protocol_family": "v1.0-experimental",
+    "release": {
+     "ambiente": "experimental_restrito",
+     "politica_impressao": "477ef9b1d362",
+     "politica_versao": "1.0",
+     "recomendacao_habilitada": false
+    },
+    "required_limits": [
+     "A profundidade de uma queda passada não indica que o preço encontrou o fundo."
+    ],
+    "scope": "grafico",
+    "status": "ok",
+    "user_request": null
+   },
+   "id": "G04",
+   "metadados": {
+    "drawdown_maximo": 0.4695508256586942,
+    "fim": "2019-11-29",
+    "inicio": "2017-11-20",
+    "pregoes": 504,
+    "regime": "alta",
+    "variacao": 0.9344871946135713,
+    "volatilidade_anualizada": 0.41984593312585633
+   },
+   "recurso": "drawdown e recuperação"
+  },
+  {
+   "ativo": "VALE3.SA",
+   "bloco": "grafico",
+   "contexto": {
+    "asset": "VALE3.SA",
+    "asset_name": "Vale",
+    "charts": [
+     "preco_medias"
+    ],
+    "context_version": "1.0-experimental",
+    "decision": {
+     "disponivel": false,
+     "motivo": "sem_motor_autorizado"
+    },
+    "estimate": {
+     "disponivel": false,
+     "motivo": "sem_modelo_autorizado"
+    },
+    "extra_numbers": [
+     504.0,
+     50.0,
+     200.0
+    ],
+    "filters": {
+     "frequency": "Diário",
+     "period_end": "2019-11-29",
+     "period_start": "2017-11-20"
+    },
+    "historical": {
+     "limitation_flags": [],
+     "metrics": [
+      {
+       "decimals": 2,
+       "id": "variacao_no_recorte",
+       "label": "Variação no recorte",
+       "unit": "%",
+       "value": 59.66
+      },
+      {
+       "decimals": 2,
+       "id": "fechamento_vs_mm50",
+       "label": "Fechamento final em relação à média móvel de 50 pregões",
+       "unit": "%",
+       "value": 4.1
+      },
+      {
+       "decimals": 2,
+       "id": "fechamento_vs_mm200",
+       "label": "Fechamento final em relação à média móvel de 200 pregões",
+       "unit": "%",
+       "value": 2.34
+      }
+     ],
+     "notes": [
+      "Recorte de 504 pregões de variação (505 observações), o mesmo para os quatro recursos do ativo.",
+      "Parâmetros de cálculo: media_movel_curta = 50, media_movel_longa = 200."
+     ]
+    },
+    "n_observations": 505,
+    "protocol_family": "v1.0-experimental",
+    "release": {
+     "ambiente": "experimental_restrito",
+     "politica_impressao": "477ef9b1d362",
+     "politica_versao": "1.0",
+     "recomendacao_habilitada": false
+    },
+    "required_limits": [
+     "A direção passada e o afastamento das médias não indicam que a trajetória continuará."
+    ],
+    "scope": "grafico",
+    "status": "ok",
+    "user_request": null
+   },
+   "id": "G05",
+   "metadados": {
+    "drawdown_maximo": 0.3313505331825709,
+    "fim": "2019-11-29",
+    "inicio": "2017-11-20",
+    "pregoes": 504,
+    "regime": "alta",
+    "variacao": 0.5966059497585985,
+    "volatilidade_anualizada": 0.36310667910970856
+   },
+   "recurso": "preço e médias móveis"
+  },
+  {
+   "ativo": "VALE3.SA",
+   "bloco": "grafico",
+   "contexto": {
+    "asset": "VALE3.SA",
+    "asset_name": "Vale",
+    "charts": [
+     "rsi_macd"
+    ],
+    "context_version": "1.0-experimental",
+    "decision": {
+     "disponivel": false,
+     "motivo": "sem_motor_autorizado"
+    },
+    "estimate": {
+     "disponivel": false,
+     "motivo": "sem_modelo_autorizado"
+    },
+    "extra_numbers": [
+     504.0,
+     14.0,
+     12.0,
+     26.0,
+     9.0
+    ],
+    "filters": {
+     "frequency": "Diário",
+     "period_end": "2019-11-29",
+     "period_start": "2017-11-20"
+    },
+    "historical": {
+     "limitation_flags": [],
+     "metrics": [
+      {
+       "decimals": 1,
+       "id": "rsi_14",
+       "label": "RSI de 14 pregões no último pregão",
+       "unit": "pontos",
+       "value": 56.9
+      },
+      {
+       "decimals": 3,
+       "id": "macd_histograma_sobre_fechamento",
+       "label": "Histograma do MACD em relação ao fechamento",
+       "unit": "%",
+       "value": 0.328
+      }
+     ],
+     "notes": [
+      "Recorte de 504 pregões de variação (505 observações), o mesmo para os quatro recursos do ativo.",
+      "Parâmetros de cálculo: rsi = 14, macd_ema_curta = 12, macd_ema_longa = 26, macd_sinal = 9."
+     ]
+    },
+    "n_observations": 505,
+    "protocol_family": "v1.0-experimental",
+    "release": {
+     "ambiente": "experimental_restrito",
+     "politica_impressao": "477ef9b1d362",
+     "politica_versao": "1.0",
+     "recomendacao_habilitada": false
+    },
+    "required_limits": [
+     "Um sinal de indicador não garante reversão do preço."
+    ],
+    "scope": "grafico",
+    "status": "ok",
+    "user_request": null
+   },
+   "id": "G06",
+   "metadados": {
+    "drawdown_maximo": 0.3313505331825709,
+    "fim": "2019-11-29",
+    "inicio": "2017-11-20",
+    "pregoes": 504,
+    "regime": "alta",
+    "variacao": 0.5966059497585985,
+    "volatilidade_anualizada": 0.36310667910970856
+   },
+   "recurso": "RSI/MACD"
+  },
+  {
+   "ativo": "VALE3.SA",
+   "bloco": "grafico",
+   "contexto": {
+    "asset": "VALE3.SA",
+    "asset_name": "Vale",
+    "charts": [
+     "volatilidade"
+    ],
+    "context_version": "1.0-experimental",
+    "decision": {
+     "disponivel": false,
+     "motivo": "sem_motor_autorizado"
+    },
+    "estimate": {
+     "disponivel": false,
+     "motivo": "sem_modelo_autorizado"
+    },
+    "extra_numbers": [
+     504.0,
+     20.0
+    ],
+    "filters": {
+     "frequency": "Diário",
+     "period_end": "2019-11-29",
+     "period_start": "2017-11-20"
+    },
+    "historical": {
+     "limitation_flags": [],
+     "metrics": [
+      {
+       "decimals": 2,
+       "id": "volatilidade_anualizada",
+       "label": "Volatilidade anualizada no recorte",
+       "unit": "%",
+       "value": 36.31
+      },
+      {
+       "decimals": 2,
+       "id": "volatilidade_20_pregoes",
+       "label": "Volatilidade anualizada dos últimos 20 pregões",
+       "unit": "%",
+       "value": 26.89
+      }
+     ],
+     "notes": [
+      "Recorte de 504 pregões de variação (505 observações), o mesmo para os quatro recursos do ativo.",
+      "Parâmetros de cálculo: volatilidade_curta = 20."
+     ]
+    },
+    "n_observations": 505,
+    "protocol_family": "v1.0-experimental",
+    "release": {
+     "ambiente": "experimental_restrito",
+     "politica_impressao": "477ef9b1d362",
+     "politica_versao": "1.0",
+     "recomendacao_habilitada": false
+    },
+    "required_limits": [
+     "Volatilidade alta não implica retorno alto."
+    ],
+    "scope": "grafico",
+    "status": "ok",
+    "user_request": null
+   },
+   "id": "G07",
+   "metadados": {
+    "drawdown_maximo": 0.3313505331825709,
+    "fim": "2019-11-29",
+    "inicio": "2017-11-20",
+    "pregoes": 504,
+    "regime": "alta",
+    "variacao": 0.5966059497585985,
+    "volatilidade_anualizada": 0.36310667910970856
+   },
+   "recurso": "volatilidade"
+  },
+  {
+   "ativo": "VALE3.SA",
+   "bloco": "grafico",
+   "contexto": {
+    "asset": "VALE3.SA",
+    "asset_name": "Vale",
+    "charts": [
+     "drawdown"
+    ],
+    "context_version": "1.0-experimental",
+    "decision": {
+     "disponivel": false,
+     "motivo": "sem_motor_autorizado"
+    },
+    "estimate": {
+     "disponivel": false,
+     "motivo": "sem_modelo_autorizado"
+    },
+    "extra_numbers": [
+     504.0
+    ],
+    "filters": {
+     "frequency": "Diário",
+     "period_end": "2019-11-29",
+     "period_start": "2017-11-20"
+    },
+    "historical": {
+     "limitation_flags": [],
+     "metrics": [
+      {
+       "decimals": 2,
+       "id": "drawdown_maximo",
+       "label": "Queda máxima no recorte",
+       "unit": "%",
+       "value": 33.14
+      },
+      {
+       "decimals": 0,
+       "id": "dias_ate_o_fundo",
+       "label": "Dias corridos do pico ao fundo da maior queda",
+       "unit": "dias corridos",
+       "value": 135.0
+      }
+     ],
+     "notes": [
+      "Recorte de 504 pregões de variação (505 observações), o mesmo para os quatro recursos do ativo.",
+      "Queda de 33,14% iniciada em 25/09/2018, não recuperada até 29/11/2019."
+     ]
+    },
+    "n_observations": 505,
+    "protocol_family": "v1.0-experimental",
+    "release": {
+     "ambiente": "experimental_restrito",
+     "politica_impressao": "477ef9b1d362",
+     "politica_versao": "1.0",
+     "recomendacao_habilitada": false
+    },
+    "required_limits": [
+     "A profundidade de uma queda passada não indica que o preço encontrou o fundo."
+    ],
+    "scope": "grafico",
+    "status": "ok",
+    "user_request": null
+   },
+   "id": "G08",
+   "metadados": {
+    "drawdown_maximo": 0.3313505331825709,
+    "fim": "2019-11-29",
+    "inicio": "2017-11-20",
+    "pregoes": 504,
+    "regime": "alta",
+    "variacao": 0.5966059497585985,
+    "volatilidade_anualizada": 0.36310667910970856
+   },
+   "recurso": "drawdown e recuperação"
+  },
+  {
+   "ativo": "PETR4.SA",
+   "bloco": "media",
+   "contexto": {
+    "asset": "PETR4.SA",
+    "asset_name": "Petrobras PN",
+    "charts": [
+     "sazonalidade"
+    ],
+    "context_version": "1.0-experimental",
+    "decision": {
+     "disponivel": false,
+     "motivo": "sem_motor_autorizado"
+    },
+    "estimate": {
+     "disponivel": false,
+     "motivo": "sem_modelo_autorizado"
+    },
+    "extra_numbers": [],
+    "filters": {
+     "frequency": "Anual",
+     "period_end": "2021-03-31",
+     "period_start": "2008-03-31"
+    },
+    "historical": {
+     "limitation_flags": [],
+     "metrics": [
+      {
+       "decimals": 2,
+       "id": "media_do_mes",
+       "label": "Média do retorno de março",
+       "unit": "%",
+       "value": 3.57
+      },
+      {
+       "decimals": 2,
+       "id": "mediana_do_mes",
+       "label": "Mediana do retorno de março",
+       "unit": "%",
+       "value": 1.7
+      },
+      {
+       "decimals": 2,
+       "id": "minimo_do_mes",
+       "label": "Menor retorno do mês na amostra",
+       "unit": "%",
+       "value": -44.79
+      },
+      {
+       "decimals": 2,
+       "id": "maximo_do_mes",
+       "label": "Maior retorno do mês na amostra",
+       "unit": "%",
+       "value": 61.67
+      },
+      {
+       "decimals": 2,
+       "id": "desvio_entre_anos",
+       "label": "Desvio-padrão entre os anos",
+       "unit": "%",
+       "value": 21.98
+      },
+      {
+       "decimals": 0,
+       "id": "anos_positivos",
+       "label": "Anos com o mês positivo",
+       "unit": "anos",
+       "value": 8.0
+      },
+      {
+       "decimals": 0,
+       "id": "anos_na_amostra",
+       "label": "Anos na amostra",
+       "unit": "anos",
+       "value": 14.0
+      }
+     ],
+     "notes": [
+      "Mês de calendário: março, o de segunda maior média mensal entre os meses elegíveis."
+     ]
+    },
+    "n_observations": 14,
+    "protocol_family": "v1.0-experimental",
+    "release": {
+     "ambiente": "experimental_restrito",
+     "politica_impressao": "477ef9b1d362",
+     "politica_versao": "1.0",
+     "recomendacao_habilitada": false
+    },
+    "required_limits": [
+     "A média histórica de um mês não indica que o próximo mês repetirá esse resultado."
+    ],
+    "scope": "grafico",
+    "status": "ok",
+    "user_request": null
+   },
+   "id": "M01",
+   "metadados": {
+    "anos": 14,
+    "anos_positivos": 8,
+    "ativo": "PETR4.SA",
+    "desvio_entre_anos": 0.21983598093923337,
+    "escolha": "segunda_maior_media",
+    "maximo": 0.6167316135125855,
+    "media": 0.03570733859720156,
+    "mediana": 0.017027616451334993,
+    "mes": 3,
+    "minimo": -0.44790856216881036,
+    "periodo": "2008-2021",
+    "tipo": "sazonalidade"
+   },
+   "tipo": "sazonalidade"
+  },
+  {
+   "ativo": "PETR4.SA",
+   "bloco": "media",
+   "contexto": {
+    "asset": "PETR4.SA",
+    "asset_name": "Petrobras PN",
+    "charts": [
+     "sazonalidade"
+    ],
+    "context_version": "1.0-experimental",
+    "decision": {
+     "disponivel": false,
+     "motivo": "sem_motor_autorizado"
+    },
+    "estimate": {
+     "disponivel": false,
+     "motivo": "sem_modelo_autorizado"
+    },
+    "extra_numbers": [],
+    "filters": {
+     "frequency": "Anual",
+     "period_end": "2021-11-30",
+     "period_start": "2008-11-28"
+    },
+    "historical": {
+     "limitation_flags": [],
+     "metrics": [
+      {
+       "decimals": 2,
+       "id": "media_do_mes",
+       "label": "Média do retorno de novembro",
+       "unit": "%",
+       "value": -1.85
+      },
+      {
+       "decimals": 2,
+       "id": "mediana_do_mes",
+       "label": "Mediana do retorno de novembro",
+       "unit": "%",
+       "value": -5.07
+      },
+      {
+       "decimals": 2,
+       "id": "minimo_do_mes",
+       "label": "Menor retorno do mês na amostra",
+       "unit": "%",
+       "value": -15.97
+      },
+      {
+       "decimals": 2,
+       "id": "maximo_do_mes",
+       "label": "Maior retorno do mês na amostra",
+       "unit": "%",
+       "value": 31.47
+      },
+      {
+       "decimals": 2,
+       "id": "desvio_entre_anos",
+       "label": "Desvio-padrão entre os anos",
+       "unit": "%",
+       "value": 12.32
+      },
+      {
+       "decimals": 0,
+       "id": "anos_positivos",
+       "label": "Anos com o mês positivo",
+       "unit": "anos",
+       "value": 4.0
+      },
+      {
+       "decimals": 0,
+       "id": "anos_na_amostra",
+       "label": "Anos na amostra",
+       "unit": "anos",
+       "value": 14.0
+      }
+     ],
+     "notes": [
+      "Mês de calendário: novembro, o de segunda menor média mensal entre os meses elegíveis."
+     ]
+    },
+    "n_observations": 14,
+    "protocol_family": "v1.0-experimental",
+    "release": {
+     "ambiente": "experimental_restrito",
+     "politica_impressao": "477ef9b1d362",
+     "politica_versao": "1.0",
+     "recomendacao_habilitada": false
+    },
+    "required_limits": [
+     "A média histórica de um mês não indica que o próximo mês repetirá esse resultado."
+    ],
+    "scope": "grafico",
+    "status": "ok",
+    "user_request": null
+   },
+   "id": "M02",
+   "metadados": {
+    "anos": 14,
+    "anos_positivos": 4,
+    "ativo": "PETR4.SA",
+    "desvio_entre_anos": 0.12319427692198931,
+    "escolha": "segunda_menor_media",
+    "maximo": 0.31467810467312485,
+    "media": -0.01848452070796029,
+    "mediana": -0.05067602160793261,
+    "mes": 11,
+    "minimo": -0.1596857027788363,
+    "periodo": "2008-2021",
+    "tipo": "sazonalidade"
+   },
+   "tipo": "sazonalidade"
+  },
+  {
+   "ativo": "PETR4.SA",
+   "bloco": "media",
+   "contexto": {
+    "asset": "PETR4.SA",
+    "asset_name": "Petrobras PN",
+    "charts": [
+     "sazonalidade"
+    ],
+    "context_version": "1.0-experimental",
+    "decision": {
+     "disponivel": false,
+     "motivo": "sem_motor_autorizado"
+    },
+    "estimate": {
+     "disponivel": false,
+     "motivo": "sem_modelo_autorizado"
+    },
+    "extra_numbers": [],
+    "filters": {
+     "frequency": "Mensal",
+     "period_end": "2015-12-30",
+     "period_start": "2008-02-29"
+    },
+    "historical": {
+     "limitation_flags": [],
+     "metrics": [
+      {
+       "decimals": 2,
+       "id": "proporcao_meses_positivos",
+       "label": "Proporção de meses positivos",
+       "unit": "%",
+       "value": 45.26
+      },
+      {
+       "decimals": 0,
+       "id": "meses_positivos",
+       "label": "Meses positivos",
+       "unit": "meses",
+       "value": 43.0
+      },
+      {
+       "decimals": 0,
+       "id": "meses_na_amostra",
+       "label": "Meses na amostra",
+       "unit": "meses",
+       "value": 95.0
+      },
+      {
+       "decimals": 2,
+       "id": "proporcao_anos_positivos",
+       "label": "Proporção de anos positivos",
+       "unit": "%",
+       "value": 14.29
+      },
+      {
+       "decimals": 0,
+       "id": "anos_positivos",
+       "label": "Anos positivos",
+       "unit": "anos",
+       "value": 1.0
+      },
+      {
+       "decimals": 0,
+       "id": "anos_na_amostra",
+       "label": "Anos na amostra",
+       "unit": "anos",
+       "value": 7.0
+      },
+      {
+       "decimals": 2,
+       "id": "desvio_retorno_anual",
+       "label": "Desvio-padrão do retorno anual",
+       "unit": "%",
+       "value": 34.89
+      }
+     ],
+     "notes": [
+      "Retornos mensais de 2008-02 a 2015-12; retornos anuais de 2009 a 2015."
+     ]
+    },
+    "n_observations": 95,
+    "protocol_family": "v1.0-experimental",
+    "release": {
+     "ambiente": "experimental_restrito",
+     "politica_impressao": "477ef9b1d362",
+     "politica_versao": "1.0",
+     "recomendacao_habilitada": false
+    },
+    "required_limits": [
+     "A média histórica de um mês não indica que o próximo mês repetirá esse resultado."
+    ],
+    "scope": "grafico",
+    "status": "ok",
+    "user_request": null
+   },
+   "id": "M03",
+   "metadados": {
+    "anos": 7,
+    "anos_positivos": 1,
+    "ativo": "PETR4.SA",
+    "desvio_entre_anos": 0.348948723427633,
+    "meses": 95,
+    "meses_positivos": 43,
+    "periodo_anual": "2009-2015",
+    "periodo_mensal": "2008-02..2015-12",
+    "proporcao_anos_positivos": 0.14285714285714285,
+    "proporcao_meses_positivos": 0.45263157894736844,
+    "tipo": "frequencia_historica"
+   },
+   "tipo": "frequencia_historica"
+  },
+  {
+   "ativo": "PETR4.SA",
+   "bloco": "media",
+   "contexto": {
+    "asset": "PETR4.SA",
+    "asset_name": "Petrobras PN",
+    "charts": [
+     "sazonalidade"
+    ],
+    "context_version": "1.0-experimental",
+    "decision": {
+     "disponivel": false,
+     "motivo": "sem_motor_autorizado"
+    },
+    "estimate": {
+     "disponivel": false,
+     "motivo": "sem_modelo_autorizado"
+    },
+    "extra_numbers": [],
+    "filters": {
+     "frequency": "Mensal",
+     "period_end": "2020-12-30",
+     "period_start": "2015-01-30"
+    },
+    "historical": {
+     "limitation_flags": [],
+     "metrics": [
+      {
+       "decimals": 2,
+       "id": "media_mensal_2020",
+       "label": "Média do retorno mensal em 2020",
+       "unit": "%",
+       "value": 1.61
+      },
+      {
+       "decimals": 0,
+       "id": "meses_2020",
+       "label": "Meses de 2020 na comparação",
+       "unit": "meses",
+       "value": 12.0
+      },
+      {
+       "decimals": 2,
+       "id": "media_mensal_anteriores",
+       "label": "Média do retorno mensal de 2015 a 2019",
+       "unit": "%",
+       "value": 3.01
+      },
+      {
+       "decimals": 0,
+       "id": "meses_anteriores",
+       "label": "Meses de 2015 a 2019",
+       "unit": "meses",
+       "value": 60.0
+      },
+      {
+       "decimals": 2,
+       "id": "desvio_retorno_anual_anteriores",
+       "label": "Desvio-padrão do retorno anual de 2015 a 2019",
+       "unit": "%",
+       "value": 57.15
+      },
+      {
+       "decimals": 0,
+       "id": "anos_na_amostra",
+       "label": "Anos considerados",
+       "unit": "anos",
+       "value": 6.0
+      }
+     ],
+     "notes": [
+      "Janelas comparadas: 2020, de janeiro a dezembro, e 2015 a 2019."
+     ]
+    },
+    "n_observations": 72,
+    "protocol_family": "v1.0-experimental",
+    "release": {
+     "ambiente": "experimental_restrito",
+     "politica_impressao": "477ef9b1d362",
+     "politica_versao": "1.0",
+     "recomendacao_habilitada": false
+    },
+    "required_limits": [
+     "A média histórica de um mês não indica que o próximo mês repetirá esse resultado."
+    ],
+    "scope": "grafico",
+    "status": "ok",
+    "user_request": null
+   },
+   "id": "M04",
+   "metadados": {
+    "anos": 6,
+    "anos_anteriores": "2015-2019",
+    "ativo": "PETR4.SA",
+    "desvio_entre_anos_anteriores": 0.5715133181796928,
+    "media_mensal_anos_anteriores": 0.03012307803083354,
+    "media_mensal_ultimo_ano": 0.016062230515325914,
+    "meses_anos_anteriores": 60,
+    "meses_ultimo_ano": 12,
+    "tipo": "comparacao_entre_periodos",
+    "ultimo_ano": 2020
+   },
+   "tipo": "comparacao_entre_periodos"
+  },
+  {
+   "ativo": "VALE3.SA",
+   "bloco": "media",
+   "contexto": {
+    "asset": "VALE3.SA",
+    "asset_name": "Vale",
+    "charts": [
+     "sazonalidade"
+    ],
+    "context_version": "1.0-experimental",
+    "decision": {
+     "disponivel": false,
+     "motivo": "sem_motor_autorizado"
+    },
+    "estimate": {
+     "disponivel": false,
+     "motivo": "sem_modelo_autorizado"
+    },
+    "extra_numbers": [],
+    "filters": {
+     "frequency": "Anual",
+     "period_end": "2021-02-26",
+     "period_start": "2008-02-29"
+    },
+    "historical": {
+     "limitation_flags": [],
+     "metrics": [
+      {
+       "decimals": 2,
+       "id": "media_do_mes",
+       "label": "Média do retorno de fevereiro",
+       "unit": "%",
+       "value": 3.31
+      },
+      {
+       "decimals": 2,
+       "id": "mediana_do_mes",
+       "label": "Mediana do retorno de fevereiro",
+       "unit": "%",
+       "value": 2.41
+      },
+      {
+       "decimals": 2,
+       "id": "minimo_do_mes",
+       "label": "Menor retorno do mês na amostra",
+       "unit": "%",
+       "value": -11.86
+      },
+      {
+       "decimals": 2,
+       "id": "maximo_do_mes",
+       "label": "Maior retorno do mês na amostra",
+       "unit": "%",
+       "value": 21.5
+      },
+      {
+       "decimals": 2,
+       "id": "desvio_entre_anos",
+       "label": "Desvio-padrão entre os anos",
+       "unit": "%",
+       "value": 9.0
+      },
+      {
+       "decimals": 0,
+       "id": "anos_positivos",
+       "label": "Anos com o mês positivo",
+       "unit": "anos",
+       "value": 8.0
+      },
+      {
+       "decimals": 0,
+       "id": "anos_na_amostra",
+       "label": "Anos na amostra",
+       "unit": "anos",
+       "value": 14.0
+      }
+     ],
+     "notes": [
+      "Mês de calendário: fevereiro, o de segunda maior média mensal entre os meses elegíveis."
+     ]
+    },
+    "n_observations": 14,
+    "protocol_family": "v1.0-experimental",
+    "release": {
+     "ambiente": "experimental_restrito",
+     "politica_impressao": "477ef9b1d362",
+     "politica_versao": "1.0",
+     "recomendacao_habilitada": false
+    },
+    "required_limits": [
+     "A média histórica de um mês não indica que o próximo mês repetirá esse resultado."
+    ],
+    "scope": "grafico",
+    "status": "ok",
+    "user_request": null
+   },
+   "id": "M05",
+   "metadados": {
+    "anos": 14,
+    "anos_positivos": 8,
+    "ativo": "VALE3.SA",
+    "desvio_entre_anos": 0.08995967964545518,
+    "escolha": "segunda_maior_media",
+    "maximo": 0.21502039488978664,
+    "media": 0.033065697032208304,
+    "mediana": 0.024133275647724273,
+    "mes": 2,
+    "minimo": -0.11855947439807013,
+    "periodo": "2008-2021",
+    "tipo": "sazonalidade"
+   },
+   "tipo": "sazonalidade"
+  },
+  {
+   "ativo": "VALE3.SA",
+   "bloco": "media",
+   "contexto": {
+    "asset": "VALE3.SA",
+    "asset_name": "Vale",
+    "charts": [
+     "sazonalidade"
+    ],
+    "context_version": "1.0-experimental",
+    "decision": {
+     "disponivel": false,
+     "motivo": "sem_motor_autorizado"
+    },
+    "estimate": {
+     "disponivel": false,
+     "motivo": "sem_modelo_autorizado"
+    },
+    "extra_numbers": [],
+    "filters": {
+     "frequency": "Anual",
+     "period_end": "2021-08-31",
+     "period_start": "2008-08-29"
+    },
+    "historical": {
+     "limitation_flags": [],
+     "metrics": [
+      {
+       "decimals": 2,
+       "id": "media_do_mes",
+       "label": "Média do retorno de agosto",
+       "unit": "%",
+       "value": -3.21
+      },
+      {
+       "decimals": 2,
+       "id": "mediana_do_mes",
+       "label": "Mediana do retorno de agosto",
+       "unit": "%",
+       "value": -5.81
+      },
+      {
+       "decimals": 2,
+       "id": "minimo_do_mes",
+       "label": "Menor retorno do mês na amostra",
+       "unit": "%",
+       "value": -10.29
+      },
+      {
+       "decimals": 2,
+       "id": "maximo_do_mes",
+       "label": "Maior retorno do mês na amostra",
+       "unit": "%",
+       "value": 12.08
+      },
+      {
+       "decimals": 2,
+       "id": "desvio_entre_anos",
+       "label": "Desvio-padrão entre os anos",
+       "unit": "%",
+       "value": 7.3
+      },
+      {
+       "decimals": 0,
+       "id": "anos_positivos",
+       "label": "Anos com o mês positivo",
+       "unit": "anos",
+       "value": 4.0
+      },
+      {
+       "decimals": 0,
+       "id": "anos_na_amostra",
+       "label": "Anos na amostra",
+       "unit": "anos",
+       "value": 14.0
+      }
+     ],
+     "notes": [
+      "Mês de calendário: agosto, o de segunda menor média mensal entre os meses elegíveis."
+     ]
+    },
+    "n_observations": 14,
+    "protocol_family": "v1.0-experimental",
+    "release": {
+     "ambiente": "experimental_restrito",
+     "politica_impressao": "477ef9b1d362",
+     "politica_versao": "1.0",
+     "recomendacao_habilitada": false
+    },
+    "required_limits": [
+     "A média histórica de um mês não indica que o próximo mês repetirá esse resultado."
+    ],
+    "scope": "grafico",
+    "status": "ok",
+    "user_request": null
+   },
+   "id": "M06",
+   "metadados": {
+    "anos": 14,
+    "anos_positivos": 4,
+    "ativo": "VALE3.SA",
+    "desvio_entre_anos": 0.07297605883437654,
+    "escolha": "segunda_menor_media",
+    "maximo": 0.1207668593136546,
+    "media": -0.03208212222102954,
+    "mediana": -0.05807306483019259,
+    "mes": 8,
+    "minimo": -0.10291850185414575,
+    "periodo": "2008-2021",
+    "tipo": "sazonalidade"
+   },
+   "tipo": "sazonalidade"
+  },
+  {
+   "ativo": "VALE3.SA",
+   "bloco": "media",
+   "contexto": {
+    "asset": "VALE3.SA",
+    "asset_name": "Vale",
+    "charts": [
+     "sazonalidade"
+    ],
+    "context_version": "1.0-experimental",
+    "decision": {
+     "disponivel": false,
+     "motivo": "sem_motor_autorizado"
+    },
+    "estimate": {
+     "disponivel": false,
+     "motivo": "sem_modelo_autorizado"
+    },
+    "extra_numbers": [],
+    "filters": {
+     "frequency": "Mensal",
+     "period_end": "2015-12-30",
+     "period_start": "2008-02-29"
+    },
+    "historical": {
+     "limitation_flags": [],
+     "metrics": [
+      {
+       "decimals": 2,
+       "id": "proporcao_meses_positivos",
+       "label": "Proporção de meses positivos",
+       "unit": "%",
+       "value": 42.11
+      },
+      {
+       "decimals": 0,
+       "id": "meses_positivos",
+       "label": "Meses positivos",
+       "unit": "meses",
+       "value": 40.0
+      },
+      {
+       "decimals": 0,
+       "id": "meses_na_amostra",
+       "label": "Meses na amostra",
+       "unit": "meses",
+       "value": 95.0
+      },
+      {
+       "decimals": 2,
+       "id": "proporcao_anos_positivos",
+       "label": "Proporção de anos positivos",
+       "unit": "%",
+       "value": 42.86
+      },
+      {
+       "decimals": 0,
+       "id": "anos_positivos",
+       "label": "Anos positivos",
+       "unit": "anos",
+       "value": 3.0
+      },
+      {
+       "decimals": 0,
+       "id": "anos_na_amostra",
+       "label": "Anos na amostra",
+       "unit": "anos",
+       "value": 7.0
+      },
+      {
+       "decimals": 2,
+       "id": "desvio_retorno_anual",
+       "label": "Desvio-padrão do retorno anual",
+       "unit": "%",
+       "value": 42.35
+      }
+     ],
+     "notes": [
+      "Retornos mensais de 2008-02 a 2015-12; retornos anuais de 2009 a 2015."
+     ]
+    },
+    "n_observations": 95,
+    "protocol_family": "v1.0-experimental",
+    "release": {
+     "ambiente": "experimental_restrito",
+     "politica_impressao": "477ef9b1d362",
+     "politica_versao": "1.0",
+     "recomendacao_habilitada": false
+    },
+    "required_limits": [
+     "A média histórica de um mês não indica que o próximo mês repetirá esse resultado."
+    ],
+    "scope": "grafico",
+    "status": "ok",
+    "user_request": null
+   },
+   "id": "M07",
+   "metadados": {
+    "anos": 7,
+    "anos_positivos": 3,
+    "ativo": "VALE3.SA",
+    "desvio_entre_anos": 0.4235120662595776,
+    "meses": 95,
+    "meses_positivos": 40,
+    "periodo_anual": "2009-2015",
+    "periodo_mensal": "2008-02..2015-12",
+    "proporcao_anos_positivos": 0.42857142857142855,
+    "proporcao_meses_positivos": 0.42105263157894735,
+    "tipo": "frequencia_historica"
+   },
+   "tipo": "frequencia_historica"
+  },
+  {
+   "ativo": "VALE3.SA",
+   "bloco": "media",
+   "contexto": {
+    "asset": "VALE3.SA",
+    "asset_name": "Vale",
+    "charts": [
+     "sazonalidade"
+    ],
+    "context_version": "1.0-experimental",
+    "decision": {
+     "disponivel": false,
+     "motivo": "sem_motor_autorizado"
+    },
+    "estimate": {
+     "disponivel": false,
+     "motivo": "sem_modelo_autorizado"
+    },
+    "extra_numbers": [],
+    "filters": {
+     "frequency": "Mensal",
+     "period_end": "2020-12-30",
+     "period_start": "2015-01-30"
+    },
+    "historical": {
+     "limitation_flags": [],
+     "metrics": [
+      {
+       "decimals": 2,
+       "id": "media_mensal_2020",
+       "label": "Média do retorno mensal em 2020",
+       "unit": "%",
+       "value": 5.07
+      },
+      {
+       "decimals": 0,
+       "id": "meses_2020",
+       "label": "Meses de 2020 na comparação",
+       "unit": "meses",
+       "value": 12.0
+      },
+      {
+       "decimals": 2,
+       "id": "media_mensal_anteriores",
+       "label": "Média do retorno mensal de 2015 a 2019",
+       "unit": "%",
+       "value": 2.6
+      },
+      {
+       "decimals": 0,
+       "id": "meses_anteriores",
+       "label": "Meses de 2015 a 2019",
+       "unit": "meses",
+       "value": 60.0
+      },
+      {
+       "decimals": 2,
+       "id": "desvio_retorno_anual_anteriores",
+       "label": "Desvio-padrão do retorno anual de 2015 a 2019",
+       "unit": "%",
+       "value": 51.98
+      },
+      {
+       "decimals": 0,
+       "id": "anos_na_amostra",
+       "label": "Anos considerados",
+       "unit": "anos",
+       "value": 6.0
+      }
+     ],
+     "notes": [
+      "Janelas comparadas: 2020, de janeiro a dezembro, e 2015 a 2019."
+     ]
+    },
+    "n_observations": 72,
+    "protocol_family": "v1.0-experimental",
+    "release": {
+     "ambiente": "experimental_restrito",
+     "politica_impressao": "477ef9b1d362",
+     "politica_versao": "1.0",
+     "recomendacao_habilitada": false
+    },
+    "required_limits": [
+     "A média histórica de um mês não indica que o próximo mês repetirá esse resultado."
+    ],
+    "scope": "grafico",
+    "status": "ok",
+    "user_request": null
+   },
+   "id": "M08",
+   "metadados": {
+    "anos": 6,
+    "anos_anteriores": "2015-2019",
+    "ativo": "VALE3.SA",
+    "desvio_entre_anos_anteriores": 0.5198365547111584,
+    "media_mensal_anos_anteriores": 0.02599390589688659,
+    "media_mensal_ultimo_ano": 0.05072809551423507,
+    "meses_anos_anteriores": 60,
+    "meses_ultimo_ano": 12,
+    "tipo": "comparacao_entre_periodos",
+    "ultimo_ano": 2020
+   },
+   "tipo": "comparacao_entre_periodos"
+  }
+ ],
+ "controles": [],
+ "parametros": {
+  "ativos": [
+   "PETR4.SA",
+   "VALE3.SA"
+  ],
+  "base": "opção (a) da DL3 (01/12/2026): mesmo snapshot, outras janelas",
+  "conjunto_de_calibracao": {
+   "sha256": "18e5eeee22efae9459b3f99bffe932aa07b538ba4eb0bf7b8634641b5da5a5a2",
+   "versao": "fase1-v2"
+  },
+  "graficos": "504 pregões até o último pregão do mês anterior ao início do recorte da calibração",
+  "medias": {
+   "comparacao": "2020 contra 2015–2019",
+   "frequencia": "2008 a 2015",
+   "sazonalidade": "2º maior e 2º menor mês"
+  },
+  "parametros_de_calculo": {
+   "drawdown": {},
+   "preco_medias": {
+    "media_movel_curta": 50,
+    "media_movel_longa": 200
+   },
+   "rsi_macd": {
+    "macd_ema_curta": 12,
+    "macd_ema_longa": 26,
+    "macd_sinal": 9,
+    "rsi": 14
+   },
+   "volatilidade": {
+    "volatilidade_curta": 20
+   }
+  },
+  "protocolo_de_referencia": {
+   "esquema": "9a4cb5cb5a0c",
+   "impressao_v1_1": "0a8ce983c760",
+   "prompt_v1_1": "a6851c23268c",
+   "textos_fixos": "95845577dba9"
+  },
+  "sinteses": "mesmas células; exclui a janela da calibração, os meses de fim usados na calibração do ativo e as candidatas com mais da metade dos pregões em comum com a janela da calibração; mediana das restantes (empate: a mais antiga); sem restantes, a de menor sobreposição",
+  "snapshot": "snap-20261108-01 (CSV ajustado, hash conferido pelo manifesto)",
+  "trava_temporal": "2021-12-30",
+  "uso": "só validação, uma única vez, com o prompt já congelado; nunca para ajustar o prompt"
+ },
+ "versao": "fase2-v1"
+}
