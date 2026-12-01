@@ -140,3 +140,39 @@ def test_retomada_recusa_prompt_mudado(tmp_path, capsys):
                                                     "respostas": "x.jsonl"}) + "\n", encoding="utf-8")
     assert calibracao.main(_args(tmp_path, "--retomar"), ler_chave=lambda p: "k") == 2
     assert "o prompt mudou" in capsys.readouterr().out
+
+
+def test_encerramento_congela_o_prompt(tmp_path):
+    from datetime import datetime, timezone
+    agora = lambda: datetime(2026, 12, 1, tzinfo=timezone.utc)
+    reg = tmp_path / "reg.jsonl"
+    hash_ = ep.prompt_hash(calibracao.VERSAO)
+    reg.write_text(json.dumps({"iteracao": 1, "situacao": "iniciada", "prompt_hash": "velho"}) + "\n"
+                   + json.dumps({"iteracao": 1, "situacao": "concluida", "prompt_hash": "velho",
+                                 "prompt_fingerprint": "f"}) + "\n", encoding="utf-8")
+    for iteracao in (2, 1):  # iteração inexistente; prompt do código diferente do da iteração
+        try:
+            calibracao.encerrar(reg, iteracao, "x", agora)
+        except calibracao.CalibracaoRecusada:
+            pass
+        else:  # pragma: no cover
+            raise AssertionError("deveria recusar")
+    with reg.open("a", encoding="utf-8") as f:
+        f.write(json.dumps({"iteracao": 2, "situacao": "iniciada", "prompt_hash": hash_}) + "\n")
+        f.write(json.dumps({"iteracao": 2, "situacao": "concluida", "prompt_hash": hash_,
+                            "prompt_fingerprint": "g"}) + "\n")
+    linha = calibracao.encerrar(reg, 2, "Encerrar na 2", agora)
+    assert linha["prompt_hash"] == hash_ and linha["situacao"] == "encerrada"
+    registro = calibracao.ler_registro(reg)
+    try:
+        calibracao.proxima_iteracao(registro, "novo")
+    except calibracao.CalibracaoRecusada as erro:
+        assert "encerrada" in str(erro)
+    else:  # pragma: no cover
+        raise AssertionError("deveria recusar")
+    try:
+        calibracao.encerrar(reg, 2, "de novo", agora)
+    except calibracao.CalibracaoRecusada:
+        pass
+    else:  # pragma: no cover
+        raise AssertionError("deveria recusar")

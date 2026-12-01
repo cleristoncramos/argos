@@ -1,5 +1,7 @@
 # Prompt v1.1-experimental — proposta para ratificação
 
+> **Congelado em 01/12/2026** ao fim da calibração (iteração 2): hash do prompt `a6851c23268c`, impressão `0a8ce983c760`. Aguarda a ratificação do orientador.
+
 **Situação:** proposta do desenvolvedor, 01/12/2026, conforme a decisão do orientador de 01/12/2026 ("LLM: sair da abstenção", em `docs/pibiti/decisoes_orientador.md`). **No código desde 01/12/2026 como versão alternativa** (`PROMPT_VERSION_V1_1` em `core/llm_exp_prompts.py`, hash do prompt `a6851c23268c`, impressão `0a8ce983c760` desde a iteração 2 da calibração; na iteração 1 eram `53f74e552b5b` e `a08897df6005`), usada **só em rodadas de avaliação** (`evaluation_run=True`); fora delas o serviço recusa com `versao_de_prompt_nao_aprovada`. O prompt aprovado (v1.0, hash `f41d1cf2a5fc`, impressão `b1ee60720f24`) continua o padrão até a ratificação. Depois da calibração, o texto final gera os hashes que vão para `APPROVED_HASHES` (condições 1 e 6 do portão). O texto da seção 2 é o que está no código; o v1.1 é montado com substituições exatas sobre o v1.0, e o módulo falha ao carregar se algum trecho do v1.0 mudar.
 
 ## 1. O que muda e por quê

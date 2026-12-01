@@ -65,12 +65,29 @@ def ler_registro(arquivo: Path = REGISTRO) -> list:
 
 
 def proxima_iteracao(registro: list, prompt_hash: str) -> int:
+    if any(l["situacao"] == "encerrada" for l in registro):
+        raise CalibracaoRecusada("a calibração foi encerrada; o prompt está congelado")
     iniciadas = [l for l in registro if l["situacao"] == "iniciada"]
     if len(iniciadas) >= ITERACOES_MAX:
         raise CalibracaoRecusada(f"limite de {ITERACOES_MAX} iterações atingido; o resultado volta ao orientador")
     if any(l["prompt_hash"] == prompt_hash for l in iniciadas):
         raise CalibracaoRecusada(f"o prompt {prompt_hash} já rodou numa iteração; mude o texto antes")
     return len(iniciadas) + 1
+
+
+def encerrar(registro_arq: Path, iteracao: int, decisao: str, agora: Callable) -> dict:
+    """Grava o encerramento da calibração, com o prompt congelado (o da iteração escolhida)."""
+    registro = ler_registro(registro_arq)
+    alvo = [l for l in registro if l["situacao"] == "concluida" and l["iteracao"] == iteracao]
+    if not alvo or any(l["situacao"] == "encerrada" for l in registro):
+        raise CalibracaoRecusada("só se encerra uma vez, numa iteração concluída")
+    if alvo[-1]["prompt_hash"] != ep.prompt_hash(VERSAO):
+        raise CalibracaoRecusada("o prompt do código não é o da iteração escolhida")
+    linha = {"situacao": "encerrada", "iteracao": iteracao, "prompt_version": VERSAO,
+             "prompt_hash": alvo[-1]["prompt_hash"], "prompt_fingerprint": alvo[-1]["prompt_fingerprint"],
+             "decisao": decisao, "horario": agora().isoformat(timespec="seconds")}
+    _gravar(registro_arq, linha)
+    return linha
 
 
 def iteracao_aberta(registro: list) -> Optional[dict]:

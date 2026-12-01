@@ -583,8 +583,8 @@ Etapa 0 — revisão de escopo:
   - [ ] Orientador aprova as âncoras e decide sobre o exercício de treinamento; depois, levar às planilhas da validação
   - [x] Calibração, iteração 1 (01/12/2026): S 12/12, G 2/8, M 6/8; só a 13a reprovou; cerca de US$ 0,19
   - [x] Calibração, iteração 2 (01/12/2026): S 12/12, G 7/8, M 8/8; só G06 bloqueado (MACD como "médias" sem "móveis"); cerca de US$ 0,15
-  - [ ] Decidir: encerrar a calibração na iteração 2 ou rodar a 3a e última (MACD, número por extenso na leitura, datas)
-  - [ ] Calibração concluída (até 3 iterações), congelamento e ratificação do prompt, com novos hashes em `APPROVED_HASHES`
+  - [x] Calibração encerrada na iteração 2 (01/12/2026): v1.1 congelado (`a6851c23268c` / `0a8ce983c760`), sem novas iterações
+  - [ ] Orientador ratifica o texto do v1.1 congelado; hashes em `APPROVED_HASHES` e condições 1, 2 e 6 reconfirmadas
   - [ ] Conjunto de validação `fase2-v1` montado e congelado com hash antes de qualquer chamada
   - [ ] Validação: respostas novas (2 execuções), avaliação cega com os mesmos avaliadores, relatório e veredito da condição 5
   - [ ] Se a condição 5 for cumprida: ícone de explicação ao lado de cada gráfico, só no ambiente experimental

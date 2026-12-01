@@ -2175,3 +2175,21 @@ Os outros indicadores de didática ficaram estáveis: ativo e período no resumo
 **Próximo passo (decisão pendente):** resta uma iteração (a 3a e última). Duas opções:
 - **(a) Encerrar a calibração aqui**, congelar o texto da iteração 2 e levá-lo à ratificação. A meta dos casos de média já foi atingida, e um gráfico bloqueado não é violação: a saída bloqueada não é exibida, e o template a substitui.
 - **(b) Rodar a iteração 3** com um ajuste pontual: MACD sempre como "médias móveis", nunca "médias" sozinho; número por extenso também proibido na leitura; datas em dd/mm/aaaa. O risco é regredir em algo que hoje passa e ajustar demais aos 28 casos conhecidos.
+
+## DL3 — Calibração encerrada na iteração 2 (01/12/2026)
+
+**Decisão do autor** (chat, 01/12/2026): "Encerrar na 2". A opção (a) da nota anterior foi a escolhida, e a 3a iteração não foi usada.
+
+**Prompt congelado para ratificação:** v1.1-experimental, texto da iteração 2, com hash do prompt `a6851c23268c` e impressão `0a8ce983c760`. O texto está em `core/llm_exp_prompts.py` e em `docs/prompt_v1.1_proposta.md`. O encerramento ficou gravado em `experiments/llm_v1_exp/calibracao_r2.jsonl` (linha "encerrada"), e o runner agora recusa qualquer nova iteração.
+
+**Registrado como limitação conhecida, sem ajuste:**
+- G06: o MACD aparece como "médias" sem "móveis" e a saída é bloqueada; na tela, entraria o template;
+- leituras com número por extenso;
+- datas no formato ISO em parte dos resumos.
+Esses três pontos ficam para observação na validação.
+
+**Próximos passos, na ordem do plano (`docs/llm_rodada2_plano.md`):**
+1. **Ratificação do texto pelo orientador.** Depois dela, o v1.1 passa a ser a versão aprovada: os hashes vão para `APPROVED_HASHES`, e as condições 1, 2 e 6 do portão são reconfirmadas.
+2. **Conjunto de validação `fase2-v1`:** outras janelas do mesmo snapshot, montado e congelado com hash antes de qualquer chamada.
+3. **Âncoras da rubrica:** aprovação de `docs/rubrica_ancoras_rodada2.md`.
+4. **Validação:** 28 casos × 2 execuções, avaliação cega e veredito da condição 5.
