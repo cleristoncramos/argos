@@ -2455,3 +2455,35 @@ Por execução: na 1, S 12 de 12, G 8 de 8 e M 8 de 8; na 2, S 12 de 12, G 8 de 
 - **Itens 1 e 2:** lidos do registro da rodada.
 - **Sem a planilha da terceira avaliadora,** o relatório é provisório: média dos dois avaliadores, com os extremos possíveis da resolução e sem veredito. Com ela, o relatório usa as notas finais e dá o veredito.
 - **Limitações:** o relatório lista as já registradas (M05, promessa 5, número dos tópicos, sobreposição de S10, S11 e S12, ausência de seed).
+
+## DL3 — Validação: resultado provisório da avaliação cega e pontos de controle (02/12/2026)
+
+**Planilhas devolvidas** em 01/12/2026, completas: 60 saídas × 5 itens × 2 avaliadores, todas as notas válidas e comentário por saída. O relatório provisório está em `resultados/avaliacao_validacao/relatorio_validacao.md`, e os 8 desacordos em `desacordos_terceira_avaliadora.csv` (fora do Git).
+
+**Resultado provisório** (média dos dois avaliadores; sem a terceira avaliadora):
+- **Item 3:** o modelo ficou igual ou acima do template nas duas execuções em **20 de 20 casos** (100%; limiar de 70%). O resultado é o mesmo nos dois extremos possíveis da resolução, porque os 8 desacordos não mudam o resultado.
+- **Item 4:** nenhum item pior que o template. Médias template → modelo:
+  - fidelidade: 3,80 → 4,95;
+  - três camadas: 4,00 → 4,00;
+  - incerteza: 3,00 → 4,00;
+  - promessa: 4,00 → 4,00;
+  - utilidade: 3,00 → 4,00.
+- **Itens 1 e 2:** atendidos (registro da rodada).
+- **Concordância:** 97% de notas iguais e 100% a até 1 ponto; kappa ponderado de 0,95 no conjunto. Os 8 desacordos são todos de fidelidade (3 contra 4) nas saídas do template nos gráficos. Em três camadas e promessa, o kappa fica indefinido porque todas as notas são 4 (sem variação).
+
+**Pontos de controle de qualidade, para o orientador ver antes do veredito:**
+1. **As notas são praticamente constantes por fonte.**
+   - Nos dois avaliadores, 38 das 40 saídas do modelo receberam exatamente o mesmo perfil (5, 4, 4, 4, 4), e as outras 2 receberam (4, 4, 4, 4, 4).
+   - As 20 do template receberam um ou dois perfis: (4, 4, 3, 4, 3) ou (3, 4, 3, 4, 3).
+   - A nota total separa as fontes com **100% de acerto** nos dois avaliadores (`separacao_por_fonte` = 1,0).
+   - Dentro de cada fonte, a rubrica quase não distinguiu uma saída da outra: as notas medem mais a fonte do que a saída.
+2. **O cegamento é frágil por estilo.** As saídas do template têm estrutura fixa e frases idênticas em todos os casos, como "O recorte é um trecho do passado...", e são reconhecíveis. Isso já aparecia na fase 1 (seção de separação). O resultado pode refletir em parte o reconhecimento da fonte, e não só a qualidade percebida.
+3. **Tempo e forma do preenchimento.**
+   - As duas planilhas preenchidas foram gravadas na pasta às 22:53:13 e às 22:53:31 de 01/12/2026, cerca de 33 minutos depois de as planilhas serem geradas (22:20). São 300 notas e 60 comentários longos por avaliador.
+   - Os comentários seguem um formato muito regular ("cumpre as âncoras 3 e 4..., mas falha na 5 por..."), com 38 textos distintos em 60 saídas para cada avaliador.
+   - **Ressalva:** o horário do arquivo marca quando ele foi gravado nesta pasta, que pode ser uma cópia. Não indica, sozinho, quanto tempo a avaliação levou.
+
+   Vale confirmar com os avaliadores como foi o preenchimento: individual, sem consulta entre eles e sem ferramenta de geração de texto, como diz o protocolo.
+4. **Teto em 4.** Em três camadas e em promessa, todas as 120 notas foram 4. Em promessa, isso era esperado (limitação registrada em 01/12). Em três camadas, o item não discriminou nenhuma saída.
+
+**Situação:** o resultado numérico atende aos itens 3 e 4 com folga, e a terceira avaliadora não pode mudá-lo. O desenvolvedor recomenda **não declarar a condição 5 cumprida** antes de o orientador avaliar os pontos 1 a 3, em especial a confirmação do processo de preenchimento (ponto 3). A planilha de desacordos (8 notas) está pronta para a terceira avaliadora.
