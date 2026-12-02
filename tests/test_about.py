@@ -19,6 +19,7 @@ def _page_html() -> str:
         about.build_methodology_html(),
         about.build_data_html(stats, about.group_counts(ASSETS, ASSET_GROUPS)),
         about.build_quality_html(),
+        about.build_language_html(),
         about.build_team_html(),
         about.build_disclaimer_html(),
     ))
@@ -127,3 +128,18 @@ def test_selo_de_prototipo_evolutivo():
     assert "<b>Protótipo em evolução.</b>" in about.build_disclaimer_html()
     main = (Path(__file__).resolve().parents[1] / "app" / "main.py").read_text(encoding="utf-8")
     assert "render_prototype_badge()" in main
+
+
+def test_secao_da_camada_de_linguagem():
+    """Atualizada em 02/12/2026: modo experimental restrito, validação da rodada 2 e limites."""
+    from core.disclaimers import contains_forbidden_phrase
+    html = about.build_language_html()
+    assert "07 · Explicação assistida" in html and "A camada de linguagem" in html
+    assert html.count("<tr>") == len(about.LANGUAGE_HOW) and html.count('class="ab-card"') == len(about.LANGUAGE_STEPS)
+    assert "20 de 20" in html and "modo experimental restrito" in html and "17 verificações" in html
+    assert "08 · Equipe" in about.build_team_html()
+    textos = [about.LANGUAGE_LEAD, *dict(about.LANGUAGE_HOW).values(), *dict(about.LANGUAGE_STEPS).values(),
+              *about.LANGUAGE_LIMITS, dict(about.QUALITY)["Explicação assistida"]]
+    for texto in textos:
+        assert contains_forbidden_phrase(texto) is None, texto
+    assert "desligado por padrão" not in about.build_quality_html()

@@ -105,8 +105,47 @@ QUALITY = (
     ("Testes automatizados", "Todo cálculo do núcleo (core/) é coberto por testes, com 100% de cobertura de código."),
     ("Linguagem neutra", "Os textos exibidos são verificados automaticamente contra expressões de recomendação."),
     ("Reprodutibilidade", "Modo de demonstração com dados congelados, data de coleta e hash SHA-256 de cada arquivo."),
-    ("Explicação assistida", "Recurso opcional e desligado por padrão, com prompt versionado e respostas validadas antes da exibição."),
+    ("Explicação assistida", "Só no modo experimental restrito: instruções versionadas, 17 verificações antes de cada texto e um texto de regras fixas como reserva."),
     ("Documentação", "Arquitetura, metodologia, fontes de dados e decisões registradas no repositório."),
+)
+
+# Seção "Explicação assistida" (camada de linguagem), atualizada em 02/12/2026.
+LANGUAGE_LEAD = (
+    "A explicação assistida descreve, em linguagem simples, o que um gráfico mostrou no período escolhido "
+    "e o que esses dados não permitem concluir. Ela só aparece no modo experimental restrito, para as "
+    "pessoas da lista de acesso da pesquisa."
+)
+LANGUAGE_HOW = (
+    ("Como funciona", "Um modelo de linguagem (Gemini) recebe apenas os números que o Argos calculou para o "
+                      "período, num formato fixo, e escreve a explicação. Ele não calcula nada nem consulta "
+                      "outras fontes."),
+    ("Verificação", "Antes de aparecer, cada texto passa por 17 verificações automáticas: os números precisam "
+                    "ser os calculados, o passado fica separado de estimativas e conclusões, médias de poucos "
+                    "anos vêm com a ressalva de amostra pequena, e não pode haver promessa nem indicação de "
+                    "compra ou venda."),
+    ("Reserva", "Se o modelo falhar ou o texto não passar nas verificações, aparece um texto composto por "
+                "regras fixas, sem modelo de linguagem, também verificado."),
+    ("Acesso", "Modo experimental restrito, ligado na página Configurações por quem está na lista de acesso, "
+               "com limites de uso por sessão e por dia. Nos gráficos validados, o ícone ✨ abre a explicação."),
+)
+LANGUAGE_STEPS = (
+    ("Fase 1 · nov/2026",
+     "Um primeiro modelo, avaliado às cegas por dois avaliadores, ficou abaixo do texto de regras fixas nos "
+     "20 casos avaliados. A camada com modelo ficou desligada."),
+    ("Rodada 2 · dez/2026",
+     "Com instruções revistas, o modelo foi ajustado em casos já conhecidos e testado uma única vez em casos "
+     "novos, separados antes. Na avaliação cega, ficou igual ou acima do texto de regras fixas em 20 de 20 "
+     "casos, com alta concordância entre os avaliadores."),
+    ("Liberação · 01/12/2026",
+     "Atendidos os critérios fixados antes da rodada, o orientador liberou a camada no modo experimental "
+     "restrito."),
+)
+LANGUAGE_LIMITS = (
+    "Descreve só o passado: não faz previsão nem indica compra ou venda",
+    "O texto muda um pouco a cada pedido, porque o modelo não é determinístico",
+    "A avaliação com pessoas usou ações brasileiras (PETR4 e VALE3) na frequência diária; em outros ativos, "
+    "valem as mesmas verificações, sem avaliação humana",
+    "Não é mostrada aos participantes da avaliação de compreensão do projeto",
 )
 
 OUT_OF_SCOPE = (
@@ -320,6 +359,21 @@ def build_quality_html() -> str:
     return _section("06 · Qualidade", "Rigor, reprodutibilidade e limites", body)
 
 
+def build_language_html() -> str:
+    """Seção da camada de linguagem: como funciona, como foi validada e os limites."""
+    how = "".join(f"<tr><th>{escape(k)}</th><td>{escape(v)}</td></tr>" for k, v in LANGUAGE_HOW)
+    steps = "".join(f'<div class="ab-card"><h3>{escape(t)}</h3><p>{escape(d)}</p></div>' for t, d in LANGUAGE_STEPS)
+    limits = "".join(f"<li>{escape(item)}</li>" for item in LANGUAGE_LIMITS)
+    body = (
+        f'<table class="ab-table ab-kv"><tbody>{how}</tbody></table>'
+        f'<h3 class="ab-sub">Como foi validada</h3><div class="ab-cards ab-cards-3">{steps}</div>'
+        f'<h3 class="ab-sub">Limites</h3><ul class="ab-list">{limits}</ul>'
+        '<p class="ab-note">Protocolo, critérios e resultados estão em docs/pibiti/decisoes_orientador.md (DL3), '
+        "no repositório do projeto.</p>"
+    )
+    return _section("07 · Explicação assistida", "A camada de linguagem", body, LANGUAGE_LEAD)
+
+
 def build_team_html() -> str:
     info = ACADEMIC_INFO
     rows = (
@@ -337,7 +391,7 @@ def build_team_html() -> str:
         '<p class="ab-note">Tecnologias, bases de dados e logotipos institucionais estão no botão '
         "Informações acadêmicas, na página inicial.</p>"
     )
-    return _section("07 · Equipe", "Contexto acadêmico", body)
+    return _section("08 · Equipe", "Contexto acadêmico", body)
 
 
 def build_disclaimer_html() -> str:
@@ -388,6 +442,8 @@ ABOUT_CSS = """
 .ab-card h3 { margin: 0 0 8px !important; padding: 0 !important; font-size: 1.02rem !important; font-weight: 750 !important; color: #111; }
 .ab-card p, .ab-card li { margin: 0; color: #3f3f3f; font-size: .9rem; line-height: 1.6; }
 .ab-card ul { margin: 8px 0 0; padding-left: 18px; }
+.ab-list { margin: 0; padding-left: 20px; }
+.ab-list li { margin: 4px 0; color: #3f3f3f; font-size: .92rem; line-height: 1.6; }
 .ab-module-top { display: flex; justify-content: space-between; align-items: center; font-size: 1.4rem; }
 .ab-n { font-family: "JetBrains Mono", ui-monospace, Consolas, monospace; font-size: .74rem; color: #5f5f5f; }
 .ab-module h3 { margin-top: 8px !important; }

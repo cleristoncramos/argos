@@ -16,6 +16,7 @@ from app.ui.about import (
     build_data_html,
     build_disclaimer_html,
     build_hero_html,
+    build_language_html,
     build_methodology_html,
     build_modules_html,
     build_name_html,
@@ -47,6 +48,7 @@ st.markdown(build_modules_html(), unsafe_allow_html=True)
 st.markdown(build_methodology_html(), unsafe_allow_html=True)
 st.markdown(build_data_html(stats, group_counts(ASSETS, ASSET_GROUPS)), unsafe_allow_html=True)
 st.markdown(build_quality_html(), unsafe_allow_html=True)
+st.markdown(build_language_html(), unsafe_allow_html=True)
 st.markdown(build_team_html(), unsafe_allow_html=True)
 st.markdown(build_name_html(), unsafe_allow_html=True)
 st.markdown(build_disclaimer_html(), unsafe_allow_html=True)
