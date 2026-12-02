@@ -13,3 +13,4 @@ experiments/llm_v1_exp/template.py -text
 experiments/llm_v1_exp/respostas_template.json -text
 experiments/llm_v1_exp/adversariais_montados.json -text
 experiments/llm_v1_exp/casos_fase2.json -text
+experiments/llm_v1_exp/respostas_template_fase2.json -text

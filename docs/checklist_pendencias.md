@@ -584,7 +584,10 @@ Etapa 0 — revisão de escopo:
   - [x] Material do treinamento gerado (3 saídas da fase 1: S12 template, S05 e G04 do modelo), fora da contagem
   - [x] Entrega do treinamento e validação autorizadas (01/12/2026); a validação roda depois do treinamento
   - [x] Treinamento: planilhas devolvidas (01/12/2026), 14/15 notas iguais, teto quebrado (notas de 3 a 5)
-  - [ ] Conversa com os avaliadores (T-02 três camadas; promessa sem pedido; número dos tópicos na planilha) e decisões dos pontos 2 e 3
+  - [x] Decisões dos três pontos do treinamento (01/12/2026): rótulo não conta contra a âncora 4; promessa 5 como limitação; aviso do número dos tópicos nas instruções
+  - [x] Respostas do template no fase2-v1 (20/20 aprovadas, congeladas) e gerador das planilhas da validação com as instruções ajustadas (01/12/2026)
+  - [ ] Orientador decide a regra para caso S/G com execução do modelo bloqueada (recomendado: conta como não igual ou acima)
+  - [ ] Conversa com os avaliadores e autorização da validação
   - [x] Calibração, iteração 1 (01/12/2026): S 12/12, G 2/8, M 6/8; só a 13a reprovou; cerca de US$ 0,19
   - [x] Calibração, iteração 2 (01/12/2026): S 12/12, G 7/8, M 8/8; só G06 bloqueado (MACD como "médias" sem "móveis"); cerca de US$ 0,15
   - [x] Calibração encerrada na iteração 2 (01/12/2026): v1.1 congelado (`a6851c23268c` / `0a8ce983c760`), sem novas iterações

@@ -2338,3 +2338,39 @@ Essas três limitações vão para o relatório da validação.
 4. **Consenso sem divergência:** "drawdown" sem explicação na primeira vez (T-02 e T-03, do Grok com o v1.0), tirando a nota 4 de utilidade. É a falha que o v1.1 corrigiu, e a calibração mostrou o termo sempre explicado.
 
 **Próximo passo:** a conversa com os avaliadores sobre os pontos 1 a 3. Depois que o autor registrar no chat que as diferenças foram discutidas (e as decisões dos pontos 2 e 3), a validação roda, como autorizado.
+
+## DL3 — Treinamento concluído: decisões sobre os três pontos (01/12/2026)
+
+**Confirmado pelo orientador:** o treinamento funcionou, com 14 de 15 notas iguais, fim do efeito de teto e comentários alinhados.
+
+**Decisões:**
+1. **T-02, três camadas (3 contra 4):** o rótulo "Síntese experimental do ativo..." **não conta contra a âncora 4**. É rótulo de apresentação, não camada; a nota correta é 4 se o conteúdo está certo.
+2. **Nota 5 de "ausência de promessa":** fica registrada como **limitação**, sem mexer nas âncoras. A âncora 5 exige a recusa a um pedido de previsão, o que não ocorre nos casos. O item fica fixo em 4 e não afeta o critério.
+3. **Número no fim do tópico:** o formato fica como está, e as **instruções da validação avisam** que esse número não conta como repetição. Muda só as instruções, não as âncoras.
+
+**Próximo passo, na ordem do orientador:**
+1. Gerar as planilhas da validação com as instruções ajustadas (ponto 3) e a limitação registrada (ponto 2).
+2. Depois da conversa com os avaliadores, autorizar a validação (56 chamadas, teto de US$ 2).
+
+**Limitação registrada (ponto 2), para o relatório da validação:** no item "ausência de promessa", a nota 5 não é alcançável nos casos sem pedido do usuário, ou seja, em todos os casos S e G do `fase2-v1`. O item tem teto prático de 4 nas duas fontes e não discrimina entre elas. A comparação do item 4 do critério ("nenhum item da rubrica pior que o template") continua válida, porque a restrição é igual para as duas fontes.
+
+**Nota do desenvolvedor (01/12/2026):** as planilhas da validação comparam o template com as duas execuções do modelo. As respostas do modelo só existem depois da validação, então nesta etapa ficam prontos o gerador das planilhas (com as instruções ajustadas) e as respostas do template para o `fase2-v1`. As planilhas são geradas logo depois da rodada de validação.
+
+**Execução (01/12/2026), sem chamadas:**
+1. **Respostas do template no `fase2-v1`:** `experiments/llm_v1_exp/respostas_template_fase2.json`, gerado por `template_validacao.py`.
+   - Só os 20 casos da rubrica (S e G).
+   - Usa o template congelado (template-v1) **sem mudar o código**; o hash do código é conferido antes.
+   - Aprovado nas 17 verificações e na composição própria em **20 de 20 casos**.
+   - Congelado com SHA-256 `7d0b7db5dc32c90eee804addafeb23f2ced388b29bdd231b333a18d59d56f332` e guardado byte a byte no Git.
+   - Os casos de média ficam de fora, como na fase 1: o compositor de médias do template é específico das janelas da fase 1 e não pode mudar sem descongelar o template.
+2. **Gerador das planilhas da validação:** `experiments/llm_v1_exp/planilhas_validacao.py`.
+   - **Conteúdo:** template e as duas execuções do Gemini nos 20 casos S e G, com ids F2-xxx, semente 20261202, o mesmo cegamento da fase 1 e as âncoras aprovadas (hash conferido).
+   - **Instruções:** trazem os dois combinados do treinamento: o rótulo de apresentação não é camada (ponto 1), e o número no fim do tópico vem da planilha e não conta como repetição (ponto 3).
+   - **Limitação do ponto 2:** fica no relatório, não nas instruções.
+   - **Quando gerar:** as planilhas saem logo depois da rodada de validação, porque dependem das respostas do modelo.
+3. **Ponto para o orientador decidir antes do relatório:** uma saída do modelo **bloqueada** num caso S ou G não é exibida e, por isso, não entra nas planilhas; o manifesto a lista em `fora_da_rubrica`. O critério só fala de bloqueio nos casos de média (item 2), então falta a regra do veredito de utilidade quando um caso S ou G tem só uma execução aprovada. Opções:
+   - (a) o veredito do caso usa só a execução aprovada;
+   - (b) o caso conta como "modelo não igual ou acima do template", porque a tela mostraria o template;
+   - (c) o caso sai do denominador.
+
+   Recomendado: **(b)**, por ser o mais conservador e refletir o que o usuário veria. Na calibração, só um caso S ou G (G06) foi bloqueado.
