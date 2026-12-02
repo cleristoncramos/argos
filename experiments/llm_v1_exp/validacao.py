@@ -41,6 +41,10 @@ LEDGER = lp.LEDGER_FILE.with_name("llm_custos_validacao_r2.jsonl")
 CAP_USD = 2.0
 MAX_TENTATIVAS = 180
 META_MEDIA = 7
+# Regra decidida pelo orientador em 01/12/2026, antes da rodada: num caso S ou G, se alguma execução do
+# modelo for bloqueada, o caso conta como "modelo abaixo do template" no item 3 do critério, porque a tela
+# mostraria o template (fallback). Saída bloqueada é falha do modelo.
+REGRA_BLOQUEIO_SG = "abaixo_do_template"
 
 
 class ValidacaoRecusada(Exception):
@@ -96,6 +100,10 @@ def metricas(linhas: list, contextos: dict) -> dict:
         "media_aprovados_nas_duas": len(media),
         "meta_media_atingida": len(media) >= META_MEDIA,
         "bloqueados_em_alguma_execucao": sorted(c for c, v in aprovados.items() if not all(v)),
+        # Item 3 do critério: estes casos S/G já contam como "modelo abaixo do template" (REGRA_BLOQUEIO_SG).
+        "sg_abaixo_do_template_por_bloqueio": sorted(c for c, v in aprovados.items()
+                                                     if c[0] in "SG" and not all(v)),
+        "regra_bloqueio_sg": REGRA_BLOQUEIO_SG,
     }
 
 

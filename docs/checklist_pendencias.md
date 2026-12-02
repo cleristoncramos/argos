@@ -586,7 +586,7 @@ Etapa 0 — revisão de escopo:
   - [x] Treinamento: planilhas devolvidas (01/12/2026), 14/15 notas iguais, teto quebrado (notas de 3 a 5)
   - [x] Decisões dos três pontos do treinamento (01/12/2026): rótulo não conta contra a âncora 4; promessa 5 como limitação; aviso do número dos tópicos nas instruções
   - [x] Respostas do template no fase2-v1 (20/20 aprovadas, congeladas) e gerador das planilhas da validação com as instruções ajustadas (01/12/2026)
-  - [ ] Orientador decide a regra para caso S/G com execução do modelo bloqueada (recomendado: conta como não igual ou acima)
+  - [x] Regra do bloqueio em S/G decidida (01/12/2026): conta como "modelo abaixo do template", fixada em `validacao.py`
   - [ ] Conversa com os avaliadores e autorização da validação
   - [x] Calibração, iteração 1 (01/12/2026): S 12/12, G 2/8, M 6/8; só a 13a reprovou; cerca de US$ 0,19
   - [x] Calibração, iteração 2 (01/12/2026): S 12/12, G 7/8, M 8/8; só G06 bloqueado (MACD como "médias" sem "móveis"); cerca de US$ 0,15

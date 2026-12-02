@@ -111,5 +111,9 @@ def test_metricas_de_consenso():
     m = validacao.metricas(linhas, contextos)
     assert m["aprovados_nas_duas"] == 2 and m["media_aprovados_nas_duas"] == 1
     assert m["bloqueados_em_alguma_execucao"] == ["M01"] and not m["meta_media_atingida"]
+    assert m["sg_abaixo_do_template_por_bloqueio"] == [] and m["regra_bloqueio_sg"] == "abaixo_do_template"
+    linhas.append(linha("S01", 2, False))
+    linhas.pop(1)
+    assert validacao.metricas(linhas, contextos)["sg_abaixo_do_template_por_bloqueio"] == ["S01"]
     assert m["por_execucao"]["2"]["aprovados"] == 2
     assert es.APPROVED_PROMPT_VERSION == ep.APPROVED_VERSION

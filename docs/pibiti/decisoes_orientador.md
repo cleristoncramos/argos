@@ -2374,3 +2374,18 @@ Essas três limitações vão para o relatório da validação.
    - (c) o caso sai do denominador.
 
    Recomendado: **(b)**, por ser o mais conservador e refletir o que o usuário veria. Na calibração, só um caso S ou G (G06) foi bloqueado.
+
+## DL3 — Regra para bloqueio em síntese ou gráfico (01/12/2026)
+
+**Confirmado pelo orientador:** tudo está pronto para a validação (commit 596b77d, 1567 testes): template congelado (20 de 20 nas 17 verificações), gerador das planilhas pronto e instruções ajustadas.
+
+**Decisão (opção b, a mais conservadora):** se uma execução do Gemini for bloqueada pelo validador num caso de síntese ou gráfico, o caso conta como **"modelo abaixo do template"** no item 3 do critério da condição 5.
+
+**Motivo:**
+- Se o modelo é bloqueado, a tela mostraria o template (fallback): o modelo falhou em entregar uma saída utilizável, e contar como "abaixo do template" reflete a realidade da tela.
+- É coerente com o princípio de que o modelo precisa ser pelo menos tão bom quanto o template para ser usado; saída bloqueada é falha do modelo.
+- Já aconteceu na calibração (G06), então a regra precisava existir antes da rodada.
+
+**Execução:** a regra ficou fixada no código antes da rodada, em `validacao.py` (`REGRA_BLOQUEIO_SG = "abaixo_do_template"`). As métricas da validação listam esses casos em `sg_abaixo_do_template_por_bloqueio`, e o relatório os conta como "abaixo" independentemente das notas da rubrica da execução aprovada.
+
+**Próximo passo:** conversa com os avaliadores e, depois, autorização da validação (56 chamadas, teto de US$ 2). As planilhas são geradas logo depois da rodada.
