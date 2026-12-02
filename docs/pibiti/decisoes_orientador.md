@@ -2287,3 +2287,18 @@ Essas três limitações vão para o relatório da validação.
      - **T-03:** G04, gráfico do modelo (Grok, execução 1).
    - A troca aconteceu antes de qualquer entrega, e as notas do treinamento não entram em nenhuma conta.
 4. **Como fica o exercício:** cada avaliador aplica as âncoras sozinho, sem consultar as notas antigas. Depois, uma conversa curta com o desenvolvedor compara as notas e discute as diferenças. Só então a validação é gerada.
+
+## DL3 — Entrega do treinamento e liberação da validação (01/12/2026)
+
+**Confirmado pelo orientador:**
+- as âncoras estão travadas no código (hash `3fd0ff1bfcd9`);
+- o material do treinamento está pronto (commit db703cd, 1563 testes), sem nenhuma chamada;
+- a troca da regra de escolha está confirmada: uma saída de cada tipo, sempre a mais divergente do grupo (T-01 template, T-02 Grok síntese, T-03 Grok gráfico). É melhor que a regra original, que falhou por efeito de teto.
+
+**Decisões:**
+1. **Entrega do treinamento: autorizada.** As planilhas e as instruções vão para os dois avaliadores. A avaliação é individual, com as âncoras, sem consultar as notas da fase 1.
+2. **Validação depois do treinamento: autorizada.** São 56 chamadas, com teto de US$ 2 e 180 tentativas, **assim que o treinamento estiver concluído e as diferenças discutidas**.
+
+**Nota do desenvolvedor (01/12/2026):**
+- A entrega é feita pelo autor, fora do sistema, com os arquivos `treinamento_avaliador_1.csv` e `treinamento_avaliador_2.csv` mais `instrucoes_treinamento.md`. A chave e o manifesto não são entregues.
+- A validação só roda depois que o autor registrar no chat que o treinamento foi concluído e as diferenças foram discutidas.

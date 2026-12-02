@@ -582,13 +582,14 @@ Etapa 0 — revisão de escopo:
   - [x] Âncoras da rubrica propostas (`docs/rubrica_ancoras_rodada2.md`), 01/12/2026
   - [x] Âncoras aprovadas sem mudanças (01/12/2026), travadas em `ancoras.py` (hash `3fd0ff1bfcd9`)
   - [x] Material do treinamento gerado (3 saídas da fase 1: S12 template, S05 e G04 do modelo), fora da contagem
+  - [x] Entrega do treinamento e validação autorizadas (01/12/2026); a validação roda depois do treinamento
   - [ ] Treinamento feito com os dois avaliadores (aplicação individual e conversa sobre as diferenças)
   - [x] Calibração, iteração 1 (01/12/2026): S 12/12, G 2/8, M 6/8; só a 13a reprovou; cerca de US$ 0,19
   - [x] Calibração, iteração 2 (01/12/2026): S 12/12, G 7/8, M 8/8; só G06 bloqueado (MACD como "médias" sem "móveis"); cerca de US$ 0,15
   - [x] Calibração encerrada na iteração 2 (01/12/2026): v1.1 congelado (`a6851c23268c` / `0a8ce983c760`), sem novas iterações
   - [x] v1.1 ratificado (01/12/2026): `a6851c23268c` / `0a8ce983c760` em `APPROVED_HASHES`, condições 1, 2 e 6 reconfirmadas; v1.0 só em avaliação
   - [x] Runner da validação (`validacao.py`): fase2-v1, 2 execuções, rodada única com retomada, contador próprio (US$ 2, 180), sem chamadas
-  - [ ] Rodar a validação (56 chamadas), após autorização
+  - [ ] Rodar a validação (56 chamadas, teto de US$ 2 e 180 tentativas), depois do treinamento concluído
   - [x] Conjunto de validação `fase2-v1` montado e congelado (01/12/2026, sha256 `c4d70371…`), sem chamadas
   - [ ] Validação: respostas novas (2 execuções), avaliação cega com os mesmos avaliadores, relatório e veredito da condição 5
   - [ ] Se a condição 5 for cumprida: ícone de explicação ao lado de cada gráfico, só no ambiente experimental
