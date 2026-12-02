@@ -2431,3 +2431,27 @@ Por execução: na 1, S 12 de 12, G 8 de 8 e M 8 de 8; na 2, S 12 de 12, G 8 de 
 - **Não entregar:** `chave_cegamento.csv` e `manifesto.json`.
 
 **Próximo passo:** entrega das planilhas aos dois avaliadores (com a terceira avaliadora para os desacordos), avaliação cega e relatório com os itens 3 (igual ou acima do template em pelo menos 70% dos casos S e G, por consenso das duas execuções) e 4 (nenhum item pior que o template), e o veredito da condição 5.
+
+## DL3 — Entrega das planilhas da validação autorizada (02/12/2026)
+
+**Confirmado pelo orientador:**
+- a validação rodou uma única vez, sem interrupção (US$ 0,29, 57 tentativas, sem erro da API);
+- conformidade de 55 em 55 saídas e médias aprovadas em 7 de 8: os dois itens automáticos do critério estão atendidos;
+- nenhum caso S ou G afetado pela regra do bloqueio;
+- o bloqueio do M05 (execução 2) é falha de cobertura, não violação, e fica como limitação, sem mudança no prompt;
+- os indicadores de didática estão bons, e as planilhas cegas estão prontas (commit bc17ba5).
+
+**Decisão:** a entrega das planilhas aos dois avaliadores está **autorizada**.
+
+**Próximos passos:**
+1. avaliação individual pelos dois avaliadores;
+2. cálculo da concordância e separação dos desacordos para a terceira avaliadora;
+3. relatório com os itens 3 (pelo menos 70%) e 4 (nenhum item pior que o template);
+4. veredito da condição 5.
+
+**Nota do desenvolvedor (02/12/2026): análise preparada antes de as planilhas voltarem.** O arquivo é `experiments/llm_v1_exp/analise_validacao.py`, que segue o critério fixado antes da rodada e reaproveita as funções da fase 1 (kappa ponderado, desacordos, planilha da terceira avaliadora).
+- **Item 3:** o caso conta a favor do modelo só se as **duas** execuções ficarem iguais ou acima do template na nota total (0 a 25). Caso S ou G com execução bloqueada conta como "abaixo" (regra de 01/12). O limiar é de 70% dos 20 casos, ou seja, 14.
+- **Item 4:** média de cada item por fonte. O item falha se o modelo ficar abaixo do template em qualquer item, mesmo por pouco, porque o critério diz "nenhum item pior" e não prevê tolerância.
+- **Itens 1 e 2:** lidos do registro da rodada.
+- **Sem a planilha da terceira avaliadora,** o relatório é provisório: média dos dois avaliadores, com os extremos possíveis da resolução e sem veredito. Com ela, o relatório usa as notas finais e dá o veredito.
+- **Limitações:** o relatório lista as já registradas (M05, promessa 5, número dos tópicos, sobreposição de S10, S11 e S12, ausência de seed).

@@ -595,7 +595,8 @@ Etapa 0 — revisão de escopo:
   - [x] Runner da validação (`validacao.py`): fase2-v1, 2 execuções, rodada única com retomada, contador próprio (US$ 2, 180), sem chamadas
   - [x] Validação rodada (02/12/2026): conformidade atendida, médias 7 de 8 (meta atingida), S/G sem bloqueio; US$ 0,29
   - [x] Planilhas cegas da validação geradas (60 saídas, ids F2), sem marca da fonte
-  - [ ] Entrega das planilhas, avaliação cega, terceira avaliadora e relatório com o veredito da condição 5 (itens 3 e 4)
+  - [x] Entrega das planilhas da validação autorizada (02/12/2026)
+  - [ ] Avaliação cega pelos dois avaliadores, desacordos para a terceira avaliadora e relatório com o veredito da condição 5 (itens 3 e 4)
   - [x] Conjunto de validação `fase2-v1` montado e congelado (01/12/2026, sha256 `c4d70371…`), sem chamadas
   - [ ] Validação: respostas novas (2 execuções), avaliação cega com os mesmos avaliadores, relatório e veredito da condição 5
   - [ ] Se a condição 5 for cumprida: ícone de explicação ao lado de cada gráfico, só no ambiente experimental
