@@ -143,7 +143,11 @@ def test_explicacao_na_tela(monkeypatch, acesso):
 
 
 def test_falha_mostra_aviso(monkeypatch, acesso):
-    monkeypatch.setattr(adversariais, "HASH_TEMPLATE_CODIGO", "0" * 64)
+    # O módulo atual em sys.modules: a recarga do app/reload_guard.py (que inclui experiments/ desde
+    # 02/12/2026) pode ter trocado o objeto importado no topo deste arquivo, em outro teste da suíte.
+    import importlib
+    atual = importlib.import_module("experiments.llm_v1_exp.adversariais")
+    monkeypatch.setattr(atual, "HASH_TEMPLATE_CODIGO", "0" * 64)
     at = _app(monkeypatch)
     at.button[0].click().run()
     assert "template_divergente" in at.warning[0].value
