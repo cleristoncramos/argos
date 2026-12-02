@@ -2547,3 +2547,44 @@ Por execução: na 1, S 12 de 12, G 8 de 8 e M 8 de 8; na 2, S 12 de 12, G 8 de 
 - **No navegador, pelo autor:** a identidade da lista de acesso não é digitada nem exibida pelo desenvolvedor. O autor abre o Argos com `ARGOS_AMBIENTE=experimental_restrito`, entra com uma identidade da lista e clica em "Explicar".
 - **Pelo orientador:** confirmar o teto inicial da tela (US$ 2 e 100 tentativas).
 - **Próximo passo do desenho da DL3:** o ícone de explicação ao lado de cada gráfico, só no ambiente experimental.
+
+## DL3 — Teto da tela confirmado e ícone de explicação por gráfico (01/12/2026)
+
+**Confirmado pelo orientador:** a camada com modelo está ativa só no ambiente experimental restrito (Gemini, prompt v1.1, 17 verificações, template em falha), e a versão pública não mudou (commit 5e0fa9a, 1576 testes, cobertura de 100%).
+
+**Decisões:**
+1. **Teto do contador da tela** (`logs/llm_custos_tela.jsonl`): US$ 2 e 100 tentativas, **confirmado**.
+2. **Ícone de explicação ao lado de cada gráfico: autorizado.** Segue o mesmo padrão do botão "Explicar": Gemini com o prompt v1.1, 17 verificações, template em falha, mesmo contador e mesmo teto.
+
+**Próximo passo:** conferência no navegador pelo orientador (identidade da lista, clique em "Explicar" e verificação da indicação "Gerado por modelo de linguagem").
+
+**Execução (01/12/2026):**
+1. **Componente** `render_chart_explanation` (`app/ui/llm_template.py`): um ícone discreto (✨, com a dica "Explicação assistida deste gráfico (ambiente experimental)") abre um painel com:
+   - o recurso daquele gráfico;
+   - o mesmo acesso nominal, conferido a cada clique;
+   - o mesmo botão "Explicar" e o mesmo fluxo: modelo validado, ou o template com o motivo, mesmo contador e mesmo teto.
+
+   No ambiente público, o ícone não é desenhado. O botão e o resultado passaram a ser uma função comum (`_botao_e_resultado`) à seção e ao ícone.
+2. **Onde o ícone aparece** (só os cinco recursos validados na rodada 2):
+
+   | Página | Gráfico | Recurso explicado |
+   | --- | --- | --- |
+   | Análise Individual | Evolução Temporal do Ativo | Síntese do ativo |
+   | Análise Individual | Volatilidade Anualizada por Mês | Volatilidade |
+   | Indicadores Técnicos | Preço e indicadores | Preço e médias móveis |
+   | Indicadores Técnicos | RSI e MACD (um ícone em cada) | RSI e MACD |
+   | Indicadores Técnicos | Volatilidade móvel | Volatilidade |
+   | Risco e Retorno | Drawdown | Quedas (drawdown) |
+
+3. **Parâmetros:** a explicação foi validada com os parâmetros do conjunto. Por isso, em Indicadores Técnicos, o ícone só explica quando:
+   - o gráfico de preço mostra as médias simples de 50 e 200;
+   - o RSI é de 14 e as EMAs do MACD são de 12 e 26;
+   - a volatilidade móvel é de 20.
+
+   Com outros parâmetros (o padrão das médias da página é 20 e 50), o ícone avisa que a explicação foi validada com os parâmetros do conjunto e não explica, para não descrever médias diferentes das que estão na tela. Frequência não diária, taxa de juros e falta de dados mostram os mesmos avisos da seção.
+4. **Conferência no navegador pelo desenvolvedor:** feita com `ARGOS_AMBIENTE=experimental_restrito`, PETR4.SA, frequência diária, sem digitar identidade.
+   - Os ícones aparecem abaixo do "Como ler este gráfico".
+   - A dica aparece ao passar o mouse.
+   - O painel mostra "Explicação assistida (ambiente experimental): Síntese do ativo", o aviso e o pedido de identidade.
+   - A explicação com o modelo fica para a conferência do orientador, com a identidade da lista.
+5. **Testes:** a suíte completa passa, com testes novos do ícone: versão pública, explicação com o template sem chave, parâmetros diferentes, frequência, falta de dados e acesso nominal.

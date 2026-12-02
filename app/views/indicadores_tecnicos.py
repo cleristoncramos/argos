@@ -32,6 +32,7 @@ from app.ui.disclaimers import (
     render_footer_disclaimer,
     render_methodology_limitations,
 )
+from app.ui.llm_template import render_chart_explanation
 from app.ui.indicator_docs import (
     render_indicator_glossary,
     render_indicator_note,
@@ -639,6 +640,15 @@ st.plotly_chart(
     width="stretch",
 )
 render_chart_guide("preco_indicadores")
+# Ícones da explicação assistida (só no ambiente experimental): a explicação foi validada com os
+# parâmetros do conjunto (médias de 50 e 200; RSI de 14 e MACD de 12, 26 e 9; volatilidade de 20).
+IS_RATE = currency_info(symbol).kind == "rate"
+SMA_VALIDADAS = show_sma_short and show_sma_long and (sma_short_window, sma_long_window) == (50, 200)
+RSI_MACD_VALIDADOS = rsi_window == 14 and (ema_short_window, ema_long_window) == (12, 26)
+render_chart_explanation(
+    df, symbol.upper(), frequency, IS_RATE, "preco_medias", key="ai_preco",
+    parametros=None if SMA_VALIDADAS else "as médias móveis simples de 50 e 200 pregões, as duas exibidas",
+)
 
 st.caption(
     "Preço exibido na moeda de origem do ativo. "
@@ -716,6 +726,10 @@ if show_rsi:
         width="stretch",
     )
     render_chart_guide("rsi")
+    render_chart_explanation(
+        df, symbol.upper(), frequency, IS_RATE, "rsi_macd", key="ai_rsi",
+        parametros=None if RSI_MACD_VALIDADOS else "o RSI de 14 períodos e o MACD de 12, 26 e 9",
+    )
 
     st.caption(
         "O RSI varia entre 0 e 100. Os níveis de referência ajudam a "
@@ -744,6 +758,10 @@ if show_macd:
         width="stretch",
     )
     render_chart_guide("macd")
+    render_chart_explanation(
+        df, symbol.upper(), frequency, IS_RATE, "rsi_macd", key="ai_macd",
+        parametros=None if RSI_MACD_VALIDADOS else "o RSI de 14 períodos e o MACD de 12, 26 e 9",
+    )
 
     st.caption(
         f"O MACD desta análise usa EMA curta de {ema_short_window} e EMA longa "
@@ -796,6 +814,10 @@ if show_vol and f"VOL_{vol_window}" in df.columns:
             config=PLOTLY_CONFIG,
         )
         render_chart_guide("volatilidade_movel")
+        render_chart_explanation(
+            df, symbol.upper(), frequency, IS_RATE, "volatilidade", key="ai_vol_movel",
+            parametros=None if vol_window == 20 else "a volatilidade móvel de 20 pregões",
+        )
 
     render_indicator_note("volatilidade_movel")
 

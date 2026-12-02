@@ -43,7 +43,7 @@ from app.ui.catalog_state import active_catalog, find_asset, preferred_reference
 from app.ui.events_panel import add_events, render_events_panel
 from core.historical_events import monthly_event_notes
 from app.ui.llm_explain import asset_name, render_explain_section
-from app.ui.llm_template import render_template_section
+from app.ui.llm_template import render_chart_explanation, render_template_section
 from app.ui.metric_card import render_metric_card
 from app.ui.season_explorer import (
     FULL_MONTH_NAMES,
@@ -532,6 +532,9 @@ if not period_events.empty:
 with st.container(border=True):
     st.plotly_chart(fig_line, use_container_width=True, config=PLOTLY_CONFIG)
     render_chart_guide("evolucao_temporal")
+    # Ícone da explicação assistida (só no ambiente experimental): síntese do ativo no período.
+    render_chart_explanation(df, symbol.upper(), frequency, currency.kind == "rate", "sintese",
+                             key="ai_evolucao")
 
 # -------------------------------------------------------
 # Comparação com uma referência (A2): contexto em Base 100
@@ -693,6 +696,8 @@ if df_monthly_vol is not None and not df_monthly_vol.empty:
     with st.container(border=True):
         st.plotly_chart(fig_vol, use_container_width=True, config=PLOTLY_CONFIG)
         render_chart_guide("volatilidade_mensal")
+        render_chart_explanation(df, symbol.upper(), frequency, currency.kind == "rate", "volatilidade",
+                                 key="ai_volatilidade")
 
     if currency.kind == "rate":
         st.caption(

@@ -176,7 +176,11 @@ def render_template_section(df: pd.DataFrame, symbol: str, frequency: str, is_ra
         return
     nomes = dict(opcoes)
     recurso = st.selectbox("O que explicar", [r for r, _ in opcoes], format_func=nomes.get, key=f"tpl_sel_{key}")
-    ctx = contextos[recurso]
+    _botao_e_resultado(recurso, contextos[recurso], key)
+
+
+def _botao_e_resultado(recurso: str, ctx: dict, key: str) -> None:
+    """Botão "Explicar" e resultado: acesso conferido no clique, modelo validado ou template em falha."""
     estado = f"tpl_result_{key}"
     if st.button("Explicar", key=f"tpl_btn_{key}"):
         identidade, metodo = _identidade()
@@ -196,3 +200,45 @@ def render_template_section(df: pd.DataFrame, symbol: str, frequency: str, is_ra
             _mostrar(resultado.dados)
         else:
             st.warning(FALHA.format(motivo=resultado.motivo))
+
+
+# ---------------------------------------------------------------- ícone ao lado de cada gráfico (DL3)
+
+ICONE = ":material/auto_awesome:"
+ICONE_AJUDA = "Explicação assistida deste gráfico (ambiente experimental)"
+PARAMETROS_DIFERENTES = ("A explicação deste gráfico foi validada com {validados}. Com os parâmetros "
+                         "escolhidos agora, ela não está disponível.")
+
+
+def render_chart_explanation(df: pd.DataFrame, symbol: str, frequency: str, is_rate: bool, recurso: str,
+                             key: str, parametros: Optional[str] = None) -> None:
+    """
+    Ícone discreto ao lado de um gráfico (desenho da DL3, autorizado em 01/12/2026): abre a explicação do
+    recurso daquele gráfico, no mesmo padrão do botão "Explicar" (acesso nominal, Gemini com o prompt v1.1,
+    17 verificações, template em falha, mesmo contador e teto). No ambiente público não desenha nada.
+
+    `parametros`: quando o gráfico usa parâmetros escolhidos pelo usuário diferentes dos validados (por
+    exemplo, médias de 20 e 50 em vez de 50 e 200), a descrição dos validados; o ícone avisa e não explica.
+    """
+    if tela.ambiente() != policy.ENV_EXPERIMENTAL:
+        return
+    nome = dict(tela.RECURSOS)[recurso]
+    with st.popover("", icon=ICONE, help=ICONE_AJUDA, key=f"tpl_pop_{key}"):
+        st.markdown(f"**{TITULO}: {nome}**")
+        st.caption(AVISO)
+        if _acesso(key) is None:
+            return
+        if frequency != "Diário":
+            st.info(SO_DIARIO)
+            return
+        if is_rate:
+            st.info(SO_PRECO)
+            return
+        if parametros:
+            st.info(PARAMETROS_DIFERENTES.format(validados=parametros))
+            return
+        ctx = tela.contexto(recurso, tela.serie_da_tela(df), symbol)
+        if ctx is None:
+            st.info(SEM_DADOS)
+            return
+        _botao_e_resultado(recurso, ctx, key)

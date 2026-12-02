@@ -38,6 +38,7 @@ from app.ui.disclaimers import (
 )
 from app.ui.education import render_what_it_means
 from app.ui.llm_explain import asset_name, render_explain_section
+from app.ui.llm_template import render_chart_explanation
 from app.ui.metric_card import render_metric_card
 from app.ui.sidebar import render_asset_controls
 from app.ui.state import initialize_asset_state
@@ -59,6 +60,7 @@ from app.ui.tables import (
     render_table,
 )
 from core.clock import now_brasilia
+from core.currency import currency_info
 from core.analysis_feasibility import diagnose_series, infeasibility_markdown, unknown_infeasibility
 from core.analyzer import calculate_returns
 from core.assets import ASSETS
@@ -610,6 +612,9 @@ with st.container(border=True):
     else:
         st.caption(NO_DRAWDOWN)
     render_chart_guide("drawdown")
+    # Ícone da explicação assistida (só no ambiente experimental): quedas (drawdown) no período.
+    render_chart_explanation(df_risk, symbol.upper(), frequency, currency_info(symbol).kind == "rate",
+                             "drawdown", key="ai_drawdown")
 
 
 # =====================

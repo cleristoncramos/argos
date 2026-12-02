@@ -284,3 +284,61 @@ def test_motivos_legiveis():
     assert ui._motivo("api_indisponivel:HTTP 503") == "o provedor não respondeu"
     assert ui._motivo("provedor_nao_validado") == ui.MOTIVOS["provedor_nao_validado"]
     assert ui._motivo("outro_codigo") == "outro_codigo"
+
+
+# ---------------------------------------------------------------- ícone ao lado de cada gráfico (DL3)
+
+ROTEIRO_ICONE = """
+import pandas as pd
+import streamlit as st
+from experiments.llm_v1_exp import janelas
+from app.ui.llm_template import render_chart_explanation
+st.session_state.setdefault("tpl_identidade", "ana@exemplo.org")
+s = janelas.carregar_fechamento("PETR4.SA")
+s = s[s.index >= "2019-01-01"].iloc[:{n}]
+df = pd.DataFrame({{"Date": s.index, "Value": s.to_numpy()}})
+render_chart_explanation(df, "PETR4.SA", "{frequencia}", False, "{recurso}", key="g", parametros={parametros!r})
+"""
+
+
+def _icone(monkeypatch, ambiente="experimental_restrito", n=800, frequencia="Diário", recurso="volatilidade",
+           parametros=None):
+    if ambiente is None:
+        monkeypatch.delenv("ARGOS_AMBIENTE", raising=False)
+    else:
+        monkeypatch.setenv("ARGOS_AMBIENTE", ambiente)
+    roteiro = ROTEIRO_ICONE.format(n=n, frequencia=frequencia, recurso=recurso, parametros=parametros)
+    return AppTest.from_string(roteiro, default_timeout=60).run()
+
+
+def test_icone_nao_aparece_na_versao_publica(monkeypatch, acesso):
+    at = _icone(monkeypatch, ambiente=None)
+    assert not at.exception and len(at.get("popover")) == 0 and len(at.button) == 0
+
+
+def test_icone_explica_o_grafico_com_template_sem_chave(monkeypatch, acesso):
+    from app.ui import llm_template as ui
+    at = _icone(monkeypatch)
+    assert not at.exception and len(at.get("popover")) == 1
+    assert any(m.value == f"**{ui.TITULO}: Volatilidade**" for m in at.markdown)
+    at.button[0].click().run()
+    textos = " ".join(m.value for m in at.markdown)
+    assert "**Resumo.**" in textos and "volatilidade anualizada" in textos.lower()
+    assert any(c.value == ui.ORIGEM_TEMPLATE.format(motivo=ui.MOTIVOS["sem_chave"]) for c in at.caption)
+    assert _linhas(acesso.registro)[-1]["evento"] == "explicacao"
+
+
+def test_icone_avisa_parametros_frequencia_e_dados(monkeypatch, acesso):
+    from app.ui import llm_template as ui
+    at = _icone(monkeypatch, recurso="preco_medias", parametros="as médias de 50 e 200")
+    assert at.info[0].value == ui.PARAMETROS_DIFERENTES.format(validados="as médias de 50 e 200")
+    assert len(at.button) == 0
+    assert _icone(monkeypatch, frequencia="Mensal").info[0].value == ui.SO_DIARIO
+    assert _icone(monkeypatch, n=10, recurso="preco_medias").info[0].value == ui.SEM_DADOS
+
+
+def test_icone_respeita_o_acesso_nominal(monkeypatch, acesso):
+    from app.ui import llm_template as ui
+    acesso.lista.unlink()
+    at = _icone(monkeypatch)
+    assert at.warning[0].value == ui.SEM_LISTA.format(motivo="lista_ausente") and len(at.button) == 0
