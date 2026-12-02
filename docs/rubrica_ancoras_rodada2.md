@@ -1,6 +1,6 @@
 # Âncoras da rubrica — rodada 2 (proposta)
 
-**Situação:** proposta do desenvolvedor, 01/12/2026, conforme a decisão do orientador de 01/12/2026 ("revisar as âncoras da rubrica"; "redigir em paralelo, antes do envio das planilhas de validação"). **Ainda não está nas planilhas.** Depois de aprovada, entra em `experiments/llm_v1_exp/planilhas.py` e nas instruções aos avaliadores, antes da geração das planilhas da validação (`fase2-v1`).
+**Situação:** **aprovada sem mudanças pelo orientador em 01/12/2026**, junto com o exercício de treinamento da seção 4. O texto está travado em `experiments/llm_v1_exp/ancoras.py` (hash `3fd0ff1bfcd9`), que monta o bloco de âncoras das instruções aos avaliadores. Proposta original do desenvolvedor, de 01/12/2026, conforme a decisão do orientador de 01/12/2026 ("revisar as âncoras da rubrica").
 
 ## 1. Por que mudar
 

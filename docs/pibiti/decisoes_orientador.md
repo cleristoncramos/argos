@@ -2261,3 +2261,29 @@ Essas três limitações vão para o relatório da validação.
    - **Nenhuma chamada foi feita.** O plano (`--plano`) confirma 56 chamadas, prompt `a6851c23268c` e conjunto fase2-v1.
 3. **Ponto de atenção (achado no teste):** uma chamada que falha (por exemplo, HTTP 503) deixa no contador a reserva do pior caso (cerca de US$ 0,033), e as novas tentativas somam reservas. Numa instabilidade longa do provedor, o teto de US$ 2 pode ser atingido sem gasto real. O runner para com "teto_da_rodada" e registra a rodada como "incompleta"; nesse caso, a decisão volta ao orientador. Na fase 1 com o xAI, as reservas não cobradas foram conferidas no console e zeradas.
 4. **Âncoras da rubrica:** o texto de `docs/rubrica_ancoras_rodada2.md` foi submetido para revisão e aprovação (item 2), e as planilhas só saem depois da aprovação.
+
+## DL3 — Âncoras da rubrica aprovadas e treinamento dos avaliadores (01/12/2026)
+
+**Confirmado pelo orientador:**
+- o v1.1 está ratificado no código (`a6851c23268c` / `0a8ce983c760`), com a condição 2 reconfirmada;
+- o runner da validação está pronto (`validacao.py`, commit 9a03930), sem nenhuma chamada;
+- o comportamento diante das reservas em chamadas que falham está correto: o runner para, registra "incompleta" e devolve a decisão.
+
+**Decisões:**
+1. **Âncoras da rubrica: aprovadas sem mudanças.** A estrutura resolve bem o efeito de teto, e as regras de aplicação estão bem formuladas.
+2. **Treinamento com 3 saídas da fase 1: sim**, antes da validação e fora da contagem. Ele calibra os avaliadores, reduz a variabilidade e não custa chamadas de API.
+
+**Execução (01/12/2026):**
+1. **Âncoras no código:** `experiments/llm_v1_exp/ancoras.py`. Texto idêntico ao de `docs/rubrica_ancoras_rodada2.md` (seções 2 e 3; um teste compara os dois), travado pelo hash `3fd0ff1bfcd9`. A função `instrucoes_com_ancoras()` monta o bloco das instruções aos avaliadores, para o treinamento e para as planilhas da validação.
+2. **Material do treinamento:** `experiments/llm_v1_exp/treinamento.py`, sem chamadas. Gera em `resultados/treinamento/` (fora do Git):
+   - uma planilha por avaliador, com as 3 saídas em ordem própria e ids T-01 a T-03, sem caso, fonte nem notas da fase 1;
+   - as instruções, com as âncoras;
+   - a chave para a discussão (id da fase 1, caso, fonte e as notas da fase 1 dos dois avaliadores), que **não é entregue**.
+3. **Regra de escolha, com uma troca antes da entrega:**
+   - **Primeira regra, descartada:** as 3 saídas de maior divergência entre os dois avaliadores na fase 1. Por causa do efeito de teto, nenhuma das 60 saídas divergiu mais de 1 ponto (soma dos cinco itens). A escolha ficava quase toda no desempate pelo id e caía em dois gráficos do template.
+   - **Regra adotada:** três estratos, cada um com a saída mais divergente (empate: o menor id), em casos distintos. O exercício cobre sínteses e gráficos, template e modelo:
+     - **T-01:** S12, síntese do template;
+     - **T-02:** S05, síntese do modelo (Grok, execução 2);
+     - **T-03:** G04, gráfico do modelo (Grok, execução 1).
+   - A troca aconteceu antes de qualquer entrega, e as notas do treinamento não entram em nenhuma conta.
+4. **Como fica o exercício:** cada avaliador aplica as âncoras sozinho, sem consultar as notas antigas. Depois, uma conversa curta com o desenvolvedor compara as notas e discute as diferenças. Só então a validação é gerada.

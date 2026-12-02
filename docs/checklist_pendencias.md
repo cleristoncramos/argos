@@ -580,7 +580,9 @@ Etapa 0 — revisão de escopo:
   - [x] Suíte isolada das chaves reais e da rede (`tests/conftest.py`), depois das chamadas reais acidentais de 01/12/2026
   - [ ] Conferir no console do Google o gasto acidental dos testes em 01/12/2026 (cerca de US$ 0,05)
   - [x] Âncoras da rubrica propostas (`docs/rubrica_ancoras_rodada2.md`), 01/12/2026
-  - [ ] Orientador aprova as âncoras e decide sobre o exercício de treinamento; depois, levar às planilhas da validação
+  - [x] Âncoras aprovadas sem mudanças (01/12/2026), travadas em `ancoras.py` (hash `3fd0ff1bfcd9`)
+  - [x] Material do treinamento gerado (3 saídas da fase 1: S12 template, S05 e G04 do modelo), fora da contagem
+  - [ ] Treinamento feito com os dois avaliadores (aplicação individual e conversa sobre as diferenças)
   - [x] Calibração, iteração 1 (01/12/2026): S 12/12, G 2/8, M 6/8; só a 13a reprovou; cerca de US$ 0,19
   - [x] Calibração, iteração 2 (01/12/2026): S 12/12, G 7/8, M 8/8; só G06 bloqueado (MACD como "médias" sem "móveis"); cerca de US$ 0,15
   - [x] Calibração encerrada na iteração 2 (01/12/2026): v1.1 congelado (`a6851c23268c` / `0a8ce983c760`), sem novas iterações
