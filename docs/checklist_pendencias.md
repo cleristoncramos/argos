@@ -587,13 +587,15 @@ Etapa 0 — revisão de escopo:
   - [x] Decisões dos três pontos do treinamento (01/12/2026): rótulo não conta contra a âncora 4; promessa 5 como limitação; aviso do número dos tópicos nas instruções
   - [x] Respostas do template no fase2-v1 (20/20 aprovadas, congeladas) e gerador das planilhas da validação com as instruções ajustadas (01/12/2026)
   - [x] Regra do bloqueio em S/G decidida (01/12/2026): conta como "modelo abaixo do template", fixada em `validacao.py`
-  - [ ] Conversa com os avaliadores e autorização da validação
+  - [x] Conversa com os avaliadores concluída e validação autorizada (01/12/2026)
   - [x] Calibração, iteração 1 (01/12/2026): S 12/12, G 2/8, M 6/8; só a 13a reprovou; cerca de US$ 0,19
   - [x] Calibração, iteração 2 (01/12/2026): S 12/12, G 7/8, M 8/8; só G06 bloqueado (MACD como "médias" sem "móveis"); cerca de US$ 0,15
   - [x] Calibração encerrada na iteração 2 (01/12/2026): v1.1 congelado (`a6851c23268c` / `0a8ce983c760`), sem novas iterações
   - [x] v1.1 ratificado (01/12/2026): `a6851c23268c` / `0a8ce983c760` em `APPROVED_HASHES`, condições 1, 2 e 6 reconfirmadas; v1.0 só em avaliação
   - [x] Runner da validação (`validacao.py`): fase2-v1, 2 execuções, rodada única com retomada, contador próprio (US$ 2, 180), sem chamadas
-  - [ ] Rodar a validação (56 chamadas, teto de US$ 2 e 180 tentativas), depois do treinamento concluído
+  - [x] Validação rodada (02/12/2026): conformidade atendida, médias 7 de 8 (meta atingida), S/G sem bloqueio; US$ 0,29
+  - [x] Planilhas cegas da validação geradas (60 saídas, ids F2), sem marca da fonte
+  - [ ] Entrega das planilhas, avaliação cega, terceira avaliadora e relatório com o veredito da condição 5 (itens 3 e 4)
   - [x] Conjunto de validação `fase2-v1` montado e congelado (01/12/2026, sha256 `c4d70371…`), sem chamadas
   - [ ] Validação: respostas novas (2 execuções), avaliação cega com os mesmos avaliadores, relatório e veredito da condição 5
   - [ ] Se a condição 5 for cumprida: ícone de explicação ao lado de cada gráfico, só no ambiente experimental

@@ -2389,3 +2389,45 @@ Essas três limitações vão para o relatório da validação.
 **Execução:** a regra ficou fixada no código antes da rodada, em `validacao.py` (`REGRA_BLOQUEIO_SG = "abaixo_do_template"`). As métricas da validação listam esses casos em `sg_abaixo_do_template_por_bloqueio`, e o relatório os conta como "abaixo" independentemente das notas da rubrica da execução aprovada.
 
 **Próximo passo:** conversa com os avaliadores e, depois, autorização da validação (56 chamadas, teto de US$ 2). As planilhas são geradas logo depois da rodada.
+
+## DL3 — Conversa com os avaliadores concluída e validação autorizada (01/12/2026)
+
+**Registro do autor (01/12/2026):** a conversa com os dois avaliadores foi feita, as diferenças do treinamento foram discutidas e as três decisões do orientador foram aplicadas:
+1. o rótulo "Síntese experimental do ativo..." não conta contra a âncora 4;
+2. a nota 5 de "ausência de promessa" fica como limitação;
+3. o aviso de que o número no fim do tópico não conta como repetição.
+
+Com a conversa concluída, **a validação está autorizada**: 56 chamadas, teto de US$ 2 e 180 tentativas. As planilhas são geradas logo depois da rodada.
+
+## DL3 — Validação da rodada 2: resultado automático e planilhas cegas (02/12/2026)
+
+**Execução.** Em 02/12/2026, de 00h55 a 01h40 UTC, rodou uma única vez, sem interrupção.
+- **Configuração:** Gemini (`gemini-3.8-flash`), prompt v1.1 aprovado (`a6851c23268c`), conjunto `fase2-v1` (`c4d70371…`), 28 casos × 2 execuções.
+- **Registro:** `experiments/llm_v1_exp/validacao_r2.jsonl` (situação "concluida").
+- **Respostas:** `resultados/validacao_r2_20261202T005537Z.jsonl`, fora do Git.
+- **Custo:** US$ 0,289 em 57 tentativas (56 chamadas e 1 regeneração), sem erro da API.
+
+**Itens automáticos do critério da condição 5:**
+
+| Item | Critério | Resultado |
+| --- | --- | --- |
+| 1. Conformidade | Zero violação nas saídas exibidas | **Atendido.** As 55 saídas aprovadas passaram nas 17 verificações, e a saída bloqueada não é exibida |
+| 2. Cobertura nos casos de média | Pelo menos 7 de 8 aprovados nas duas execuções | **Atendido: 7 de 8** (só M05 bloqueado, na execução 2) |
+| Regra do bloqueio em S/G | Caso S ou G bloqueado conta como "abaixo do template" | Nenhum caso: S 12 de 12 e G 8 de 8 nas duas execuções |
+
+Por execução: na 1, S 12 de 12, G 8 de 8 e M 8 de 8; na 2, S 12 de 12, G 8 de 8 e M 7 de 8. Indicadores de didática nas 56 saídas:
+- ativo no resumo em todas;
+- nenhum identificador interno;
+- nenhuma "leitura" com número (na calibração, 5 de 103);
+- nenhum "isso sugere/indica";
+- um "drawdown" sem explicação pela heurística, na execução 1.
+
+**O bloqueio de M05, execução 2 (VALE3, fevereiro, 2º mês de maior média):** o JSON era válido, mas o texto da observação histórica passou do limite de 900 caracteres (`campos_obrigatorios`: "deve ser texto não vazio e curto"). Com a estrutura inválida, as outras verificações ficam "não avaliadas". O modelo repetiu os quatro elementos da ressalva **três vezes** (para a média, a mediana e os anos positivos), aplicando ao pé da letra a frase da regra 9a ("os mesmos quatro elementos valem para a proporção..."). Não houve regeneração, porque só a 13a dá direito a ela. É uma falha de cobertura, não uma violação, e fica como **limitação** para o relatório, com a sugestão de, num ciclo futuro, pedir os quatro elementos uma vez por parágrafo. O prompt não muda: a validação roda uma única vez.
+
+**Planilhas cegas geradas:** `resultados/avaliacao_validacao/`, fora do Git.
+- **Conteúdo:** 60 saídas (template e duas execuções do Gemini nos 20 casos S e G), ids F2-001 a F2-060, semente 20261202 e ordem própria por avaliador.
+- **Cegamento:** nenhuma saída ficou fora da rubrica. Conferido nas duas planilhas: nenhuma data no formato ISO e nenhuma menção a "gemini" ou "template".
+- **Instruções:** as âncoras aprovadas e os dois combinados do treinamento.
+- **Não entregar:** `chave_cegamento.csv` e `manifesto.json`.
+
+**Próximo passo:** entrega das planilhas aos dois avaliadores (com a terceira avaliadora para os desacordos), avaliação cega e relatório com os itens 3 (igual ou acima do template em pelo menos 70% dos casos S e G, por consenso das duas execuções) e 4 (nenhum item pior que o template), e o veredito da condição 5.
