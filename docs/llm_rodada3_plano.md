@@ -1,5 +1,7 @@
 # Rodada 3 da LLM (prompt v1.2) — desenho proposto
 
+> **Calibração encerrada em 02/12/2026, na iteração 2** (28 de 28 aprovados). O v1.2 está congelado (`cfa583aab8f6` / `d2f35e788309`) e aguarda a ratificação do orientador.
+
 **Situação:** proposta do desenvolvedor, 02/12/2026, depois da escolha do autor: "prompt v1.2 + nova validação". **Nenhuma chamada foi feita.** O v1.2 já está no código como versão de avaliação (hash do prompt `cfa583aab8f6`, impressão `d2f35e788309` desde a iteração 2 da calibração; na iteração 1 eram `0d02e1612b1d` e `0d7daacfd799`). A tela continua com o v1.1 aprovado (`a6851c23268c`) até a ratificação do v1.2.
 
 ## 1. O que o pedido muda

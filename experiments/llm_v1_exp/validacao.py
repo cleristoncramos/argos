@@ -33,11 +33,20 @@ from typing import Callable, Optional
 from core import llm_exp_prompts as ep
 from core import llm_exp_service as es
 from core import llm_provider as lp
-from experiments.llm_v1_exp import calibracao, conjunto, conjunto_validacao, gemini, rodada
+from experiments.llm_v1_exp import calibracao, conjunto, conjunto_fase3, conjunto_validacao, gemini, rodada
 
 EXECUCOES = lp.RUNS_WITHOUT_SEED
 REGISTRO = Path(__file__).resolve().parent / "validacao_r2.jsonl"
 LEDGER = lp.LEDGER_FILE.with_name("llm_custos_validacao_r2.jsonl")
+# Rodada 3 (decisões do orientador de 02/12/2026): conjunto fase3-v1, registro e contador próprios. O prompt
+# é sempre o APROVADO: a validação da rodada 3 só roda depois da ratificação do v1.2 (conferir_protocolo).
+RODADAS = {
+    "r2": {"conjunto": conjunto_validacao, "registro": REGISTRO, "ledger": LEDGER,
+           "versao": ep.PROMPT_VERSION_V1_1},
+    "r3": {"conjunto": conjunto_fase3, "versao": ep.PROMPT_VERSION_V1_2,
+           "registro": Path(__file__).resolve().parent / "validacao_r3.jsonl",
+           "ledger": lp.LEDGER_FILE.with_name("llm_custos_validacao_r3.jsonl")},
+}
 CAP_USD = 2.0
 MAX_TENTATIVAS = 180
 META_MEDIA = 7
@@ -51,8 +60,10 @@ class ValidacaoRecusada(Exception):
     """A rodada de validação não pode começar (conjunto, protocolo ou registro)."""
 
 
-def carregar_conjunto(arquivo: Path = conjunto_validacao.ARQUIVO) -> dict:
-    if conjunto.sha256_arquivo(arquivo) != conjunto_validacao.HASH_CONGELADO:
+def carregar_conjunto(arquivo: Optional[Path] = None, modulo=conjunto_validacao) -> dict:
+    """O conjunto da rodada (padrão: fase2-v1), conferido com o hash congelado."""
+    arquivo = modulo.ARQUIVO if arquivo is None else arquivo
+    if conjunto.sha256_arquivo(arquivo) != modulo.HASH_CONGELADO:
         raise ValidacaoRecusada("o conjunto fase2-v1 não confere com o hash congelado")
     return json.loads(Path(arquivo).read_text(encoding="utf-8"))
 
@@ -112,13 +123,19 @@ def main(argv: Optional[list] = None, transport: Callable = lp.http_transport,
     args = argparse.ArgumentParser(description="Validação da rodada 2 (DL3): Gemini, prompt aprovado, fase2-v1.")
     args.add_argument("--plano", action="store_true", help="só mostra o plano, sem chamar")
     args.add_argument("--retomar", action="store_true", help="conclui a rodada interrompida, só no que falta")
-    args.add_argument("--registro", default=str(REGISTRO))
-    args.add_argument("--ledger", default=str(LEDGER))
+    args.add_argument("--rodada", choices=sorted(RODADAS), default="r2")
+    args.add_argument("--registro", help="registro da rodada (padrão: o da rodada)")
+    args.add_argument("--ledger", help="contador de custo (padrão: o da rodada)")
     args.add_argument("--saida", default=str(rodada.PASTA))
     opts = args.parse_args(argv)
-    registro_arq = Path(opts.registro)
+    cfg = RODADAS[opts.rodada]
+    registro_arq = Path(opts.registro or cfg["registro"])
+    ledger_arq = opts.ledger or cfg["ledger"]
     try:
-        dados = carregar_conjunto()
+        if ep.APPROVED_VERSION != cfg["versao"]:
+            raise ValidacaoRecusada(f"a rodada valida o {cfg['versao']}, mas o aprovado é o {ep.APPROVED_VERSION}; "
+                                    "aguarda a ratificação")
+        dados = carregar_conjunto(modulo=cfg["conjunto"])
         conferir_protocolo()
         registro = _ler(registro_arq)
         iniciada = next((l for l in registro if l["situacao"] == "iniciada"), None)
@@ -136,7 +153,7 @@ def main(argv: Optional[list] = None, transport: Callable = lp.http_transport,
         return 2
     todos = itens(dados)
     saida = Path(opts.saida) / (iniciada["respostas"] if iniciada else
-                                f"validacao_r2_{agora():%Y%m%dT%H%M%SZ}.jsonl")
+                                f"validacao_{opts.rodada}_{agora():%Y%m%dT%H%M%SZ}.jsonl")
     feitas = _ler(saida)
     falta = faltantes(todos, feitas)
     total = sum(len(v) for v in falta.values())
@@ -149,13 +166,13 @@ def main(argv: Optional[list] = None, transport: Callable = lp.http_transport,
     if not chave:
         print(f"Validação recusada: {lp.GEMINI.key_env} ausente.")
         return 2
-    base = {"conjunto": dados["versao"], "conjunto_sha256": conjunto_validacao.HASH_CONGELADO,
+    base = {"conjunto": dados["versao"], "conjunto_sha256": cfg["conjunto"].HASH_CONGELADO,
             "prompt_version": ep.APPROVED_VERSION, "prompt_hash": ep.prompt_hash(),
             "prompt_fingerprint": ep.prompt_fingerprint(), "provedor": lp.GEMINI.name,
             "modelo": lp.GEMINI.model, "execucoes": EXECUCOES, "respostas": saida.name}
     _gravar(registro_arq, {**base, "situacao": "retomada" if opts.retomar else "iniciada",
                            "horario": agora().isoformat(timespec="seconds"), "chamadas_previstas": total})
-    ledger = lp.BudgetLedger(opts.ledger, cap_usd=CAP_USD, max_calls=MAX_TENTATIVAS)
+    ledger = lp.BudgetLedger(ledger_arq, cap_usd=CAP_USD, max_calls=MAX_TENTATIVAS)
     erros: list = []
     linhas: list = []
     for execucao, lista in falta.items():

@@ -649,3 +649,6 @@ Revisão de todos os itens abertos, conferidos no repositório (código, testes,
 
 - [x] Rodada 3, calibração, iteração 2 (02/12/2026): 28 de 28 aprovados, médias 8 de 8; v1.2 `cfa583aab8f6`
 - [ ] Encerrar a calibração da rodada 3 e ratificar o v1.2; depois, validação no fase3-v1, planilhas no formato da tela e avaliação cega
+
+- [x] Calibração da rodada 3 encerrada na iteração 2 (02/12/2026); v1.2 congelado (`cfa583aab8f6`); template do fase3-v1 congelado (20/20), runner e planilhas no formato da tela prontos, sem chamadas
+- [ ] Orientador ratifica o v1.2; depois: hashes em `APPROVED_HASHES`, tela no parágrafo único, validação no fase3-v1 e avaliação cega

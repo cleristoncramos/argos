@@ -2777,3 +2777,17 @@ O autor escolheu a **(b), prompt v1.2 com nova validação**.
 - **Correção de rastreabilidade:** o `fase3-v1` registrava o hash do v1.2 calculado na hora. Com a mudança do prompt, o arquivo congelado deixaria de ser regenerável. O código agora fixa o hash da época do congelamento (`0d02e1612b1d`); o arquivo e o SHA-256 (`a7730c14…`) não mudaram.
 
 **Próximo passo, como na rodada 2:** encerrar a calibração na iteração 2 e levar o v1.2 congelado (`cfa583aab8f6`) à ratificação do orientador. Depois dela vêm a validação no `fase3-v1` (56 chamadas), as planilhas no formato da tela, a avaliação cega e o veredito da condição 5.
+
+## Rodada 3 — calibração encerrada, v1.2 levado à ratificação (02/12/2026)
+
+**Decisão do autor** (chat, 02/12/2026): "Encerrar e ratificar". A calibração foi encerrada na iteração 2, e a 3a não foi usada. O encerramento está gravado em `experiments/llm_v1_exp/calibracao_r3.jsonl`, e o runner agora recusa novas iterações.
+
+**Prompt congelado para ratificação:** v1.2-experimental, hash do prompt `cfa583aab8f6` e impressão `d2f35e788309`. **A ratificação é do orientador.** Até ela, `APPROVED_HASHES` continua com o v1.1 (`a6851c23268c`), e a tela continua no formato da rodada 2.
+
+**Preparado para a validação, sem chamadas:**
+1. **Respostas do template no `fase3-v1`:** `respostas_template_fase3.json` (gerado por `template_fase3.py`), com o template-v1 sem mudança, aprovado em **20 de 20 casos** nas 17 verificações (já com a conferência de datas). Congelado com SHA-256 `fbb51a6f6423d04b1b197a5d19f24537ce141383b7152b505923f2b4f35e495a` e guardado byte a byte no Git.
+2. **Runner da validação:** `validacao.py --rodada r3` usa o `fase3-v1` (com hash conferido), registro e contador próprios (`validacao_r3.jsonl`, `llm_custos_validacao_r3.jsonl`, US$ 2 e 180 tentativas). **Trava:** a rodada 3 recusa enquanto o prompt aprovado não for o v1.2 ("aguarda a ratificação"), para não validar o v1.1 no conjunto novo por engano.
+3. **Planilhas no formato da tela:** `planilhas_validacao.py --fase r3` mostra cada saída, das duas fontes, como o parágrafo da tela seguido da nota educativa. Os ids são F3, a semente é 20261203, e as instruções trazem as âncoras e um aviso de formato: as listas não aparecem, e o limite precisa estar no parágrafo.
+4. **Testes:** a suíte completa passa (1599), com testes novos do template do `fase3-v1`, da trava e das planilhas no formato da tela.
+
+**Próximo passo:** com a ratificação do v1.2 pelo orientador, o v1.2 entra em `APPROVED_HASHES`, a tela passa ao parágrafo único, e vêm a validação (56 chamadas), as planilhas, a avaliação cega e o veredito da condição 5.

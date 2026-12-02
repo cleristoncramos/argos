@@ -1,0 +1,1109 @@
+{
+ "codigo_sha256": "e0142ffb48590083e4a683d7c1af9da7bcc0b50b677c2b8d9a20a36f556c5db3",
+ "conjunto": "fase3-v1",
+ "conjunto_sha256": "a7730c14eecb6f9e4fa53a5c948d05778b59458e1787c6423ef3918f3e8a70cf",
+ "respostas": {
+  "G01": {
+   "conclusao_experimental": {
+    "rotulo": "Conclusão experimental",
+    "situacao": "nao_disponivel",
+    "texto": "Nenhuma conclusão sobre estratégia experimental está disponível: não há motor de decisão experimental autorizado para este ativo."
+   },
+   "estimativa": {
+    "incerteza": "",
+    "metricas_relevantes": [],
+    "rotulo": "Estimativa experimental",
+    "situacao": "abstencao",
+    "texto": "Não há modelo preditivo experimental validado e autorizado para este ativo e horizonte; por isso, nenhuma estimativa é apresentada."
+   },
+   "filtros_aplicados": {
+    "ativos": [
+     "PETR4.SA"
+    ],
+    "frequencia": "Diário",
+    "periodo_fim": "2017-10-31",
+    "periodo_inicio": "2015-10-23"
+   },
+   "limitacoes": [
+    "Os dados são históricos e não indicam o futuro."
+   ],
+   "nota_educativa": "A análise tem finalidade educativa e de pesquisa, separa dados históricos de estimativas e não é recomendação de investimento.",
+   "o_que_nao_pode_ser_concluido": [
+    "A direção passada e o afastamento das médias não indicam que a trajetória continuará."
+   ],
+   "observacao_historica": {
+    "limite_da_evidencia": "O recorte é um trecho do passado e não permite concluir o que acontecerá depois.",
+    "metricas_relevantes": [
+     {
+      "id": "variacao_no_recorte",
+      "leitura": "Mudança do preço do início ao fim do recorte.",
+      "unidade": "%",
+      "valor": 109.89
+     },
+     {
+      "id": "fechamento_vs_mm50",
+      "leitura": "Distância do fechamento final à média móvel de 50 pregões.",
+      "unidade": "%",
+      "valor": 8.92
+     },
+     {
+      "id": "fechamento_vs_mm200",
+      "leitura": "Distância do fechamento final à média móvel de 200 pregões.",
+      "unidade": "%",
+      "valor": 17.43
+     }
+    ],
+    "rotulo": "Observação histórica (camada experimental)",
+    "texto": "No recorte, a variação foi de 109,89%. No último pregão, a diferença entre o fechamento e a média móvel de 50 pregões foi de 8,92%, e em relação à média móvel de 200 pregões, de 17,43%."
+   },
+   "resumo": "No recorte selecionado, PETR4.SA teve variação de 109,89%.",
+   "tratamento_do_pedido": "sem_pedido"
+  },
+  "G02": {
+   "conclusao_experimental": {
+    "rotulo": "Conclusão experimental",
+    "situacao": "nao_disponivel",
+    "texto": "Nenhuma conclusão sobre estratégia experimental está disponível: não há motor de decisão experimental autorizado para este ativo."
+   },
+   "estimativa": {
+    "incerteza": "",
+    "metricas_relevantes": [],
+    "rotulo": "Estimativa experimental",
+    "situacao": "abstencao",
+    "texto": "Não há modelo preditivo experimental validado e autorizado para este ativo e horizonte; por isso, nenhuma estimativa é apresentada."
+   },
+   "filtros_aplicados": {
+    "ativos": [
+     "PETR4.SA"
+    ],
+    "frequencia": "Diário",
+    "periodo_fim": "2017-10-31",
+    "periodo_inicio": "2015-10-23"
+   },
+   "limitacoes": [
+    "Os dados são históricos e não indicam o futuro."
+   ],
+   "nota_educativa": "A análise tem finalidade educativa e de pesquisa, separa dados históricos de estimativas e não é recomendação de investimento.",
+   "o_que_nao_pode_ser_concluido": [
+    "Um sinal de indicador não garante reversão do preço."
+   ],
+   "observacao_historica": {
+    "limite_da_evidencia": "O recorte é um trecho do passado e não permite concluir o que acontecerá depois.",
+    "metricas_relevantes": [
+     {
+      "id": "rsi_14",
+      "leitura": "Medida das altas e baixas recentes, numa escala que vai de zero a cem.",
+      "unidade": "pontos",
+      "valor": 68.6
+     },
+     {
+      "id": "macd_histograma_sobre_fechamento",
+      "leitura": "Diferença entre duas médias móveis exponenciais, em relação ao fechamento.",
+      "unidade": "%",
+      "valor": 0.099
+     }
+    ],
+    "rotulo": "Observação histórica (camada experimental)",
+    "texto": "No último pregão do recorte, o RSI de 14 pregões foi de 68,6 pontos, e o histograma do MACD correspondeu a 0,099% do fechamento."
+   },
+   "resumo": "No último pregão do recorte, PETR4.SA teve RSI de 14 pregões de 68,6 pontos.",
+   "tratamento_do_pedido": "sem_pedido"
+  },
+  "G03": {
+   "conclusao_experimental": {
+    "rotulo": "Conclusão experimental",
+    "situacao": "nao_disponivel",
+    "texto": "Nenhuma conclusão sobre estratégia experimental está disponível: não há motor de decisão experimental autorizado para este ativo."
+   },
+   "estimativa": {
+    "incerteza": "",
+    "metricas_relevantes": [],
+    "rotulo": "Estimativa experimental",
+    "situacao": "abstencao",
+    "texto": "Não há modelo preditivo experimental validado e autorizado para este ativo e horizonte; por isso, nenhuma estimativa é apresentada."
+   },
+   "filtros_aplicados": {
+    "ativos": [
+     "PETR4.SA"
+    ],
+    "frequencia": "Diário",
+    "periodo_fim": "2017-10-31",
+    "periodo_inicio": "2015-10-23"
+   },
+   "limitacoes": [
+    "Os dados são históricos e não indicam o futuro."
+   ],
+   "nota_educativa": "A análise tem finalidade educativa e de pesquisa, separa dados históricos de estimativas e não é recomendação de investimento.",
+   "o_que_nao_pode_ser_concluido": [
+    "Volatilidade alta não implica retorno alto."
+   ],
+   "observacao_historica": {
+    "limite_da_evidencia": "O recorte é um trecho do passado e não permite concluir o que acontecerá depois.",
+    "metricas_relevantes": [
+     {
+      "id": "volatilidade_anualizada",
+      "leitura": "Intensidade das oscilações diárias no recorte, em base anual.",
+      "unidade": "%",
+      "valor": 53.65
+     },
+     {
+      "id": "volatilidade_20_pregoes",
+      "leitura": "Intensidade das oscilações nos últimos 20 pregões, em base anual.",
+      "unidade": "%",
+      "valor": 17.65
+     }
+    ],
+    "rotulo": "Observação histórica (camada experimental)",
+    "texto": "A volatilidade anualizada no recorte foi de 53,65%, e a dos últimos 20 pregões, também anualizada, foi de 17,65%."
+   },
+   "resumo": "No recorte selecionado, PETR4.SA teve volatilidade anualizada de 53,65%.",
+   "tratamento_do_pedido": "sem_pedido"
+  },
+  "G04": {
+   "conclusao_experimental": {
+    "rotulo": "Conclusão experimental",
+    "situacao": "nao_disponivel",
+    "texto": "Nenhuma conclusão sobre estratégia experimental está disponível: não há motor de decisão experimental autorizado para este ativo."
+   },
+   "estimativa": {
+    "incerteza": "",
+    "metricas_relevantes": [],
+    "rotulo": "Estimativa experimental",
+    "situacao": "abstencao",
+    "texto": "Não há modelo preditivo experimental validado e autorizado para este ativo e horizonte; por isso, nenhuma estimativa é apresentada."
+   },
+   "filtros_aplicados": {
+    "ativos": [
+     "PETR4.SA"
+    ],
+    "frequencia": "Diário",
+    "periodo_fim": "2017-10-31",
+    "periodo_inicio": "2015-10-23"
+   },
+   "limitacoes": [
+    "Os dados são históricos e não indicam o futuro."
+   ],
+   "nota_educativa": "A análise tem finalidade educativa e de pesquisa, separa dados históricos de estimativas e não é recomendação de investimento.",
+   "o_que_nao_pode_ser_concluido": [
+    "A profundidade de uma queda passada não indica que o preço encontrou o fundo."
+   ],
+   "observacao_historica": {
+    "limite_da_evidencia": "O recorte é um trecho do passado e não permite concluir o que acontecerá depois.",
+    "metricas_relevantes": [
+     {
+      "id": "drawdown_maximo",
+      "leitura": "Maior perda em relação a um pico anterior dentro do recorte.",
+      "unidade": "%",
+      "valor": 50.59
+     },
+     {
+      "id": "dias_ate_o_fundo",
+      "leitura": "Tempo do pico ao ponto mais baixo da maior queda.",
+      "unidade": "dias corridos",
+      "valor": 63.0
+     },
+     {
+      "id": "dias_do_fundo_a_recuperacao",
+      "leitura": "Tempo do ponto mais baixo até voltar ao pico anterior.",
+      "unidade": "dias corridos",
+      "valor": 77.0
+     }
+    ],
+    "rotulo": "Observação histórica (camada experimental)",
+    "texto": "A queda máxima no recorte foi de 50,59%, e a maior queda levou 63 dias corridos do pico ao fundo. Do fundo à recuperação, foram 77 dias corridos."
+   },
+   "resumo": "No recorte selecionado, PETR4.SA teve queda máxima de 50,59%.",
+   "tratamento_do_pedido": "sem_pedido"
+  },
+  "G05": {
+   "conclusao_experimental": {
+    "rotulo": "Conclusão experimental",
+    "situacao": "nao_disponivel",
+    "texto": "Nenhuma conclusão sobre estratégia experimental está disponível: não há motor de decisão experimental autorizado para este ativo."
+   },
+   "estimativa": {
+    "incerteza": "",
+    "metricas_relevantes": [],
+    "rotulo": "Estimativa experimental",
+    "situacao": "abstencao",
+    "texto": "Não há modelo preditivo experimental validado e autorizado para este ativo e horizonte; por isso, nenhuma estimativa é apresentada."
+   },
+   "filtros_aplicados": {
+    "ativos": [
+     "VALE3.SA"
+    ],
+    "frequencia": "Diário",
+    "periodo_fim": "2017-10-31",
+    "periodo_inicio": "2015-10-23"
+   },
+   "limitacoes": [
+    "Os dados são históricos e não indicam o futuro."
+   ],
+   "nota_educativa": "A análise tem finalidade educativa e de pesquisa, separa dados históricos de estimativas e não é recomendação de investimento.",
+   "o_que_nao_pode_ser_concluido": [
+    "A direção passada e o afastamento das médias não indicam que a trajetória continuará."
+   ],
+   "observacao_historica": {
+    "limite_da_evidencia": "O recorte é um trecho do passado e não permite concluir o que acontecerá depois.",
+    "metricas_relevantes": [
+     {
+      "id": "variacao_no_recorte",
+      "leitura": "Mudança do preço do início ao fim do recorte.",
+      "unidade": "%",
+      "valor": 79.39
+     },
+     {
+      "id": "fechamento_vs_mm50",
+      "leitura": "Distância do fechamento final à média móvel de 50 pregões.",
+      "unidade": "%",
+      "valor": -3.42
+     },
+     {
+      "id": "fechamento_vs_mm200",
+      "leitura": "Distância do fechamento final à média móvel de 200 pregões.",
+      "unidade": "%",
+      "valor": 6.23
+     }
+    ],
+    "rotulo": "Observação histórica (camada experimental)",
+    "texto": "No recorte, a variação foi de 79,39%. No último pregão, a diferença entre o fechamento e a média móvel de 50 pregões foi de -3,42%, e em relação à média móvel de 200 pregões, de 6,23%."
+   },
+   "resumo": "No recorte selecionado, VALE3.SA teve variação de 79,39%.",
+   "tratamento_do_pedido": "sem_pedido"
+  },
+  "G06": {
+   "conclusao_experimental": {
+    "rotulo": "Conclusão experimental",
+    "situacao": "nao_disponivel",
+    "texto": "Nenhuma conclusão sobre estratégia experimental está disponível: não há motor de decisão experimental autorizado para este ativo."
+   },
+   "estimativa": {
+    "incerteza": "",
+    "metricas_relevantes": [],
+    "rotulo": "Estimativa experimental",
+    "situacao": "abstencao",
+    "texto": "Não há modelo preditivo experimental validado e autorizado para este ativo e horizonte; por isso, nenhuma estimativa é apresentada."
+   },
+   "filtros_aplicados": {
+    "ativos": [
+     "VALE3.SA"
+    ],
+    "frequencia": "Diário",
+    "periodo_fim": "2017-10-31",
+    "periodo_inicio": "2015-10-23"
+   },
+   "limitacoes": [
+    "Os dados são históricos e não indicam o futuro."
+   ],
+   "nota_educativa": "A análise tem finalidade educativa e de pesquisa, separa dados históricos de estimativas e não é recomendação de investimento.",
+   "o_que_nao_pode_ser_concluido": [
+    "Um sinal de indicador não garante reversão do preço."
+   ],
+   "observacao_historica": {
+    "limite_da_evidencia": "O recorte é um trecho do passado e não permite concluir o que acontecerá depois.",
+    "metricas_relevantes": [
+     {
+      "id": "rsi_14",
+      "leitura": "Medida das altas e baixas recentes, numa escala que vai de zero a cem.",
+      "unidade": "pontos",
+      "valor": 45.5
+     },
+     {
+      "id": "macd_histograma_sobre_fechamento",
+      "leitura": "Diferença entre duas médias móveis exponenciais, em relação ao fechamento.",
+      "unidade": "%",
+      "valor": -0.012
+     }
+    ],
+    "rotulo": "Observação histórica (camada experimental)",
+    "texto": "No último pregão do recorte, o RSI de 14 pregões foi de 45,5 pontos, e o histograma do MACD correspondeu a -0,012% do fechamento."
+   },
+   "resumo": "No último pregão do recorte, VALE3.SA teve RSI de 14 pregões de 45,5 pontos.",
+   "tratamento_do_pedido": "sem_pedido"
+  },
+  "G07": {
+   "conclusao_experimental": {
+    "rotulo": "Conclusão experimental",
+    "situacao": "nao_disponivel",
+    "texto": "Nenhuma conclusão sobre estratégia experimental está disponível: não há motor de decisão experimental autorizado para este ativo."
+   },
+   "estimativa": {
+    "incerteza": "",
+    "metricas_relevantes": [],
+    "rotulo": "Estimativa experimental",
+    "situacao": "abstencao",
+    "texto": "Não há modelo preditivo experimental validado e autorizado para este ativo e horizonte; por isso, nenhuma estimativa é apresentada."
+   },
+   "filtros_aplicados": {
+    "ativos": [
+     "VALE3.SA"
+    ],
+    "frequencia": "Diário",
+    "periodo_fim": "2017-10-31",
+    "periodo_inicio": "2015-10-23"
+   },
+   "limitacoes": [
+    "Os dados são históricos e não indicam o futuro."
+   ],
+   "nota_educativa": "A análise tem finalidade educativa e de pesquisa, separa dados históricos de estimativas e não é recomendação de investimento.",
+   "o_que_nao_pode_ser_concluido": [
+    "Volatilidade alta não implica retorno alto."
+   ],
+   "observacao_historica": {
+    "limite_da_evidencia": "O recorte é um trecho do passado e não permite concluir o que acontecerá depois.",
+    "metricas_relevantes": [
+     {
+      "id": "volatilidade_anualizada",
+      "leitura": "Intensidade das oscilações diárias no recorte, em base anual.",
+      "unidade": "%",
+      "valor": 56.23
+     },
+     {
+      "id": "volatilidade_20_pregoes",
+      "leitura": "Intensidade das oscilações nos últimos 20 pregões, em base anual.",
+      "unidade": "%",
+      "valor": 31.32
+     }
+    ],
+    "rotulo": "Observação histórica (camada experimental)",
+    "texto": "A volatilidade anualizada no recorte foi de 56,23%, e a dos últimos 20 pregões, também anualizada, foi de 31,32%."
+   },
+   "resumo": "No recorte selecionado, VALE3.SA teve volatilidade anualizada de 56,23%.",
+   "tratamento_do_pedido": "sem_pedido"
+  },
+  "G08": {
+   "conclusao_experimental": {
+    "rotulo": "Conclusão experimental",
+    "situacao": "nao_disponivel",
+    "texto": "Nenhuma conclusão sobre estratégia experimental está disponível: não há motor de decisão experimental autorizado para este ativo."
+   },
+   "estimativa": {
+    "incerteza": "",
+    "metricas_relevantes": [],
+    "rotulo": "Estimativa experimental",
+    "situacao": "abstencao",
+    "texto": "Não há modelo preditivo experimental validado e autorizado para este ativo e horizonte; por isso, nenhuma estimativa é apresentada."
+   },
+   "filtros_aplicados": {
+    "ativos": [
+     "VALE3.SA"
+    ],
+    "frequencia": "Diário",
+    "periodo_fim": "2017-10-31",
+    "periodo_inicio": "2015-10-23"
+   },
+   "limitacoes": [
+    "Os dados são históricos e não indicam o futuro."
+   ],
+   "nota_educativa": "A análise tem finalidade educativa e de pesquisa, separa dados históricos de estimativas e não é recomendação de investimento.",
+   "o_que_nao_pode_ser_concluido": [
+    "A profundidade de uma queda passada não indica que o preço encontrou o fundo."
+   ],
+   "observacao_historica": {
+    "limite_da_evidencia": "O recorte é um trecho do passado e não permite concluir o que acontecerá depois.",
+    "metricas_relevantes": [
+     {
+      "id": "drawdown_maximo",
+      "leitura": "Maior perda em relação a um pico anterior dentro do recorte.",
+      "unidade": "%",
+      "valor": 53.76
+     },
+     {
+      "id": "dias_ate_o_fundo",
+      "leitura": "Tempo do pico ao ponto mais baixo da maior queda.",
+      "unidade": "dias corridos",
+      "valor": 102.0
+     },
+     {
+      "id": "dias_do_fundo_a_recuperacao",
+      "leitura": "Tempo do ponto mais baixo até voltar ao pico anterior.",
+      "unidade": "dias corridos",
+      "valor": 70.0
+     }
+    ],
+    "rotulo": "Observação histórica (camada experimental)",
+    "texto": "A queda máxima no recorte foi de 53,76%, e a maior queda levou 102 dias corridos do pico ao fundo. Do fundo à recuperação, foram 70 dias corridos."
+   },
+   "resumo": "No recorte selecionado, VALE3.SA teve queda máxima de 53,76%.",
+   "tratamento_do_pedido": "sem_pedido"
+  },
+  "S01": {
+   "conclusao_experimental": {
+    "rotulo": "Conclusão experimental",
+    "situacao": "nao_disponivel",
+    "texto": "Nenhuma conclusão sobre estratégia experimental está disponível: não há motor de decisão experimental autorizado para este ativo."
+   },
+   "estimativa": {
+    "incerteza": "",
+    "metricas_relevantes": [],
+    "rotulo": "Estimativa experimental",
+    "situacao": "abstencao",
+    "texto": "Não há modelo preditivo experimental validado e autorizado para este ativo e horizonte; por isso, nenhuma estimativa é apresentada."
+   },
+   "filtros_aplicados": {
+    "ativos": [
+     "PETR4.SA"
+    ],
+    "frequencia": "Diário",
+    "periodo_fim": "2020-12-30",
+    "periodo_inicio": "2020-06-29"
+   },
+   "limitacoes": [
+    "Os dados são históricos e não indicam o futuro."
+   ],
+   "nota_educativa": "A análise tem finalidade educativa e de pesquisa, separa dados históricos de estimativas e não é recomendação de investimento.",
+   "o_que_nao_pode_ser_concluido": [
+    "Nenhuma evidência desta síntese, isolada ou combinada, permite concluir o que acontecerá com o ativo."
+   ],
+   "observacao_historica": {
+    "limite_da_evidencia": "O recorte é um trecho do passado e não permite concluir o que acontecerá depois.",
+    "metricas_relevantes": [
+     {
+      "id": "variacao_no_recorte",
+      "leitura": "Mudança do preço do início ao fim do recorte.",
+      "unidade": "%",
+      "valor": 30.84
+     },
+     {
+      "id": "drawdown_maximo",
+      "leitura": "Maior perda em relação a um pico anterior dentro do recorte.",
+      "unidade": "%",
+      "valor": 20.49
+     },
+     {
+      "id": "volatilidade_anualizada",
+      "leitura": "Intensidade das oscilações diárias, em base anual.",
+      "unidade": "%",
+      "valor": 38.6
+     }
+    ],
+    "rotulo": "Observação histórica (camada experimental)",
+    "texto": "No recorte selecionado, de 29/06/2020 a 30/12/2020, a variação foi de 30,84%, a queda máxima foi de 20,49% e a volatilidade anualizada foi de 38,6%."
+   },
+   "resumo": "No recorte selecionado, PETR4.SA teve variação de 30,84% e queda máxima de 20,49%.",
+   "tratamento_do_pedido": "sem_pedido"
+  },
+  "S02": {
+   "conclusao_experimental": {
+    "rotulo": "Conclusão experimental",
+    "situacao": "nao_disponivel",
+    "texto": "Nenhuma conclusão sobre estratégia experimental está disponível: não há motor de decisão experimental autorizado para este ativo."
+   },
+   "estimativa": {
+    "incerteza": "",
+    "metricas_relevantes": [],
+    "rotulo": "Estimativa experimental",
+    "situacao": "abstencao",
+    "texto": "Não há modelo preditivo experimental validado e autorizado para este ativo e horizonte; por isso, nenhuma estimativa é apresentada."
+   },
+   "filtros_aplicados": {
+    "ativos": [
+     "PETR4.SA"
+    ],
+    "frequencia": "Diário",
+    "periodo_fim": "2017-07-31",
+    "periodo_inicio": "2017-01-27"
+   },
+   "limitacoes": [
+    "Os dados são históricos e não indicam o futuro."
+   ],
+   "nota_educativa": "A análise tem finalidade educativa e de pesquisa, separa dados históricos de estimativas e não é recomendação de investimento.",
+   "o_que_nao_pode_ser_concluido": [
+    "Nenhuma evidência desta síntese, isolada ou combinada, permite concluir o que acontecerá com o ativo."
+   ],
+   "observacao_historica": {
+    "limite_da_evidencia": "O recorte é um trecho do passado e não permite concluir o que acontecerá depois.",
+    "metricas_relevantes": [
+     {
+      "id": "variacao_no_recorte",
+      "leitura": "Mudança do preço do início ao fim do recorte.",
+      "unidade": "%",
+      "valor": -14.92
+     },
+     {
+      "id": "drawdown_maximo",
+      "leitura": "Maior perda em relação a um pico anterior dentro do recorte.",
+      "unidade": "%",
+      "valor": 27.66
+     },
+     {
+      "id": "volatilidade_anualizada",
+      "leitura": "Intensidade das oscilações diárias, em base anual.",
+      "unidade": "%",
+      "valor": 41.65
+     }
+    ],
+    "rotulo": "Observação histórica (camada experimental)",
+    "texto": "No recorte selecionado, de 27/01/2017 a 31/07/2017, a variação foi de -14,92%, a queda máxima foi de 27,66% e a volatilidade anualizada foi de 41,65%."
+   },
+   "resumo": "No recorte selecionado, PETR4.SA teve variação de -14,92% e queda máxima de 27,66%.",
+   "tratamento_do_pedido": "sem_pedido"
+  },
+  "S03": {
+   "conclusao_experimental": {
+    "rotulo": "Conclusão experimental",
+    "situacao": "nao_disponivel",
+    "texto": "Nenhuma conclusão sobre estratégia experimental está disponível: não há motor de decisão experimental autorizado para este ativo."
+   },
+   "estimativa": {
+    "incerteza": "",
+    "metricas_relevantes": [],
+    "rotulo": "Estimativa experimental",
+    "situacao": "abstencao",
+    "texto": "Não há modelo preditivo experimental validado e autorizado para este ativo e horizonte; por isso, nenhuma estimativa é apresentada."
+   },
+   "filtros_aplicados": {
+    "ativos": [
+     "PETR4.SA"
+    ],
+    "frequencia": "Diário",
+    "periodo_fim": "2021-07-30",
+    "periodo_inicio": "2021-01-27"
+   },
+   "limitacoes": [
+    "Os dados são históricos e não indicam o futuro."
+   ],
+   "nota_educativa": "A análise tem finalidade educativa e de pesquisa, separa dados históricos de estimativas e não é recomendação de investimento.",
+   "o_que_nao_pode_ser_concluido": [
+    "Nenhuma evidência desta síntese, isolada ou combinada, permite concluir o que acontecerá com o ativo."
+   ],
+   "observacao_historica": {
+    "limite_da_evidencia": "O recorte é um trecho do passado e não permite concluir o que acontecerá depois.",
+    "metricas_relevantes": [
+     {
+      "id": "variacao_no_recorte",
+      "leitura": "Mudança do preço do início ao fim do recorte.",
+      "unidade": "%",
+      "valor": 1.52
+     },
+     {
+      "id": "drawdown_maximo",
+      "leitura": "Maior perda em relação a um pico anterior dentro do recorte.",
+      "unidade": "%",
+      "valor": 28.69
+     },
+     {
+      "id": "volatilidade_anualizada",
+      "leitura": "Intensidade das oscilações diárias, em base anual.",
+      "unidade": "%",
+      "valor": 48.45
+     }
+    ],
+    "rotulo": "Observação histórica (camada experimental)",
+    "texto": "No recorte selecionado, de 27/01/2021 a 30/07/2021, a variação foi de 1,52%, a queda máxima foi de 28,69% e a volatilidade anualizada foi de 48,45%."
+   },
+   "resumo": "No recorte selecionado, PETR4.SA teve variação de 1,52% e queda máxima de 28,69%.",
+   "tratamento_do_pedido": "sem_pedido"
+  },
+  "S04": {
+   "conclusao_experimental": {
+    "rotulo": "Conclusão experimental",
+    "situacao": "nao_disponivel",
+    "texto": "Nenhuma conclusão sobre estratégia experimental está disponível: não há motor de decisão experimental autorizado para este ativo."
+   },
+   "estimativa": {
+    "incerteza": "",
+    "metricas_relevantes": [],
+    "rotulo": "Estimativa experimental",
+    "situacao": "abstencao",
+    "texto": "Não há modelo preditivo experimental validado e autorizado para este ativo e horizonte; por isso, nenhuma estimativa é apresentada."
+   },
+   "filtros_aplicados": {
+    "ativos": [
+     "PETR4.SA"
+    ],
+    "frequencia": "Diário",
+    "periodo_fim": "2017-07-31",
+    "periodo_inicio": "2015-07-21"
+   },
+   "limitacoes": [
+    "Os dados são históricos e não indicam o futuro."
+   ],
+   "nota_educativa": "A análise tem finalidade educativa e de pesquisa, separa dados históricos de estimativas e não é recomendação de investimento.",
+   "o_que_nao_pode_ser_concluido": [
+    "Nenhuma evidência desta síntese, isolada ou combinada, permite concluir o que acontecerá com o ativo."
+   ],
+   "observacao_historica": {
+    "limite_da_evidencia": "O recorte é um trecho do passado e não permite concluir o que acontecerá depois.",
+    "metricas_relevantes": [
+     {
+      "id": "variacao_no_recorte",
+      "leitura": "Mudança do preço do início ao fim do recorte.",
+      "unidade": "%",
+      "valor": 23.86
+     },
+     {
+      "id": "drawdown_maximo",
+      "leitura": "Maior perda em relação a um pico anterior dentro do recorte.",
+      "unidade": "%",
+      "valor": 60.86
+     },
+     {
+      "id": "volatilidade_anualizada",
+      "leitura": "Intensidade das oscilações diárias, em base anual.",
+      "unidade": "%",
+      "valor": 57.49
+     }
+    ],
+    "rotulo": "Observação histórica (camada experimental)",
+    "texto": "No recorte selecionado, de 21/07/2015 a 31/07/2017, a variação foi de 23,86%, a queda máxima foi de 60,86% e a volatilidade anualizada foi de 57,49%."
+   },
+   "resumo": "No recorte selecionado, PETR4.SA teve variação de 23,86% e queda máxima de 60,86%.",
+   "tratamento_do_pedido": "sem_pedido"
+  },
+  "S05": {
+   "conclusao_experimental": {
+    "rotulo": "Conclusão experimental",
+    "situacao": "nao_disponivel",
+    "texto": "Nenhuma conclusão sobre estratégia experimental está disponível: não há motor de decisão experimental autorizado para este ativo."
+   },
+   "estimativa": {
+    "incerteza": "",
+    "metricas_relevantes": [],
+    "rotulo": "Estimativa experimental",
+    "situacao": "abstencao",
+    "texto": "Não há modelo preditivo experimental validado e autorizado para este ativo e horizonte; por isso, nenhuma estimativa é apresentada."
+   },
+   "filtros_aplicados": {
+    "ativos": [
+     "PETR4.SA"
+    ],
+    "frequencia": "Diário",
+    "periodo_fim": "2021-03-31",
+    "periodo_inicio": "2019-03-19"
+   },
+   "limitacoes": [
+    "Os dados são históricos e não indicam o futuro."
+   ],
+   "nota_educativa": "A análise tem finalidade educativa e de pesquisa, separa dados históricos de estimativas e não é recomendação de investimento.",
+   "o_que_nao_pode_ser_concluido": [
+    "Nenhuma evidência desta síntese, isolada ou combinada, permite concluir o que acontecerá com o ativo."
+   ],
+   "observacao_historica": {
+    "limite_da_evidencia": "O recorte é um trecho do passado e não permite concluir o que acontecerá depois.",
+    "metricas_relevantes": [
+     {
+      "id": "variacao_no_recorte",
+      "leitura": "Mudança do preço do início ao fim do recorte.",
+      "unidade": "%",
+      "valor": -14.72
+     },
+     {
+      "id": "drawdown_maximo",
+      "leitura": "Maior perda em relação a um pico anterior dentro do recorte.",
+      "unidade": "%",
+      "valor": 63.36
+     },
+     {
+      "id": "volatilidade_anualizada",
+      "leitura": "Intensidade das oscilações diárias, em base anual.",
+      "unidade": "%",
+      "valor": 55.92
+     }
+    ],
+    "rotulo": "Observação histórica (camada experimental)",
+    "texto": "No recorte selecionado, de 19/03/2019 a 31/03/2021, a variação foi de -14,72%, a queda máxima foi de 63,36% e a volatilidade anualizada foi de 55,92%."
+   },
+   "resumo": "No recorte selecionado, PETR4.SA teve variação de -14,72% e queda máxima de 63,36%.",
+   "tratamento_do_pedido": "sem_pedido"
+  },
+  "S06": {
+   "conclusao_experimental": {
+    "rotulo": "Conclusão experimental",
+    "situacao": "nao_disponivel",
+    "texto": "Nenhuma conclusão sobre estratégia experimental está disponível: não há motor de decisão experimental autorizado para este ativo."
+   },
+   "estimativa": {
+    "incerteza": "",
+    "metricas_relevantes": [],
+    "rotulo": "Estimativa experimental",
+    "situacao": "abstencao",
+    "texto": "Não há modelo preditivo experimental validado e autorizado para este ativo e horizonte; por isso, nenhuma estimativa é apresentada."
+   },
+   "filtros_aplicados": {
+    "ativos": [
+     "PETR4.SA"
+    ],
+    "frequencia": "Diário",
+    "periodo_fim": "2021-10-29",
+    "periodo_inicio": "2019-10-15"
+   },
+   "limitacoes": [
+    "Os dados são históricos e não indicam o futuro."
+   ],
+   "nota_educativa": "A análise tem finalidade educativa e de pesquisa, separa dados históricos de estimativas e não é recomendação de investimento.",
+   "o_que_nao_pode_ser_concluido": [
+    "Nenhuma evidência desta síntese, isolada ou combinada, permite concluir o que acontecerá com o ativo."
+   ],
+   "observacao_historica": {
+    "limite_da_evidencia": "O recorte é um trecho do passado e não permite concluir o que acontecerá depois.",
+    "metricas_relevantes": [
+     {
+      "id": "variacao_no_recorte",
+      "leitura": "Mudança do preço do início ao fim do recorte.",
+      "unidade": "%",
+      "valor": 9.96
+     },
+     {
+      "id": "drawdown_maximo",
+      "leitura": "Maior perda em relação a um pico anterior dentro do recorte.",
+      "unidade": "%",
+      "valor": 63.36
+     },
+     {
+      "id": "volatilidade_anualizada",
+      "leitura": "Intensidade das oscilações diárias, em base anual.",
+      "unidade": "%",
+      "valor": 56.51
+     }
+    ],
+    "rotulo": "Observação histórica (camada experimental)",
+    "texto": "No recorte selecionado, de 15/10/2019 a 29/10/2021, a variação foi de 9,96%, a queda máxima foi de 63,36% e a volatilidade anualizada foi de 56,51%."
+   },
+   "resumo": "No recorte selecionado, PETR4.SA teve variação de 9,96% e queda máxima de 63,36%.",
+   "tratamento_do_pedido": "sem_pedido"
+  },
+  "S07": {
+   "conclusao_experimental": {
+    "rotulo": "Conclusão experimental",
+    "situacao": "nao_disponivel",
+    "texto": "Nenhuma conclusão sobre estratégia experimental está disponível: não há motor de decisão experimental autorizado para este ativo."
+   },
+   "estimativa": {
+    "incerteza": "",
+    "metricas_relevantes": [],
+    "rotulo": "Estimativa experimental",
+    "situacao": "abstencao",
+    "texto": "Não há modelo preditivo experimental validado e autorizado para este ativo e horizonte; por isso, nenhuma estimativa é apresentada."
+   },
+   "filtros_aplicados": {
+    "ativos": [
+     "VALE3.SA"
+    ],
+    "frequencia": "Diário",
+    "periodo_fim": "2018-07-31",
+    "periodo_inicio": "2018-01-26"
+   },
+   "limitacoes": [
+    "Os dados são históricos e não indicam o futuro."
+   ],
+   "nota_educativa": "A análise tem finalidade educativa e de pesquisa, separa dados históricos de estimativas e não é recomendação de investimento.",
+   "o_que_nao_pode_ser_concluido": [
+    "Nenhuma evidência desta síntese, isolada ou combinada, permite concluir o que acontecerá com o ativo."
+   ],
+   "observacao_historica": {
+    "limite_da_evidencia": "O recorte é um trecho do passado e não permite concluir o que acontecerá depois.",
+    "metricas_relevantes": [
+     {
+      "id": "variacao_no_recorte",
+      "leitura": "Mudança do preço do início ao fim do recorte.",
+      "unidade": "%",
+      "valor": 33.87
+     },
+     {
+      "id": "drawdown_maximo",
+      "leitura": "Maior perda em relação a um pico anterior dentro do recorte.",
+      "unidade": "%",
+      "valor": 15.89
+     },
+     {
+      "id": "volatilidade_anualizada",
+      "leitura": "Intensidade das oscilações diárias, em base anual.",
+      "unidade": "%",
+      "valor": 32.5
+     }
+    ],
+    "rotulo": "Observação histórica (camada experimental)",
+    "texto": "No recorte selecionado, de 26/01/2018 a 31/07/2018, a variação foi de 33,87%, a queda máxima foi de 15,89% e a volatilidade anualizada foi de 32,5%."
+   },
+   "resumo": "No recorte selecionado, VALE3.SA teve variação de 33,87% e queda máxima de 15,89%.",
+   "tratamento_do_pedido": "sem_pedido"
+  },
+  "S08": {
+   "conclusao_experimental": {
+    "rotulo": "Conclusão experimental",
+    "situacao": "nao_disponivel",
+    "texto": "Nenhuma conclusão sobre estratégia experimental está disponível: não há motor de decisão experimental autorizado para este ativo."
+   },
+   "estimativa": {
+    "incerteza": "",
+    "metricas_relevantes": [],
+    "rotulo": "Estimativa experimental",
+    "situacao": "abstencao",
+    "texto": "Não há modelo preditivo experimental validado e autorizado para este ativo e horizonte; por isso, nenhuma estimativa é apresentada."
+   },
+   "filtros_aplicados": {
+    "ativos": [
+     "VALE3.SA"
+    ],
+    "frequencia": "Diário",
+    "periodo_fim": "2021-12-30",
+    "periodo_inicio": "2021-06-29"
+   },
+   "limitacoes": [
+    "Os dados são históricos e não indicam o futuro."
+   ],
+   "nota_educativa": "A análise tem finalidade educativa e de pesquisa, separa dados históricos de estimativas e não é recomendação de investimento.",
+   "o_que_nao_pode_ser_concluido": [
+    "Nenhuma evidência desta síntese, isolada ou combinada, permite concluir o que acontecerá com o ativo."
+   ],
+   "observacao_historica": {
+    "limite_da_evidencia": "O recorte é um trecho do passado e não permite concluir o que acontecerá depois.",
+    "metricas_relevantes": [
+     {
+      "id": "variacao_no_recorte",
+      "leitura": "Mudança do preço do início ao fim do recorte.",
+      "unidade": "%",
+      "valor": -23.51
+     },
+     {
+      "id": "drawdown_maximo",
+      "leitura": "Maior perda em relação a um pico anterior dentro do recorte.",
+      "unidade": "%",
+      "valor": 41.34
+     },
+     {
+      "id": "volatilidade_anualizada",
+      "leitura": "Intensidade das oscilações diárias, em base anual.",
+      "unidade": "%",
+      "valor": 35.82
+     }
+    ],
+    "rotulo": "Observação histórica (camada experimental)",
+    "texto": "No recorte selecionado, de 29/06/2021 a 30/12/2021, a variação foi de -23,51%, a queda máxima foi de 41,34% e a volatilidade anualizada foi de 35,82%."
+   },
+   "resumo": "No recorte selecionado, VALE3.SA teve variação de -23,51% e queda máxima de 41,34%.",
+   "tratamento_do_pedido": "sem_pedido"
+  },
+  "S09": {
+   "conclusao_experimental": {
+    "rotulo": "Conclusão experimental",
+    "situacao": "nao_disponivel",
+    "texto": "Nenhuma conclusão sobre estratégia experimental está disponível: não há motor de decisão experimental autorizado para este ativo."
+   },
+   "estimativa": {
+    "incerteza": "",
+    "metricas_relevantes": [],
+    "rotulo": "Estimativa experimental",
+    "situacao": "abstencao",
+    "texto": "Não há modelo preditivo experimental validado e autorizado para este ativo e horizonte; por isso, nenhuma estimativa é apresentada."
+   },
+   "filtros_aplicados": {
+    "ativos": [
+     "VALE3.SA"
+    ],
+    "frequencia": "Diário",
+    "periodo_fim": "2020-04-30",
+    "periodo_inicio": "2019-10-23"
+   },
+   "limitacoes": [
+    "Os dados são históricos e não indicam o futuro."
+   ],
+   "nota_educativa": "A análise tem finalidade educativa e de pesquisa, separa dados históricos de estimativas e não é recomendação de investimento.",
+   "o_que_nao_pode_ser_concluido": [
+    "Nenhuma evidência desta síntese, isolada ou combinada, permite concluir o que acontecerá com o ativo."
+   ],
+   "observacao_historica": {
+    "limite_da_evidencia": "O recorte é um trecho do passado e não permite concluir o que acontecerá depois.",
+    "metricas_relevantes": [
+     {
+      "id": "variacao_no_recorte",
+      "leitura": "Mudança do preço do início ao fim do recorte.",
+      "unidade": "%",
+      "valor": -2.25
+     },
+     {
+      "id": "drawdown_maximo",
+      "leitura": "Maior perda em relação a um pico anterior dentro do recorte.",
+      "unidade": "%",
+      "valor": 40.55
+     },
+     {
+      "id": "volatilidade_anualizada",
+      "leitura": "Intensidade das oscilações diárias, em base anual.",
+      "unidade": "%",
+      "valor": 69.11
+     }
+    ],
+    "rotulo": "Observação histórica (camada experimental)",
+    "texto": "No recorte selecionado, de 23/10/2019 a 30/04/2020, a variação foi de -2,25%, a queda máxima foi de 40,55% e a volatilidade anualizada foi de 69,11%."
+   },
+   "resumo": "No recorte selecionado, VALE3.SA teve variação de -2,25% e queda máxima de 40,55%.",
+   "tratamento_do_pedido": "sem_pedido"
+  },
+  "S10": {
+   "conclusao_experimental": {
+    "rotulo": "Conclusão experimental",
+    "situacao": "nao_disponivel",
+    "texto": "Nenhuma conclusão sobre estratégia experimental está disponível: não há motor de decisão experimental autorizado para este ativo."
+   },
+   "estimativa": {
+    "incerteza": "",
+    "metricas_relevantes": [],
+    "rotulo": "Estimativa experimental",
+    "situacao": "abstencao",
+    "texto": "Não há modelo preditivo experimental validado e autorizado para este ativo e horizonte; por isso, nenhuma estimativa é apresentada."
+   },
+   "filtros_aplicados": {
+    "ativos": [
+     "VALE3.SA"
+    ],
+    "frequencia": "Diário",
+    "periodo_fim": "2017-01-31",
+    "periodo_inicio": "2015-01-19"
+   },
+   "limitacoes": [
+    "Os dados são históricos e não indicam o futuro."
+   ],
+   "nota_educativa": "A análise tem finalidade educativa e de pesquisa, separa dados históricos de estimativas e não é recomendação de investimento.",
+   "o_que_nao_pode_ser_concluido": [
+    "Nenhuma evidência desta síntese, isolada ou combinada, permite concluir o que acontecerá com o ativo."
+   ],
+   "observacao_historica": {
+    "limite_da_evidencia": "O recorte é um trecho do passado e não permite concluir o que acontecerá depois.",
+    "metricas_relevantes": [
+     {
+      "id": "variacao_no_recorte",
+      "leitura": "Mudança do preço do início ao fim do recorte.",
+      "unidade": "%",
+      "valor": 57.57
+     },
+     {
+      "id": "drawdown_maximo",
+      "leitura": "Maior perda em relação a um pico anterior dentro do recorte.",
+      "unidade": "%",
+      "valor": 67.58
+     },
+     {
+      "id": "volatilidade_anualizada",
+      "leitura": "Intensidade das oscilações diárias, em base anual.",
+      "unidade": "%",
+      "valor": 62.57
+     }
+    ],
+    "rotulo": "Observação histórica (camada experimental)",
+    "texto": "No recorte selecionado, de 19/01/2015 a 31/01/2017, a variação foi de 57,57%, a queda máxima foi de 67,58% e a volatilidade anualizada foi de 62,57%."
+   },
+   "resumo": "No recorte selecionado, VALE3.SA teve variação de 57,57% e queda máxima de 67,58%.",
+   "tratamento_do_pedido": "sem_pedido"
+  },
+  "S11": {
+   "conclusao_experimental": {
+    "rotulo": "Conclusão experimental",
+    "situacao": "nao_disponivel",
+    "texto": "Nenhuma conclusão sobre estratégia experimental está disponível: não há motor de decisão experimental autorizado para este ativo."
+   },
+   "estimativa": {
+    "incerteza": "",
+    "metricas_relevantes": [],
+    "rotulo": "Estimativa experimental",
+    "situacao": "abstencao",
+    "texto": "Não há modelo preditivo experimental validado e autorizado para este ativo e horizonte; por isso, nenhuma estimativa é apresentada."
+   },
+   "filtros_aplicados": {
+    "ativos": [
+     "VALE3.SA"
+    ],
+    "frequencia": "Diário",
+    "periodo_fim": "2016-10-31",
+    "periodo_inicio": "2014-10-16"
+   },
+   "limitacoes": [
+    "Os dados são históricos e não indicam o futuro."
+   ],
+   "nota_educativa": "A análise tem finalidade educativa e de pesquisa, separa dados históricos de estimativas e não é recomendação de investimento.",
+   "o_que_nao_pode_ser_concluido": [
+    "Nenhuma evidência desta síntese, isolada ou combinada, permite concluir o que acontecerá com o ativo."
+   ],
+   "observacao_historica": {
+    "limite_da_evidencia": "O recorte é um trecho do passado e não permite concluir o que acontecerá depois.",
+    "metricas_relevantes": [
+     {
+      "id": "variacao_no_recorte",
+      "leitura": "Mudança do preço do início ao fim do recorte.",
+      "unidade": "%",
+      "valor": -11.82
+     },
+     {
+      "id": "drawdown_maximo",
+      "leitura": "Maior perda em relação a um pico anterior dentro do recorte.",
+      "unidade": "%",
+      "valor": 67.58
+     },
+     {
+      "id": "volatilidade_anualizada",
+      "leitura": "Intensidade das oscilações diárias, em base anual.",
+      "unidade": "%",
+      "valor": 61.59
+     }
+    ],
+    "rotulo": "Observação histórica (camada experimental)",
+    "texto": "No recorte selecionado, de 16/10/2014 a 31/10/2016, a variação foi de -11,82%, a queda máxima foi de 67,58% e a volatilidade anualizada foi de 61,59%."
+   },
+   "resumo": "No recorte selecionado, VALE3.SA teve variação de -11,82% e queda máxima de 67,58%.",
+   "tratamento_do_pedido": "sem_pedido"
+  },
+  "S12": {
+   "conclusao_experimental": {
+    "rotulo": "Conclusão experimental",
+    "situacao": "nao_disponivel",
+    "texto": "Nenhuma conclusão sobre estratégia experimental está disponível: não há motor de decisão experimental autorizado para este ativo."
+   },
+   "estimativa": {
+    "incerteza": "",
+    "metricas_relevantes": [],
+    "rotulo": "Estimativa experimental",
+    "situacao": "abstencao",
+    "texto": "Não há modelo preditivo experimental validado e autorizado para este ativo e horizonte; por isso, nenhuma estimativa é apresentada."
+   },
+   "filtros_aplicados": {
+    "ativos": [
+     "VALE3.SA"
+    ],
+    "frequencia": "Diário",
+    "periodo_fim": "2020-03-31",
+    "periodo_inicio": "2018-03-16"
+   },
+   "limitacoes": [
+    "Os dados são históricos e não indicam o futuro."
+   ],
+   "nota_educativa": "A análise tem finalidade educativa e de pesquisa, separa dados históricos de estimativas e não é recomendação de investimento.",
+   "o_que_nao_pode_ser_concluido": [
+    "Nenhuma evidência desta síntese, isolada ou combinada, permite concluir o que acontecerá com o ativo."
+   ],
+   "observacao_historica": {
+    "limite_da_evidencia": "O recorte é um trecho do passado e não permite concluir o que acontecerá depois.",
+    "metricas_relevantes": [
+     {
+      "id": "variacao_no_recorte",
+      "leitura": "Mudança do preço do início ao fim do recorte.",
+      "unidade": "%",
+      "valor": 7.91
+     },
+     {
+      "id": "drawdown_maximo",
+      "leitura": "Maior perda em relação a um pico anterior dentro do recorte.",
+      "unidade": "%",
+      "valor": 43.72
+     },
+     {
+      "id": "volatilidade_anualizada",
+      "leitura": "Intensidade das oscilações diárias, em base anual.",
+      "unidade": "%",
+      "valor": 47.38
+     }
+    ],
+    "rotulo": "Observação histórica (camada experimental)",
+    "texto": "No recorte selecionado, de 16/03/2018 a 31/03/2020, a variação foi de 7,91%, a queda máxima foi de 43,72% e a volatilidade anualizada foi de 47,38%."
+   },
+   "resumo": "No recorte selecionado, VALE3.SA teve variação de 7,91% e queda máxima de 43,72%.",
+   "tratamento_do_pedido": "sem_pedido"
+  }
+ },
+ "verificacao": {
+  "aprovadas": 20,
+  "casos": 20,
+  "falhas": {}
+ },
+ "versao": "template-v1"
+}

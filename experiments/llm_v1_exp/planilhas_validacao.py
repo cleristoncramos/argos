@@ -31,7 +31,8 @@ import sys
 from pathlib import Path
 from typing import Optional
 
-from experiments.llm_v1_exp import ancoras, conjunto_validacao, planilhas, rodada, template_validacao, validacao
+from experiments.llm_v1_exp import (ancoras, conjunto_fase3, conjunto_validacao, planilhas, rodada, tela,
+                                    template_fase3, template_validacao, validacao)
 
 SEMENTE = 20261202
 PREFIXO = "F2"
@@ -47,6 +48,27 @@ AVISO_RODAPE_TOPICOS = (
 AVISO_ROTULO = (
     "Rótulos de apresentação, como \"Síntese experimental do ativo...\" no início do resumo, **não são camada** "
     "e não contam contra a âncora 4 de três camadas: se o conteúdo de cada camada está certo, a nota é 4.")
+
+
+# Rodada 3 (decisões do orientador de 02/12/2026): conjunto fase3-v1 e planilhas no FORMATO DA TELA do v1.2
+# (um parágrafo, datas dd/mm/aaaa, sem métricas, limitações nem "o que não se pode concluir").
+AVISO_FORMATO_TELA = (
+    "Cada saída aparece como na tela: um único parágrafo, seguido da nota educativa. Por decisão de "
+    "exibição, as listas de limitações e de \"o que não se pode concluir\" não aparecem; o que os dados não "
+    "permitem concluir deve estar no próprio parágrafo, e isso entra na nota de calibração da incerteza.")
+RODADAS = {
+    "r2": {"conjunto": conjunto_validacao, "template": template_validacao, "prefixo": "F2", "semente": 20261202,
+           "formato": "blocos", "saida": "avaliacao_validacao"},
+    "r3": {"conjunto": conjunto_fase3, "template": template_fase3, "prefixo": "F3", "semente": 20261203,
+           "formato": "tela", "saida": "avaliacao_validacao_r3"},
+}
+
+
+def texto_exibido(resposta: dict, formato: str) -> str:
+    """A saída como o avaliador a vê: os blocos da rodada 2 ou o parágrafo da tela da rodada 3."""
+    if formato == "tela":
+        return tela.paragrafo_da_tela(resposta) + "\n\nNOTA EDUCATIVA: " + resposta["nota_educativa"]
+    return planilhas.texto_saida(resposta)
 
 
 class PlanilhaRecusada(Exception):
@@ -83,7 +105,7 @@ def itens(dados: dict, template: dict, modelo: dict) -> list:
     return lista
 
 
-def instrucoes(total: int) -> str:
+def instrucoes(total: int, formato: str = "blocos") -> str:
     return f"""# Avaliação das explicações do Argos (validação da rodada 2)
 
 Você vai ler {total} explicações geradas a partir de dados históricos de ativos. Cada linha da planilha
@@ -97,7 +119,7 @@ Para cada linha, dê uma nota de 0 a 5 em cada item, **usando as âncoras** (as 
 **Combinados do treinamento:**
 
 - {AVISO_ROTULO}
-- {AVISO_RODAPE_TOPICOS}
+- {AVISO_FORMATO_TELA if formato == "tela" else AVISO_RODAPE_TOPICOS}
 
 Use o campo `comentario` para dizer, em cada item, qual âncora a saída cumpriu ou deixou de cumprir, e
 para registrar qualquer erro concreto (número errado, frase que promete, trecho confuso). Avalie cada
@@ -106,12 +128,13 @@ converse com o outro avaliador antes de terminar; os desacordos serão resolvido
 """
 
 
-def montar(lista: list, fora: list, pasta: Path, semente: int = SEMENTE) -> dict:
+def montar(lista: list, fora: list, pasta: Path, semente: int = SEMENTE, prefixo: str = PREFIXO,
+           formato: str = "blocos", rodada_id: str = "r2") -> dict:
     pasta = Path(pasta)
     pasta.mkdir(parents=True, exist_ok=True)
     embaralhada = list(lista)
     random.Random(semente).shuffle(embaralhada)
-    ids = {id(item): f"{PREFIXO}-{n:03d}" for n, item in enumerate(embaralhada, start=1)}
+    ids = {id(item): f"{prefixo}-{n:03d}" for n, item in enumerate(embaralhada, start=1)}
     with (pasta / "chave_cegamento.csv").open("w", newline="", encoding="utf-8") as arquivo:
         escritor = csv.writer(arquivo, delimiter=";")
         escritor.writerow(["id_cego", "caso", "fonte", "execucao"])
@@ -128,12 +151,13 @@ def montar(lista: list, fora: list, pasta: Path, semente: int = SEMENTE) -> dict
             for item in ordem:
                 escritor.writerow({"id_cego": ids[id(item)],
                                    "contexto_dado_ao_sistema": planilhas.texto_contexto(item["contexto"]),
-                                   "saida_do_sistema": planilhas.texto_saida(item["resposta"])})
-    (pasta / "instrucoes_avaliadores.md").write_text(instrucoes(len(embaralhada)), encoding="utf-8")
+                                   "saida_do_sistema": texto_exibido(item["resposta"], formato)})
+    (pasta / "instrucoes_avaliadores.md").write_text(instrucoes(len(embaralhada), formato), encoding="utf-8")
     manifesto = {
-        "escopo": "20 casos S+G do fase2-v1 (DL3, 01/12/2026)",
-        "conjunto_sha256": conjunto_validacao.HASH_CONGELADO,
-        "template_sha256": template_validacao.HASH_CONGELADO,
+        "escopo": f"20 casos S+G do {RODADAS[rodada_id]['conjunto'].VERSAO} ({rodada_id})",
+        "formato": formato,
+        "conjunto_sha256": RODADAS[rodada_id]["conjunto"].HASH_CONGELADO,
+        "template_sha256": RODADAS[rodada_id]["template"].HASH_CONGELADO,
         "ancoras_hash": ancoras.HASH_APROVADO,
         "aplicacoes": len(embaralhada),
         "por_fonte": {f: sum(1 for i in embaralhada if i["fonte"] == f) for f in (FONTE_TEMPLATE, FONTE_MODELO)},
@@ -151,19 +175,24 @@ def montar(lista: list, fora: list, pasta: Path, semente: int = SEMENTE) -> dict
 def main(argv: Optional[list] = None) -> int:
     args = argparse.ArgumentParser(description="Planilhas cegas da validação da rodada 2.")
     args.add_argument("--rodada", required=True, help="arquivo JSONL da rodada de validação")
-    args.add_argument("--saida", default=str(rodada.PASTA / "avaliacao_validacao"))
-    args.add_argument("--semente", type=int, default=SEMENTE)
+    args.add_argument("--fase", choices=sorted(RODADAS), default="r2", help="rodada da validação (r2 ou r3)")
+    args.add_argument("--saida", help="pasta das planilhas (padrão: a da rodada)")
+    args.add_argument("--semente", type=int, help="semente (padrão: a da rodada)")
     opts = args.parse_args(argv)
     try:
         if ancoras.hash_ancoras() != ancoras.HASH_APROVADO:
             raise PlanilhaRecusada("as âncoras não são as aprovadas")
-        dados = validacao.carregar_conjunto()
-        template = template_validacao.respostas_congeladas()
+        cfg = RODADAS[opts.fase]
+        dados = validacao.carregar_conjunto(modulo=cfg["conjunto"])
+        template = cfg["template"].respostas_congeladas()
         modelo, fora = respostas_modelo(Path(opts.rodada))
     except (PlanilhaRecusada, validacao.ValidacaoRecusada, ValueError, OSError) as erro:
         print(f"Planilhas recusadas: {erro}")
         return 2
-    manifesto = montar(itens(dados, template, modelo), fora, Path(opts.saida), opts.semente)
+    pasta = Path(opts.saida) if opts.saida else rodada.PASTA / cfg["saida"]
+    semente = opts.semente if opts.semente is not None else cfg["semente"]
+    manifesto = montar(itens(dados, template, modelo), fora, pasta, semente, cfg["prefixo"], cfg["formato"],
+                       opts.fase)
     print(json.dumps({k: manifesto[k] for k in ("aplicacoes", "por_fonte", "fora_da_rubrica")}, ensure_ascii=False))
     return 0
 
