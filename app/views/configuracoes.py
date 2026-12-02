@@ -22,6 +22,7 @@ if PROJECT_ROOT not in sys.path:
 import pandas as pd
 import streamlit as st
 
+from app.ui import experimental_mode
 from app.ui.brand import page_icon
 from app.ui.catalog_state import (
     active_catalog,
@@ -53,10 +54,8 @@ from core.settings_info import (
     format_rate,
     local_assets_csv,
 )
-from core.llm_exp_policy import ENV_EXPERIMENTAL
 from core.llm_provider import MODEL_LAYER_ACTIVE, PROVIDERS, VALIDATED_PROVIDERS, provider_label
 from core.ticker_input import validate_ticker
-from experiments.llm_v1_exp import tela
 
 st.set_page_config(page_title="Argos", page_icon=page_icon(), layout="wide", initial_sidebar_state="expanded")
 
@@ -81,9 +80,12 @@ WHERE_SAVED = (
 if FLASH_KEY in st.session_state:
     st.success(st.session_state.pop(FLASH_KEY))
 
-tab_defaults, tab_catalog, tab_local, tab_env = st.tabs(
-    ["Padrões da análise", "Catálogo de ativos", "Instalação local e SQLite", "Ambiente"]
-)
+# Modo experimental restrito (pedido do autor, 02/12/2026): a aba só existe numa instalação com lista de
+# acesso aprovada ou com ARGOS_AMBIENTE definida. Na versão pública, a página fica como antes.
+TAB_NAMES = ["Padrões da análise", "Catálogo de ativos", "Instalação local e SQLite", "Ambiente"]
+EXPERIMENTAL_AVAILABLE = experimental_mode.disponivel()
+tabs = st.tabs(TAB_NAMES + (["Modo experimental"] if EXPERIMENTAL_AVAILABLE else []))
+tab_defaults, tab_catalog, tab_local, tab_env = tabs[:4]
 
 # ==========================================================
 # Padrões da análise
@@ -461,34 +463,87 @@ with tab_env:
     st.dataframe(pd.DataFrame(environment_status()), hide_index=True, use_container_width=True)
     st.caption("A descrição completa de cada variável está na seção Configuração do README do projeto.")
 
-    # Escolha do provedor (decisão de 29/11/2026): só no ambiente experimental. Desde a liberação da camada
-    # com modelo (01/12/2026), só o provedor validado (Gemini) chama o modelo na Explicação assistida.
-    if tela.ambiente() == ENV_EXPERIMENTAL:
-        st.divider()
-        st.markdown("### Provedor da camada de linguagem (ambiente experimental)")
-        st.markdown(
-            "Escolha qual provedor a camada com modelo de linguagem usa na Explicação assistida. A camada "
-            "está **ativa só neste ambiente experimental**, liberada pelo orientador em 01/12/2026 depois da "
-            "validação da rodada 2. **Só o Gemini foi validado** (prompt v1.1): com ele, a explicação é gerada "
-            "pelo modelo e conferida nas 17 verificações. Com outro provedor, ou se o modelo falhar, o texto "
-            "é o do template, sem chamada."
-        )
-        provider_keys = list(PROVIDERS)
-        choice = st.radio(
-            "Provedor preferido",
-            provider_keys,
-            index=provider_keys.index(preferred_provider()),
-            format_func=provider_label,
-            horizontal=True,
-            key="config_provedor_llm",
-        )
-        if choice != preferred_provider():
-            set_preferred_provider(choice)
-            st.success(f"Provedor preferido: {provider_label(choice)}. Nenhuma chamada foi feita agora.")
-        st.caption(
-            f"Em uso como preferência: {provider_label(preferred_provider())}. "
-            + (("Camada com modelo: ativa (provedor validado)." if choice in VALIDATED_PROVIDERS
-                else "Camada com modelo: ativa, mas este provedor não foi validado; a explicação usa o template.")
-               if MODEL_LAYER_ACTIVE else "Camada com modelo: em abstenção, sem chamadas.")
-            + (" Fica salvo nesta instalação." if local else " Vale até você fechar o navegador.")
-        )
+
+# ==========================================================
+# Modo experimental restrito
+# ==========================================================
+EXP_TEXTO = (
+    "No modo experimental restrito, as páginas do Argos mostram a **Explicação assistida**: a seção na "
+    "Análise Individual e o ícone ✨ ao lado dos gráficos validados. A explicação é gerada pelo modelo de "
+    "linguagem validado (Gemini, prompt v1.1) e conferida nas 17 verificações; se o modelo falhar, o texto é "
+    "o do template. O acesso é **nominal**: só identidades da lista de acesso aprovada entram, e cada "
+    "explicação é conferida e registrada sem guardar a identidade. A ativação e a identificação ficam só "
+    "aqui; as outras páginas não pedem identidade."
+)
+EXP_SEM_LISTA = ("Esta instalação não tem lista de acesso válida, e o modo não pode ser ativado. "
+                 "Motivo técnico: {motivo}.")
+EXP_FORA = "Esta identidade não está na lista de acesso do modo experimental."
+EXP_DESLIGADO = "Modo desligado: as outras páginas não mostram a Explicação assistida."
+EXP_ATIVO = "Modo experimental ativo: conta {codigo} (identidade {metodo})."
+EXP_PEDIR = "Informe a identidade cadastrada na lista de acesso para ativar o modo."
+
+if EXPERIMENTAL_AVAILABLE:
+    with tabs[4]:
+        st.markdown("### Modo experimental restrito")
+        st.markdown(EXP_TEXTO)
+        situacao = experimental_mode.situacao_da_lista()
+        if situacao.problema_na_lista:
+            st.warning(EXP_SEM_LISTA.format(motivo=situacao.motivo))
+        else:
+            ligado = st.toggle("Ativar o modo experimental restrito", value=experimental_mode.ligado(),
+                               key="cfg_modo_experimental")
+            if ligado != experimental_mode.ligado():
+                experimental_mode.ligar(ligado)
+                experimental_mode.registrar(experimental_mode.decisao_atual(),
+                                            "ativacao" if ligado else "desativacao", "configuracoes")
+                st.rerun()
+            if not ligado:
+                st.info(EXP_DESLIGADO)
+            else:
+                decisao = experimental_mode.decisao_atual()
+                if decisao.permitido:
+                    st.success(EXP_ATIVO.format(codigo=decisao.codigo, metodo=decisao.metodo))
+                    if decisao.metodo == "declarada" and st.button("Sair (trocar identidade)", key="cfg_modo_sair"):
+                        experimental_mode.sair()
+                        st.rerun()
+                else:
+                    if decisao.motivo == "fora_da_lista":
+                        st.error(EXP_FORA)
+                    st.caption(EXP_PEDIR)
+                    declarada = st.text_input("Identidade", key="cfg_modo_identidade")
+                    if st.button("Entrar", key="cfg_modo_entrar"):
+                        if experimental_mode.entrar(declarada).permitido:
+                            st.rerun()
+                        st.error(EXP_FORA)
+
+        # Escolha do provedor (decisão de 29/11/2026), só com o modo ativo. Desde a liberação da camada com
+        # modelo (01/12/2026), só o provedor validado (Gemini) chama o modelo na Explicação assistida.
+        if experimental_mode.ativo() is not None:
+            st.divider()
+            st.markdown("### Provedor da camada de linguagem (ambiente experimental)")
+            st.markdown(
+                "Escolha qual provedor a camada com modelo de linguagem usa na Explicação assistida. A camada "
+                "está **ativa só neste ambiente experimental**, liberada pelo orientador em 01/12/2026 depois da "
+                "validação da rodada 2. **Só o Gemini foi validado** (prompt v1.1): com ele, a explicação é gerada "
+                "pelo modelo e conferida nas 17 verificações. Com outro provedor, ou se o modelo falhar, o texto "
+                "é o do template, sem chamada."
+            )
+            provider_keys = list(PROVIDERS)
+            choice = st.radio(
+                "Provedor preferido",
+                provider_keys,
+                index=provider_keys.index(preferred_provider()),
+                format_func=provider_label,
+                horizontal=True,
+                key="config_provedor_llm",
+            )
+            if choice != preferred_provider():
+                set_preferred_provider(choice)
+                st.success(f"Provedor preferido: {provider_label(choice)}. Nenhuma chamada foi feita agora.")
+            st.caption(
+                f"Em uso como preferência: {provider_label(preferred_provider())}. "
+                + (("Camada com modelo: ativa (provedor validado)." if choice in VALIDATED_PROVIDERS
+                    else "Camada com modelo: ativa, mas este provedor não foi validado; a explicação usa o template.")
+                   if MODEL_LAYER_ACTIVE else "Camada com modelo: em abstenção, sem chamadas.")
+                + (" Fica salvo nesta instalação." if local else " Vale até você fechar o navegador.")
+            )

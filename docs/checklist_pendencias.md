@@ -601,7 +601,8 @@ Etapa 0 — revisão de escopo:
   - [x] Terceira avaliadora resolveu os 8 desacordos; relatório final (02/12/2026): itens 1 a 4 atendidos, condição 5 cumprida pelo critério
   - [x] Manifestação favorável do orientador (01/12/2026): condição 5 cumprida e camada com modelo liberada no ambiente experimental restrito
   - [x] Camada ativa no código (Gemini validado, fallback ao template, contador da tela de US$ 2 e 100 tentativas); versão pública sem mudança
-  - [ ] Conferência no navegador pelo orientador (identidade da lista, "Explicar" na seção e no ícone, indicação "Gerado por modelo de linguagem")
+  - [x] Ativação do modo experimental e identificação movidas para Configurações (02/12/2026); outras páginas sem pedido de identidade
+  - [ ] Conferência no navegador pelo orientador (Configurações → Modo experimental, identidade da lista, "Explicar" na seção e no ícone, indicação "Gerado por modelo de linguagem")
   - [x] Teto da tela confirmado (01/12/2026): US$ 2 e 100 tentativas
   - [x] Conjunto de validação `fase2-v1` montado e congelado (01/12/2026, sha256 `c4d70371…`), sem chamadas
   - [ ] Validação: respostas novas (2 execuções), avaliação cega com os mesmos avaliadores, relatório e veredito da condição 5

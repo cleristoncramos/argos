@@ -12,6 +12,7 @@ ENV_VARS = (
     "OPENAI_API_KEY",
     "XAI_API_KEY",
     "GEMINI_API_KEY",
+    "ARGOS_AMBIENTE",
 )
 
 
@@ -20,7 +21,7 @@ def _rede_bloqueada(*args, **kwargs):
 
 
 @pytest.fixture(autouse=True)
-def _clean_argos_environment(monkeypatch):
+def _clean_argos_environment(monkeypatch, tmp_path):
     """Nenhum teste depende de variáveis deixadas no terminal, nem chama a API por engano.
 
     Desde 01/12/2026 as chaves do xAI e do Gemini ficam nas variáveis do usuário. Sem este
@@ -30,6 +31,9 @@ def _clean_argos_environment(monkeypatch):
     """
     for name in ENV_VARS:
         monkeypatch.delenv(name, raising=False)
+    # A lista de acesso real do pesquisador (~/.argos) nunca entra nos testes: por padrão, a lista aponta
+    # para um arquivo que não existe; quem precisa de lista monta uma temporária (fixture `acesso`).
+    monkeypatch.setenv("ARGOS_ACESSO_LISTA", str(tmp_path / "sem_lista_de_acesso.json"))
     monkeypatch.setattr(urllib.request, "urlopen", _rede_bloqueada)
     try:
         from experiments.llm_v1_exp import gemini

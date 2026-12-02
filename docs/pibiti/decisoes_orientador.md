@@ -2588,3 +2588,32 @@ Por execução: na 1, S 12 de 12, G 8 de 8 e M 8 de 8; na 2, S 12 de 12, G 8 de 
    - O painel mostra "Explicação assistida (ambiente experimental): Síntese do ativo", o aviso e o pedido de identidade.
    - A explicação com o modelo fica para a conferência do orientador, com a identidade da lista.
 5. **Testes:** a suíte completa passa, com testes novos do ícone: versão pública, explicação com o template sem chave, parâmetros diferentes, frequência, falta de dados e acesso nominal.
+
+## Modo experimental restrito ativado em Configurações (02/12/2026)
+
+**Pedido do autor (02/12/2026):** a ativação do modo experimental restrito e a identificação com uma identidade da lista ficam na página Configurações, com um controle para ativar ou desativar o modo. As outras páginas deixam de pedir identidade.
+
+**Execução:**
+1. **`app/ui/experimental_mode.py` (novo):** guarda o estado do modo na sessão do navegador e é a única fonte de "modo ativo".
+   - `ativo()` devolve a decisão de acesso só se o modo estiver ligado e a identidade estiver na lista. A lista é conferida de novo a cada chamada.
+   - A identidade vem do login do Streamlit, quando configurado, ou da declarada em Configurações.
+2. **Configurações, nova aba "Modo experimental":**
+   - **Quando aparece:** só numa instalação com lista de acesso aprovada (hash conferido) ou com `ARGOS_AMBIENTE=experimental_restrito`. Na versão pública (Streamlit Cloud), sem lista e sem variável, a aba não existe.
+   - **O que tem:** o controle "Ativar o modo experimental restrito", o campo de identidade com o botão "Entrar", a confirmação "Modo experimental ativo: conta P0x", o botão "Sair (trocar identidade)" e a escolha do provedor, que agora aparece só com o modo ativo.
+   - **Sem lista válida:** com a variável definida mas sem lista válida, a aba mostra o aviso e não oferece o controle.
+   - **Registro de acesso:** ativação, desativação e identificação entram no registro, sem identidade.
+3. **Outras páginas:** a seção da Análise Individual e o ícone ✨ dos gráficos só aparecem com o modo ativo e não pedem identidade. O clique em "Explicar" continua conferindo o acesso na hora e registrando o evento. Se a lista ou a identidade mudou, o clique mostra um aviso que manda conferir em Configurações.
+4. **`ARGOS_AMBIENTE`:** deixa de ser obrigatória. Se estiver definida, o modo começa ligado ao abrir, mas ainda exige a identidade em Configurações.
+5. **Condições de acesso mantidas** (condição 3 do portão):
+   - lista nominal aprovada, fora do Git;
+   - conferência a cada uso;
+   - registro sem identidade;
+   - nenhuma mudança na versão pública.
+6. **Testes:**
+   - `tests/conftest.py` passou a apontar a lista de acesso para um arquivo inexistente em todos os testes, para que a lista real do pesquisador (`~/.argos`) nunca entre neles.
+   - Testes novos (`tests/test_experimental_mode.py`) cobrem a aba, a ativação, a identificação, a saída, a desativação e o registro.
+   - Os testes da tela foram reescritos: as outras páginas não pedem identidade, e a lista ausente ou alterada esconde a seção.
+   - Suíte completa: 1584 testes, cobertura de 100%.
+7. **Conferência no navegador pelo desenvolvedor**, sem a variável de ambiente e com a lista desta instalação: a aba aparece, e ligar o controle mostra o pedido de identidade. O desenvolvedor não digitou nenhuma identidade.
+
+**Para o orientador:** a mudança é só de interface, e as condições de acesso decididas continuam as mesmas. Na conferência no navegador, o orientador entra em Configurações → Modo experimental, liga o controle, informa a identidade e depois usa "Explicar" na Análise Individual ou nos ícones.

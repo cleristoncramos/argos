@@ -267,11 +267,19 @@ def test_escolha_do_provedor_grava_preferencia_sem_chamar_o_modelo(monkeypatch, 
         raise AssertionError("a escolha do provedor não pode chamar o modelo")
 
     monkeypatch.setattr(lp, "http_transport", proibido)
-    monkeypatch.setenv("ARGOS_AMBIENTE", "experimental_restrito")
+    # O provedor só aparece com o modo experimental ativo e identificado (Configurações, 02/12/2026).
+    from core import llm_exp_access as acc
+    conteudo = acc.montar_lista(["ana@exemplo.org"], sal="0123456789abcdef0123")
+    (tmp_path / "acesso.json").write_bytes(conteudo)
+    monkeypatch.setenv(acc.LISTA_VAR, str(tmp_path / "acesso.json"))
+    monkeypatch.setattr(acc, "APPROVED_ACCESS_LIST_HASH", acc.sha256(conteudo))
+    monkeypatch.setattr(acc, "REGISTRO", tmp_path / "acesso.jsonl")
     monkeypatch.setenv(ENV_VAR, "on")
     monkeypatch.delenv("ARGOS_DEMO_MODE", raising=False)
     monkeypatch.setenv("ARGOS_CATALOGO_ARQUIVO", str(tmp_path / "catalogo.sqlite"))
     at = _settings_page()
+    at.session_state["modo_experimental_ativo"] = True
+    at.session_state["tpl_identidade"] = "ana@exemplo.org"
     at.run()
     assert not at.exception, [e.message for e in at.exception]
     radio = next(r for r in at.radio if r.label == "Provedor preferido")

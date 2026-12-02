@@ -1,10 +1,10 @@
 """
 Seção "Explicação assistida" com o template, só no ambiente experimental (DL2-I, 29/11/2026).
 
-Aparece na Análise Individual apenas com ARGOS_AMBIENTE=experimental_restrito. Na versão pública
-a função volta sem desenhar nada. Acesso nominal (condição 3 do portão): o botão só aparece e só atua
-para quem está na lista de acesso aprovada (core/llm_exp_access.py), conferida de novo a cada clique,
-com registro de acesso sem identidade.
+Aparece só com o modo experimental restrito ativo, ligado e identificado na página Configurações
+(`app/ui/experimental_mode.py`, pedido do autor de 02/12/2026); sem ele, a função volta sem desenhar
+nada e nenhuma página pede identidade. Acesso nominal (condição 3 do portão): a lista de acesso aprovada
+é conferida de novo a cada clique, com registro de acesso sem identidade.
 
 Desde a liberação da camada com modelo (orientador, 01/12/2026), o texto vem do modelo validado (Gemini,
 prompt v1.1 aprovado) quando ele é o provedor escolhido em Configurações e há chave; só aparece depois de
@@ -20,9 +20,8 @@ from typing import Optional
 import pandas as pd
 import streamlit as st
 
+from app.ui import experimental_mode
 from app.ui.catalog_state import preferred_provider
-from core import llm_exp_access as acc
-from core import llm_exp_policy as policy
 from core import llm_provider as lp
 from core.llm_render import format_value
 from core.llm_service import UsageLimiter, context_key
@@ -49,11 +48,8 @@ SO_DIARIO = "A explicação assistida está disponível só na frequência diár
 SO_PRECO = "A explicação assistida não está disponível para taxas de juros: o texto descreve variação de preço."
 SEM_DADOS = "O período escolhido não tem dados suficientes para nenhuma explicação."
 FALHA = "A explicação não passou nas verificações e não será exibida. Motivo técnico: {motivo}."
-SEM_LISTA = ("O ambiente experimental está sem lista de acesso válida, e ninguém pode usar a explicação. "
-             "Motivo técnico: {motivo}.")
-PEDIR_IDENTIDADE = "Acesso nominal: informe a identidade cadastrada na lista de acesso para usar a explicação."
-FORA_DA_LISTA = "Esta identidade não está na lista de acesso do ambiente experimental."
-IDENTIDADE_KEY = "tpl_identidade"
+FORA_DA_LISTA = ("O acesso do modo experimental não foi confirmado agora (a identidade ou a lista mudou). "
+                 "Confira na página Configurações.")
 
 
 def _e(texto) -> str:
@@ -108,60 +104,15 @@ def _explicar(recurso: str, ctx: dict):
     return tela.explicar_com_modelo(recurso, ctx, provedor=provedor, chave=chave, ledger=ledger, limiter=limiter)
 
 
-def _identidade() -> tuple:
-    """(identidade, método): o login do Streamlit, se configurado e ativo; senão, a declarada na sessão."""
-    try:
-        usuario = st.user
-        if usuario.is_logged_in and usuario.get("email"):
-            return usuario.get("email"), acc.METODO_VERIFICADO
-    except Exception:  # login não configurado nesta instalação
-        pass
-    return st.session_state.get(IDENTIDADE_KEY), acc.METODO_DECLARADO
-
-
-def _registrar(decisao: acc.Decisao, evento: str, pagina: str) -> None:
-    try:
-        acc.registrar(decisao, evento, pagina, caminho=acc.REGISTRO)
-    except OSError:  # sistema de arquivos somente leitura: o acesso continua negado ou permitido igual
-        pass
-
-
-def _acesso(key: str) -> Optional[acc.Decisao]:
-    """Decisão de acesso da sessão; desenha o pedido de identificação quando falta. None: parar aqui."""
-    identidade, metodo = _identidade()
-    decisao = acc.verificar(identidade, metodo)
-    if decisao.problema_na_lista:
-        st.warning(SEM_LISTA.format(motivo=decisao.motivo))
-        return None
-    if decisao.motivo == acc.MOTIVO_SEM_IDENTIDADE:
-        st.caption(PEDIR_IDENTIDADE)
-        declarada = st.text_input("Identidade", key=f"tpl_id_{key}")
-        if st.button("Entrar", key=f"tpl_entrar_{key}"):
-            st.session_state[IDENTIDADE_KEY] = declarada
-            decisao = acc.verificar(declarada, acc.METODO_DECLARADO)
-            _registrar(decisao, "identificacao", key)
-            if decisao.permitido or decisao.motivo == acc.MOTIVO_FORA:
-                st.rerun()
-        return None
-    if not decisao.permitido:
-        st.error(FORA_DA_LISTA)
-        if metodo == acc.METODO_DECLARADO and st.button("Trocar identidade", key=f"tpl_trocar_{key}"):
-            st.session_state.pop(IDENTIDADE_KEY, None)
-            st.rerun()
-        return None
-    st.caption(f"Acesso liberado: conta {decisao.codigo} (identidade {decisao.metodo}).")
-    return decisao
-
-
 def render_template_section(df: pd.DataFrame, symbol: str, frequency: str, is_rate: bool, key: str) -> None:
     """Seção do template; no ambiente público não desenha nada, e só atua para quem está na lista."""
-    if tela.ambiente() != policy.ENV_EXPERIMENTAL:
+    decisao = experimental_mode.ativo()
+    if decisao is None:
         return
     st.divider()
     st.subheader(TITULO)
     st.caption(AVISO)
-    if _acesso(key) is None:
-        return
+    st.caption(f"Modo experimental ativo: conta {decisao.codigo}.")
     if frequency != "Diário":
         st.info(SO_DIARIO)
         return
@@ -183,9 +134,8 @@ def _botao_e_resultado(recurso: str, ctx: dict, key: str) -> None:
     """Botão "Explicar" e resultado: acesso conferido no clique, modelo validado ou template em falha."""
     estado = f"tpl_result_{key}"
     if st.button("Explicar", key=f"tpl_btn_{key}"):
-        identidade, metodo = _identidade()
-        decisao = acc.verificar(identidade, metodo)          # confere de novo no momento da ação
-        _registrar(decisao, "explicacao", key)
+        decisao = experimental_mode.decisao_atual()          # confere de novo no momento da ação
+        experimental_mode.registrar(decisao, "explicacao", key)
         if not decisao.permitido:
             st.session_state.pop(estado, None)
             st.error(FORA_DA_LISTA)
@@ -220,14 +170,12 @@ def render_chart_explanation(df: pd.DataFrame, symbol: str, frequency: str, is_r
     `parametros`: quando o gráfico usa parâmetros escolhidos pelo usuário diferentes dos validados (por
     exemplo, médias de 20 e 50 em vez de 50 e 200), a descrição dos validados; o ícone avisa e não explica.
     """
-    if tela.ambiente() != policy.ENV_EXPERIMENTAL:
+    if experimental_mode.ativo() is None:
         return
     nome = dict(tela.RECURSOS)[recurso]
     with st.popover("", icon=ICONE, help=ICONE_AJUDA, key=f"tpl_pop_{key}"):
         st.markdown(f"**{TITULO}: {nome}**")
         st.caption(AVISO)
-        if _acesso(key) is None:
-            return
         if frequency != "Diário":
             st.info(SO_DIARIO)
             return
