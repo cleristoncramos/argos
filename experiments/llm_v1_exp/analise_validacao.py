@@ -109,7 +109,8 @@ def automaticos(registro: Path = validacao.REGISTRO) -> dict:
     m = fim["metricas"]
     return {"item1": True,   # toda saída exibida passou nas 17 verificações; bloqueada não é exibida
             "item2": m["meta_media_atingida"], "media_aprovados_nas_duas": m["media_aprovados_nas_duas"],
-            "sg_bloqueados": m["sg_abaixo_do_template_por_bloqueio"], "custo_usd": m["gasto_no_contador_usd"]}
+            "sg_bloqueados": m["sg_abaixo_do_template_por_bloqueio"], "custo_usd": m["gasto_no_contador_usd"],
+            "conjunto": fim.get("conjunto", ""), "prompt": fim.get("prompt_version", "")}
 
 
 def controle(planilhas_: dict, chave: dict) -> dict:
@@ -134,7 +135,8 @@ def relatorio(planilhas_: dict, chave: dict, resolucoes: Optional[dict], auto: d
     casos = comparar_casos(chave, totais(por_item), auto["sg_bloqueados"])
     i3, i4 = item3(casos), item4(chave, por_item)
     final = resolucoes is not None
-    linhas = ["# Validação da rodada 2 — avaliação cega e veredito da condição 5", "",
+    rotulo = f" ({auto.get('conjunto')}, prompt {auto.get('prompt')})" if auto.get("conjunto") else ""
+    linhas = [f"# Validação{rotulo} — avaliação cega e veredito da condição 5", "",
               f"**Situação:** {'resultado final (com a terceira avaliadora)' if final else 'PROVISÓRIO (sem a terceira avaliadora: média dos dois avaliadores)'}.",
               f"Âncoras aprovadas: `{ancoras.HASH_APROVADO}`. Saídas avaliadas: {len(chave)}. Desacordos: {len(lista)}.", "",
               "## Concordância entre os avaliadores", "",

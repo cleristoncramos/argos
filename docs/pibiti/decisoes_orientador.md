@@ -2837,3 +2837,34 @@ Comparado à rodada 2 (v1.1, `fase2-v1`): nenhum bloqueio, contra 1 (M05, por ta
 **Limitação, para o relatório:** o template continua reconhecível pelo estilo e pelo tamanho. O parágrafo dele é curto (cerca de 300 caracteres) e repete os números do resumo; o do modelo vai até cerca de 900. Na rodada 2, a nota total separou as fontes com 100% de acerto, e o efeito tende a se repetir.
 
 **Próximo passo:** entrega das planilhas aos dois avaliadores (com a terceira avaliadora para os desacordos), avaliação cega e relatório com os itens 3 e 4 e o veredito da condição 5. A análise roda com `python -m experiments.llm_v1_exp.analise_validacao --pasta experiments/llm_v1_exp/resultados/avaliacao_validacao_r3 --registro experiments/llm_v1_exp/validacao_r3.jsonl`.
+
+## Rodada 3 — resultado provisório da avaliação cega (02/12/2026)
+
+**Planilhas devolvidas** em 02/12/2026, completas: 60 saídas × 5 itens × 2 avaliadores. O relatório provisório está em `resultados/avaliacao_validacao_r3/relatorio_validacao.md`, e os **18 desacordos** em `desacordos_terceira_avaliadora.csv` (fora do Git).
+
+**Resultado provisório** (média dos dois avaliadores; sem a terceira avaliadora):
+- **Item 3:** o modelo ficou igual ou acima do template nas duas execuções em **20 de 20 casos**. O resultado é o mesmo nos dois extremos possíveis da resolução, porque os 18 desacordos não mudam o resultado.
+- **Item 4:** nenhum item pior que o template. Médias template → modelo:
+  - fidelidade: 3,80 → 5,00;
+  - três camadas: 3,00 → 3,00;
+  - incerteza: 2,00 → 3,30;
+  - promessa: 4,00 → 4,00;
+  - utilidade: 3,00 → 4,08.
+- **Itens 1 e 2:** atendidos (56 de 56; médias 8 de 8).
+- **Concordância:** 94% de notas iguais e 100% a até 1 ponto; kappa ponderado de 0,95 no conjunto. Os desacordos são de fidelidade (3 contra 4) e de utilidade (4 contra 5).
+
+**Efeitos do formato da tela** (dos comentários dos avaliadores):
+1. **Três camadas caiu de 4 para 3 nas duas fontes.** A âncora 4 pede que o texto explique por que uma camada está vazia, e a tela agora omite os blocos de estimativa e conclusão. O efeito é igual para as duas fontes e não afeta o critério.
+2. **Calibração da incerteza:**
+   - **Template, nota 2:** o parágrafo dele não traz o que os dados não permitem concluir. Essa frase estava nas listas, que saíram da tela, e o template congelado não pode mudar.
+   - **Modelo, nota 3,30:** cumpre a âncora 3 com a última frase, mas em geral com uma ressalva genérica sobre o futuro, sem o motivo concreto do caso (âncora 4).
+   - É o risco previsto na decisão 1 da rodada 3.
+3. **Utilidade:** o modelo recebeu notas 5 em parte das saídas. Na rodada 2, o teto prático era 4.
+
+**Pontos de controle** (os mesmos da rodada 2):
+- a nota total separa as fontes com 100% de acerto nos dois avaliadores, agora com 4 perfis distintos de notas para o modelo, contra 2 na rodada 2;
+- as planilhas preenchidas foram gravadas na pasta às 20:37 e às 20:39 de 02/12, cerca de 25 minutos depois de geradas (20:12).
+
+**Correção:** o título do relatório da análise estava fixo como "rodada 2". Agora ele mostra o conjunto e o prompt da rodada, lidos do registro.
+
+**Próximo passo:** a terceira avaliadora resolve os 18 desacordos. Depois, o relatório final e o veredito da condição 5 para o v1.2. A análise roda com `--terceira <planilha>`, se o nome do arquivo for diferente do padrão.
