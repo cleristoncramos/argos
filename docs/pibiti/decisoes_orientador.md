@@ -2766,3 +2766,14 @@ O autor escolheu a **(b), prompt v1.2 com nova validação**.
    - **didática:** ativo e período em todos os resumos, nenhum identificador interno, nenhum "isso sugere/indica" e 3 de 103 leituras com número;
    - **única falha, G05:** o resumo deu o período como "13/12/2019 a 30/12/2019", em vez de 30/12/2021. A verificação nova de datas pegou um erro real de cópia, que antes passaria.
    - **Proposta para a iteração 2:** reforçar na regra 1a que as datas do período são as de `filters.period_start` e `filters.period_end`, convertidas sem mudar dia, mês nem ano. Pela regra decidida, uma síntese ou um gráfico bloqueado na validação conta como "abaixo do template".
+
+**Rodada 3, calibração, iteração 2 (02/12/2026):**
+- **Autorização:** dada pelo autor no chat ("Sim, rodar a 2").
+- **Mudança, só na regra 1a:** as datas do período são exatamente `filters.period_start` e `filters.period_end`, só trocadas de formato, e nenhuma data fora do contexto. O v1.2 passou a ter hash do prompt `cfa583aab8f6` e impressão `d2f35e788309`.
+- **Resultado:** **28 de 28 aprovados** (S 12 de 12, G 8 de 8, M 8 de 8), sem nenhuma verificação reprovada e com 1 regeneração.
+- **Formato:** um parágrafo nas 28 saídas, sem quebras de linha nem data ISO, com 504 a 759 caracteres (mediana de 597).
+- **Didática:** ativo no resumo em todas, drawdown sempre explicado, nenhum identificador interno e 7 de 103 leituras com número (as leituras não aparecem na tela do v1.2).
+- **Custo:** US$ 0,152 nesta iteração e US$ 0,316 na calibração inteira, em 59 tentativas, sem erro da API.
+- **Correção de rastreabilidade:** o `fase3-v1` registrava o hash do v1.2 calculado na hora. Com a mudança do prompt, o arquivo congelado deixaria de ser regenerável. O código agora fixa o hash da época do congelamento (`0d02e1612b1d`); o arquivo e o SHA-256 (`a7730c14…`) não mudaram.
+
+**Próximo passo, como na rodada 2:** encerrar a calibração na iteração 2 e levar o v1.2 congelado (`cfa583aab8f6`) à ratificação do orientador. Depois dela vêm a validação no `fase3-v1` (56 chamadas), as planilhas no formato da tela, a avaliação cega e o veredito da condição 5.

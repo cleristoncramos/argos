@@ -961,7 +961,7 @@ def test_limite_diario_e_combinado():
 
 def test_prompt_v1_2_so_em_avaliacao_e_v1_1_segue_aprovado():
     assert ep.APPROVED_VERSION == ep.PROMPT_VERSION_V1_1 and es.current_hashes() == es.APPROVED_HASHES
-    assert ep.prompt_hash(ep.PROMPT_VERSION_V1_2) == "0d02e1612b1d"
+    assert ep.prompt_hash(ep.PROMPT_VERSION_V1_2) == "cfa583aab8f6"
     sistema, usuario = ep.build_messages(ctx(), ep.PROMPT_VERSION_V1_2)
     texto = sistema["content"]
     assert ep.PROMPT_VERSION_V1_2 in texto and "1a. Datas" in texto and "dd/mm/aaaa" in texto

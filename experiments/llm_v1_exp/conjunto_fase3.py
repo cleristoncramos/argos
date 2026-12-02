@@ -50,6 +50,7 @@ ORDEM_DO_MES = 3
 FREQUENCIA_DE = 2016
 COMPARACAO_ANO = 2019
 COMPARACAO_ANTERIORES = (2014, 2015, 2016, 2017, 2018)
+PROMPT_V1_2_NO_CONGELAMENTO = "0d02e1612b1d"
 
 
 # ---------------------------------------------------------------- sínteses
@@ -214,7 +215,9 @@ def parametros() -> dict:
         "medias": {"sazonalidade": "3º maior e 3º menor mês", "frequencia": f"{FREQUENCIA_DE} a 2021",
                    "comparacao": f"{COMPARACAO_ANO} contra {COMPARACAO_ANTERIORES[0]}–{COMPARACAO_ANTERIORES[-1]}"},
         "parametros_de_calculo": cal.PARAMETROS_DE_CALCULO,
-        "protocolo_de_referencia": {"prompt_v1_2": ep.prompt_hash(ep.PROMPT_VERSION_V1_2),
+        # Hash do v1.2 no momento do congelamento (iteração 1 da calibração); fixo, para o arquivo continuar
+        # regenerável depois que o prompt mudou na iteração 2 (cfa583aab8f6).
+        "protocolo_de_referencia": {"prompt_v1_2": PROMPT_V1_2_NO_CONGELAMENTO,
                                     "esquema": ep.schema_hash(), "textos_fixos": ep.fixed_text_hashes()["conjunto"]},
         "uso": "só validação da rodada 3, uma única vez, com o prompt já congelado; nunca para ajustar o prompt",
     }

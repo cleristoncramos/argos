@@ -646,3 +646,6 @@ Revisão de todos os itens abertos, conferidos no repositório (código, testes,
 
 - [x] Rodada 3 (02/12/2026): verificação de datas no validador, conjunto fase3-v1 congelado (`a7730c14…`), formato da tela e calibração, iteração 1 (27 de 28; M 8 de 8; G05 bloqueado por data errada)
 - [ ] Rodada 3: decidir a iteração 2 (reforço da cópia das datas do período) ou encerrar a calibração; depois, ratificação do v1.2
+
+- [x] Rodada 3, calibração, iteração 2 (02/12/2026): 28 de 28 aprovados, médias 8 de 8; v1.2 `cfa583aab8f6`
+- [ ] Encerrar a calibração da rodada 3 e ratificar o v1.2; depois, validação no fase3-v1, planilhas no formato da tela e avaliação cega

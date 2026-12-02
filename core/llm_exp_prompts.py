@@ -210,7 +210,11 @@ _V12_CHANGES = (
      "no ativo escolhidos (por exemplo, se a variação foi grande ou pequena diante da queda máxima, ou se as "
      "oscilações foram intensas), sempre sobre o passado.",
      "1a. Datas: escreva todas as datas dos textos no formato dd/mm/aaaa (por exemplo, 13/12/2019), nunca "
-     "aaaa-mm-dd. A única exceção é \"filtros_aplicados\", que copia as datas do contexto como estão.\n"
+     "aaaa-mm-dd. A única exceção é \"filtros_aplicados\", que copia as datas do contexto como estão. "
+     # Iteração 2 da calibração da rodada 3 (02/12/2026): no G05, o fim do período saiu com o ano errado.
+     "As datas do período são exatamente \"filters.period_start\" e \"filters.period_end\", só trocadas de "
+     "formato, sem mudar dia, mês nem ano (2021-12-30 vira 30/12/2021). Não escreva nenhuma data que não esteja "
+     "no contexto.\n"
      "2. Observação histórica: descreva o passado, no tempo passado, com as métricas de \"historical.metrics\". "
      "Escreva \"texto\" como um único parágrafo contínuo, rico em detalhes e bem explicativo, sem títulos, sem "
      "tópicos e sem quebras de linha, com até 850 caracteres, ligando as ideias nesta ordem: o que aconteceu, "
