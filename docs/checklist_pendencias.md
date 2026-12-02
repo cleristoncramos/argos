@@ -652,3 +652,7 @@ Revisão de todos os itens abertos, conferidos no repositório (código, testes,
 
 - [x] Calibração da rodada 3 encerrada na iteração 2 (02/12/2026); v1.2 congelado (`cfa583aab8f6`); template do fase3-v1 congelado (20/20), runner e planilhas no formato da tela prontos, sem chamadas
 - [ ] Orientador ratifica o v1.2; depois: hashes em `APPROVED_HASHES`, tela no parágrafo único, validação no fase3-v1 e avaliação cega
+
+- [x] v1.2 ratificado (02/12/2026) e tela no parágrafo único; validação da rodada 3 no fase3-v1: 56 de 56 aprovadas, médias 8 de 8, US$ 0,30
+- [x] Planilhas cegas da rodada 3 geradas no formato da tela (60 saídas, ids F3)
+- [ ] Entrega das planilhas da rodada 3, avaliação cega, terceira avaliadora e veredito da condição 5

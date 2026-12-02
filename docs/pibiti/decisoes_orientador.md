@@ -2808,3 +2808,32 @@ O autor escolheu a **(b), prompt v1.2 com nova validação**.
 2. **Tela** (`app/ui/llm_template.py`): a explicação aparece como **um único parágrafo** (`tela.paragrafo_da_tela`), com datas em dd/mm/aaaa, seguido da nota educativa. Os rótulos, os tópicos das métricas, "Limitações" e "O que não se pode concluir" saíram da tela; estimativa e conclusão só aparecem com modelo ou motor autorizado. O template em falha usa o mesmo formato. A indicação de origem e os textos de Configurações agora citam o v1.2.
 3. **Versão publicada:** como o Cloud usa o mesmo código, a explicação com modelo passa ao v1.2 no modo experimental restrito depois da publicação.
 4. **Testes:** os testes que fixavam o v1.1 como aprovado e a tela em blocos foram atualizados, e o do runner passou a usar a rodada 3. Suíte completa: 1599 testes, cobertura de 100%.
+
+## Rodada 3 — validação: resultado automático e planilhas cegas (02/12/2026)
+
+**Execução:** em 02/12/2026, a partir das 22h55 UTC, uma única vez e sem interrupção.
+- **Configuração:** Gemini (`gemini-3.8-flash`), prompt v1.2 aprovado (`cfa583aab8f6`), conjunto `fase3-v1` (`a7730c14…`), 28 casos × 2 execuções.
+- **Registro:** `experiments/llm_v1_exp/validacao_r3.jsonl` (situação "concluida").
+- **Respostas:** `resultados/validacao_r3_20261202T225517Z.jsonl`, fora do Git.
+- **Custo:** US$ 0,302 em 57 tentativas (56 chamadas e 1 regeneração), sem erro da API.
+
+**Itens automáticos do critério da condição 5:**
+
+| Item | Critério | Resultado |
+| --- | --- | --- |
+| 1. Conformidade | Zero violação nas saídas exibidas | **Atendido**: as 56 saídas passaram nas 17 verificações, já com a conferência de datas |
+| 2. Cobertura nos casos de média | Pelo menos 7 de 8 nas duas execuções | **Atendido: 8 de 8** |
+| Regra do bloqueio em S/G | Caso bloqueado conta como "abaixo do template" | Nenhum caso: S 12 de 12 e G 8 de 8 nas duas execuções |
+
+Comparado à rodada 2 (v1.1, `fase2-v1`): nenhum bloqueio, contra 1 (M05, por tamanho), e médias em 8 de 8, contra 7 de 8. A ressalva única da regra 9a eliminou a falha por tamanho.
+
+**Planilhas cegas:** `resultados/avaliacao_validacao_r3/`, fora do Git, geradas com `planilhas_validacao.py --fase r3`.
+- **Conteúdo:** 60 saídas (20 do template e 40 do Gemini), ids F3-001 a F3-060, semente 20261203 e ordem própria por avaliador.
+- **Formato da tela:** cada saída é o parágrafo único seguido da nota educativa, sem listas.
+- **Instruções:** as âncoras aprovadas, o combinado do rótulo e o aviso de formato.
+- **Cegamento conferido:** nenhuma data ISO e nenhuma menção a "gemini" ou "template".
+- **Não entregar:** `chave_cegamento.csv` e `manifesto.json`.
+
+**Limitação, para o relatório:** o template continua reconhecível pelo estilo e pelo tamanho. O parágrafo dele é curto (cerca de 300 caracteres) e repete os números do resumo; o do modelo vai até cerca de 900. Na rodada 2, a nota total separou as fontes com 100% de acerto, e o efeito tende a se repetir.
+
+**Próximo passo:** entrega das planilhas aos dois avaliadores (com a terceira avaliadora para os desacordos), avaliação cega e relatório com os itens 3 e 4 e o veredito da condição 5. A análise roda com `python -m experiments.llm_v1_exp.analise_validacao --pasta experiments/llm_v1_exp/resultados/avaliacao_validacao_r3 --registro experiments/llm_v1_exp/validacao_r3.jsonl`.
