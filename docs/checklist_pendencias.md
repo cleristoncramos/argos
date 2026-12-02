@@ -583,7 +583,8 @@ Etapa 0 — revisão de escopo:
   - [x] Âncoras aprovadas sem mudanças (01/12/2026), travadas em `ancoras.py` (hash `3fd0ff1bfcd9`)
   - [x] Material do treinamento gerado (3 saídas da fase 1: S12 template, S05 e G04 do modelo), fora da contagem
   - [x] Entrega do treinamento e validação autorizadas (01/12/2026); a validação roda depois do treinamento
-  - [ ] Treinamento feito com os dois avaliadores (aplicação individual e conversa sobre as diferenças)
+  - [x] Treinamento: planilhas devolvidas (01/12/2026), 14/15 notas iguais, teto quebrado (notas de 3 a 5)
+  - [ ] Conversa com os avaliadores (T-02 três camadas; promessa sem pedido; número dos tópicos na planilha) e decisões dos pontos 2 e 3
   - [x] Calibração, iteração 1 (01/12/2026): S 12/12, G 2/8, M 6/8; só a 13a reprovou; cerca de US$ 0,19
   - [x] Calibração, iteração 2 (01/12/2026): S 12/12, G 7/8, M 8/8; só G06 bloqueado (MACD como "médias" sem "móveis"); cerca de US$ 0,15
   - [x] Calibração encerrada na iteração 2 (01/12/2026): v1.1 congelado (`a6851c23268c` / `0a8ce983c760`), sem novas iterações

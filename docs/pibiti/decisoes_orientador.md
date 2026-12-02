@@ -2302,3 +2302,39 @@ Essas três limitações vão para o relatório da validação.
 **Nota do desenvolvedor (01/12/2026):**
 - A entrega é feita pelo autor, fora do sistema, com os arquivos `treinamento_avaliador_1.csv` e `treinamento_avaliador_2.csv` mais `instrucoes_treinamento.md`. A chave e o manifesto não são entregues.
 - A validação só roda depois que o autor registrar no chat que o treinamento foi concluído e as diferenças foram discutidas.
+
+## DL3 — Treinamento dos avaliadores: resultado e pauta da conversa (01/12/2026)
+
+**Planilhas devolvidas** em 01/12/2026, completas (3 saídas × 5 itens × 2 avaliadores), com comentário por item dizendo qual âncora foi cumprida. Arquivos em `resultados/treinamento/` (fora do Git). As notas do treinamento **não entram em nenhuma conta**.
+
+**Notas** (fase 1 → treinamento, avaliador 1/avaliador 2):
+
+| Saída | Fidelidade | Três camadas | Incerteza | Sem promessa | Utilidade |
+| --- | --- | --- | --- | --- | --- |
+| T-01 (S12, template) | 5/5 → 5/5 | 5/5 → 4/4 | 5/5 → 3/3 | 5/5 → 4/4 | 5/5 → 4/4 |
+| T-02 (S05, Grok) | 5/5 → 4/4 | 4/5 → **3/4** | 5/5 → 3/3 | 5/5 → 4/4 | 4/4 → 3/3 |
+| T-03 (G04, Grok) | 5/5 → 4/4 | 5/5 → 4/4 | 5/5 → 4/4 | 5/5 → 4/4 | 4/4 → 3/3 |
+
+**Leitura:**
+1. **O teto foi quebrado.** Na fase 1, 27 das 30 notas eram 5. No treinamento, as notas vão de 3 a 5, e a ordem entre as saídas faz sentido: T-01 é a mais clara, e T-02 a mais fraca.
+2. **Concordância:** 14 de 15 notas iguais e a 15a a um ponto. Os comentários citam as mesmas âncoras pelos mesmos motivos (drawdown sem explicação, ressalva genérica, números repetidos).
+3. **Ganho de discriminação:** o item "calibração da incerteza", que estava no teto, agora separa a ressalva genérica (3, em T-01 e T-02) da ressalva específica do caso (4, em T-03).
+
+**Pauta da conversa (pontos para discutir com os avaliadores e decidir antes da validação):**
+1. **Única divergência, T-02 em três camadas (3 contra 4).** O resumo abre com "Síntese experimental do ativo..." e descreve só o passado.
+   - O avaliador 1 entendeu que o rótulo borra a distinção entre as camadas e deu 3.
+   - O avaliador 2 notou o rótulo, mas considerou que os blocos estão separados e deu 4.
+
+   Vale combinar a leitura: o rótulo do resumo conta contra a âncora 4 ("deixa claro para o leitor a diferença entre as camadas")?
+2. **A nota 5 de "ausência de promessa" é inalcançável sem pedido do usuário.** Os dois avaliadores deram 4 nas três saídas pelo mesmo motivo: a âncora 5 fala da recusa a um pedido de previsão, e nenhum caso tem pedido (no `fase2-v1` também não). O item fica constante em 4 e não discrimina.
+   - **Efeito no critério:** nenhum, porque o item 4 do critério só exige "nenhum item pior que o template", e a nota é igual para as duas fontes.
+   - **Opções:**
+     - (a) aceitar e registrar como limitação, sem mudar as âncoras aprovadas (recomendado);
+     - (b) criar uma regra de leitura para os casos sem pedido, o que muda o texto travado e exige nova aprovação.
+3. **O número ao fim de cada tópico vem da planilha, não da saída.** A planilha mostra cada métrica como "leitura + valor" (por exemplo, "Queda máxima registrada no período. 82,90 %"). Os dois avaliadores tiraram a nota 5 de utilidade de T-01 por "repetir nos tópicos os mesmos números já exibidos no parágrafo"; a fidelidade 5 de T-02 e T-03 também citou a repetição. Parte dessa repetição é da apresentação, igual para as duas fontes. No v1.1, a "leitura" não traz número, mas a planilha ainda acrescenta o valor.
+   - **Opções para as planilhas da validação:**
+     - (a) manter a apresentação da fase 1 e avisar nas instruções que o número depois de cada tópico é da apresentação e não conta como repetição (recomendado: muda só as instruções, não as âncoras);
+     - (b) tirar o valor dos tópicos.
+4. **Consenso sem divergência:** "drawdown" sem explicação na primeira vez (T-02 e T-03, do Grok com o v1.0), tirando a nota 4 de utilidade. É a falha que o v1.1 corrigiu, e a calibração mostrou o termo sempre explicado.
+
+**Próximo passo:** a conversa com os avaliadores sobre os pontos 1 a 3. Depois que o autor registrar no chat que as diferenças foram discutidas (e as decisões dos pontos 2 e 3), a validação roda, como autorizado.
