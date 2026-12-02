@@ -192,10 +192,66 @@ _INSTRUCTIONS_V1_1 = {
     ),
 }
 
+# ==========================================================================================
+# Prompt v1.2-experimental (proposta de 02/12/2026; rodada 3): VERSÃO DE AVALIAÇÃO, ainda não validada.
+# Pedido do autor: um único parágrafo contínuo e rico em detalhes, datas em dd/mm/aaaa e, na tela, sem as
+# seções "Limitações" e "O que não se pode concluir". Reabre o portão (DL3, item 6): só roda em rodada de
+# avaliação até nova calibração, validação e ratificação. O esquema, os textos fixos e o validador NÃO
+# mudam: os campos de limitações continuam gerados e conferidos; esconder as seções é decisão de exibição.
+# O texto é o do v1.1 com substituições exatas: se o v1.1 mudar, o módulo falha ao carregar.
+# ==========================================================================================
+PROMPT_VERSION_V1_2 = "v1.2-experimental"
+
+_V12_CHANGES = (
+    (f"Você é a camada de linguagem experimental do Argos (protocolo {PROMPT_VERSION_V1_1})",
+     f"Você é a camada de linguagem experimental do Argos (protocolo {PROMPT_VERSION_V1_2})"),
+    ("2. Observação histórica: descreva o passado, no tempo passado, com as métricas de \"historical.metrics\". "
+     "Organize o texto em duas partes: (a) o que aconteceu, com os números; (b) o que isso significa no período e "
+     "no ativo escolhidos (por exemplo, se a variação foi grande ou pequena diante da queda máxima, ou se as "
+     "oscilações foram intensas), sempre sobre o passado.",
+     "1a. Datas: escreva todas as datas dos textos no formato dd/mm/aaaa (por exemplo, 13/12/2019), nunca "
+     "aaaa-mm-dd. A única exceção é \"filtros_aplicados\", que copia as datas do contexto como estão.\n"
+     "2. Observação histórica: descreva o passado, no tempo passado, com as métricas de \"historical.metrics\". "
+     "Escreva \"texto\" como um único parágrafo contínuo, rico em detalhes e bem explicativo, sem títulos, sem "
+     "tópicos e sem quebras de linha, com até 850 caracteres, ligando as ideias nesta ordem: o que aconteceu, "
+     "com os números; o que isso significa no período e no ativo escolhidos (por exemplo, se a variação foi "
+     "grande ou pequena diante da queda máxima, ou se as oscilações foram intensas), sempre sobre o passado; e, "
+     "na última frase, o que esses dados não permitem concluir."),
+    ("Os mesmos quatro elementos valem para a proporção de meses ou anos positivos e para a comparação entre "
+     "períodos.",
+     "Os mesmos quatro elementos valem para a proporção de meses ou anos positivos e para a comparação entre "
+     "períodos. Quando o mesmo parágrafo citar mais de uma média, mediana ou proporção, escreva os elementos (2), "
+     "(3) e (4) uma única vez, depois de todas as afirmações, para o parágrafo não ficar repetitivo nem longo."),
+    ("   - frases curtas e sem jargão.",
+     "   - frases claras e sem jargão, ligadas entre si para o texto fluir como uma explicação contínua."),
+    ("- resumo: no máximo 3 frases.",
+     "- resumo: 1 ou 2 frases, que abrem o mesmo parágrafo da observação histórica na tela; não repita nelas os "
+     "números que o texto vai citar."),
+)
+
+SYSTEM_PROMPT_V1_2 = SYSTEM_PROMPT_V1_1
+for _old, _new in _V12_CHANGES:
+    SYSTEM_PROMPT_V1_2 = _replace_once(SYSTEM_PROMPT_V1_2, _old, _new)
+
+_INSTRUCTIONS_V1_2 = {
+    ec.SCOPE_CHART: (
+        "Explique este gráfico para uma pessoa leiga, num único parágrafo contínuo: o que ele mostrou no período, "
+        "o que isso significa para este ativo e o limite do que essa evidência permite concluir. Não faça "
+        "síntese nem recomendação."
+    ),
+    ec.SCOPE_SYNTHESIS: (
+        "Faça a síntese integrada do ativo a partir dos gráficos listados em \"charts\", num único parágrafo "
+        "contínuo, explicando o que os números significam no período, separando observação histórica, "
+        "estimativa e conclusão experimental."
+    ),
+}
+
+
 # Nome das variáveis de cada versão, lidas na hora (assim um texto alterado muda o hash na hora).
 PROMPTS = {
     PROMPT_VERSION: ("SYSTEM_PROMPT", "_INSTRUCTIONS"),
     PROMPT_VERSION_V1_1: ("SYSTEM_PROMPT_V1_1", "_INSTRUCTIONS_V1_1"),
+    PROMPT_VERSION_V1_2: ("SYSTEM_PROMPT_V1_2", "_INSTRUCTIONS_V1_2"),
 }
 # Versão aprovada (ratificação de 01/12/2026, DL3): é o padrão de todas as funções abaixo.
 APPROVED_VERSION = PROMPT_VERSION_V1_1

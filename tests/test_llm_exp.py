@@ -954,3 +954,22 @@ def test_limite_diario_e_combinado():
     junto.record(0.20)
     assert junto.check() == "limite_de_custo"                      # o da sessão barra primeiro
     assert DailyLimiter(1, 0.5).check() is None                    # relógio padrão (Brasília)
+
+
+# --- Prompt v1.2-experimental (proposta de 02/12/2026; rodada 3) --------------------------------
+
+
+def test_prompt_v1_2_so_em_avaliacao_e_v1_1_segue_aprovado():
+    assert ep.APPROVED_VERSION == ep.PROMPT_VERSION_V1_1 and es.current_hashes() == es.APPROVED_HASHES
+    assert ep.prompt_hash(ep.PROMPT_VERSION_V1_2) == "0d02e1612b1d"
+    sistema, usuario = ep.build_messages(ctx(), ep.PROMPT_VERSION_V1_2)
+    texto = sistema["content"]
+    assert ep.PROMPT_VERSION_V1_2 in texto and "1a. Datas" in texto and "dd/mm/aaaa" in texto
+    assert "um único parágrafo contínuo" in texto and "até 850 caracteres" in texto
+    assert "escreva os elementos (2), (3) e (4) uma única vez" in texto
+    assert "um único parágrafo contínuo" in usuario["content"]
+    # Esquema e textos fixos não mudam: as limitações continuam exigidas.
+    assert "limitacoes: de 1 a 4 frases curtas" in texto and ep.ESTIMATE_ABSTENTION in texto
+    bloqueado = explain(ctx(), prompt_version=ep.PROMPT_VERSION_V1_2,
+                        transport=_transport(json.dumps(resposta(ctx()), ensure_ascii=False)))
+    assert bloqueado.reason == "versao_de_prompt_nao_aprovada"

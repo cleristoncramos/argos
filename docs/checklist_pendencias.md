@@ -639,3 +639,7 @@ Revisão de todos os itens abertos, conferidos no repositório (código, testes,
 
 - [x] Exibição da explicação (02/12/2026): datas em dd/mm/aaaa e blocos de estimativa e conclusão indisponíveis ocultos, sem mudar prompt, textos fixos nem hashes
 - [ ] Ciclo futuro: texto corrido, remoção de boilerplate dos textos fixos e conclusão experimental com conteúdo, só com motor de decisão autorizado e nova validação (ou dispensa do orientador)
+
+- [x] Prompt v1.2 no código como versão de avaliação (02/12/2026, `0d02e1612b1d`) e desenho da rodada 3 (`docs/llm_rodada3_plano.md`), sem chamadas
+- [ ] Orientador decide os pontos da rodada 3 (limitações fora da tela, conjunto de validação, limite de 900 caracteres, formato das planilhas, verificação de datas)
+- [ ] Rodada 3: calibração, validação, avaliação cega e ratificação do v1.2; só então a tela passa ao parágrafo único

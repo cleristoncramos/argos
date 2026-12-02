@@ -2688,3 +2688,45 @@ Veio junto um prompt sugerido: texto corrido, datas dd/mm/aaaa, remoção da fra
 - Os blocos de estimativa e de conclusão ficam ocultos quando estão em `abstencao` ou `nao_disponivel`, o que hoje é sempre o caso. Se um dia houver modelo ou motor autorizado, os blocos voltam a aparecer sem mudança de código.
 - Prompt, esquema, textos fixos, hashes, validador e registro não mudam, e a resposta continua validada inteira antes de aparecer.
 - Testes: a seção na tela não mostra mais "Estimativa experimental" nem "Conclusão experimental", e um teste novo cobre as datas e os blocos ocultos. Suíte completa com 1590 testes.
+
+## Prompt v1.2: parágrafo único, com nova validação (02/12/2026)
+
+**Instruções trazidas pelo autor** ("prompt enérgico"):
+1. a explicação inteira em um único parágrafo contínuo, rico em detalhes, sem títulos nem blocos;
+2. datas sempre em dd/mm/aaaa;
+3. sem as seções "Limitações" e "O que não se pode concluir";
+4. conclusão experimental real só com motor autorizado, e omitida sem ele;
+5. manter a ressalva de amostra limitada, a indicação "Gerado por modelo de linguagem…" e o template em falha.
+
+O registro que veio junto reconhece que a mudança reabre o portão (DL3, item 6) e que a validação de 20 de 20 vale só para o v1.1.
+
+**Escolha do autor** (pergunta do desenvolvedor, 02/12/2026), entre três opções:
+- (a) só exibição, sem mexer no prompt;
+- (b) prompt v1.2 com nova validação;
+- (c) prompt v1.2 com dispensa do orientador.
+
+O autor escolheu a **(b), prompt v1.2 com nova validação**.
+
+**Execução, sem chamadas:**
+- **Prompt v1.2:** está em `core/llm_exp_prompts.py` como versão de avaliação (`PROMPT_VERSION_V1_2`; hash do prompt `0d02e1612b1d`, impressão `0d7daacfd799`). O serviço o recusa fora de rodada de avaliação (`versao_de_prompt_nao_aprovada`), e o v1.1 continua aprovado e em uso na tela.
+- **Mudanças sobre o v1.1:**
+  - regra 1a nova, de datas em dd/mm/aaaa;
+  - regra 2 com o parágrafo único, rico em detalhes, com até 850 caracteres e o limite da evidência na última frase;
+  - regra 9a com os elementos da ressalva uma única vez quando houver várias médias, o que corrige a causa do bloqueio do M05;
+  - regra 11 pedindo texto fluido;
+  - resumo de 1 ou 2 frases;
+  - instruções por escopo pedindo o parágrafo único.
+- **O que não muda:** o esquema, os textos fixos e o validador. Os campos de limitações continuam gerados e conferidos; escondê-los é decisão de exibição.
+- **Desenho da rodada 3:** `docs/llm_rodada3_plano.md`.
+  - calibração nos 28 casos da fase1-v2, até 3 iterações;
+  - validação em conjunto novo, com 56 chamadas e teto de US$ 2;
+  - avaliação cega no formato da tela, com as mesmas âncoras;
+  - o mesmo critério da condição 5.
+- **Achado registrado:** o validador não confere datas em dd/mm/aaaa contra o período do contexto; uma data inventada passaria.
+
+**Pontos para o orientador decidir antes de qualquer chamada** (seção 5 do plano):
+1. ratificar o desenho em que limitações e "o que não se pode concluir" saem da tela, mas continuam validadas no JSON;
+2. o conjunto de validação: novo (`fase3-v1`, recomendado) ou reutilizar o `fase2-v1`;
+3. manter o limite de 900 caracteres;
+4. avaliar o formato da tela nas planilhas;
+5. a verificação de datas no validador, agora ou num ciclo futuro.
