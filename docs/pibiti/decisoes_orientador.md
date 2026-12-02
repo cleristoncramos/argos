@@ -2515,3 +2515,35 @@ Por execução: na 1, S 12 de 12, G 8 de 8 e M 8 de 8; na 2, S 12 de 12, G 8 de 
 - a LLM continua só no ambiente experimental (DL3, item 7).
 
 **Achado sobre o template (registrado, sem mudança):** nos gráficos, o template congelado não cita as datas do recorte, e isso custou um ponto de fidelidade em 7 dos 8 casos. É uma característica do template-v1, que não pode mudar sem descongelar.
+
+## DL3 — Manifestação favorável: liberação da camada com modelo (01/12/2026)
+
+**Análise do orientador sobre os pontos de controle:**
+- **Separação das fontes (100%):** reflete diferenças reais de qualidade, como mostram as médias (fidelidade 3,65 contra 4,95; incerteza 3,00 contra 4,00; utilidade 3,00 contra 4,00). A terceira avaliadora confirmou que o template, nos gráficos, cita números sem datas e falha na âncora 4.
+- **Alerta de variação:** explicado pelo teto estrutural (a nota 5 de "ausência de promessa" é inalcançável) e pelo empate em 4,00 nas duas fontes. Não indica falha de avaliação.
+- **Limitações** (M05, número no tópico, sobreposição de janelas): ficam registradas e não alteram o veredito.
+
+**Manifestação:**
+- Pelo critério fixado antes da rodada, os quatro itens da condição 5 foram atendidos: conformidade, cobertura de 7 de 8, utilidade de 20 de 20 e nenhum item pior que o template.
+- A concordância foi alta (kappa de 0,95), e os desacordos foram resolvidos de forma consistente pela terceira avaliadora.
+- Os pontos de controle não revelam falha de avaliação, só diferenças reais de qualidade.
+
+**DECISÃO:** o orientador se manifesta **favorável à liberação da camada com modelo** no sistema Argos, com as limitações registradas e com a camada operando no **ambiente experimental restrito**, sujeita às condições de acesso já definidas.
+
+**Execução (01/12/2026):**
+1. **`core/llm_provider.py`:**
+   - `MODEL_LAYER_ACTIVE = True`;
+   - `VALIDATED_PROVIDERS = ("gemini",)`, com o Gemini como provedor padrão (`DEFAULT_PROVIDER`), por ser o único validado;
+   - contador próprio da tela, `logs/llm_custos_tela.jsonl`, com teto inicial de **US$ 2 e 100 tentativas**, dentro da DL1-D. O teto atingido devolve o template.
+2. **Tela (`app/ui/llm_template.py` e `experiments/llm_v1_exp/tela.py`):**
+   - **Onde vale:** a "Explicação assistida" continua só com `ARGOS_AMBIENTE=experimental_restrito` e com acesso nominal (lista aprovada, conferida a cada clique, com registro de acesso).
+   - **Com o modelo:** com o Gemini escolhido e a chave configurada, o botão chama o modelo com o prompt v1.1 aprovado sobre o mesmo contexto, pelo serviço com os hashes aprovados e as 17 verificações. A tela diz "Gerado por modelo de linguagem (…, prompt v1.1) e conferido nas 17 verificações".
+   - **Fallback ao template:** em qualquer falha, a tela mostra o template e diz o motivo. As falhas cobertas são camada desligada, provedor não validado, falta de chave, teto, falha da API e saída bloqueada, que é a regra da validação.
+3. **Configurações:** o texto do provedor agora diz que a camada está ativa só no ambiente experimental e que só o Gemini foi validado. Escolher outro provedor mostra que a explicação vai usar o template.
+4. **Versão pública (Streamlit Cloud):** **nada muda**. Sem `ARGOS_AMBIENTE`, a seção não é desenhada, e nenhuma chamada é possível.
+5. **Testes:** a suíte completa passa (1576 testes, cobertura de 100%), com testes novos do modelo exibido, de cada motivo de fallback e da tela sem chave. Os testes nunca chamam a rede.
+
+**A conferir:**
+- **No navegador, pelo autor:** a identidade da lista de acesso não é digitada nem exibida pelo desenvolvedor. O autor abre o Argos com `ARGOS_AMBIENTE=experimental_restrito`, entra com uma identidade da lista e clica em "Explicar".
+- **Pelo orientador:** confirmar o teto inicial da tela (US$ 2 e 100 tentativas).
+- **Próximo passo do desenho da DL3:** o ícone de explicação ao lado de cada gráfico, só no ambiente experimental.

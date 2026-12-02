@@ -275,18 +275,22 @@ def test_escolha_do_provedor_grava_preferencia_sem_chamar_o_modelo(monkeypatch, 
     at.run()
     assert not at.exception, [e.message for e in at.exception]
     radio = next(r for r in at.radio if r.label == "Provedor preferido")
-    assert radio.value == "xai" and any("em abstenção, sem chamadas" in c.value for c in at.caption)
-    radio.set_value("gemini").run()
+    assert radio.value == "gemini" and any("ativa (provedor validado)" in c.value for c in at.caption)
+    radio.set_value("xai").run()
     assert not at.exception, [e.message for e in at.exception]
     assert any("Nenhuma chamada foi feita" in s.value for s in at.success)
-    assert LocalCatalog(tmp_path / "catalogo.sqlite").get_setting(lp.PROVIDER_SETTING) == "gemini"
-    assert at.session_state["provedor_llm_preferido"] == "gemini"
+    assert any("este provedor não foi validado" in c.value for c in at.caption)
+    assert LocalCatalog(tmp_path / "catalogo.sqlite").get_setting(lp.PROVIDER_SETTING) == "xai"
+    assert at.session_state["provedor_llm_preferido"] == "xai"
 
 
-def test_provedores_e_camada_em_abstencao():
+def test_provedores_e_camada_ativa_so_com_o_validado():
+    """Liberação de 01/12/2026: camada ativa, só o Gemini validado; o padrão é o validado."""
     from core import llm_provider as lp
-    assert lp.MODEL_LAYER_ACTIVE is False
-    assert set(lp.PROVIDERS) == {"xai", "gemini"} and lp.DEFAULT_PROVIDER == "xai"
-    assert lp.chosen_provider("gemini") == "gemini" and lp.chosen_provider("openai") == "xai"
-    assert lp.chosen_provider(None) == "xai"
-    assert lp.provider_label("gemini") == "Google · gemini-3.8-flash" and lp.provider_label("x") == "xAI · grok-4.3"
+    assert lp.MODEL_LAYER_ACTIVE is True and lp.VALIDATED_PROVIDERS == ("gemini",)
+    assert set(lp.PROVIDERS) == {"xai", "gemini"} and lp.DEFAULT_PROVIDER == "gemini"
+    assert lp.chosen_provider("xai") == "xai" and lp.chosen_provider("openai") == "gemini"
+    assert lp.chosen_provider(None) == "gemini"
+    assert lp.SCREEN_LEDGER_FILE.name == "llm_custos_tela.jsonl" and lp.SCREEN_CAP_USD == 2.0
+    assert lp.provider_label("gemini") == "Google · gemini-3.8-flash" and lp.provider_label("xai") == "xAI · grok-4.3"
+    assert lp.provider_label("x") == "Google · gemini-3.8-flash"

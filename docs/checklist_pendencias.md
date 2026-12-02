@@ -599,10 +599,13 @@ Etapa 0 — revisão de escopo:
   - [x] Avaliação cega devolvida (01/12/2026): provisório com item 3 em 20/20 e item 4 atendido; 8 desacordos
   - [ ] Orientador avalia os pontos de controle (notas constantes por fonte, cegamento por estilo, forma do preenchimento)
   - [x] Terceira avaliadora resolveu os 8 desacordos; relatório final (02/12/2026): itens 1 a 4 atendidos, condição 5 cumprida pelo critério
-  - [ ] Orientador declara formalmente a condição 5 (após os pontos de controle) e decide sobre sair da abstenção
+  - [x] Manifestação favorável do orientador (01/12/2026): condição 5 cumprida e camada com modelo liberada no ambiente experimental restrito
+  - [x] Camada ativa no código (Gemini validado, fallback ao template, contador da tela de US$ 2 e 100 tentativas); versão pública sem mudança
+  - [ ] Conferência no navegador pelo autor (ambiente experimental, identidade da lista, botão Explicar)
+  - [ ] Orientador confirma o teto de custo da tela
   - [x] Conjunto de validação `fase2-v1` montado e congelado (01/12/2026, sha256 `c4d70371…`), sem chamadas
   - [ ] Validação: respostas novas (2 execuções), avaliação cega com os mesmos avaliadores, relatório e veredito da condição 5
-  - [ ] Se a condição 5 for cumprida: ícone de explicação ao lado de cada gráfico, só no ambiente experimental
+  - [ ] Ícone de explicação ao lado de cada gráfico, só no ambiente experimental (condição 5 cumprida em 01/12/2026)
   - [ ] **Próximo ciclo** (decisão de 29/11/2026): explicação das maiores altas e quedas com os eventos curados, em nova versão do protocolo e com nova ratificação; sem evento correspondente, o texto diz "não há explicação curada"
   - [x] Condição 3 do portão atendida (29/11/2026): lista de acesso versionada fora do Git, 4 contas, hash `6ad03dc2c4e2…`; identidade no início da sessão, conferida a cada clique, e registro de acesso sem identidade
   - [ ] Arquivar a mensagem original da decisão pós-fase 1

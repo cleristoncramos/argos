@@ -4,8 +4,12 @@ Seção "Explicação assistida" com o template, só no ambiente experimental (D
 Aparece na Análise Individual apenas com ARGOS_AMBIENTE=experimental_restrito. Na versão pública
 a função volta sem desenhar nada. Acesso nominal (condição 3 do portão): o botão só aparece e só atua
 para quem está na lista de acesso aprovada (core/llm_exp_access.py), conferida de novo a cada clique,
-com registro de acesso sem identidade. O texto vem do template determinístico da fase 1 (template-v1),
-sem modelo de linguagem, e só é exibido depois de passar nas 17 verificações (experiments/llm_v1_exp/tela.py).
+com registro de acesso sem identidade.
+
+Desde a liberação da camada com modelo (orientador, 01/12/2026), o texto vem do modelo validado (Gemini,
+prompt v1.1 aprovado) quando ele é o provedor escolhido em Configurações e há chave; só aparece depois de
+passar nas 17 verificações. Em qualquer falha (provedor não validado, sem chave, teto, API, bloqueio), o
+texto é o do template determinístico (template-v1), também verificado, e a tela diz que é o template.
 """
 
 from __future__ import annotations
@@ -16,18 +20,31 @@ from typing import Optional
 import pandas as pd
 import streamlit as st
 
+from app.ui.catalog_state import preferred_provider
 from core import llm_exp_access as acc
 from core import llm_exp_policy as policy
+from core import llm_provider as lp
 from core.llm_render import format_value
-from core.llm_service import context_key
-from experiments.llm_v1_exp import tela
+from core.llm_service import UsageLimiter, context_key
+from experiments.llm_v1_exp import gemini, tela
 
 TITULO = "Explicação assistida (ambiente experimental)"
 AVISO = (
-    "Texto composto por regras fixas (template-v1), sem modelo de linguagem, a partir das métricas "
-    "deste período. Passa nas 17 verificações da camada v1.0-experimental antes de aparecer. "
-    "Descreve dados históricos; não é recomendação de investimento nem previsão."
+    "Explicação dos dados deste período em linguagem simples, gerada por modelo de linguagem (Gemini, "
+    "prompt v1.1 aprovado) ou, se o modelo não estiver disponível, por regras fixas (template-v1). "
+    "Só aparece depois de passar nas 17 verificações. Descreve dados históricos; não é recomendação de "
+    "investimento nem previsão."
 )
+ORIGEM_MODELO = "Gerado por modelo de linguagem ({provedor}, prompt v1.1) e conferido nas 17 verificações."
+ORIGEM_TEMPLATE = "Texto do template (regras fixas, sem modelo). Motivo: {motivo}."
+MOTIVOS = {
+    "camada_desligada": "a camada com modelo está desligada",
+    "provedor_nao_validado": "o provedor escolhido em Configurações não é o validado (Gemini)",
+    "sem_chave": "a chave do provedor não está configurada",
+    "validacao_reprovada": "a resposta do modelo não passou nas verificações",
+    "contador_indisponivel": "o contador de custo não pôde ser aberto",
+}
+LIMITER_KEY = "tpl_limiter"
 SO_DIARIO = "A explicação assistida está disponível só na frequência diária: o texto descreve pregões."
 SO_PRECO = "A explicação assistida não está disponível para taxas de juros: o texto descreve variação de preço."
 SEM_DADOS = "O período escolhido não tem dados suficientes para nenhuma explicação."
@@ -59,6 +76,36 @@ def _mostrar(dados: dict) -> None:
     for item in dados["o_que_nao_pode_ser_concluido"]:
         st.markdown(f"- {_e(item)}")
     st.caption(dados["nota_educativa"])
+
+
+def _motivo(codigo: str) -> str:
+    base = codigo.split(":")[0]
+    if base.startswith("teto"):
+        return "o teto de custo da tela foi atingido"
+    if base.startswith("api") or base in ("indisponivel", "resposta_incompleta"):
+        return "o provedor não respondeu"
+    return MOTIVOS.get(base, base)
+
+
+def _origem(resultado) -> None:
+    if resultado.origem == tela.ORIGEM_MODELO:
+        st.caption(ORIGEM_MODELO.format(provedor=lp.provider_label(preferred_provider())))
+    elif resultado.motivo_do_template:
+        st.caption(ORIGEM_TEMPLATE.format(motivo=_motivo(resultado.motivo_do_template)))
+
+
+def _explicar(recurso: str, ctx: dict):
+    """Modelo validado com fallback ao template; o contador é o da tela (core/llm_provider.py)."""
+    provedor = preferred_provider()
+    chave = gemini.chave_do_usuario(lp.PROVIDERS[provedor]) if provedor in lp.VALIDATED_PROVIDERS else None
+    try:
+        ledger = lp.BudgetLedger(lp.SCREEN_LEDGER_FILE, cap_usd=lp.SCREEN_CAP_USD, max_calls=lp.SCREEN_MAX_CALLS)
+    except OSError:
+        resultado = tela.explicar(recurso, ctx)
+        resultado.motivo_do_template = "contador_indisponivel"
+        return resultado
+    limiter = st.session_state.setdefault(LIMITER_KEY, UsageLimiter())
+    return tela.explicar_com_modelo(recurso, ctx, provedor=provedor, chave=chave, ledger=ledger, limiter=limiter)
 
 
 def _identidade() -> tuple:
@@ -139,11 +186,13 @@ def render_template_section(df: pd.DataFrame, symbol: str, frequency: str, is_ra
             st.session_state.pop(estado, None)
             st.error(FORA_DA_LISTA)
             return
-        st.session_state[estado] = (context_key(ctx), tela.explicar(recurso, ctx))
+        with st.spinner("Gerando a explicação..."):
+            st.session_state[estado] = (context_key(ctx), _explicar(recurso, ctx))
     salvo = st.session_state.get(estado)
     if salvo and salvo[0] == context_key(ctx):        # só mostra se os dados da tela não mudaram
         resultado = salvo[1]
         if resultado.exibir:
+            _origem(resultado)
             _mostrar(resultado.dados)
         else:
             st.warning(FALHA.format(motivo=resultado.motivo))

@@ -220,3 +220,67 @@ def test_identidade_verificada_e_registro_somente_leitura(monkeypatch, acesso):
         raise OSError("somente leitura")
     monkeypatch.setattr(ui.acc, "registrar", falha)
     ui._registrar(ui.acc.Decisao(False, "fora_da_lista"), "explicacao", "teste")     # não levanta
+
+
+# ---------------------------------------------------------------- camada com modelo (liberação de 01/12/2026)
+
+
+def _resposta_gemini(texto):
+    return {"candidates": [{"content": {"role": "model", "parts": [{"text": texto}]}, "finishReason": "STOP"}],
+            "usageMetadata": {"promptTokenCount": 3000, "candidatesTokenCount": 900, "totalTokenCount": 3900},
+            "modelVersion": "gemini-3.8-flash"}
+
+
+def _contexto_g(serie):
+    return tela.contexto("volatilidade", serie, "PETR4.SA")
+
+
+def test_modelo_validado_e_exibido(serie, tmp_path):
+    import json
+    from core import llm_provider as lp
+    ctx = _contexto_g(serie)
+    valida = json.dumps(tela.explicar("volatilidade", ctx).dados, ensure_ascii=False)   # resposta válida
+    chamadas = []
+
+    def transporte(provider, payload, key, timeout):
+        chamadas.append(payload)
+        assert "Você é um educador" in payload["systemInstruction"]["parts"][0]["text"]
+        return _resposta_gemini(valida)
+    ledger = lp.BudgetLedger(tmp_path / "c.jsonl", cap_usd=2.0, max_calls=10)
+    r = tela.explicar_com_modelo("volatilidade", ctx, provedor="gemini", chave="k", ledger=ledger,
+                                 transport=transporte)
+    assert r.origem == tela.ORIGEM_MODELO and r.exibir and len(chamadas) == 1 and len(ledger.entries()) == 1
+
+
+def test_fallback_ao_template_com_motivo(serie, tmp_path):
+    from core import llm_provider as lp
+    ctx = _contexto_g(serie)
+
+    def nunca(*a):
+        raise AssertionError("não pode chamar")
+    for kw, motivo in ((dict(provedor="gemini", chave="k", ativa=False), "camada_desligada"),
+                       (dict(provedor="xai", chave="k"), "provedor_nao_validado"),
+                       (dict(provedor="gemini", chave=None), "sem_chave")):
+        r = tela.explicar_com_modelo("volatilidade", ctx, ledger=None, transport=nunca, **kw)
+        assert r.origem == tela.ORIGEM_TEMPLATE and r.exibir and r.motivo_do_template == motivo
+    ledger = lp.BudgetLedger(tmp_path / "c.jsonl", cap_usd=2.0, max_calls=10)
+    r = tela.explicar_com_modelo("volatilidade", ctx, provedor="gemini", chave="k", ledger=ledger,
+                                 transport=lambda *a: _resposta_gemini('{"resumo": "incompleto"}'))
+    assert r.origem == tela.ORIGEM_TEMPLATE and r.exibir and r.motivo_do_template == "validacao_reprovada"
+
+
+def test_tela_sem_chave_mostra_o_template_e_o_motivo(monkeypatch, acesso):
+    from app.ui import llm_template as ui
+    at = _app(monkeypatch, n=150)
+    assert ui.AVISO in [c.value for c in at.caption]
+    at.button[0].click().run()
+    assert "**Resumo.** No recorte selecionado, PETR4.SA" in " ".join(m.value for m in at.markdown)
+    assert any(c.value == ui.ORIGEM_TEMPLATE.format(motivo=ui.MOTIVOS["sem_chave"]) for c in at.caption)
+
+
+def test_motivos_legiveis():
+    from app.ui import llm_template as ui
+    assert ui._motivo("teto_da_rodada:Teto atingido") == "o teto de custo da tela foi atingido"
+    assert ui._motivo("api_indisponivel:HTTP 503") == "o provedor não respondeu"
+    assert ui._motivo("provedor_nao_validado") == ui.MOTIVOS["provedor_nao_validado"]
+    assert ui._motivo("outro_codigo") == "outro_codigo"

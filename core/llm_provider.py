@@ -159,17 +159,27 @@ GEMINI_RESTRICTIONS = (
 )
 
 # Escolha do provedor na página Configurações (decisão do orientador, 29/11/2026): só no ambiente
-# experimental, registrada como preferência. Enquanto a camada com modelo estiver em abstenção
-# (portão da DL1: condição 5 não cumprida), a escolha NÃO dispara chamada: o texto exibido continua
-# sendo o template. Reativar a camada exige decisão futura, com o mesmo prompt e o mesmo validador.
-MODEL_LAYER_ACTIVE = False
+# experimental, registrada como preferência.
+#
+# Liberação da camada com modelo (manifestação favorável do orientador, 01/12/2026, depois da condição 5
+# cumprida na validação da rodada 2): a camada fica ATIVA só no ambiente experimental restrito, com acesso
+# nominal. Só o provedor validado (Gemini, prompt v1.1 aprovado) chama o modelo; outro provedor escolhido
+# mostra o template, sem chamada. Saída bloqueada, falha da API, falta de chave ou teto atingido também
+# mostram o template (fallback), como na regra da validação.
+MODEL_LAYER_ACTIVE = True
 PROVIDER_SETTING = "provedor_llm"
 PROVIDERS = {"xai": XAI, "gemini": GEMINI}
-DEFAULT_PROVIDER = "xai"
+VALIDATED_PROVIDERS = ("gemini",)
+DEFAULT_PROVIDER = "gemini"
+# Contador próprio das chamadas feitas pela tela (separado das rodadas): teto inicial de US$ 2 e 100
+# tentativas, dentro do limite mensal da DL1-D; o teto atingido devolve o template.
+SCREEN_LEDGER_FILE = LEDGER_FILE.with_name("llm_custos_tela.jsonl")
+SCREEN_CAP_USD = 2.0
+SCREEN_MAX_CALLS = 100
 
 
 def chosen_provider(key: Optional[str]) -> str:
-    """A chave do provedor escolhido; qualquer valor desconhecido volta ao padrão (xAI)."""
+    """A chave do provedor escolhido; qualquer valor desconhecido volta ao padrão (Gemini, o validado)."""
     return key if key in PROVIDERS else DEFAULT_PROVIDER
 
 

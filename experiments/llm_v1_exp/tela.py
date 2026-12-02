@@ -18,6 +18,12 @@ Como funciona:
 
 Limite conhecido: o template descreve pregões e oscilações diárias, então a seção só funciona na
 frequência diária e em ativos cotados em preço (não em taxas de juros).
+
+Camada com modelo (liberada pelo orientador em 01/12/2026, depois da condição 5 cumprida):
+`explicar_com_modelo` chama o Gemini com o prompt v1.1 aprovado sobre o MESMO contexto, pelo serviço
+`core/llm_exp_service.explain_experimental` (hashes aprovados, 17 verificações, contador próprio). Se a
+camada estiver desligada, o provedor não for o validado, faltar a chave, o teto for atingido, a API
+falhar ou a saída for bloqueada, o texto exibido é o do template (fallback), com o motivo registrado.
 """
 
 from __future__ import annotations
@@ -34,6 +40,7 @@ import pandas as pd
 from core import llm_exp_context as ec
 from core import llm_exp_policy as policy
 from core import llm_exp_validation as ev
+from core import llm_provider as lp
 from core.assets import ASSETS
 from experiments.llm_v1_exp import adversariais, conjunto, template
 from experiments.llm_v1_exp import janelas as j
@@ -51,11 +58,17 @@ RECURSOS = (
 MINIMO_DE_OBSERVACOES = {SINTESE: 21, "preco_medias": 201, "rsi_macd": 36, "volatilidade": 21, "drawdown": 2}
 
 
+ORIGEM_TEMPLATE = "template"
+ORIGEM_MODELO = "modelo"
+
+
 @dataclass
 class Resultado:
     dados: Optional[dict]
     motivo: str = ""
     reprovadas: list = field(default_factory=list)
+    origem: str = ORIGEM_TEMPLATE
+    motivo_do_template: str = ""      # por que o modelo não foi usado (vazio quando a origem é o modelo)
 
     @property
     def exibir(self) -> bool:
@@ -131,3 +144,28 @@ def explicar(recurso: str, ctx: dict) -> Resultado:
     if not validacao.ok:
         return Resultado(None, "validacao_reprovada", validacao.failed)
     return Resultado(resposta)
+
+
+def explicar_com_modelo(recurso: str, ctx: dict, *, provedor: str, chave: Optional[str],
+                        ledger: Optional[lp.BudgetLedger], limiter=None, transport=lp.http_transport,
+                        ativa: Optional[bool] = None) -> Resultado:
+    """Texto do modelo validado (Gemini, prompt v1.1), ou o do template com o motivo do fallback."""
+    from core import llm_exp_service as es
+    from core.llm_service import MODE_LIVE
+    ativa = lp.MODEL_LAYER_ACTIVE if ativa is None else ativa
+    if not ativa:
+        motivo = "camada_desligada"
+    elif provedor not in lp.VALIDATED_PROVIDERS:
+        motivo = "provedor_nao_validado"
+    elif not chave:
+        motivo = "sem_chave"
+    else:
+        r = es.explain_experimental(ctx, mode=MODE_LIVE, api_key=chave, transport=transport,
+                                    known_tickers=[a["ticker"] for a in ASSETS], limiter=limiter,
+                                    provider=lp.PROVIDERS[provedor], ledger=ledger, case_id=f"tela:{recurso}")
+        if r.shown:
+            return Resultado(r.data, origem=ORIGEM_MODELO)
+        motivo = r.reason or r.status
+    fallback = explicar(recurso, ctx)
+    fallback.motivo_do_template = motivo
+    return fallback

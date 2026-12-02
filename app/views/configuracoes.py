@@ -54,7 +54,7 @@ from core.settings_info import (
     local_assets_csv,
 )
 from core.llm_exp_policy import ENV_EXPERIMENTAL
-from core.llm_provider import MODEL_LAYER_ACTIVE, PROVIDERS, provider_label
+from core.llm_provider import MODEL_LAYER_ACTIVE, PROVIDERS, VALIDATED_PROVIDERS, provider_label
 from core.ticker_input import validate_ticker
 from experiments.llm_v1_exp import tela
 
@@ -461,16 +461,17 @@ with tab_env:
     st.dataframe(pd.DataFrame(environment_status()), hide_index=True, use_container_width=True)
     st.caption("A descrição completa de cada variável está na seção Configuração do README do projeto.")
 
-    # Escolha do provedor (decisão de 29/11/2026): só no ambiente experimental, como preferência.
+    # Escolha do provedor (decisão de 29/11/2026): só no ambiente experimental. Desde a liberação da camada
+    # com modelo (01/12/2026), só o provedor validado (Gemini) chama o modelo na Explicação assistida.
     if tela.ambiente() == ENV_EXPERIMENTAL:
         st.divider()
         st.markdown("### Provedor da camada de linguagem (ambiente experimental)")
         st.markdown(
-            "Escolha qual provedor a camada com modelo de linguagem usará **quando for reativada**. "
-            "Hoje a camada está **em abstenção** (portão de ativação da DL1): a escolha fica registrada "
-            "como preferência e **não chama o modelo**. O texto da Explicação assistida continua sendo "
-            "o template, sem modelo. Quando a camada voltar, por decisão futura, ela usará o mesmo prompt "
-            "e o mesmo validador já aprovados."
+            "Escolha qual provedor a camada com modelo de linguagem usa na Explicação assistida. A camada "
+            "está **ativa só neste ambiente experimental**, liberada pelo orientador em 01/12/2026 depois da "
+            "validação da rodada 2. **Só o Gemini foi validado** (prompt v1.1): com ele, a explicação é gerada "
+            "pelo modelo e conferida nas 17 verificações. Com outro provedor, ou se o modelo falhar, o texto "
+            "é o do template, sem chamada."
         )
         provider_keys = list(PROVIDERS)
         choice = st.radio(
@@ -483,9 +484,11 @@ with tab_env:
         )
         if choice != preferred_provider():
             set_preferred_provider(choice)
-            st.success(f"Provedor preferido: {provider_label(choice)}. Nenhuma chamada foi feita.")
+            st.success(f"Provedor preferido: {provider_label(choice)}. Nenhuma chamada foi feita agora.")
         st.caption(
             f"Em uso como preferência: {provider_label(preferred_provider())}. "
-            + ("Camada com modelo: ativa." if MODEL_LAYER_ACTIVE else "Camada com modelo: em abstenção, sem chamadas.")
+            + (("Camada com modelo: ativa (provedor validado)." if choice in VALIDATED_PROVIDERS
+                else "Camada com modelo: ativa, mas este provedor não foi validado; a explicação usa o template.")
+               if MODEL_LAYER_ACTIVE else "Camada com modelo: em abstenção, sem chamadas.")
             + (" Fica salvo nesta instalação." if local else " Vale até você fechar o navegador.")
         )
