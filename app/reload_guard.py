@@ -17,6 +17,10 @@ O Streamlit atende várias sessões ao mesmo tempo, cada uma numa thread. Por is
 - só uma thread por vez verifica e descarta os módulos (`_LOCK`);
 - um módulo que está sendo importado naquele momento por outra sessão não é
   removido. Removê-lo no meio da importação faz o Python falhar com KeyError.
+
+`experiments/` também entra (02/12/2026, AttributeError em `tela.explicar_com_modelo` no Cloud): desde
+a Explicação assistida, as páginas importam `experiments.llm_v1_exp`, e o módulo antigo continuava na
+memória depois do deploy, sem a função nova.
 """
 
 from __future__ import annotations
@@ -27,7 +31,7 @@ import types
 from pathlib import Path
 from typing import Iterable
 
-PACKAGES = ("core", "app")
+PACKAGES = ("core", "app", "experiments")
 _STATE_MODULE = "_argos_reload_state"
 _LOCK = threading.Lock()
 

@@ -66,12 +66,14 @@ def test_stale_module_is_reloaded_after_deploy(fake_project):
     assert fresh.download("X", fetch=None) == "v2"
 
 
-def test_project_fingerprint_covers_core_and_app():
+def test_project_fingerprint_covers_core_app_and_experiments():
     from pathlib import Path
 
     root = Path(__file__).resolve().parents[1]
     files = {entry[0] for entry in reload_guard.code_fingerprint(root)}
     assert "core/data_loader.py" in files and "app/ui/data_cache.py" in files
+    # As páginas importam experiments.llm_v1_exp (Explicação assistida): ele também precisa recarregar.
+    assert "experiments/llm_v1_exp/tela.py" in files
 
 
 def test_purge_keeps_a_module_being_imported_by_another_session(fake_project):

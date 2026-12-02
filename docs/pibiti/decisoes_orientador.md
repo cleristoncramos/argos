@@ -2647,3 +2647,8 @@ Por execução: na 1, S 12 de 12, G 8 de 8 e M 8 de 8; na 2, S 12 de 12, G 8 de 
 7. **Testes:** suíte completa com 1588 testes e cobertura de 100%. Há testes novos da lista vinda do segredo, do comando `segredo` e dos limites diário e combinado, e o `conftest` também isola `ARGOS_ACESSO_LISTA_B64`.
 
 **Ponto de atenção para o CEP:** a versão publicada passa a ter, com os segredos configurados, uma camada que o protocolo submetido dizia não exibir aos participantes do O6. O acesso é nominal e os participantes não estão na lista, mas vale o orientador confirmar se isso exige comunicação ou emenda ao CEP antes de configurar os segredos no Cloud.
+
+**Correção (02/12/2026): erro na versão publicada.** Com os segredos configurados no Streamlit Cloud, o clique em "Explicar" no ícone do gráfico de drawdown (Risco e Retorno) deu `AttributeError` em `tela.explicar_com_modelo`.
+- **Causa:** o `app/reload_guard.py` só descartava da memória os módulos de `core/` e `app/` depois de um deploy. O módulo `experiments/llm_v1_exp/tela.py`, importado pelas páginas desde a Explicação assistida, continuava na versão antiga, sem a função nova.
+- **Correção:** `experiments` entrou na lista de pacotes recarregados, com um teste que confere que `experiments/llm_v1_exp/tela.py` está na impressão digital.
+- **Se o erro persistir depois da publicação:** use **Reboot app** no painel do Streamlit Cloud.
