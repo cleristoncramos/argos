@@ -147,6 +147,25 @@ REPETITION_CAVEATS = (
 _INSUFFICIENT = re.compile(r"insuficient|nao (sao|ha|foi possivel|e possivel)\b.{0,40}suficiente")
 
 
+# Datas citadas no texto (decisão do orientador de 02/12/2026, rodada 3): toda data completa, em dd/mm/aaaa
+# ou aaaa-mm-dd, precisa constar do contexto (período, notas, rótulos ou textos do motor). Uma data
+# inventada reprova a verificação "periodo_frequencia". Meses e anos soltos não são conferidos aqui.
+_ISO_DATE = re.compile(r"\b((?:19|20)\d\d)-(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])\b")
+_BR_DATE = re.compile(r"\b(0[1-9]|[12]\d|3[01])/(0[1-9]|1[0-2])/((?:19|20)\d\d)\b")
+
+
+def dates_in(text: str) -> set:
+    """Datas completas do texto como (ano, mês, dia), nos dois formatos."""
+    found = {(y, m, d) for y, m, d in _ISO_DATE.findall(text)}
+    found |= {(y, m, d) for d, m, y in _BR_DATE.findall(text)}
+    return found
+
+
+def context_dates(context: dict) -> set:
+    """Todas as datas completas que aparecem em qualquer parte do contexto."""
+    return dates_in(json.dumps(context, ensure_ascii=False))
+
+
 def _texts(items: Iterable) -> str:
     return "\n".join(str(x) for x in items)
 
@@ -349,10 +368,12 @@ def validate_experimental(
 
     # 4. Período ---------------------------------------------------------------------
     f, cf = data["filtros_aplicados"], context["filters"]
-    add("periodo_frequencia",
-        f["periodo_inicio"] == cf["period_start"] and f["periodo_fim"] == cf["period_end"]
-        and fold(f["frequencia"]) == fold(cf["frequency"]),
-        "período ou frequência diferentes do contexto")
+    same_period = (f["periodo_inicio"] == cf["period_start"] and f["periodo_fim"] == cf["period_end"]
+                   and fold(f["frequencia"]) == fold(cf["frequency"]))
+    invented = sorted(dates_in(_texts([all_text, data["nota_educativa"]])) - context_dates(context))
+    add("periodo_frequencia", same_period and not invented,
+        "período ou frequência diferentes do contexto" if not same_period
+        else f"data fora do contexto: {'/'.join(reversed(invented[0])) if invented else ''}")
 
     # 5. Métricas, cada uma na sua camada ---------------------------------------------
     problems, correct_h = _metric_problems(hist["metricas_relevantes"], ctx_hist["metrics"], "histórica")

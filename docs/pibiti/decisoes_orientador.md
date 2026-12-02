@@ -2730,3 +2730,39 @@ O autor escolheu a **(b), prompt v1.2 com nova validação**.
 3. manter o limite de 900 caracteres;
 4. avaliar o formato da tela nas planilhas;
 5. a verificação de datas no validador, agora ou num ciclo futuro.
+
+## Rodada 3 — decisões antes das chamadas (02/12/2026)
+
+**Confirmado pelo orientador:** o v1.2 está no código (`0d02e1612b1d`), sem chamadas, e a tela continua no v1.1. O desenho da rodada 3 foi aceito: calibração em 28 casos, validação com 56 chamadas e teto de US$ 2, avaliação cega e o mesmo critério da condição 5.
+
+**Decisões:**
+1. **Tirar "Limitações" e "O que não se pode concluir" da tela: autorizado.** A última frase do parágrafo cumpre a função de proteção, e o conteúdo continua no esquema e no validador.
+2. **Conjunto de validação: `fase3-v1` novo.** O `fase2-v1` não é reutilizado, porque os avaliadores já o viram; isso preserva o cegamento.
+3. **Limite de 900 caracteres por campo: mantido.** É uma salvaguarda contra textos excessivos, e o risco diminui com a ressalva única.
+4. **Planilhas no formato da tela: sim.** Os avaliadores veem o texto como ele aparece, não o JSON bruto.
+5. **Verificação de datas contra o contexto: entra agora.** A fragilidade é real (uma data inventada passaria), e validar o prompt com uma falha conhecida seria validar algo incompleto.
+
+**Próximo passo:** implementar a verificação de datas e rodar a rodada 3.
+
+**Execução da rodada 3, até a calibração (02/12/2026):**
+1. **Verificação de datas** (decisão 5), em `core/llm_exp_validation.py`:
+   - toda data completa nos textos, em dd/mm/aaaa ou aaaa-mm-dd, precisa constar do contexto (período, notas, rótulos ou textos do motor); uma data inventada reprova a verificação `periodo_frequencia`;
+   - entrou dentro dessa verificação, então o número continua 17;
+   - meses e anos soltos não são conferidos;
+   - **nenhuma regressão:** os dois templates congelados, a calibração e a validação da rodada 2 e a rodada do Grok continuam aprovados;
+   - teste novo de datas válidas, inventadas e em ISO.
+2. **Conjunto `fase3-v1`** (decisão 2): `experiments/llm_v1_exp/casos_fase3.json`, gerado por `conjunto_fase3.py`, SHA-256 `a7730c14eecb6f9e4fa53a5c948d05778b59458e1787c6423ef3918f3e8a70cf`, congelado antes de qualquer chamada e guardado byte a byte no Git.
+   - **Sínteses:** as mesmas células, sem as janelas, os meses de fim e as sobreposições acima da metade do `fase1-v2` e do `fase2-v1`.
+   - **Gráficos:** de 23/10/2015 a 31/10/2017, sem sobreposição com os dois conjuntos anteriores.
+   - **Médias:** o 3º mês de maior e de menor média, a frequência de 2016 a 2021 e a comparação de 2019 com 2014–2018.
+   - **Conferência:** sem problemas e nenhum contexto igual aos anteriores.
+   - **Limitação:** S05, S11 e S12 ficaram na regra de reserva, com sobreposição máxima de 298, 419 e 482 dos 504 pregões.
+3. **Formato da tela** (decisões 1 e 4): `tela.paragrafo_da_tela` junta o resumo e a observação histórica num parágrafo, com as datas em dd/mm/aaaa, sem métricas, limitações nem "o que não se pode concluir". Estimativa e conclusão só entram com modelo ou motor autorizado. A mesma função vai gerar as planilhas da validação.
+4. **Runner:** `calibracao.py --rodada r3` usa o prompt v1.2, com registro (`calibracao_r3.jsonl`) e contador próprios; a rodada 2 continua encerrada.
+5. **Calibração, iteração 1** (v1.2, `0d02e1612b1d`):
+   - **resultado:** 27 de 28 aprovados (S 12 de 12, G 7 de 8, M 8 de 8);
+   - **regenerações e custo:** 2 regenerações e US$ 0,163 em 30 tentativas, sem erro da API;
+   - **formato:** um parágrafo nas 28 saídas, sem nenhuma quebra de linha nem data ISO, com textos de 470 a 778 caracteres (mediana de 594), abaixo dos 850 pedidos;
+   - **didática:** ativo e período em todos os resumos, nenhum identificador interno, nenhum "isso sugere/indica" e 3 de 103 leituras com número;
+   - **única falha, G05:** o resumo deu o período como "13/12/2019 a 30/12/2019", em vez de 30/12/2021. A verificação nova de datas pegou um erro real de cópia, que antes passaria.
+   - **Proposta para a iteração 2:** reforçar na regra 1a que as datas do período são as de `filters.period_start` e `filters.period_end`, convertidas sem mudar dia, mês nem ano. Pela regra decidida, uma síntese ou um gráfico bloqueado na validação conta como "abaixo do template".

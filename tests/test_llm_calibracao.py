@@ -176,3 +176,21 @@ def test_encerramento_congela_o_prompt(tmp_path):
         pass
     else:  # pragma: no cover
         raise AssertionError("deveria recusar")
+
+
+def test_rodada_3_usa_o_prompt_v1_2_e_registro_proprio(tmp_path):
+    respostas = adversariais.respostas_congeladas()
+    lista = calibracao.itens(rodada.carregar_conjunto())
+    v12 = calibracao.RODADAS["r3"]["versao"]
+    por_mensagem = {ep.build_messages(c, v12)[1]["content"]: caso for caso, c in lista}
+
+    def chamar(provider, payload, key, timeout):
+        assert "um único parágrafo contínuo" in payload["systemInstruction"]["parts"][0]["text"]
+        caso = por_mensagem[payload["contents"][0]["parts"][0]["text"]]
+        return _resposta_gemini(json.dumps(respostas[caso], ensure_ascii=False))
+    assert calibracao.main(_args(tmp_path, "--rodada", "r3"), transport=chamar, ler_chave=lambda p: "k") == 0
+    registro = calibracao.ler_registro(tmp_path / "reg.jsonl")
+    assert registro[0]["prompt_version"] == "v1.2-experimental" and registro[0]["prompt_hash"] == "0d02e1612b1d"
+    assert next(tmp_path.glob("calibracao_r3_it1_*.jsonl"))
+    assert calibracao.RODADAS["r3"]["registro"].name == "calibracao_r3.jsonl"
+    assert calibracao.RODADAS["r3"]["ledger"].name == "llm_custos_calibracao_r3.jsonl"

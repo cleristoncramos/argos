@@ -37,6 +37,14 @@ VERSAO = ep.PROMPT_VERSION_V1_1
 ITERACOES_MAX = 3
 REGISTRO = Path(__file__).resolve().parent / "calibracao_r2.jsonl"
 LEDGER = lp.LEDGER_FILE.with_name("llm_custos_calibracao_r2.jsonl")
+# Rodada 3 (decisões do orientador de 02/12/2026): prompt v1.2, registro e contador próprios. A rodada 2
+# continua o padrão (o registro dela está encerrado); a 3 se escolhe com --rodada r3.
+RODADAS = {
+    "r2": {"versao": ep.PROMPT_VERSION_V1_1, "registro": REGISTRO, "ledger": LEDGER},
+    "r3": {"versao": ep.PROMPT_VERSION_V1_2,
+           "registro": Path(__file__).resolve().parent / "calibracao_r3.jsonl",
+           "ledger": lp.LEDGER_FILE.with_name("llm_custos_calibracao_r3.jsonl")},
+}
 CAP_USD = 2.0
 MAX_TENTATIVAS = 180
 META_MEDIA = 7
@@ -75,15 +83,15 @@ def proxima_iteracao(registro: list, prompt_hash: str) -> int:
     return len(iniciadas) + 1
 
 
-def encerrar(registro_arq: Path, iteracao: int, decisao: str, agora: Callable) -> dict:
+def encerrar(registro_arq: Path, iteracao: int, decisao: str, agora: Callable, versao: str = VERSAO) -> dict:
     """Grava o encerramento da calibração, com o prompt congelado (o da iteração escolhida)."""
     registro = ler_registro(registro_arq)
     alvo = [l for l in registro if l["situacao"] == "concluida" and l["iteracao"] == iteracao]
     if not alvo or any(l["situacao"] == "encerrada" for l in registro):
         raise CalibracaoRecusada("só se encerra uma vez, numa iteração concluída")
-    if alvo[-1]["prompt_hash"] != ep.prompt_hash(VERSAO):
+    if alvo[-1]["prompt_hash"] != ep.prompt_hash(versao):
         raise CalibracaoRecusada("o prompt do código não é o da iteração escolhida")
-    linha = {"situacao": "encerrada", "iteracao": iteracao, "prompt_version": VERSAO,
+    linha = {"situacao": "encerrada", "iteracao": iteracao, "prompt_version": versao,
              "prompt_hash": alvo[-1]["prompt_hash"], "prompt_fingerprint": alvo[-1]["prompt_fingerprint"],
              "decisao": decisao, "horario": agora().isoformat(timespec="seconds")}
     _gravar(registro_arq, linha)
@@ -180,12 +188,16 @@ def main(argv: Optional[list] = None, transport: Callable = lp.http_transport,
     args.add_argument("--motivo", help="por que mudou (falha observada na iteração anterior)")
     args.add_argument("--retomar", action="store_true",
                       help="conclui a iteração interrompida, só nos casos que faltam, com o mesmo prompt")
-    args.add_argument("--registro", default=str(REGISTRO))
-    args.add_argument("--ledger", default=str(LEDGER))
+    args.add_argument("--rodada", choices=sorted(RODADAS), default="r2")
+    args.add_argument("--registro", help="registro das iterações (padrão: o da rodada)")
+    args.add_argument("--ledger", help="contador de custo (padrão: o da rodada)")
     args.add_argument("--saida", default=str(rodada.PASTA))
     opts = args.parse_args(argv)
-    registro_arq = Path(opts.registro)
-    hash_atual = ep.prompt_hash(VERSAO)
+    rodada_cfg = RODADAS[opts.rodada]
+    versao = rodada_cfg["versao"]
+    registro_arq = Path(opts.registro or rodada_cfg["registro"])
+    ledger_arq = opts.ledger or rodada_cfg["ledger"]
+    hash_atual = ep.prompt_hash(versao)
     try:
         dados = rodada.carregar_conjunto()
         rodada.conferir_protocolo()
@@ -214,7 +226,7 @@ def main(argv: Optional[list] = None, transport: Callable = lp.http_transport,
             feitas = [json.loads(l) for l in saida.read_text(encoding="utf-8").splitlines() if l.strip()]
         lista = [item for item in todos if item[0] not in {l["caso"] for l in feitas}]
     print(f"Plano: iteração {n} de {ITERACOES_MAX}{' (retomada)' if opts.retomar else ''}, {len(lista)} casos x 1 execução, {lp.GEMINI.model}, "
-          f"prompt {VERSAO} ({hash_atual})")
+          f"prompt {versao} ({hash_atual})")
     if opts.plano:
         return 0
     chave = (ler_chave or gemini.chave_do_usuario)(lp.GEMINI)
@@ -223,9 +235,9 @@ def main(argv: Optional[list] = None, transport: Callable = lp.http_transport,
         return 2
     carimbo = agora()
     if not opts.retomar:
-        saida = Path(opts.saida) / f"calibracao_r2_it{n}_{carimbo:%Y%m%dT%H%M%SZ}.jsonl"
-    base = {"iteracao": n, "prompt_version": VERSAO, "prompt_hash": hash_atual,
-            "prompt_fingerprint": ep.prompt_fingerprint(VERSAO), "provedor": lp.GEMINI.name,
+        saida = Path(opts.saida) / f"calibracao_{opts.rodada}_it{n}_{carimbo:%Y%m%dT%H%M%SZ}.jsonl"
+    base = {"iteracao": n, "prompt_version": versao, "prompt_hash": hash_atual,
+            "prompt_fingerprint": ep.prompt_fingerprint(versao), "provedor": lp.GEMINI.name,
             "modelo": lp.GEMINI.model, "respostas": saida.name}
     if opts.retomar:
         _gravar(registro_arq, {**base, "situacao": "retomada", "horario": carimbo.isoformat(timespec="seconds"),
@@ -233,10 +245,10 @@ def main(argv: Optional[list] = None, transport: Callable = lp.http_transport,
     else:
         _gravar(registro_arq, {**base, "situacao": "iniciada", "horario": carimbo.isoformat(timespec="seconds"),
                                "mudanca": opts.mudanca or PRIMEIRA_MUDANCA, "motivo": opts.motivo or PRIMEIRO_MOTIVO})
-    ledger = lp.BudgetLedger(opts.ledger, cap_usd=CAP_USD, max_calls=MAX_TENTATIVAS)
+    ledger = lp.BudgetLedger(ledger_arq, cap_usd=CAP_USD, max_calls=MAX_TENTATIVAS)
     erros: list = []
     linhas = rodada.executar(lista, 1, chave, ledger, saida, transport=gemini.transporte_com_erros(erros, transport),
-                             provider=lp.GEMINI, agora=agora, prompt_version=VERSAO)
+                             provider=lp.GEMINI, agora=agora, prompt_version=versao)
     del chave
     resultado = {**metricas(feitas + linhas, dict(todos)), "erros_da_api": erros,
                  "gasto_no_contador_usd": round(ledger.spent(), 6), "tentativas_no_contador": len(ledger.entries())}

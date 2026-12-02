@@ -169,3 +169,29 @@ def explicar_com_modelo(recurso: str, ctx: dict, *, provedor: str, chave: Option
     fallback = explicar(recurso, ctx)
     fallback.motivo_do_template = motivo
     return fallback
+
+
+# ---------------------------------------------------------------- formato da tela do v1.2 (rodada 3)
+
+# Decisões do orientador de 02/12/2026: com o v1.2, a tela mostra um único parágrafo (resumo seguido da
+# observação histórica, e da estimativa e da conclusão só quando houver modelo ou motor autorizado), com as
+# datas em dd/mm/aaaa, sem os tópicos das métricas e sem "Limitações" nem "O que não se pode concluir"
+# (esses campos continuam gerados e conferidos pelo validador). As planilhas da validação mostram o mesmo.
+import re as _re
+
+_DATA_ISO = _re.compile(r"\b((?:19|20)\d\d)-(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])\b")
+
+
+def datas_br(texto: str) -> str:
+    """Datas ISO do texto em dd/mm/aaaa; o resto não muda."""
+    return _DATA_ISO.sub(lambda m: f"{m.group(3)}/{m.group(2)}/{m.group(1)}", str(texto))
+
+
+def paragrafo_da_tela(dados: dict) -> str:
+    """O texto exibido no formato do v1.2: um parágrafo, sem quebras, com as datas em dd/mm/aaaa."""
+    partes = [dados["resumo"], dados["observacao_historica"]["texto"]]
+    if dados["estimativa"].get("situacao") != "abstencao":
+        partes.append(dados["estimativa"]["texto"])
+    if dados["conclusao_experimental"].get("situacao") != "nao_disponivel":
+        partes.append(dados["conclusao_experimental"]["texto"])
+    return datas_br(" ".join(" ".join(str(p).split()) for p in partes if str(p).strip()))

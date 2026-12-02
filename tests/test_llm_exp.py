@@ -973,3 +973,22 @@ def test_prompt_v1_2_so_em_avaliacao_e_v1_1_segue_aprovado():
     bloqueado = explain(ctx(), prompt_version=ep.PROMPT_VERSION_V1_2,
                         transport=_transport(json.dumps(resposta(ctx()), ensure_ascii=False)))
     assert bloqueado.reason == "versao_de_prompt_nao_aprovada"
+
+
+# --- Datas conferidas contra o contexto (decisão de 02/12/2026, rodada 3) ------------------------
+
+
+def test_datas_do_texto_precisam_constar_do_contexto():
+    assert ev.dates_in("De 04/01/2021 a 2025-12-30; 31/02/2021x; 2021-13-01; 1/1/2021") == {
+        ("2021", "01", "04"), ("2025", "12", "30")}
+    context = ctx()
+    assert {("2021", "01", "04"), ("2025", "12", "30")} <= ev.context_dates(context)
+    ok = resposta(context, resumo="PETR4.SA (Petrobras PN), de 04/01/2021 a 30/12/2025.")
+    falhas = check(ok, context).failed
+    assert "periodo_frequencia" not in falhas
+    inventada = resposta(context, resumo="PETR4.SA (Petrobras PN), de 04/01/2021 a 15/03/2024.")
+    resultado = check(inventada, context)
+    assert "periodo_frequencia" in resultado.failed
+    assert any(c.detail == "data fora do contexto: 15/03/2024" for c in resultado.checks)
+    iso = resposta(context, resumo="PETR4.SA (Petrobras PN), até 2024-03-15.")
+    assert "periodo_frequencia" in check(iso, context).failed

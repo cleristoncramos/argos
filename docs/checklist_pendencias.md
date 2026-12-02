@@ -643,3 +643,6 @@ Revisão de todos os itens abertos, conferidos no repositório (código, testes,
 - [x] Prompt v1.2 no código como versão de avaliação (02/12/2026, `0d02e1612b1d`) e desenho da rodada 3 (`docs/llm_rodada3_plano.md`), sem chamadas
 - [ ] Orientador decide os pontos da rodada 3 (limitações fora da tela, conjunto de validação, limite de 900 caracteres, formato das planilhas, verificação de datas)
 - [ ] Rodada 3: calibração, validação, avaliação cega e ratificação do v1.2; só então a tela passa ao parágrafo único
+
+- [x] Rodada 3 (02/12/2026): verificação de datas no validador, conjunto fase3-v1 congelado (`a7730c14…`), formato da tela e calibração, iteração 1 (27 de 28; M 8 de 8; G05 bloqueado por data errada)
+- [ ] Rodada 3: decidir a iteração 2 (reforço da cópia das datas do período) ou encerrar a calibração; depois, ratificação do v1.2

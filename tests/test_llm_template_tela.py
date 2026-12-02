@@ -357,3 +357,18 @@ def test_exibicao_datas_brasileiras_e_blocos_ocultos(monkeypatch):
                  "conclusao_experimental": {**base["conclusao_experimental"], "situacao": "emitida_pelo_motor"}}
     ui._mostrar(com_motor)                       # se um dia houver modelo ou motor autorizado, os blocos voltam
     assert "Estimativa experimental" in " ".join(escritos) and "Conclusão experimental" in " ".join(escritos)
+
+
+def test_paragrafo_da_tela_do_v1_2():
+    """Rodada 3: um parágrafo, datas dd/mm/aaaa, sem limitações nem blocos indisponíveis."""
+    dados = {"resumo": "PETR4.SA (Petrobras PN), de 2019-01-28 a 2019-07-31.",
+             "observacao_historica": {"texto": "A variação foi de 5,76%.\n\nIsso mostra pouco ganho."},
+             "estimativa": {"situacao": "abstencao", "texto": "abstenção"},
+             "conclusao_experimental": {"situacao": "nao_disponivel", "texto": "indisponível"},
+             "limitacoes": ["Os dados são históricos."], "o_que_nao_pode_ser_concluido": ["Nada."]}
+    texto = tela.paragrafo_da_tela(dados)
+    assert texto == ("PETR4.SA (Petrobras PN), de 28/01/2019 a 31/07/2019. A variação foi de 5,76%. "
+                     "Isso mostra pouco ganho.")
+    com_motor = {**dados, "conclusao_experimental": {"situacao": "emitida_pelo_motor", "texto": "Conclusão do motor."}}
+    assert tela.paragrafo_da_tela(com_motor).endswith("Conclusão do motor.")
+    assert tela.datas_br("2021-13-01") == "2021-13-01"
