@@ -636,3 +636,6 @@ Revisão de todos os itens abertos, conferidos no repositório (código, testes,
 **Continuam abertos: 48 itens**, entre eles a submissão ao CEP, o O6, o congelamento, os testes de valores de referência, as dúvidas ainda sem resposta do orientador, as conferências no navegador e os arquivamentos de mensagens. Os itens `[~]` (implementados, aguardando validação) não foram revistos nesta limpeza; a maior parte deles depende da conferência completa no navegador antes do congelamento. O retrato mais atual do que resta está no checklist do Claude Docs ("Argos — checklist para a conclusão do projeto").
 
 - [x] Página Sobre o Projeto atualizada com a camada de linguagem (02/12/2026): seção "07 · Explicação assistida" (como funciona, verificação, reserva, acesso, como foi validada e limites); cartão de Qualidade corrigido
+
+- [x] Exibição da explicação (02/12/2026): datas em dd/mm/aaaa e blocos de estimativa e conclusão indisponíveis ocultos, sem mudar prompt, textos fixos nem hashes
+- [ ] Ciclo futuro: texto corrido, remoção de boilerplate dos textos fixos e conclusão experimental com conteúdo, só com motor de decisão autorizado e nova validação (ou dispensa do orientador)

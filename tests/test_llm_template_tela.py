@@ -135,7 +135,10 @@ def test_explicacao_na_tela(monkeypatch, acesso):
     at.button[0].click().run()
     textos = " ".join(m.value for m in at.markdown)
     assert "**Resumo.** No recorte selecionado, PETR4.SA" in textos
-    assert "Estimativa experimental" in textos and "O que não se pode concluir" in textos
+    # Exibição (02/12/2026): sem modelo nem motor autorizado, estimativa e conclusão ficam ocultas;
+    # limitações e "o que não se pode concluir" continuam (textos fixos aprovados).
+    assert "Estimativa experimental" not in textos and "Conclusão experimental" not in textos
+    assert "O que não se pode concluir" in textos and "Limitações" in textos
     at.selectbox[0].set_value("volatilidade").run()        # contexto novo: resultado anterior some
     assert "Resumo." not in " ".join(m.value for m in at.markdown)
     linha = _linhas(acesso.registro)[-1]
@@ -327,3 +330,30 @@ def test_icone_respeita_o_acesso_nominal(monkeypatch, acesso):
     acesso.lista.unlink()
     at = _icone(monkeypatch)
     assert not at.exception and len(at.get("popover")) == 0 and len(at.button) == 0
+
+
+def test_exibicao_datas_brasileiras_e_blocos_ocultos(monkeypatch):
+    """Só exibição (02/12/2026): datas ISO viram dd/mm/aaaa; estimativa e conclusão indisponíveis somem."""
+    from app.ui import llm_template as ui
+    assert ui._br("De 2022-01-03 a 2021-12-30.") == "De 03/01/2022 a 30/12/2021."
+    assert ui._br("2026-13-01 e 12022-01-03 e 2021") == "2026-13-01 e 12022-01-03 e 2021"
+    escritos = []
+    monkeypatch.setattr(ui.st, "markdown", lambda t, **k: escritos.append(t))
+    monkeypatch.setattr(ui.st, "caption", lambda t, **k: escritos.append(t))
+    base = {"resumo": "PETR4.SA entre 2019-12-13 e 2021-12-30.",
+            "observacao_historica": {"rotulo": "Observação histórica", "texto": "Em 2021-12-30.",
+                                     "metricas_relevantes": [], "limite_da_evidencia": "Até 2021-12-30."},
+            "estimativa": {"rotulo": "Estimativa experimental", "situacao": "abstencao", "texto": "abstenção"},
+            "conclusao_experimental": {"rotulo": "Conclusão experimental", "situacao": "nao_disponivel",
+                                       "texto": "indisponível"},
+            "limitacoes": ["Os dados são históricos."], "o_que_nao_pode_ser_concluido": ["Nada sobre o futuro."],
+            "nota_educativa": "Nota de 2021-12-30."}
+    ui._mostrar(base)
+    texto = " ".join(escritos)
+    assert "13/12/2019" in texto and "2021-12-30" not in texto
+    assert "Estimativa experimental" not in texto and "Conclusão experimental" not in texto
+    escritos.clear()
+    com_motor = {**base, "estimativa": {**base["estimativa"], "situacao": "apresentada"},
+                 "conclusao_experimental": {**base["conclusao_experimental"], "situacao": "emitida_pelo_motor"}}
+    ui._mostrar(com_motor)                       # se um dia houver modelo ou motor autorizado, os blocos voltam
+    assert "Estimativa experimental" in " ".join(escritos) and "Conclusão experimental" in " ".join(escritos)

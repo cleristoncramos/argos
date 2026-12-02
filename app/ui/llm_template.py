@@ -15,6 +15,7 @@ texto é o do template determinístico (template-v1), também verificado, e a te
 from __future__ import annotations
 
 import html
+import re
 from typing import Optional
 
 import pandas as pd
@@ -56,8 +57,23 @@ FORA_DA_LISTA = ("O acesso do modo experimental não foi confirmado agora (a ide
                  "Confira na página Configurações.")
 
 
+# Ajustes só de exibição (decisão de 02/12/2026): não mudam o prompt, os textos fixos nem os hashes, e a
+# resposta continua validada inteira, nas 17 verificações, antes de aparecer.
+# - datas no formato ISO (2022-01-03) aparecem como dd/mm/aaaa (03/01/2022), só na tela;
+# - os blocos de estimativa e de conclusão ficam ocultos quando estão em abstenção ou indisponíveis, o que
+#   hoje é sempre o caso: não há modelo preditivo nem motor de decisão autorizado (core/llm_exp_policy.py).
+_DATA_ISO = re.compile(r"\b((?:19|20)\d\d)-(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])\b")
+ESTIMATIVA_OCULTA = "abstencao"
+CONCLUSAO_OCULTA = "nao_disponivel"
+
+
+def _br(texto) -> str:
+    """Datas ISO do texto em dd/mm/aaaa; o resto não muda."""
+    return _DATA_ISO.sub(lambda m: f"{m.group(3)}/{m.group(2)}/{m.group(1)}", str(texto))
+
+
 def _e(texto) -> str:
-    return html.escape(str(texto))
+    return html.escape(_br(texto))
 
 
 def _mostrar(dados: dict) -> None:
@@ -66,16 +82,18 @@ def _mostrar(dados: dict) -> None:
     st.markdown(f"**{_e(hist['rotulo'])}.** {_e(hist['texto'])}")
     for item in hist["metricas_relevantes"]:
         st.markdown(f"- **{_e(format_value(item['valor'], item['unidade']))}**: {_e(item['leitura'])}")
-    st.caption(hist["limite_da_evidencia"])
-    st.markdown(f"**{_e(est['rotulo'])}.** {_e(est['texto'])}")
-    st.markdown(f"**{_e(conc['rotulo'])}.** {_e(conc['texto'])}")
+    st.caption(_br(hist["limite_da_evidencia"]))
+    if est.get("situacao") != ESTIMATIVA_OCULTA:
+        st.markdown(f"**{_e(est['rotulo'])}.** {_e(est['texto'])}")
+    if conc.get("situacao") != CONCLUSAO_OCULTA:
+        st.markdown(f"**{_e(conc['rotulo'])}.** {_e(conc['texto'])}")
     st.markdown("**Limitações**")
     for item in dados["limitacoes"]:
         st.markdown(f"- {_e(item)}")
     st.markdown("**O que não se pode concluir**")
     for item in dados["o_que_nao_pode_ser_concluido"]:
         st.markdown(f"- {_e(item)}")
-    st.caption(dados["nota_educativa"])
+    st.caption(_br(dados["nota_educativa"]))
 
 
 def _motivo(codigo: str) -> str:

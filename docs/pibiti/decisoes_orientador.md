@@ -2653,3 +2653,38 @@ Por execução: na 1, S 12 de 12, G 8 de 8 e M 8 de 8; na 2, S 12 de 12, G 8 de 
 - **Correção:** `experiments` entrou na lista de pacotes recarregados, com um teste que confere que `experiments/llm_v1_exp/tela.py` está na impressão digital.
 - **Se o erro persistir depois da publicação:** use **Reboot app** no painel do Streamlit Cloud.
 - **Efeito colateral nos testes, corrigido:** com `experiments` na recarga, um teste que monkeypatchava o módulo importado no topo do arquivo passou a falhar na suíte completa, porque outro teste roda o `app/main.py` e troca o objeto do módulo. O teste agora busca o módulo atual em `sys.modules`. A suíte completa passa com 1588 testes e cobertura de 100%. O commit 9f463de saiu com essa falha, e a correção veio no commit seguinte.
+
+## Formato das saídas: exibição contra portão (02/12/2026)
+
+**Proposta trazida pelo autor:** as saídas estavam com cara de template:
+- a mesma estrutura de blocos, mesmo quando não há conteúdo (estimativa e conclusão vazias);
+- datas no formato ISO;
+- texto picado em muitas quebras de parágrafo.
+
+Veio junto um prompt sugerido: texto corrido, datas dd/mm/aaaa, remoção da frase de abstenção da estimativa, das limitações sobre dados históricos e da seção "o que não se pode concluir", e conclusão experimental concreta quando houvesse motor de decisão autorizado. A ressalva da própria proposta já dizia que a conclusão só pode existir com motor autorizado e que, sem ele, o campo deve ficar vazio ou ser omitido.
+
+**Impacto na validação** (registro trazido pelo autor):
+- A mudança de prompt altera as saídas.
+- As planilhas da validação (60 saídas, F2) e o veredito da condição 5 foram calculados com o prompt v1.1.
+- O resultado (20 de 20 e 7 de 8) não se transfere automaticamente para outro formato. Um prompt novo exige nova validação (56 chamadas, teto de US$ 2, duas execuções, cegamento, âncoras aprovadas) antes da liberação.
+- O veredito da condição 5 só vale para o prompt efetivamente validado.
+
+**Confirmação do desenvolvedor:** **não existe motor de decisão experimental autorizado.** Em `core/llm_exp_policy.py`, `AUTHORIZED_DECISION_ENGINES` e `AUTHORIZED_MODELS` estão vazios, e `RECOMMENDATION_ENABLED` é falso. Nenhum outro módulo registra motor. A "Conclusão experimental" sai sempre com o texto fixo de indisponibilidade, e a "Estimativa" sempre como abstenção; o modelo não decide isso.
+
+**Decisão (02/12/2026):**
+- **Aprovado, só exibição, sem tocar em hashes:**
+  - datas em dd/mm/aaaa na tela;
+  - esconder os blocos de estimativa e de conclusão "indisponíveis" quando não há modelo nem motor.
+- **Não aprovado por agora, porque reabre o portão:**
+  - texto corrido;
+  - remoção de boilerplate dos textos fixos (hash `95845577dba9`);
+  - conclusão experimental com conteúdo real, que depende de um motor autorizado que não existe.
+- Qualquer mudança no prompt ou nos textos fixos exige nova calibração e validação, ou dispensa explícita do orientador (DL3, item 6).
+
+**Próximo passo:** aplicar só os ajustes de exibição aprovados. As mudanças que reabrem o portão ficam para um ciclo futuro, com o motor autorizado definido primeiro.
+
+**Execução (02/12/2026), só exibição:**
+- `app/ui/llm_template.py` mostra as datas ISO como dd/mm/aaaa em todos os textos da explicação, inclusive limite, limitações e nota.
+- Os blocos de estimativa e de conclusão ficam ocultos quando estão em `abstencao` ou `nao_disponivel`, o que hoje é sempre o caso. Se um dia houver modelo ou motor autorizado, os blocos voltam a aparecer sem mudança de código.
+- Prompt, esquema, textos fixos, hashes, validador e registro não mudam, e a resposta continua validada inteira antes de aparecer.
+- Testes: a seção na tela não mostra mais "Estimativa experimental" nem "Conclusão experimental", e um teste novo cobre as datas e os blocos ocultos. Suíte completa com 1590 testes.
