@@ -112,6 +112,16 @@ def automaticos(registro: Path = validacao.REGISTRO) -> dict:
             "sg_bloqueados": m["sg_abaixo_do_template_por_bloqueio"], "custo_usd": m["gasto_no_contador_usd"]}
 
 
+def controle(planilhas_: dict, chave: dict) -> dict:
+    """Por avaliador: perfis distintos de notas por fonte e separação das fontes pela nota total."""
+    saida = {}
+    for av_, p in planilhas_.items():
+        perfis = {f: len({tuple(p[i]["notas"][k] for k in ITENS) for i in p if chave[i][1] == f})
+                  for f in (TEMPLATE, MODELO)}
+        saida[av_] = {"perfis": perfis, "separacao": analise.separacao_por_fonte(p, chave)}
+    return saida
+
+
 def _f(v: float) -> str:
     return f"{v:.2f}".replace(".", ",")
 
@@ -137,6 +147,16 @@ def relatorio(planilhas_: dict, chave: dict, resolucoes: Optional[dict], auto: d
     alerta = [NOMES[k] for k in ITENS if max(conc[k]["dominante"]) >= analise.ALERTA_VARIACAO]
     if alerta:
         linhas += ["", f"**Alerta de variação** (≥ 95% das notas iguais em ao menos um avaliador): {', '.join(alerta)}."]
+    linhas += ["", "## Controle de qualidade das notas", "",
+               "| Avaliador | Perfis distintos (template) | Perfis distintos (modelo) | Separação das fontes pela nota total |",
+               "| --- | --- | --- | --- |"]
+    ctrl = controle(planilhas_, chave)
+    for av_, c in ctrl.items():
+        linhas.append(f"| {av_} | {c['perfis'][TEMPLATE]} | {c['perfis'][MODELO]} | {_f(c['separacao'])} |")
+    if any(c["separacao"] >= 0.95 for c in ctrl.values()):
+        linhas += ["", "**Atenção:** a nota total identifica a fonte em pelo menos 95% das saídas. As notas podem refletir "
+                   "o reconhecimento da fonte pelo estilo, e não só a qualidade de cada saída; ver os pontos de "
+                   "controle registrados em `decisoes_orientador.md`."]
     linhas += ["", "## Item 3 — utilidade (igual ou acima do template em pelo menos 70% dos casos S e G)", "",
                "| Caso | Template | Modelo, execução 1 | Modelo, execução 2 | Igual ou acima nas duas |",
                "| --- | --- | --- | --- | --- |"]
@@ -181,6 +201,8 @@ def main(argv: Optional[list] = None) -> int:
     args.add_argument("--pasta", default=str(PASTA))
     args.add_argument("--registro", default=str(validacao.REGISTRO))
     args.add_argument("--sufixo", default="_preenchido")
+    args.add_argument("--terceira", help="planilha preenchida da terceira avaliadora (padrão: "
+                                          "desacordos_terceira_avaliadora<sufixo>.csv na pasta)")
     opts = args.parse_args(argv)
     pasta = Path(opts.pasta)
     try:
@@ -188,7 +210,10 @@ def main(argv: Optional[list] = None) -> int:
         planilhas_ = {av: analise.ler_planilha(pasta / f"{av}{opts.sufixo}.csv", set(chave))
                       for av in planilhas.AVALIADORES}
         lista = analise.desacordos(*(planilhas_[av] for av in planilhas.AVALIADORES))
-        resolvidas = pasta / f"desacordos_terceira_avaliadora{opts.sufixo}.csv"
+        resolvidas = (Path(opts.terceira) if opts.terceira
+                      else pasta / f"desacordos_terceira_avaliadora{opts.sufixo}.csv")
+        if opts.terceira and not resolvidas.exists():
+            raise OSError(f"planilha da terceira avaliadora não encontrada: {resolvidas.name}")
         resolucoes = analise.ler_resolucoes(resolvidas, lista) if resolvidas.exists() else None
         auto = automaticos(Path(opts.registro))
     except (OSError, analise.PlanilhaInvalida, StopIteration) as erro:

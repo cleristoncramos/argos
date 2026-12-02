@@ -58,6 +58,7 @@ def test_relatorio_provisorio_sem_terceira_avaliadora(tmp_path, capsys):
     # G03 tem a execução 2 bloqueada na rodada simulada: conta como "abaixo do template".
     assert "| G03 |" in texto and "bloqueada" in texto
     assert "Item 4 ATENDIDO" in texto and "Alerta de variação" in texto
+    assert "## Controle de qualidade das notas" in texto and "**Atenção:** a nota total identifica a fonte" in texto
     assert "desacordos" in capsys.readouterr().out
 
 
@@ -98,3 +99,22 @@ def test_item4_e_item3_abaixo_do_limiar(tmp_path):
 def test_analise_recusada_sem_planilhas(tmp_path, capsys):
     assert av.main(["--pasta", str(tmp_path), "--registro", str(tmp_path / "x.jsonl")]) == 2
     assert "Análise não feita" in capsys.readouterr().out
+
+
+def test_terceira_avaliadora_com_outro_nome(tmp_path, capsys):
+    pasta = _planilhas(tmp_path)
+    _preencher(pasta, lambda f, c, i: 4, lambda f, c, i, v: v - 1 if (f == "template" and c == "G01") else v)
+    reg = str(_registro(tmp_path))
+    assert av.main(["--pasta", str(pasta), "--registro", reg]) == 0
+    with (pasta / "desacordos_terceira_avaliadora.csv").open(encoding="utf-8-sig") as f:
+        linhas = list(csv.DictReader(f, delimiter=";"))
+    for l in linhas:
+        l["nota_final"] = l["nota_avaliador_2"]
+    outro = pasta / "desacordos_terceira_avaliadora_2_preenchido.csv"
+    with outro.open("w", newline="", encoding="utf-8-sig") as f:
+        w = csv.DictWriter(f, fieldnames=list(linhas[0]), delimiter=";")
+        w.writeheader()
+        w.writerows(linhas)
+    assert av.main(["--pasta", str(pasta), "--registro", reg, "--terceira", str(pasta / "nao_existe.csv")]) == 2
+    assert av.main(["--pasta", str(pasta), "--registro", reg, "--terceira", str(outro)]) == 0
+    assert "resultado final" in (pasta / "relatorio_validacao.md").read_text(encoding="utf-8")

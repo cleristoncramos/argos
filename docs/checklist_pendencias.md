@@ -598,7 +598,8 @@ Etapa 0 — revisão de escopo:
   - [x] Entrega das planilhas da validação autorizada (02/12/2026)
   - [x] Avaliação cega devolvida (01/12/2026): provisório com item 3 em 20/20 e item 4 atendido; 8 desacordos
   - [ ] Orientador avalia os pontos de controle (notas constantes por fonte, cegamento por estilo, forma do preenchimento)
-  - [ ] Terceira avaliadora resolve os 8 desacordos; relatório final e veredito da condição 5
+  - [x] Terceira avaliadora resolveu os 8 desacordos; relatório final (02/12/2026): itens 1 a 4 atendidos, condição 5 cumprida pelo critério
+  - [ ] Orientador declara formalmente a condição 5 (após os pontos de controle) e decide sobre sair da abstenção
   - [x] Conjunto de validação `fase2-v1` montado e congelado (01/12/2026, sha256 `c4d70371…`), sem chamadas
   - [ ] Validação: respostas novas (2 execuções), avaliação cega com os mesmos avaliadores, relatório e veredito da condição 5
   - [ ] Se a condição 5 for cumprida: ícone de explicação ao lado de cada gráfico, só no ambiente experimental

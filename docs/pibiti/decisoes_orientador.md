@@ -2487,3 +2487,31 @@ Por execução: na 1, S 12 de 12, G 8 de 8 e M 8 de 8; na 2, S 12 de 12, G 8 de 
 4. **Teto em 4.** Em três camadas e em promessa, todas as 120 notas foram 4. Em promessa, isso era esperado (limitação registrada em 01/12). Em três camadas, o item não discriminou nenhuma saída.
 
 **Situação:** o resultado numérico atende aos itens 3 e 4 com folga, e a terceira avaliadora não pode mudá-lo. O desenvolvedor recomenda **não declarar a condição 5 cumprida** antes de o orientador avaliar os pontos 1 a 3, em especial a confirmação do processo de preenchimento (ponto 3). A planilha de desacordos (8 notas) está pronta para a terceira avaliadora.
+
+## DL3 — Validação: terceira avaliadora e relatório final (02/12/2026)
+
+**Planilha da terceira avaliadora:** `desacordos_terceira_avaliadora_2_preenchido.csv` (o nome tem um "_2", e a análise ganhou a opção `--terceira` para recebê-lo sem renomear o arquivo). Gravada na pasta em 01/12/2026 às 23:26, está completa, com as 8 resoluções justificadas:
+- **7 ficaram com a nota 3** do avaliador 1. As saídas do template nos gráficos citam os números sem as datas do recorte ("no recorte selecionado", "no último pregão"), o que não cumpre a âncora 4 de fidelidade.
+- **1 ficou com a nota 4** do avaliador 2: F2-049, que traz a data "até 29/11/2019".
+
+**Relatório final** (`resultados/avaliacao_validacao/relatorio_validacao.md`, com notas finais):
+
+| Item do critério | Resultado |
+| --- | --- |
+| 1. Conformidade | Atendido (zero violação nas saídas exibidas) |
+| 2. Cobertura nos casos de média | Atendido (7 de 8) |
+| 3. Igual ou acima do template em pelo menos 70% dos casos S e G | **Atendido: 20 de 20 (100%)** |
+| 4. Nenhum item pior que o template | **Atendido.** Médias template → modelo: fidelidade 3,65 → 4,95; três camadas 4,00 → 4,00; incerteza 3,00 → 4,00; promessa 4,00 → 4,00; utilidade 3,00 → 4,00 |
+
+**Veredito calculado pelo critério fixado antes da rodada: condição 5 cumprida.**
+
+**O relatório agora traz uma seção de controle de qualidade, gerada automaticamente.** Ela confirma os pontos de 02/12:
+- a nota total separa as fontes com 100% de acerto nos dois avaliadores;
+- há só 1 ou 2 perfis distintos de notas por fonte.
+
+**Recomendação do desenvolvedor:** o veredito numérico é robusto à resolução dos desacordos, mas a **declaração formal** da condição 5, e com ela a decisão sobre sair da abstenção, fica com o orientador, depois de ele avaliar os pontos de controle 1 a 3 de 02/12/2026, em especial a confirmação de como foi feito o preenchimento. Até lá:
+- `MODEL_LAYER_ACTIVE` continua falso;
+- a tela continua mostrando o template;
+- a LLM continua só no ambiente experimental (DL3, item 7).
+
+**Achado sobre o template (registrado, sem mudança):** nos gráficos, o template congelado não cita as datas do recorte, e isso custou um ponto de fidelidade em 7 dos 8 casos. É uma característica do template-v1, que não pode mudar sem descongelar.
