@@ -603,6 +603,10 @@ Etapa 0 — revisão de escopo:
   - [x] Camada ativa no código (Gemini validado, fallback ao template, contador da tela de US$ 2 e 100 tentativas); versão pública sem mudança
   - [x] Ativação do modo experimental e identificação movidas para Configurações (02/12/2026); outras páginas sem pedido de identidade
   - [ ] Conferência no navegador pelo orientador (Configurações → Modo experimental, identidade da lista, "Explicar" na seção e no ícone, indicação "Gerado por modelo de linguagem")
+  - [x] Suporte ao modo experimental na versão publicada (02/12/2026): lista por segredo, limites por sessão e por dia
+  - [ ] Autor configura no Streamlit Cloud os segredos `GEMINI_API_KEY` e `ARGOS_ACESSO_LISTA_B64` (comando `python -m scripts.lista_acesso segredo`)
+  - [ ] Orientador confirma se a camada na versão publicada exige comunicação ou emenda ao CEP (participantes do O6 fora da lista)
+  - [ ] Anexar ao índice de mensagens a autorização do orientador para a versão publicada
   - [x] Teto da tela confirmado (01/12/2026): US$ 2 e 100 tentativas
   - [x] Conjunto de validação `fase2-v1` montado e congelado (01/12/2026, sha256 `c4d70371…`), sem chamadas
   - [ ] Validação: respostas novas (2 execuções), avaliação cega com os mesmos avaliadores, relatório e veredito da condição 5

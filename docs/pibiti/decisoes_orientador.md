@@ -2617,3 +2617,33 @@ Por execução: na 1, S 12 de 12, G 8 de 8 e M 8 de 8; na 2, S 12 de 12, G 8 de 
 7. **Conferência no navegador pelo desenvolvedor**, sem a variável de ambiente e com a lista desta instalação: a aba aparece, e ligar o controle mostra o pedido de identidade. O desenvolvedor não digitou nenhuma identidade.
 
 **Para o orientador:** a mudança é só de interface, e as condições de acesso decididas continuam as mesmas. Na conferência no navegador, o orientador entra em Configurações → Modo experimental, liga o controle, informa a identidade e depois usa "Explicar" na Análise Individual ou nos ícones.
+
+## Modo experimental restrito na versão publicada (02/12/2026)
+
+**Pedido do autor (02/12/2026):** os recursos do modo experimental passam a ser exibidos também na versão publicada no Streamlit Cloud.
+
+**Respostas do autor às três perguntas do desenvolvedor:**
+1. **Autorização do orientador:** "Já autorizado", informado pelo autor. A decisão de 01/12/2026 falava em "ambiente experimental restrito", e a DL3 (item 7) mantinha a LLM fora da versão pública para evitar emenda ao CEP. **A autorização está registrada aqui como informada pelo autor; convém anexar a mensagem do orientador ao índice de mensagens.**
+2. **Identidade no Cloud:** identidade **digitada**, como na instalação local, e não o login verificado do Streamlit.
+   - **Risco aceito pelo autor:** na página pública, qualquer pessoa que souber uma identidade da lista consegue entrar e usar a chave do Gemini.
+   - **Mitigação:** os limites do item 3.
+3. **Custo:** além do contador em arquivo, um **limite por sessão e um limite por dia**.
+
+**Execução:**
+1. **Lista de acesso a partir de segredo** (`core/llm_exp_access.py`):
+   - Com `ARGOS_ACESSO_LISTA_B64` (segredo do app; o Streamlit Cloud expõe os segredos como variáveis de ambiente), a lista é decodificada e gravada na pasta temporária do sistema, fora do repositório.
+   - Ela passa pela mesma conferência de hash aprovado e de formato. Base64 inválido vira lista ilegível, e ninguém entra.
+   - `ARGOS_ACESSO_LISTA` continua com precedência; sem nenhuma das duas, vale `~/.argos`.
+2. **Comando novo** `python -m scripts.lista_acesso segredo`: confere a lista com o hash aprovado e imprime, só no terminal de quem roda, a linha a colar nos segredos do app. A linha contém as identidades em base64, nunca vai para o Git, e o desenvolvedor não a gera.
+3. **Limites** (`core/llm_service.py`: `DailyLimiter` e `CombinedLimiter`; valores em `core/llm_provider.py`):
+   - por sessão do navegador: 10 explicações e US$ 0,10;
+   - por dia (horário de Brasília), compartilhado por todas as sessões do processo: 50 explicações e US$ 0,50;
+   - mais o contador da tela, de US$ 2 e 100 tentativas.
+
+   O primeiro limite atingido devolve o template, com o motivo na tela. O disco do Cloud é apagado quando o app reinicia, o que pode zerar o contador em arquivo e o limite diário; o gasto real se acompanha no console do Google.
+4. **Como fica a versão publicada:** **sem os segredos, nada muda**: a aba "Modo experimental" não aparece, e nenhuma página mostra a camada. Com os segredos (`GEMINI_API_KEY` e `ARGOS_ACESSO_LISTA_B64`), a aba aparece em Configurações, e o fluxo é o mesmo da instalação local.
+5. **Registro de acesso no Cloud:** fica em arquivo no disco do app, que é apagado quando o app reinicia. Esse é um limite da auditoria na versão publicada.
+6. **Documentação:** README, nas seções Configuração (variáveis novas) e Publicação (como ativar no Cloud).
+7. **Testes:** suíte completa com 1588 testes e cobertura de 100%. Há testes novos da lista vinda do segredo, do comando `segredo` e dos limites diário e combinado, e o `conftest` também isola `ARGOS_ACESSO_LISTA_B64`.
+
+**Ponto de atenção para o CEP:** a versão publicada passa a ter, com os segredos configurados, uma camada que o protocolo submetido dizia não exibir aos participantes do O6. O acesso é nominal e os participantes não estão na lista, mas vale o orientador confirmar se isso exige comunicação ou emenda ao CEP antes de configurar os segredos no Cloud.

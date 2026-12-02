@@ -19,11 +19,14 @@ Formato da lista:
 
 from __future__ import annotations
 
+import base64
+import binascii
 import hashlib
 import json
 import os
 import re
 import secrets
+import tempfile
 from dataclasses import dataclass
 from datetime import datetime
 from pathlib import Path
@@ -34,6 +37,12 @@ from core.clock import now_brasilia
 MAX_CONTAS = 5
 LISTA_VAR = "ARGOS_ACESSO_LISTA"
 LISTA_PADRAO = Path.home() / ".argos" / "acesso_experimental.json"
+# Versão publicada (Streamlit Cloud; pedido do autor de 02/12/2026, com autorização do orientador informada
+# por ele): a lista vem de um segredo do app, em base64 (os bytes exatos, para o hash conferir). O Streamlit
+# Cloud expõe os segredos de primeiro nível como variáveis de ambiente. A lista é gravada numa pasta
+# temporária do sistema, fora do repositório, e passa pela mesma conferência de hash e de formato.
+LISTA_SEGREDO_VAR = "ARGOS_ACESSO_LISTA_B64"
+LISTA_DO_SEGREDO = Path(tempfile.gettempdir()) / "argos" / "acesso_experimental.json"
 REGISTRO = Path(__file__).resolve().parent.parent / "logs" / "acesso_experimental.jsonl"
 RAIZ_DO_REPOSITORIO = Path(__file__).resolve().parent.parent
 
@@ -74,10 +83,38 @@ class Decisao:
         return self.motivo in MOTIVOS_DA_LISTA
 
 
-def caminho_da_lista(env: Optional[Mapping] = None) -> Path:
+def caminho_da_lista(env: Optional[Mapping] = None, destino: Optional[Path] = None) -> Path:
+    """O arquivo indicado em ARGOS_ACESSO_LISTA; senão, a lista do segredo (se houver); senão, ~/.argos."""
     env = os.environ if env is None else env
     valor = str(env.get(LISTA_VAR, "")).strip()
-    return Path(valor).expanduser() if valor else LISTA_PADRAO
+    if valor:
+        return Path(valor).expanduser()
+    segredo = str(env.get(LISTA_SEGREDO_VAR, "")).strip()
+    if segredo:
+        return lista_do_segredo(segredo, destino or LISTA_DO_SEGREDO)
+    return LISTA_PADRAO
+
+
+def lista_do_segredo(valor_b64: str, destino: Path) -> Path:
+    """Grava os bytes do segredo (base64) em `destino`, só se mudaram. Base64 inválido: lista ilegível."""
+    try:
+        conteudo = base64.b64decode(valor_b64, validate=True)
+    except (binascii.Error, ValueError):
+        conteudo = b"segredo em base64 invalido"
+    destino = Path(destino)
+    try:
+        if not destino.is_file() or destino.read_bytes() != conteudo:
+            destino.parent.mkdir(parents=True, exist_ok=True)
+            destino.write_bytes(conteudo)
+    except OSError:  # pasta temporária indisponível: a lista fica ausente e ninguém entra
+        pass
+    return destino
+
+
+def segredo_da_lista(conteudo: bytes) -> str:
+    """A linha do arquivo de segredos do Streamlit com a lista em base64 (não imprimir em lugar público)."""
+    return f'{LISTA_SEGREDO_VAR} = "{base64.b64encode(conteudo).decode("ascii")}"'
+
 
 
 def normalizar(identidade: Optional[str]) -> str:

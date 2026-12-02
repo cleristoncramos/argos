@@ -157,3 +157,53 @@ def test_script_recusa(tmp_path, capsys, monkeypatch):
     assert lista_acesso.main(["conferir", "--lista", str(tmp_path / "nao.json")]) == 2
     monkeypatch.setenv(acc.LISTA_VAR, str(tmp_path / "env.json"))
     assert lista_acesso.main(["conferir"]) == 2 and "env.json" in capsys.readouterr().out
+
+
+# ---------------------------------------------------------------- lista vinda do segredo (versão publicada, 02/12/2026)
+
+
+def test_lista_vinda_do_segredo_em_base64(tmp_path, monkeypatch):
+    import base64
+    from core import llm_exp_access as acc
+    conteudo = acc.montar_lista(["ana@exemplo.org"], sal="0123456789abcdef0123")
+    linha = acc.segredo_da_lista(conteudo)
+    assert linha.startswith('ARGOS_ACESSO_LISTA_B64 = "') and "ana@" not in linha
+    valor = linha.split('"')[1]
+    destino = tmp_path / "tmp" / "acesso.json"
+    env = {acc.LISTA_SEGREDO_VAR: valor}
+    assert acc.caminho_da_lista(env, destino) == destino and destino.read_bytes() == conteudo
+    antes = destino.stat().st_mtime_ns
+    acc.caminho_da_lista(env, destino)                                    # mesmo conteúdo: não regrava
+    assert destino.stat().st_mtime_ns == antes
+    decisao = acc.verificar("ana@exemplo.org", acc.METODO_DECLARADO, caminho=acc.caminho_da_lista(env, destino),
+                            hash_aprovado=acc.sha256(conteudo))
+    assert decisao.permitido and decisao.codigo == "P01"
+    # A variável do arquivo tem precedência; sem nenhuma das duas, vale ~/.argos.
+    assert acc.caminho_da_lista({acc.LISTA_VAR: str(tmp_path / "x.json"), **env}, destino) == tmp_path / "x.json"
+    assert acc.caminho_da_lista({}, destino) == acc.LISTA_PADRAO
+    # Base64 inválido vira lista ilegível: ninguém entra.
+    acc.caminho_da_lista({acc.LISTA_SEGREDO_VAR: "não é base64!"}, destino)
+    assert destino.read_bytes() == b"segredo em base64 invalido"
+    assert base64.b64decode(valor) == conteudo
+
+
+def test_segredo_com_pasta_indisponivel(tmp_path, monkeypatch):
+    from core import llm_exp_access as acc
+    bloqueio = tmp_path / "arquivo"
+    bloqueio.write_text("x", encoding="utf-8")
+    destino = bloqueio / "acesso.json"                                    # o "pai" é um arquivo: falha ao criar
+    assert acc.lista_do_segredo("YWJj", destino) == destino and not destino.exists()
+
+
+def test_comando_segredo(tmp_path, monkeypatch, capsys):
+    from scripts import lista_acesso
+    acc = lista_acesso.acc            # o módulo que o script usa (outro teste pode recarregar o módulo)
+    conteudo = acc.montar_lista(["ana@exemplo.org"], sal="0123456789abcdef0123")
+    caminho = tmp_path / "acesso.json"
+    caminho.write_bytes(conteudo)
+    monkeypatch.setattr(acc, "APPROVED_ACCESS_LIST_HASH", acc.sha256(conteudo))
+    assert lista_acesso.main(["segredo", "--lista", str(caminho)]) == 0
+    assert acc.segredo_da_lista(conteudo) in capsys.readouterr().out
+    monkeypatch.setattr(acc, "APPROVED_ACCESS_LIST_HASH", "0" * 64)
+    assert lista_acesso.main(["segredo", "--lista", str(caminho)]) == 2
+    assert "Segredo não gerado" in capsys.readouterr().out

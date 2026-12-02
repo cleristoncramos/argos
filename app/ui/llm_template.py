@@ -24,7 +24,7 @@ from app.ui import experimental_mode
 from app.ui.catalog_state import preferred_provider
 from core import llm_provider as lp
 from core.llm_render import format_value
-from core.llm_service import UsageLimiter, context_key
+from core.llm_service import CombinedLimiter, DailyLimiter, UsageLimiter, context_key
 from experiments.llm_v1_exp import gemini, tela
 
 TITULO = "Explicação assistida (ambiente experimental)"
@@ -42,6 +42,10 @@ MOTIVOS = {
     "sem_chave": "a chave do provedor não está configurada",
     "validacao_reprovada": "a resposta do modelo não passou nas verificações",
     "contador_indisponivel": "o contador de custo não pôde ser aberto",
+    "limite_de_uso": "o limite de explicações com o modelo nesta sessão foi atingido",
+    "limite_de_custo": "o limite de custo desta sessão foi atingido",
+    "limite_de_uso_diario": "o limite diário de explicações com o modelo foi atingido",
+    "limite_de_custo_diario": "o limite diário de custo foi atingido",
 }
 LIMITER_KEY = "tpl_limiter"
 SO_DIARIO = "A explicação assistida está disponível só na frequência diária: o texto descreve pregões."
@@ -90,6 +94,12 @@ def _origem(resultado) -> None:
         st.caption(ORIGEM_TEMPLATE.format(motivo=_motivo(resultado.motivo_do_template)))
 
 
+@st.cache_resource
+def _limite_diario() -> DailyLimiter:
+    """Um só limite diário para todas as sessões do processo (versão publicada, 02/12/2026)."""
+    return DailyLimiter(lp.SCREEN_DAILY_MAX_CALLS, lp.SCREEN_DAILY_CAP_USD)
+
+
 def _explicar(recurso: str, ctx: dict):
     """Modelo validado com fallback ao template; o contador é o da tela (core/llm_provider.py)."""
     provedor = preferred_provider()
@@ -100,7 +110,9 @@ def _explicar(recurso: str, ctx: dict):
         resultado = tela.explicar(recurso, ctx)
         resultado.motivo_do_template = "contador_indisponivel"
         return resultado
-    limiter = st.session_state.setdefault(LIMITER_KEY, UsageLimiter())
+    sessao = st.session_state.setdefault(
+        LIMITER_KEY, UsageLimiter(max_calls=lp.SCREEN_SESSION_MAX_CALLS, max_cost_usd=lp.SCREEN_SESSION_CAP_USD))
+    limiter = CombinedLimiter(sessao, _limite_diario())
     return tela.explicar_com_modelo(recurso, ctx, provedor=provedor, chave=chave, ledger=ledger, limiter=limiter)
 
 

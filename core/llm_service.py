@@ -18,6 +18,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import threading
 import time
 from dataclasses import dataclass, field
 from datetime import datetime, timezone
@@ -74,6 +75,55 @@ class UsageLimiter:
     def record(self, cost_usd: float = 0.0) -> None:
         self.calls += 1
         self.cost_usd += cost_usd
+
+
+class DailyLimiter:
+    """
+    Limite por dia (horário de Brasília) compartilhado pelo processo: um UsageLimiter novo a cada dia.
+    Usado na versão publicada (02/12/2026), onde o contador em arquivo pode zerar quando o app reinicia.
+    Os motivos ganham o sufixo "_diario" (por exemplo, "limite_de_uso_diario").
+    """
+
+    def __init__(self, max_calls: int, max_cost_usd: float, today: Optional[Callable] = None) -> None:
+        from core.clock import today_brasilia
+        self.max_calls, self.max_cost_usd = max_calls, max_cost_usd
+        self._today = today or today_brasilia
+        self.day = None
+        self._usage: Optional[UsageLimiter] = None
+        self._lock = threading.Lock()
+
+    def _current(self) -> UsageLimiter:
+        day = self._today()
+        if day != self.day:
+            self.day, self._usage = day, UsageLimiter(self.max_calls, self.max_cost_usd)
+        return self._usage
+
+    def check(self) -> Optional[str]:
+        with self._lock:
+            reason = self._current().check()
+        return f"{reason}_diario" if reason else None
+
+    def record(self, cost_usd: float = 0.0) -> None:
+        with self._lock:
+            self._current().record(cost_usd)
+
+
+class CombinedLimiter:
+    """Vários limites ao mesmo tempo (por exemplo, o da sessão e o do dia): o primeiro que barrar vale."""
+
+    def __init__(self, *limiters) -> None:
+        self.limiters = limiters
+
+    def check(self) -> Optional[str]:
+        for limiter in self.limiters:
+            reason = limiter.check()
+            if reason:
+                return reason
+        return None
+
+    def record(self, cost_usd: float = 0.0) -> None:
+        for limiter in self.limiters:
+            limiter.record(cost_usd)
 
 
 @dataclass

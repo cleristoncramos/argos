@@ -13,6 +13,7 @@ ENV_VARS = (
     "XAI_API_KEY",
     "GEMINI_API_KEY",
     "ARGOS_AMBIENTE",
+    "ARGOS_ACESSO_LISTA_B64",
 )
 
 

@@ -933,3 +933,24 @@ def test_v1_1_aprovado_e_exibido_e_v1_0_so_em_avaliacao():
     assert result.status == es.STATUS_EVALUATION and not result.shown
     assert "Você é um educador" not in transport.payload["messages"][0]["content"]
     assert result.log["prompt_hash"] == "f41d1cf2a5fc"
+
+
+# --- Limites da versão publicada (02/12/2026) -------------------------------------------------
+
+
+def test_limite_diario_e_combinado():
+    from datetime import date
+    from core.llm_service import CombinedLimiter, DailyLimiter, UsageLimiter
+    dia = {"d": date(2026, 12, 2)}
+    diario = DailyLimiter(2, 1.0, today=lambda: dia["d"])
+    sessao = UsageLimiter(max_calls=5, max_cost_usd=0.10)
+    junto = CombinedLimiter(sessao, diario)
+    assert junto.check() is None
+    junto.record(0.01)
+    junto.record(0.01)
+    assert junto.check() == "limite_de_uso_diario" and sessao.calls == 2
+    dia["d"] = date(2026, 12, 3)                                   # dia novo: o limite diário recomeça
+    assert diario.check() is None and junto.check() is None
+    junto.record(0.20)
+    assert junto.check() == "limite_de_custo"                      # o da sessão barra primeiro
+    assert DailyLimiter(1, 0.5).check() is None                    # relógio padrão (Brasília)

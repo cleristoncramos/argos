@@ -227,7 +227,7 @@ O Argos tem duas camadas de explicação por modelo de linguagem, com protocolos
 | Camada | Situação | Uso |
 | --- | --- | --- |
 | **v0.6** (etapa 7B) | Implementada e **desligada por padrão** (`ARGOS_LLM_MODE=off`) | Texto educativo a partir das métricas de uma tela, com prompt congelado (impressão `e3b3574b7430`), resposta em JSON validada antes de exibir, limites de uso e custo e texto fixo de reserva. No modo de demonstração, usa só respostas gravadas e validadas. Detalhes em [`docs/llm_7b_implementacao.md`](docs/llm_7b_implementacao.md) |
-| **v1.0-experimental** | Em **avaliação de pesquisa**; **não aparece na versão pública** | Explica separadamente a observação histórica, a estimativa de um modelo autorizado e a conclusão de um motor de decisão. Como nenhum modelo preditivo nem motor de decisão está autorizado pela política, toda estimativa sai como abstenção. Protocolo em [`docs/protocolo_llm_v1.0-experimental.md`](docs/protocolo_llm_v1.0-experimental.md) |
+| **v1.0-experimental** | **Liberada no modo experimental restrito** (01/12/2026), com acesso nominal ativado em Configurações, inclusive na versão publicada (02/12/2026) | Explica separadamente a observação histórica, a estimativa de um modelo autorizado e a conclusão de um motor de decisão. Como nenhum modelo preditivo nem motor de decisão está autorizado pela política, toda estimativa sai como abstenção. Protocolo em [`docs/protocolo_llm_v1.0-experimental.md`](docs/protocolo_llm_v1.0-experimental.md) |
 
 **Rodada de avaliação da v1.0-experimental (fase 1):**
 
@@ -473,6 +473,10 @@ A aplicação funciona sem nenhuma configuração adicional. Os recursos opciona
 | `OPENAI_API_KEY` | chave da API | Necessária apenas no modo `live` da explicação assistida v0.6 |
 | `ARGOS_LLM_RECORD` | `1` | No modo `live`, grava as respostas aprovadas para uso posterior no modo `demo` |
 | `XAI_API_KEY` | chave da API da xAI | Só para a rodada de avaliação da camada v1.0-experimental; fica no ambiente de quem executa a rodada, nunca no repositório, em log ou no navegador |
+| `GEMINI_API_KEY` | chave da API do Gemini | Explicação assistida com modelo no modo experimental restrito (provedor validado). Sem ela, a explicação usa o template |
+| `ARGOS_ACESSO_LISTA` | caminho | Lista de acesso nominal do modo experimental (padrão: `~/.argos/acesso_experimental.json`, fora do repositório) |
+| `ARGOS_ACESSO_LISTA_B64` | lista em base64 | Na versão publicada, a lista de acesso vem deste segredo (gerado por `python -m scripts.lista_acesso segredo`) |
+| `ARGOS_AMBIENTE` | `experimental_restrito` | Opcional: abre com o modo experimental já ligado; a identidade continua sendo pedida em Configurações |
 
 ---
 
@@ -548,6 +552,8 @@ A aplicação é publicada no **Streamlit Community Cloud**, integrado ao GitHub
 | Endereço | [argos-datalab.streamlit.app](https://argos-datalab.streamlit.app) |
 
 O endereço mantém o identificador técnico criado na primeira publicação do app; o nome do sistema é **Argos — Plataforma de Análise Histórica de Ativos Financeiros**.
+
+**Modo experimental restrito na versão publicada (02/12/2026).** Para a aba "Modo experimental" aparecer em Configurações no Streamlit Cloud, coloque nos segredos do app (**Settings → Secrets**) duas linhas: a `GEMINI_API_KEY` e a `ARGOS_ACESSO_LISTA_B64`, gerada na máquina do pesquisador com `python -m scripts.lista_acesso segredo` (ela contém as identidades da lista; nunca vai para o Git). A lista precisa conferir com o hash aprovado. Sem esses segredos, a versão publicada fica como antes. Como o disco do Cloud é apagado quando o app reinicia, além do contador da tela (US$ 2 e 100 tentativas) valem um limite por sessão (10 explicações e US$ 0,10) e um limite diário compartilhado (50 explicações e US$ 0,50); o gasto real se acompanha no console do Google.
 
 Cada push na `main` dispara uma nova publicação. O Streamlit só recarrega sozinho os módulos da pasta `app/`; por isso, a cada execução, [`app/reload_guard.py`](app/reload_guard.py) verifica se os arquivos de `core/` e `app/` mudaram e, se mudaram, descarta da memória os módulos antigos. Essa limpeza é feita por uma sessão de cada vez e preserva os módulos que outra sessão ainda está importando. Alterações em `.streamlit/config.toml` podem exigir **Reboot app** no painel do Streamlit Cloud.
 

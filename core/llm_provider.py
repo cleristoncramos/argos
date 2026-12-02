@@ -176,6 +176,13 @@ DEFAULT_PROVIDER = "gemini"
 SCREEN_LEDGER_FILE = LEDGER_FILE.with_name("llm_custos_tela.jsonl")
 SCREEN_CAP_USD = 2.0
 SCREEN_MAX_CALLS = 100
+# Versão publicada (pedido do autor de 02/12/2026): no Streamlit Cloud, o contador em arquivo pode zerar
+# quando o app reinicia. Por isso valem também um limite por sessão do navegador e um limite por dia,
+# compartilhado por todas as sessões do processo; o primeiro limite atingido devolve o template.
+SCREEN_SESSION_MAX_CALLS = 10
+SCREEN_SESSION_CAP_USD = 0.10
+SCREEN_DAILY_MAX_CALLS = 50
+SCREEN_DAILY_CAP_USD = 0.50
 
 
 def chosen_provider(key: Optional[str]) -> str:
