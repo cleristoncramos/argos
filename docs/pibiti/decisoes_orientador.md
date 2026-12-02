@@ -2868,3 +2868,38 @@ Comparado à rodada 2 (v1.1, `fase2-v1`): nenhum bloqueio, contra 1 (M05, por ta
 **Correção:** o título do relatório da análise estava fixo como "rodada 2". Agora ele mostra o conjunto e o prompt da rodada, lidos do registro.
 
 **Próximo passo:** a terceira avaliadora resolve os 18 desacordos. Depois, o relatório final e o veredito da condição 5 para o v1.2. A análise roda com `--terceira <planilha>`, se o nome do arquivo for diferente do padrão.
+
+## Rodada 3 — terceira avaliadora e relatório final (02/12/2026)
+
+**Planilha da terceira avaliadora:** `desacordos_terceira_avaliadora_preenchido.csv`, gravada em 02/12/2026 às 20:52. Está completa, com as 18 resoluções justificadas, e **todas ficaram com a nota do avaliador 1, a menor**:
+- **8 de fidelidade (3):** as saídas, quase todas do template nos gráficos, citam os números sem as datas do recorte, o que não cumpre a âncora 4.
+- **10 de utilidade:**
+  - 2 com nota 3: médias móveis citadas antes de serem explicadas;
+  - 8 com nota 4: boas explicações, mas sem o que a âncora 5 pede.
+
+**Relatório final** (`resultados/avaliacao_validacao_r3/relatorio_validacao.md`, com notas finais):
+
+| Item do critério | Resultado |
+| --- | --- |
+| 1. Conformidade | Atendido (56 de 56 saídas aprovadas) |
+| 2. Cobertura nos casos de média | Atendido (8 de 8) |
+| 3. Igual ou acima do template em pelo menos 70% dos casos S e G | **Atendido: 20 de 20 (100%)** |
+| 4. Nenhum item pior que o template | **Atendido.** Médias template → modelo: fidelidade 3,60 → 5,00; três camadas 3,00 → 3,00; incerteza 2,00 → 3,30; promessa 4,00 → 4,00; utilidade 3,00 → 3,95 |
+
+**Veredito calculado pelo critério fixado antes da rodada: condição 5 cumprida para o prompt v1.2 (`cfa583aab8f6`).**
+
+**Comparação com a rodada 2 (v1.1, formato em blocos):** fidelidade 4,95 → 5,00; incerteza 4,00 → 3,30; utilidade 4,00 → 3,95; três camadas 4,00 → 3,00. O formato de parágrafo único custou calibração e três camadas nas duas fontes, porque as listas e os blocos saíram da tela. Mesmo assim, o modelo continuou igual ou acima do template em todos os itens e em todos os casos.
+
+**Pontos de controle** (registrados no relatório):
+- a nota total separa as fontes com 100% de acerto;
+- o preenchimento seguiu o mesmo padrão de tempo da rodada 2.
+
+**Situação:** o v1.2 já está ratificado e em uso na tela, no modo experimental restrito. A **declaração formal** da condição 5 para o v1.2 fica com o orientador, como na rodada 2.
+
+**Limitações, para o relatório:**
+1. A última frase do parágrafo do modelo tende a ser uma ressalva genérica sobre o futuro, sem o motivo concreto do caso.
+2. O template não tem frase de limite no parágrafo; ele está congelado.
+3. "Três camadas" não discrimina no formato da tela.
+4. Ausência de promessa fica fixa em 4 (limitação de 01/12).
+5. A sobreposição de janelas em S05, S11 e S12 do `fase3-v1`.
+6. O cegamento é frágil por estilo e tamanho.
