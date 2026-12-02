@@ -257,8 +257,9 @@ PROMPTS = {
     PROMPT_VERSION_V1_1: ("SYSTEM_PROMPT_V1_1", "_INSTRUCTIONS_V1_1"),
     PROMPT_VERSION_V1_2: ("SYSTEM_PROMPT_V1_2", "_INSTRUCTIONS_V1_2"),
 }
-# Versão aprovada (ratificação de 01/12/2026, DL3): é o padrão de todas as funções abaixo.
-APPROVED_VERSION = PROMPT_VERSION_V1_1
+# Versão aprovada: é o padrão de todas as funções abaixo. v1.1 ratificado em 01/12/2026 (DL3); v1.2 ratificado
+# em 02/12/2026 (rodada 3), depois da calibração; a validação da rodada 3 roda com ele.
+APPROVED_VERSION = PROMPT_VERSION_V1_2
 
 
 def _prompt(version: str) -> tuple:

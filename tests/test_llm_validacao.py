@@ -1,4 +1,4 @@
-"""Runner da validação da rodada 2 (DL3): fase2-v1, prompt aprovado, 2 execuções, sem chamadas reais."""
+"""Runner da validação: rodada 3 (fase3-v1, v1.2 aprovado em 02/12/2026), 2 execuções, sem chamadas reais."""
 
 import json
 
@@ -22,14 +22,14 @@ def _simulado(chamadas):
 
 
 def _args(tmp_path, *extra):
-    return ["--registro", str(tmp_path / "reg.jsonl"), "--ledger", str(tmp_path / "c.jsonl"),
+    return ["--rodada", "r3", "--registro", str(tmp_path / "reg.jsonl"), "--ledger", str(tmp_path / "c.jsonl"),
             "--saida", str(tmp_path), *extra]
 
 
 def test_plano_confere_conjunto_e_protocolo(capsys):
-    assert validacao.main(["--plano", "--registro", "nao_existe.jsonl"]) == 0
+    assert validacao.main(["--plano", "--rodada", "r3", "--registro", "nao_existe.jsonl"]) == 0
     saida = capsys.readouterr().out
-    assert "56 chamadas (28 casos x 2 execuções)" in saida and "a6851c23268c" in saida and "fase2-v1" in saida
+    assert "56 chamadas (28 casos x 2 execuções)" in saida and "cfa583aab8f6" in saida and "fase3-v1" in saida
     assert len(validacao.itens(validacao.carregar_conjunto())) == 28
 
 
@@ -44,7 +44,7 @@ def test_recusas_de_conjunto_protocolo_e_chave(tmp_path, monkeypatch, capsys):
         raise AssertionError("deveria recusar")
     assert validacao.main(_args(tmp_path), ler_chave=lambda p: None) == 2
     assert not (tmp_path / "reg.jsonl").exists()
-    monkeypatch.setattr(ep, "SYSTEM_PROMPT_V1_1", "alterado")
+    monkeypatch.setattr(validacao.ep, "SYSTEM_PROMPT_V1_2", "alterado")
     assert validacao.main(_args(tmp_path), ler_chave=lambda p: "k") == 2
     assert "não são os aprovados" in capsys.readouterr().out
 
@@ -57,8 +57,8 @@ def test_rodada_unica(tmp_path, capsys):
     assert len(chamadas) == 56
     registro = [json.loads(l) for l in (tmp_path / "reg.jsonl").read_text("utf-8").splitlines()]
     assert [l["situacao"] for l in registro] == ["iniciada", "concluida"]
-    assert registro[0]["prompt_hash"] == "a6851c23268c" and registro[0]["chamadas_previstas"] == 56
-    assert registro[0]["conjunto_sha256"].startswith("c4d70371")
+    assert registro[0]["prompt_hash"] == "cfa583aab8f6" and registro[0]["chamadas_previstas"] == 56
+    assert registro[0]["conjunto_sha256"].startswith("a7730c14")
     assert "k-secreta" not in (tmp_path / "reg.jsonl").read_text("utf-8")
     m = registro[1]["metricas"]
     assert m["linhas"] == 56 and m["aprovados_nas_duas"] == 0 and m["erros_da_api"] == []
@@ -73,7 +73,7 @@ def test_retomada_so_no_que_falta(tmp_path, capsys):
     reg = tmp_path / "reg.jsonl"
     linhas = reg.read_text("utf-8").splitlines()
     reg.write_text(linhas[0] + "\n", encoding="utf-8")               # sem a conclusão
-    arquivo = next(tmp_path.glob("validacao_r2_*.jsonl"))
+    arquivo = next(tmp_path.glob("validacao_r3_*.jsonl"))
     respostas = arquivo.read_text("utf-8").splitlines()
     arquivo.write_text("\n".join(respostas[:40]) + "\n", encoding="utf-8")
     assert validacao.main(_args(tmp_path), ler_chave=lambda p: "k") == 2

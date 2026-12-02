@@ -543,11 +543,11 @@ def test_bloqueios_antes_da_chamada(context, kw, motivo):
 
 
 def test_aprovacao_vinculada_aos_quatro_hashes_ratificados():
-    """Hashes do v1.1 ratificados na DL3 (01/12/2026); os do v1.0 (DL1-M) e da DL1-H não valem mais."""
-    assert es.APPROVED_HASHES == {"prompt": "a6851c23268c", "esquema": "9a4cb5cb5a0c",
-                                  "impressao": "0a8ce983c760", "textos_fixos": "95845577dba9"}
-    assert es.current_hashes() == es.APPROVED_HASHES and es.APPROVED_FINGERPRINT == "0a8ce983c760"
-    assert es.APPROVED_PROMPT_VERSION == ep.PROMPT_VERSION_V1_1 == ep.APPROVED_VERSION
+    """Hashes do v1.2 ratificados na rodada 3 (02/12/2026); os do v1.1, do v1.0 e da DL1-H não valem mais."""
+    assert es.APPROVED_HASHES == {"prompt": "cfa583aab8f6", "esquema": "9a4cb5cb5a0c",
+                                  "impressao": "d2f35e788309", "textos_fixos": "95845577dba9"}
+    assert es.current_hashes() == es.APPROVED_HASHES and es.APPROVED_FINGERPRINT == "d2f35e788309"
+    assert es.APPROVED_PROMPT_VERSION == ep.PROMPT_VERSION_V1_2 == ep.APPROVED_VERSION
     context = ctx()
     result = es.explain_experimental(context, mode=es.MODE_LIVE, api_key="k", sleep=lambda s: None,
                                      transport=_transport(json.dumps(resposta(context), ensure_ascii=False)))
@@ -562,12 +562,17 @@ def test_aprovacao_vinculada_aos_quatro_hashes_ratificados():
     result = es.explain_experimental(ctx(), mode=es.MODE_LIVE, api_key="k",
                                      approved_fingerprint="b1ee60720f24", approved_hashes=v10)
     assert result.reason == "protocolo_nao_aprovado"                  # nem a do v1.0 (DL1-M)
+    v11 = {"prompt": "a6851c23268c", "esquema": "9a4cb5cb5a0c", "impressao": "0a8ce983c760",
+           "textos_fixos": "95845577dba9"}
+    result = es.explain_experimental(ctx(), mode=es.MODE_LIVE, api_key="k",
+                                     approved_fingerprint="0a8ce983c760", approved_hashes=v11)
+    assert result.reason == "protocolo_nao_aprovado"                  # nem a do v1.1 (DL3)
 
 
 @pytest.mark.parametrize("nome,valor", [
     ("REFUSAL_GUARANTEE", "Outro texto de garantia."),
     ("FALLBACK_TEXT", "Outro fallback."),
-    ("SYSTEM_PROMPT_V1_1", "Outro prompt."),
+    ("SYSTEM_PROMPT_V1_2", "Outro prompt."),
 ])
 def test_qualquer_alteracao_anula_a_aprovacao(monkeypatch, nome, valor):
     monkeypatch.setattr(ep, nome, valor)
@@ -823,7 +828,7 @@ def test_bloqueio_por_hash_mostra_abstencao_e_nao_texto_anterior(monkeypatch, no
 
 
 def test_bloqueio_por_hash_sem_degradacao(monkeypatch):
-    monkeypatch.setattr(ep, "SYSTEM_PROMPT_V1_1", "Prompt alterado.")
+    monkeypatch.setattr(ep, "SYSTEM_PROMPT_V1_2", "Prompt alterado.")
 
     def nunca(*a):
         raise AssertionError("o bloqueio por hash não pode chamar o provedor")
@@ -896,16 +901,18 @@ def test_media_de_periodo_continua_disparando_a_13a():
 # --- Prompt v1.1-experimental (DL3, 01/12/2026) ---------------------------------------------
 
 
-def test_prompt_v1_1_ratificado_e_o_padrao():
+def test_versoes_anteriores_intactas_e_v1_2_padrao():
     assert es.current_hashes() == es.APPROVED_HASHES
-    assert ep.prompt_hash() == ep.prompt_hash(ep.PROMPT_VERSION_V1_1) == "a6851c23268c"
+    assert ep.prompt_hash() == ep.prompt_hash(ep.PROMPT_VERSION_V1_2) == "cfa583aab8f6"
+    assert ep.prompt_hash(ep.PROMPT_VERSION_V1_1) == "a6851c23268c"           # o v1.1 da rodada 2, intacto
     assert ep.prompt_hash(ep.PROMPT_VERSION) == "f41d1cf2a5fc"              # o v1.0 da fase 1, intacto
     assert ep.prompt_fingerprint(ep.PROMPT_VERSION) == "b1ee60720f24" != ep.prompt_fingerprint()
     sistema, usuario = ep.build_messages(ctx(), ep.PROMPT_VERSION_V1_1)
     assert ep.PROMPT_VERSION_V1_1 in sistema["content"] and "Você é um educador" in sistema["content"]
     assert "A amostra é limitada, e isso não indica que o próximo período repetirá o resultado." in sistema["content"]
     assert "para uma pessoa leiga" in usuario["content"]
-    assert ep.build_messages(ctx())[0]["content"] == ep.SYSTEM_PROMPT_V1_1
+    assert ep.build_messages(ctx())[0]["content"] == ep.SYSTEM_PROMPT_V1_2
+    assert ep.build_messages(ctx(), ep.PROMPT_VERSION_V1_1)[0]["content"] == ep.SYSTEM_PROMPT_V1_1
     assert ep.build_messages(ctx(), ep.PROMPT_VERSION)[0]["content"] == ep.SYSTEM_PROMPT
 
 
@@ -916,14 +923,17 @@ def test_versao_de_prompt_desconhecida_e_trecho_ausente():
         ep._replace_once("abc abc", "abc", "x")
 
 
-def test_v1_1_aprovado_e_exibido_e_v1_0_so_em_avaliacao():
+def test_v1_2_aprovado_e_exibido_e_anteriores_so_em_avaliacao():
     context = ctx()
     transport = _transport(json.dumps(resposta(context), ensure_ascii=False))
     mostrado = explain(context, transport=transport)
     assert mostrado.status == es.STATUS_OK and mostrado.shown
-    assert "Você é um educador" in transport.payload["messages"][0]["content"]
-    assert mostrado.log["prompt_version"] == ep.PROMPT_VERSION_V1_1
-    assert mostrado.log["prompt_hash"] == "a6851c23268c"
+    assert "um único parágrafo contínuo" in transport.payload["messages"][0]["content"]
+    assert mostrado.log["prompt_version"] == ep.PROMPT_VERSION_V1_2
+    assert mostrado.log["prompt_hash"] == "cfa583aab8f6"
+    v11 = explain(context, prompt_version=ep.PROMPT_VERSION_V1_1,
+                  transport=_transport(json.dumps(resposta(context), ensure_ascii=False)))
+    assert v11.reason == "versao_de_prompt_nao_aprovada"
     bloqueado = explain(context, prompt_version=ep.PROMPT_VERSION,
                         transport=_transport(json.dumps(resposta(context), ensure_ascii=False)))
     assert bloqueado.reason == "versao_de_prompt_nao_aprovada" and not bloqueado.shown
@@ -959,8 +969,8 @@ def test_limite_diario_e_combinado():
 # --- Prompt v1.2-experimental (proposta de 02/12/2026; rodada 3) --------------------------------
 
 
-def test_prompt_v1_2_so_em_avaliacao_e_v1_1_segue_aprovado():
-    assert ep.APPROVED_VERSION == ep.PROMPT_VERSION_V1_1 and es.current_hashes() == es.APPROVED_HASHES
+def test_prompt_v1_2_ratificado():
+    assert ep.APPROVED_VERSION == ep.PROMPT_VERSION_V1_2 and es.current_hashes() == es.APPROVED_HASHES
     assert ep.prompt_hash(ep.PROMPT_VERSION_V1_2) == "cfa583aab8f6"
     sistema, usuario = ep.build_messages(ctx(), ep.PROMPT_VERSION_V1_2)
     texto = sistema["content"]
@@ -970,9 +980,9 @@ def test_prompt_v1_2_so_em_avaliacao_e_v1_1_segue_aprovado():
     assert "um único parágrafo contínuo" in usuario["content"]
     # Esquema e textos fixos não mudam: as limitações continuam exigidas.
     assert "limitacoes: de 1 a 4 frases curtas" in texto and ep.ESTIMATE_ABSTENTION in texto
-    bloqueado = explain(ctx(), prompt_version=ep.PROMPT_VERSION_V1_2,
-                        transport=_transport(json.dumps(resposta(ctx()), ensure_ascii=False)))
-    assert bloqueado.reason == "versao_de_prompt_nao_aprovada"
+    mostrado = explain(ctx(), prompt_version=ep.PROMPT_VERSION_V1_2,
+                       transport=_transport(json.dumps(resposta(ctx()), ensure_ascii=False)))
+    assert mostrado.shown
 
 
 # --- Datas conferidas contra o contexto (decisão de 02/12/2026, rodada 3) ------------------------

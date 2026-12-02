@@ -2791,3 +2791,20 @@ O autor escolheu a **(b), prompt v1.2 com nova validação**.
 4. **Testes:** a suíte completa passa (1599), com testes novos do template do `fase3-v1`, da trava e das planilhas no formato da tela.
 
 **Próximo passo:** com a ratificação do v1.2 pelo orientador, o v1.2 entra em `APPROVED_HASHES`, a tela passa ao parágrafo único, e vêm a validação (56 chamadas), as planilhas, a avaliação cega e o veredito da condição 5.
+
+## Rodada 3 — ratificação do v1.2 e autorização da validação (02/12/2026)
+
+**Ratificado pelo orientador:**
+- o prompt v1.2 (hash `cfa583aab8f6`), cujos hashes entram em `APPROVED_HASHES`;
+- a tela passa ao parágrafo único;
+- a validação roda no `fase3-v1` (56 chamadas, teto de US$ 2).
+
+**Autorizado:**
+- a validação da rodada 3 no `fase3-v1`, no mesmo formato da rodada 2: planilhas no formato da tela, avaliação cega, mesmas âncoras e mesmo critério da condição 5;
+- a trava de segurança (recusa enquanto o v1.1 estiver aprovado), confirmada.
+
+**Execução (02/12/2026):**
+1. **Hashes:** `APPROVED_HASHES` com prompt `cfa583aab8f6`, esquema `9a4cb5cb5a0c` (igual), impressão `d2f35e788309` e textos fixos `95845577dba9` (iguais). `APPROVED_VERSION` passou a ser o v1.2. O v1.1 (`a6851c23268c`) e o v1.0 ficam intactos no código, mas só rodam em rodada de avaliação.
+2. **Tela** (`app/ui/llm_template.py`): a explicação aparece como **um único parágrafo** (`tela.paragrafo_da_tela`), com datas em dd/mm/aaaa, seguido da nota educativa. Os rótulos, os tópicos das métricas, "Limitações" e "O que não se pode concluir" saíram da tela; estimativa e conclusão só aparecem com modelo ou motor autorizado. O template em falha usa o mesmo formato. A indicação de origem e os textos de Configurações agora citam o v1.2.
+3. **Versão publicada:** como o Cloud usa o mesmo código, a explicação com modelo passa ao v1.2 no modo experimental restrito depois da publicação.
+4. **Testes:** os testes que fixavam o v1.1 como aprovado e a tela em blocos foram atualizados, e o do runner passou a usar a rodada 3. Suíte completa: 1599 testes, cobertura de 100%.

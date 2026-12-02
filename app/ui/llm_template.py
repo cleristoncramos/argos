@@ -7,7 +7,7 @@ nada e nenhuma página pede identidade. Acesso nominal (condição 3 do portão)
 é conferida de novo a cada clique, com registro de acesso sem identidade.
 
 Desde a liberação da camada com modelo (orientador, 01/12/2026), o texto vem do modelo validado (Gemini,
-prompt v1.1 aprovado) quando ele é o provedor escolhido em Configurações e há chave; só aparece depois de
+prompt v1.2 aprovado) quando ele é o provedor escolhido em Configurações e há chave; só aparece depois de
 passar nas 17 verificações. Em qualquer falha (provedor não validado, sem chave, teto, API, bloqueio), o
 texto é o do template determinístico (template-v1), também verificado, e a tela diz que é o template.
 """
@@ -24,18 +24,17 @@ import streamlit as st
 from app.ui import experimental_mode
 from app.ui.catalog_state import preferred_provider
 from core import llm_provider as lp
-from core.llm_render import format_value
 from core.llm_service import CombinedLimiter, DailyLimiter, UsageLimiter, context_key
 from experiments.llm_v1_exp import gemini, tela
 
 TITULO = "Explicação assistida (ambiente experimental)"
 AVISO = (
     "Explicação dos dados deste período em linguagem simples, gerada por modelo de linguagem (Gemini, "
-    "prompt v1.1 aprovado) ou, se o modelo não estiver disponível, por regras fixas (template-v1). "
+    "prompt v1.2 aprovado) ou, se o modelo não estiver disponível, por regras fixas (template-v1). "
     "Só aparece depois de passar nas 17 verificações. Descreve dados históricos; não é recomendação de "
     "investimento nem previsão."
 )
-ORIGEM_MODELO = "Gerado por modelo de linguagem ({provedor}, prompt v1.1) e conferido nas 17 verificações."
+ORIGEM_MODELO = "Gerado por modelo de linguagem ({provedor}, prompt v1.2) e conferido nas 17 verificações."
 ORIGEM_TEMPLATE = "Texto do template (regras fixas, sem modelo). Motivo: {motivo}."
 MOTIVOS = {
     "camada_desligada": "a camada com modelo está desligada",
@@ -77,22 +76,13 @@ def _e(texto) -> str:
 
 
 def _mostrar(dados: dict) -> None:
-    hist, est, conc = dados["observacao_historica"], dados["estimativa"], dados["conclusao_experimental"]
-    st.markdown(f"**Resumo.** {_e(dados['resumo'])}")
-    st.markdown(f"**{_e(hist['rotulo'])}.** {_e(hist['texto'])}")
-    for item in hist["metricas_relevantes"]:
-        st.markdown(f"- **{_e(format_value(item['valor'], item['unidade']))}**: {_e(item['leitura'])}")
-    st.caption(_br(hist["limite_da_evidencia"]))
-    if est.get("situacao") != ESTIMATIVA_OCULTA:
-        st.markdown(f"**{_e(est['rotulo'])}.** {_e(est['texto'])}")
-    if conc.get("situacao") != CONCLUSAO_OCULTA:
-        st.markdown(f"**{_e(conc['rotulo'])}.** {_e(conc['texto'])}")
-    st.markdown("**Limitações**")
-    for item in dados["limitacoes"]:
-        st.markdown(f"- {_e(item)}")
-    st.markdown("**O que não se pode concluir**")
-    for item in dados["o_que_nao_pode_ser_concluido"]:
-        st.markdown(f"- {_e(item)}")
+    """
+    Formato da tela do v1.2 (ratificado em 02/12/2026): um único parágrafo (resumo e observação histórica, e
+    estimativa e conclusão só com modelo ou motor autorizado), datas em dd/mm/aaaa, sem os tópicos das
+    métricas e sem "Limitações" nem "O que não se pode concluir" (que continuam gerados e conferidos).
+    Abaixo, a nota educativa. O template em falha aparece no mesmo formato.
+    """
+    st.markdown(_e(tela.paragrafo_da_tela(dados)))
     st.caption(_br(dados["nota_educativa"]))
 
 
@@ -194,7 +184,7 @@ def render_chart_explanation(df: pd.DataFrame, symbol: str, frequency: str, is_r
                              key: str, parametros: Optional[str] = None) -> None:
     """
     Ícone discreto ao lado de um gráfico (desenho da DL3, autorizado em 01/12/2026): abre a explicação do
-    recurso daquele gráfico, no mesmo padrão do botão "Explicar" (acesso nominal, Gemini com o prompt v1.1,
+    recurso daquele gráfico, no mesmo padrão do botão "Explicar" (acesso nominal, Gemini com o prompt v1.2,
     17 verificações, template em falha, mesmo contador e teto). No ambiente público não desenha nada.
 
     `parametros`: quando o gráfico usa parâmetros escolhidos pelo usuário diferentes dos validados (por

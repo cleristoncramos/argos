@@ -24,17 +24,18 @@ def test_template_do_fase3_congelado_e_aprovado(capsys):
         raise AssertionError("deveria recusar")
 
 
-def test_validacao_da_rodada_3_espera_a_ratificacao_do_v1_2(tmp_path, capsys, monkeypatch):
+def test_validacao_da_rodada_3_so_com_o_v1_2_aprovado(tmp_path, capsys, monkeypatch):
     args = ["--rodada", "r3", "--registro", str(tmp_path / "reg.jsonl"), "--ledger", str(tmp_path / "c.jsonl"),
             "--saida", str(tmp_path)]
+    ep = validacao.ep              # o módulo que o runner usa (outro teste pode ter recarregado o pacote)
+    # Ratificado em 02/12/2026: o plano usa o fase3-v1 e o v1.2.
+    assert validacao.main(args + ["--plano"]) == 0
+    saida = capsys.readouterr().out
+    assert "conjunto fase3-v1" in saida and "cfa583aab8f6" in saida
+    # A trava: com outra versão aprovada, a rodada 3 recusa.
+    monkeypatch.setattr(ep, "APPROVED_VERSION", ep.PROMPT_VERSION_V1_1)
     assert validacao.main(args, ler_chave=lambda p: "k") == 2
     assert "aguarda a ratificação" in capsys.readouterr().out
-    # Depois da ratificação (v1.2 aprovado e com os hashes conferidos), o plano usa o fase3-v1.
-    ep = validacao.ep              # o módulo que o runner usa (outro teste pode ter recarregado o pacote)
-    monkeypatch.setattr(ep, "APPROVED_VERSION", ep.PROMPT_VERSION_V1_2)
-    monkeypatch.setattr(validacao, "conferir_protocolo", lambda: None)
-    assert validacao.main(args + ["--plano"]) == 0
-    assert "conjunto fase3-v1" in capsys.readouterr().out
     assert validacao.RODADAS["r3"]["registro"].name == "validacao_r3.jsonl"
 
 

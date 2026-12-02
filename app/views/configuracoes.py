@@ -470,7 +470,7 @@ with tab_env:
 EXP_TEXTO = (
     "No modo experimental restrito, as páginas do Argos mostram a **Explicação assistida**: a seção na "
     "Análise Individual e o ícone ✨ ao lado dos gráficos validados. A explicação é gerada pelo modelo de "
-    "linguagem validado (Gemini, prompt v1.1) e conferida nas 17 verificações; se o modelo falhar, o texto é "
+    "linguagem validado (Gemini, prompt v1.2) e conferida nas 17 verificações; se o modelo falhar, o texto é "
     "o do template. O acesso é **nominal**: só identidades da lista de acesso aprovada entram, e cada "
     "explicação é conferida e registrada sem guardar a identidade. A ativação e a identificação ficam só "
     "aqui; as outras páginas não pedem identidade."
@@ -524,7 +524,7 @@ if EXPERIMENTAL_AVAILABLE:
             st.markdown(
                 "Escolha qual provedor a camada com modelo de linguagem usa na Explicação assistida. A camada "
                 "está **ativa só neste ambiente experimental**, liberada pelo orientador em 01/12/2026 depois da "
-                "validação da rodada 2. **Só o Gemini foi validado** (prompt v1.1): com ele, a explicação é gerada "
+                "validação da rodada 2. **Só o Gemini foi validado** (prompt v1.2): com ele, a explicação é gerada "
                 "pelo modelo e conferida nas 17 verificações. Com outro provedor, ou se o modelo falhar, o texto "
                 "é o do template, sem chamada."
             )

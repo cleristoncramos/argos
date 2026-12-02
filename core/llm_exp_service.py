@@ -59,10 +59,14 @@ from core.llm_service import (
 # v1.0); o esquema e os textos fixos não mudaram (condição 2 reconfirmada). O v1.0 só roda em rodada de
 # avaliação.
 APPROVED_PROMPT_VERSION = ep.APPROVED_VERSION
+#
+# Rodada 3 (02/12/2026): o orientador ratificou o prompt v1.2-experimental congelado ao fim da calibração
+# (iteração 2). Os hashes do v1.2 substituem os do v1.1 (prompt a6851c23268c, impressão 0a8ce983c760);
+# esquema e textos fixos não mudaram. O v1.1 e o v1.0 só rodam em rodada de avaliação.
 APPROVED_HASHES = {
-    "prompt": "a6851c23268c",
+    "prompt": "cfa583aab8f6",
     "esquema": "9a4cb5cb5a0c",
-    "impressao": "0a8ce983c760",
+    "impressao": "d2f35e788309",
     "textos_fixos": "95845577dba9",
 }
 APPROVED_FINGERPRINT: Optional[str] = APPROVED_HASHES["impressao"]

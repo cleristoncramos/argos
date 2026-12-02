@@ -134,13 +134,13 @@ def test_explicacao_na_tela(monkeypatch, acesso):
     assert at.selectbox[0].options == ["Síntese do ativo", "RSI e MACD", "Volatilidade", "Quedas (drawdown)"]
     at.button[0].click().run()
     textos = " ".join(m.value for m in at.markdown)
-    assert "**Resumo.** No recorte selecionado, PETR4.SA" in textos
-    # Exibição (02/12/2026): sem modelo nem motor autorizado, estimativa e conclusão ficam ocultas;
-    # limitações e "o que não se pode concluir" continuam (textos fixos aprovados).
+    # Formato do v1.2 (ratificado em 02/12/2026): um parágrafo, sem rótulos, sem limitações e sem
+    # "o que não se pode concluir"; estimativa e conclusão só com modelo ou motor autorizado.
+    assert "No recorte selecionado, PETR4.SA" in textos and "Resumo." not in textos
     assert "Estimativa experimental" not in textos and "Conclusão experimental" not in textos
-    assert "O que não se pode concluir" in textos and "Limitações" in textos
+    assert "O que não se pode concluir" not in textos and "Limitações" not in textos
     at.selectbox[0].set_value("volatilidade").run()        # contexto novo: resultado anterior some
-    assert "Resumo." not in " ".join(m.value for m in at.markdown)
+    assert "No recorte selecionado" not in " ".join(m.value for m in at.markdown)
     linha = _linhas(acesso.registro)[-1]
     assert (linha["evento"], linha["resultado"], linha["conta"]) == ("explicacao", "permitido", "P01")
 
@@ -180,7 +180,7 @@ def test_acesso_conferido_de_novo_no_clique(monkeypatch, acesso):
     acesso.lista.unlink()                                   # a lista some depois de a tela abrir
     monkeypatch.setattr(modo.acc, "verificar", _verificar_so_na_acao(modo.acc.verificar))
     at.button[0].click().run()
-    assert at.error[0].value == ui.FORA_DA_LISTA and "Resumo." not in " ".join(m.value for m in at.markdown)
+    assert at.error[0].value == ui.FORA_DA_LISTA and "No recorte" not in " ".join(m.value for m in at.markdown)
     assert _linhas(acesso.registro)[-1]["resultado"] == "negado"
 
 
@@ -263,7 +263,7 @@ def test_tela_sem_chave_mostra_o_template_e_o_motivo(monkeypatch, acesso):
     at = _app(monkeypatch, n=150)
     assert ui.AVISO in [c.value for c in at.caption]
     at.button[0].click().run()
-    assert "**Resumo.** No recorte selecionado, PETR4.SA" in " ".join(m.value for m in at.markdown)
+    assert "No recorte selecionado, PETR4.SA" in " ".join(m.value for m in at.markdown)
     assert any(c.value == ui.ORIGEM_TEMPLATE.format(motivo=ui.MOTIVOS["sem_chave"]) for c in at.caption)
 
 
@@ -312,7 +312,7 @@ def test_icone_explica_o_grafico_com_template_sem_chave(monkeypatch, acesso):
     assert any(m.value == f"**{ui.TITULO}: Volatilidade**" for m in at.markdown)
     at.button[0].click().run()
     textos = " ".join(m.value for m in at.markdown)
-    assert "**Resumo.**" in textos and "volatilidade anualizada" in textos.lower()
+    assert "No recorte selecionado" in textos and "volatilidade anualizada" in textos.lower()
     assert any(c.value == ui.ORIGEM_TEMPLATE.format(motivo=ui.MOTIVOS["sem_chave"]) for c in at.caption)
     assert _linhas(acesso.registro)[-1]["evento"] == "explicacao"
 
@@ -351,12 +351,13 @@ def test_exibicao_datas_brasileiras_e_blocos_ocultos(monkeypatch):
     ui._mostrar(base)
     texto = " ".join(escritos)
     assert "13/12/2019" in texto and "2021-12-30" not in texto
-    assert "Estimativa experimental" not in texto and "Conclusão experimental" not in texto
+    assert "abstenção" not in texto and "indisponível" not in texto and "Os dados são históricos" not in texto
+    assert len(escritos) == 2                    # o parágrafo e a nota educativa
     escritos.clear()
     com_motor = {**base, "estimativa": {**base["estimativa"], "situacao": "apresentada"},
                  "conclusao_experimental": {**base["conclusao_experimental"], "situacao": "emitida_pelo_motor"}}
-    ui._mostrar(com_motor)                       # se um dia houver modelo ou motor autorizado, os blocos voltam
-    assert "Estimativa experimental" in " ".join(escritos) and "Conclusão experimental" in " ".join(escritos)
+    ui._mostrar(com_motor)                       # se um dia houver modelo ou motor autorizado, os textos entram
+    assert "abstenção" in escritos[0] and "indisponível" in escritos[0]
 
 
 def test_paragrafo_da_tela_do_v1_2():
