@@ -279,7 +279,9 @@ def parametros() -> dict:
                         "minimo_observacoes_mes": m.MINIMO_OBSERVACOES_MES,
                         "desempate": "menor desvio-padrão; persistindo, o mês mais cedo",
                         "comparacao": "2021 (jan–nov) contra 2016–2020"},
-        "protocolo": {"prompt": ep.prompt_hash(), "esquema": ep.schema_hash(), "impressao": ep.prompt_fingerprint(),
+        # O conjunto da fase 1 registra o protocolo da fase 1 (v1.0), não o aprovado depois (v1.1, DL3).
+        "protocolo": {"prompt": ep.prompt_hash(ep.PROMPT_VERSION), "esquema": ep.schema_hash(),
+                      "impressao": ep.prompt_fingerprint(ep.PROMPT_VERSION),
                       "textos_fixos": ep.fixed_text_hashes()["conjunto"], "verificacoes": 17},
         "contagem": {"registros": 38, "avaliaveis": 34, "chamadas_reais_por_modelo": 33, "chamadas_dois_modelos": 66,
                      "pior_caso": 132, "teto_por_rodada": 200, "saidas_avaliacao_humana": 84},

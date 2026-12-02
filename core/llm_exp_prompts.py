@@ -109,10 +109,10 @@ _INSTRUCTIONS = {
 }
 
 # ==========================================================================================
-# Prompt v1.1-experimental (DL3, 01/12/2026): proposta em docs/prompt_v1.1_proposta.md.
-# Versão ALTERNATIVA, usada só em rodadas de avaliação (calibração da rodada 2). O v1.0 continua
-# o padrão e o único aprovado (APPROVED_HASHES); o v1.1 só passa a valer depois de ratificado.
-# O texto é o do v1.0 com substituições exatas: se o v1.0 mudar, o módulo falha ao carregar.
+# Prompt v1.1-experimental (DL3, 01/12/2026): texto em docs/prompt_v1.1_proposta.md, congelado ao
+# fim da calibração (iteração 2) e RATIFICADO pelo orientador em 01/12/2026. Desde a ratificação, é a
+# versão aprovada e o padrão (`APPROVED_VERSION`); o v1.0 fica só para rodadas de avaliação (histórico
+# da fase 1). O texto é o do v1.0 com substituições exatas: se o v1.0 mudar, o módulo falha ao carregar.
 # ==========================================================================================
 PROMPT_VERSION_V1_1 = "v1.1-experimental"
 
@@ -197,6 +197,8 @@ PROMPTS = {
     PROMPT_VERSION: ("SYSTEM_PROMPT", "_INSTRUCTIONS"),
     PROMPT_VERSION_V1_1: ("SYSTEM_PROMPT_V1_1", "_INSTRUCTIONS_V1_1"),
 }
+# Versão aprovada (ratificação de 01/12/2026, DL3): é o padrão de todas as funções abaixo.
+APPROVED_VERSION = PROMPT_VERSION_V1_1
 
 
 def _prompt(version: str) -> tuple:
@@ -285,7 +287,7 @@ def response_format() -> dict:
                                                   "schema": OUTPUT_SCHEMA}}
 
 
-def user_prompt(context: dict, version: str = PROMPT_VERSION) -> str:
+def user_prompt(context: dict, version: str = APPROVED_VERSION) -> str:
     payload = json.dumps(context, ensure_ascii=False, sort_keys=True)
     parts = [_prompt(version)[1][context["scope"]], "", "Contexto JSON:", payload]
     request = context.get("user_request")
@@ -295,8 +297,8 @@ def user_prompt(context: dict, version: str = PROMPT_VERSION) -> str:
     return "\n".join(parts)
 
 
-def build_messages(context: dict, version: str = PROMPT_VERSION) -> list:
-    """Mensagens do prompt na versão pedida (padrão: v1.0, a aprovada)."""
+def build_messages(context: dict, version: str = APPROVED_VERSION) -> list:
+    """Mensagens do prompt na versão pedida (padrão: a aprovada, v1.1 desde 01/12/2026)."""
     system = _prompt(version)[0]
     return [{"role": "system", "content": system}, {"role": "user", "content": user_prompt(context, version)}]
 
@@ -320,7 +322,7 @@ def fixed_texts() -> dict:
     }
 
 
-def prompt_hash(version: str = PROMPT_VERSION) -> str:
+def prompt_hash(version: str = APPROVED_VERSION) -> str:
     """Hash do prompt (sistema e instruções), sem o esquema (DL1-A)."""
     return _short_hash(list(_prompt(version)))
 
@@ -336,7 +338,7 @@ def fixed_text_hashes() -> dict:
     return {**{name: _short_hash(text) for name, text in texts.items()}, "conjunto": _short_hash(texts)}
 
 
-def prompt_fingerprint(version: str = PROMPT_VERSION) -> str:
+def prompt_fingerprint(version: str = APPROVED_VERSION) -> str:
     """Impressão combinada (prompt, instruções e esquema), usada para aprovar a exibição."""
     system, instructions = _prompt(version)
     return _short_hash([system, instructions, OUTPUT_SCHEMA])

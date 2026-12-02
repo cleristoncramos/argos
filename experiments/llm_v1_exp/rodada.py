@@ -87,13 +87,15 @@ def executar(
     provider: lp.Provider = lp.XAI,
     agora: Callable = lambda: datetime.now(timezone.utc),
     prompt_version: Optional[str] = None,
+    so_execucao: Optional[int] = None,
 ) -> list[dict]:
     """Uma linha por chamada em `saida` (JSONL): caso, execução, situação, versão, tokens e resposta."""
     conhecidos = [a["ticker"] for a in ASSETS]
     limiter = UsageLimiter(max_calls=lp.MAX_CALLS, max_cost_usd=lp.BUDGET_CAP_USD)
     linhas = []
     saida.parent.mkdir(parents=True, exist_ok=True)
-    for execucao in range(1, execucoes + 1):
+    # `so_execucao` roda só aquela execução (retomada de uma rodada interrompida).
+    for execucao in (range(1, execucoes + 1) if so_execucao is None else (so_execucao,)):
         for caso, contexto in itens:
             capturado: dict = {}
 

@@ -18,6 +18,8 @@ def dados():
 
 @pytest.fixture(scope="module")
 def fechamentos():
+    if not (j.SNAPSHOT / "PETR4_SA_ajustado.csv").exists():
+        pytest.skip("snapshot do piloto fora do Git; regeneração só no ambiente do pesquisador")
     return {a: j.carregar_fechamento(a) for a in j.ATIVOS}
 
 

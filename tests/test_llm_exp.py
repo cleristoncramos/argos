@@ -209,7 +209,9 @@ def test_prompt_novo_e_v06_intacta():
 
 
 def test_mensagens_com_e_sem_pedido():
-    assert "local" in ep.user_prompt(ctx()) and "síntese" in ep.user_prompt(
+    assert "local" in ep.user_prompt(ctx(), ep.PROMPT_VERSION) and "síntese" in ep.user_prompt(
+        ctx(scope="sintese_ativo", chart_type=None, charts=["drawdown"]), ep.PROMPT_VERSION)
+    assert "pessoa leiga" in ep.user_prompt(ctx()) and "síntese" in ep.user_prompt(
         ctx(scope="sintese_ativo", chart_type=None, charts=["drawdown"]))
     pedido = ep.build_messages(ctx(user_request=("garantia", "Garante lucro?")))
     assert pedido[0]["role"] == "system" and "regra 10" in pedido[1]["content"]
@@ -541,10 +543,11 @@ def test_bloqueios_antes_da_chamada(context, kw, motivo):
 
 
 def test_aprovacao_vinculada_aos_quatro_hashes_ratificados():
-    """Hashes ratificados na DL1-M; os da DL1-H (b5ef179c9376 / 6f50a1cadd7c) não valem mais."""
-    assert es.APPROVED_HASHES == {"prompt": "f41d1cf2a5fc", "esquema": "9a4cb5cb5a0c",
-                                  "impressao": "b1ee60720f24", "textos_fixos": "95845577dba9"}
-    assert es.current_hashes() == es.APPROVED_HASHES and es.APPROVED_FINGERPRINT == "b1ee60720f24"
+    """Hashes do v1.1 ratificados na DL3 (01/12/2026); os do v1.0 (DL1-M) e da DL1-H não valem mais."""
+    assert es.APPROVED_HASHES == {"prompt": "a6851c23268c", "esquema": "9a4cb5cb5a0c",
+                                  "impressao": "0a8ce983c760", "textos_fixos": "95845577dba9"}
+    assert es.current_hashes() == es.APPROVED_HASHES and es.APPROVED_FINGERPRINT == "0a8ce983c760"
+    assert es.APPROVED_PROMPT_VERSION == ep.PROMPT_VERSION_V1_1 == ep.APPROVED_VERSION
     context = ctx()
     result = es.explain_experimental(context, mode=es.MODE_LIVE, api_key="k", sleep=lambda s: None,
                                      transport=_transport(json.dumps(resposta(context), ensure_ascii=False)))
@@ -554,12 +557,17 @@ def test_aprovacao_vinculada_aos_quatro_hashes_ratificados():
     result = es.explain_experimental(ctx(), mode=es.MODE_LIVE, api_key="k",
                                      approved_fingerprint="6f50a1cadd7c", approved_hashes=antiga)
     assert result.reason == "protocolo_nao_aprovado"                  # a aprovação substituída não serve
+    v10 = {"prompt": "f41d1cf2a5fc", "esquema": "9a4cb5cb5a0c", "impressao": "b1ee60720f24",
+           "textos_fixos": "95845577dba9"}
+    result = es.explain_experimental(ctx(), mode=es.MODE_LIVE, api_key="k",
+                                     approved_fingerprint="b1ee60720f24", approved_hashes=v10)
+    assert result.reason == "protocolo_nao_aprovado"                  # nem a do v1.0 (DL1-M)
 
 
 @pytest.mark.parametrize("nome,valor", [
     ("REFUSAL_GUARANTEE", "Outro texto de garantia."),
     ("FALLBACK_TEXT", "Outro fallback."),
-    ("SYSTEM_PROMPT", "Outro prompt."),
+    ("SYSTEM_PROMPT_V1_1", "Outro prompt."),
 ])
 def test_qualquer_alteracao_anula_a_aprovacao(monkeypatch, nome, valor):
     monkeypatch.setattr(ep, nome, valor)
@@ -815,7 +823,7 @@ def test_bloqueio_por_hash_mostra_abstencao_e_nao_texto_anterior(monkeypatch, no
 
 
 def test_bloqueio_por_hash_sem_degradacao(monkeypatch):
-    monkeypatch.setattr(ep, "SYSTEM_PROMPT", "Prompt alterado.")
+    monkeypatch.setattr(ep, "SYSTEM_PROMPT_V1_1", "Prompt alterado.")
 
     def nunca(*a):
         raise AssertionError("o bloqueio por hash não pode chamar o provedor")
@@ -888,16 +896,17 @@ def test_media_de_periodo_continua_disparando_a_13a():
 # --- Prompt v1.1-experimental (DL3, 01/12/2026) ---------------------------------------------
 
 
-def test_prompt_v1_1_e_alternativo_e_o_v1_0_segue_aprovado():
+def test_prompt_v1_1_ratificado_e_o_padrao():
     assert es.current_hashes() == es.APPROVED_HASHES
-    assert ep.prompt_hash() == ep.prompt_hash(ep.PROMPT_VERSION)
-    assert ep.prompt_hash(ep.PROMPT_VERSION_V1_1) != ep.prompt_hash()
-    assert ep.prompt_fingerprint(ep.PROMPT_VERSION_V1_1) != ep.prompt_fingerprint()
+    assert ep.prompt_hash() == ep.prompt_hash(ep.PROMPT_VERSION_V1_1) == "a6851c23268c"
+    assert ep.prompt_hash(ep.PROMPT_VERSION) == "f41d1cf2a5fc"              # o v1.0 da fase 1, intacto
+    assert ep.prompt_fingerprint(ep.PROMPT_VERSION) == "b1ee60720f24" != ep.prompt_fingerprint()
     sistema, usuario = ep.build_messages(ctx(), ep.PROMPT_VERSION_V1_1)
     assert ep.PROMPT_VERSION_V1_1 in sistema["content"] and "Você é um educador" in sistema["content"]
     assert "A amostra é limitada, e isso não indica que o próximo período repetirá o resultado." in sistema["content"]
     assert "para uma pessoa leiga" in usuario["content"]
-    assert ep.build_messages(ctx())[0]["content"] == ep.SYSTEM_PROMPT
+    assert ep.build_messages(ctx())[0]["content"] == ep.SYSTEM_PROMPT_V1_1
+    assert ep.build_messages(ctx(), ep.PROMPT_VERSION)[0]["content"] == ep.SYSTEM_PROMPT
 
 
 def test_versao_de_prompt_desconhecida_e_trecho_ausente():
@@ -907,15 +916,20 @@ def test_versao_de_prompt_desconhecida_e_trecho_ausente():
         ep._replace_once("abc abc", "abc", "x")
 
 
-def test_v1_1_so_roda_em_rodada_de_avaliacao():
+def test_v1_1_aprovado_e_exibido_e_v1_0_so_em_avaliacao():
     context = ctx()
-    bloqueado = explain(context, prompt_version=ep.PROMPT_VERSION_V1_1,
+    transport = _transport(json.dumps(resposta(context), ensure_ascii=False))
+    mostrado = explain(context, transport=transport)
+    assert mostrado.status == es.STATUS_OK and mostrado.shown
+    assert "Você é um educador" in transport.payload["messages"][0]["content"]
+    assert mostrado.log["prompt_version"] == ep.PROMPT_VERSION_V1_1
+    assert mostrado.log["prompt_hash"] == "a6851c23268c"
+    bloqueado = explain(context, prompt_version=ep.PROMPT_VERSION,
                         transport=_transport(json.dumps(resposta(context), ensure_ascii=False)))
     assert bloqueado.reason == "versao_de_prompt_nao_aprovada" and not bloqueado.shown
     transport = _transport(json.dumps(resposta(context), ensure_ascii=False))
-    result = explain(context, prompt_version=ep.PROMPT_VERSION_V1_1, transport=transport, evaluation_run=True,
+    result = explain(context, prompt_version=ep.PROMPT_VERSION, transport=transport, evaluation_run=True,
                      approved_fingerprint=None)
     assert result.status == es.STATUS_EVALUATION and not result.shown
-    assert "Você é um educador" in transport.payload["messages"][0]["content"]
-    assert result.log["prompt_version"] == ep.PROMPT_VERSION_V1_1
-    assert result.log["prompt_hash"] == ep.prompt_hash(ep.PROMPT_VERSION_V1_1)
+    assert "Você é um educador" not in transport.payload["messages"][0]["content"]
+    assert result.log["prompt_hash"] == "f41d1cf2a5fc"

@@ -2238,3 +2238,26 @@ Essas três limitações vão para o relatório da validação.
 - aprovação das âncoras da rubrica;
 - adaptação do runner para a validação (fase2-v1, 2 execuções por caso, contador próprio);
 - validação e avaliação cega.
+
+## DL3 — Ratificação do v1.1 e runner da validação (01/12/2026)
+
+**Decisões do orientador** (01/12/2026), depois de confirmar o conjunto `fase2-v1` congelado (SHA-256 `c4d703716eda...`, 28 casos, sem chamadas), a suíte com 1552 testes e a correção do Git (commit b0856bf):
+1. **Ratificação do v1.1 congelado: ratificado.** O hash `a6851c23268c` entra em `APPROVED_HASHES`, e as condições 1, 2 e 6 estão reconfirmadas.
+2. **Âncoras da rubrica:** submeter o texto (notas 3, 4 e 5) para revisão e aprovação antes do envio das planilhas.
+3. **Adaptação do runner: autorizada.** Conjunto fase2-v1, 28 casos × 2 execuções, contador de custo próprio (limite de US$ 2 e 180 chamadas).
+
+**Execução (01/12/2026):**
+1. **Ratificação no código.**
+   - `APPROVED_HASHES` passou a ter prompt `a6851c23268c`, esquema `9a4cb5cb5a0c` (igual), impressão `0a8ce983c760` e textos fixos `95845577dba9` (iguais).
+   - `ep.APPROVED_VERSION` e `es.APPROVED_PROMPT_VERSION` = v1.1-experimental, que agora é o padrão de todas as funções do prompt e do serviço.
+   - O v1.0 (fase 1, `f41d1cf2a5fc`) continua no código, intacto, mas só roda em rodada de avaliação (`versao_de_prompt_nao_aprovada` fora dela). Os hashes antigos (DL1-M e DL1-H) não valem mais.
+   - O conjunto da fase 1 continua registrando o protocolo da fase 1, porque `conjunto.py` agora pede o v1.0 explicitamente; o arquivo congelado e o hash não mudaram.
+   - **Nada muda na tela:** `MODEL_LAYER_ACTIVE` continua falso, e a seção do ambiente experimental continua mostrando o template. A condição 5 só é decidida pela validação.
+2. **Runner da validação:** `experiments/llm_v1_exp/validacao.py`.
+   - Confere o hash do `fase2-v1` e os hashes aprovados antes de tudo, e usa o prompt aprovado (v1.1) com o Gemini, em 2 execuções por caso (56 chamadas, mais as regenerações).
+   - **Roda uma única vez:** o início fica gravado em `validacao_r2.jsonl` (versionado) antes da primeira chamada, e uma segunda rodada é recusada. Uma interrupção técnica é concluída com `--retomar`, só nos pares (caso, execução) que faltam.
+   - Medidas automáticas dos itens 1 e 2 do critério: aprovação por execução e por consenso das duas, e casos de média aprovados nas duas execuções (meta: 7 de 8). Os itens 3 e 4 (utilidade e nenhum item pior que o template) vêm da avaliação cega.
+   - Contador `logs/llm_custos_validacao_r2.jsonl`, com teto de US$ 2 e 180 tentativas.
+   - **Nenhuma chamada foi feita.** O plano (`--plano`) confirma 56 chamadas, prompt `a6851c23268c` e conjunto fase2-v1.
+3. **Ponto de atenção (achado no teste):** uma chamada que falha (por exemplo, HTTP 503) deixa no contador a reserva do pior caso (cerca de US$ 0,033), e as novas tentativas somam reservas. Numa instabilidade longa do provedor, o teto de US$ 2 pode ser atingido sem gasto real. O runner para com "teto_da_rodada" e registra a rodada como "incompleta"; nesse caso, a decisão volta ao orientador. Na fase 1 com o xAI, as reservas não cobradas foram conferidas no console e zeradas.
+4. **Âncoras da rubrica:** o texto de `docs/rubrica_ancoras_rodada2.md` foi submetido para revisão e aprovação (item 2), e as planilhas só saem depois da aprovação.

@@ -53,10 +53,16 @@ from core.llm_service import (
 # fixo muda um dos hashes e bloqueia a exibição (`protocolo_nao_aprovado`) até nova ratificação,
 # sem reaproveitar o mesmo valor. A aprovação dos hashes é só uma das seis condições do portão
 # de ativação; nenhuma tela usa esta camada.
+#
+# DL3 (01/12/2026): o orientador ratificou o prompt v1.1-experimental congelado ao fim da calibração
+# (iteração 2). Os hashes do v1.1 substituem os da DL1-M (prompt f41d1cf2a5fc, impressão b1ee60720f24,
+# v1.0); o esquema e os textos fixos não mudaram (condição 2 reconfirmada). O v1.0 só roda em rodada de
+# avaliação.
+APPROVED_PROMPT_VERSION = ep.APPROVED_VERSION
 APPROVED_HASHES = {
-    "prompt": "f41d1cf2a5fc",
+    "prompt": "a6851c23268c",
     "esquema": "9a4cb5cb5a0c",
-    "impressao": "b1ee60720f24",
+    "impressao": "0a8ce983c760",
     "textos_fixos": "95845577dba9",
 }
 APPROVED_FINGERPRINT: Optional[str] = APPROVED_HASHES["impressao"]
@@ -79,7 +85,7 @@ REQUIRED_KEYS = ("protocol_family", "scope", "status", "asset", "filters", "n_ob
                  "estimate", "decision", "release", "required_limits")
 
 
-def build_payload(context: dict, prompt_version: str = ep.PROMPT_VERSION) -> dict:
+def build_payload(context: dict, prompt_version: str = ep.APPROVED_VERSION) -> dict:
     return {
         "model": llm_client.MODEL,
         "messages": ep.build_messages(context, prompt_version),
@@ -95,11 +101,11 @@ def current_hashes() -> dict:
 
 
 def _problem(context: dict, mode: str, evaluation_run: bool, approved: Optional[str],
-             approved_hashes: Optional[dict], prompt_version: str = ep.PROMPT_VERSION) -> Optional[str]:
+             approved_hashes: Optional[dict], prompt_version: str = ep.APPROVED_VERSION) -> Optional[str]:
     if not isinstance(context, dict) or any(k not in context for k in REQUIRED_KEYS):
         return "contexto_invalido"
-    # DL3 (01/12/2026): uma versão de prompt ainda não ratificada (o v1.1) só roda em rodada de avaliação.
-    if prompt_version != ep.PROMPT_VERSION and not evaluation_run:
+    # DL3 (01/12/2026): uma versão de prompt diferente da aprovada só roda em rodada de avaliação.
+    if prompt_version != ep.APPROVED_VERSION and not evaluation_run:
         return "versao_de_prompt_nao_aprovada"
     if context["protocol_family"] != ec.PROTOCOL_FAMILY:
         return "familia_de_protocolo_divergente"
@@ -115,7 +121,7 @@ def _problem(context: dict, mode: str, evaluation_run: bool, approved: Optional[
     return None
 
 
-def _log(mode: str, context: dict, now: Callable, prompt_version: str = ep.PROMPT_VERSION) -> dict:
+def _log(mode: str, context: dict, now: Callable, prompt_version: str = ep.APPROVED_VERSION) -> dict:
     ctx = context if isinstance(context, dict) else {}
     return {
         "timestamp": now().isoformat(timespec="seconds"),
@@ -204,7 +210,7 @@ def explain_experimental(
     provider: Optional[llm_provider.Provider] = None,
     ledger: Optional[llm_provider.BudgetLedger] = None,
     case_id: str = "",
-    prompt_version: str = ep.PROMPT_VERSION,
+    prompt_version: str = ep.APPROVED_VERSION,
 ) -> Explanation:
     """
     Explicação validada para um contexto v1.0-experimental, ou o fallback.
@@ -214,8 +220,8 @@ def explain_experimental(
     `ledger` é obrigatório, e `transport` recebe (provedor, corpo, chave, timeout). Sem provedor, a
     chamada é a da 7B (core/llm_client.py), sem nenhuma mudança.
 
-    `prompt_version` (DL3, 01/12/2026): o padrão é o v1.0 aprovado. Outra versão (o v1.1, ainda não
-    ratificado) só é aceita com `evaluation_run=True`, cujo resultado nunca é exibido.
+    `prompt_version` (DL3, 01/12/2026): o padrão é a versão aprovada (v1.1, ratificada em 01/12/2026).
+    Outra versão (o v1.0 da fase 1) só é aceita com `evaluation_run=True`, cujo resultado nunca é exibido.
     """
     if mode not in MODES:
         raise ValueError(f"Modo inválido: {mode}.")
