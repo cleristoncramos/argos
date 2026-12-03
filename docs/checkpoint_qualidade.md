@@ -1,7 +1,7 @@
 # Checkpoint de Qualidade e Testes — Fase 8
 
 Referência: ata de 30/09/2026, item 15 ("Qualidade e testes").
-Última execução registrada (29/11/2026): **1.520 testes passando, sem nenhum aviso; cobertura de `core/` em 100% (4.258 instruções)**; Python 3.13.15, Windows. (Execução anterior registrada: 10/10/2026, 487 testes.)
+Última execução registrada (03/12/2026): **1.620 testes passando; cobertura de `core/` em 100% (4.383 instruções)**; Python 3.13.15, Windows. O único aviso da execução é do próprio `coverage` (`CoverageWarning: no-ctracer`), porque a política de Controle de Aplicativo do Windows bloqueia o rastreador em C nesta máquina; ele não vem de nenhum teste. (Execuções anteriores: 29/11/2026, 1.520 testes, sem nenhum aviso; 10/10/2026, 487 testes.)
 (mínimo exigido: 80%; meta do projeto: manter próximo ou acima de 95%).
 
 > Este documento é um checkpoint, não um relatório automático. Reexecute
@@ -51,6 +51,20 @@ Novos módulos de 07/10 (`simulation.py`, `risk_metrics.py`, `analyzer.py`, `vis
 | 6 | Tendência histórica | 487 | 1251 | Executado pelo autor |
 
 Todos os módulos novos de `core/` (`returns_utils.py`, `seasonality.py`, `trend.py`, `chart_guides.py`, `comparison_texts.py`, `simulation_texts.py`) estão em 100%.
+
+## 2.2 Camada de linguagem (dezembro de 2026)
+
+Da liberação da camada com modelo (01/12/2026) à sazonalidade (02 e 03/12/2026), a suíte passou de 1.520 para 1.620 testes, sempre com `core/` a 100%. Nenhum teste chama a API de verdade: `tests/conftest.py` apaga as chaves do ambiente, bloqueia `urllib.request.urlopen` e aponta a lista de acesso para um caminho inexistente.
+
+| Área | Onde está coberto |
+| --- | --- |
+| Prompts v1.1 e v1.2, hashes aprovados e trava de versão | `test_llm_rodada3.py`, `test_llm_validacao.py`, `test_llm_calibracao.py` |
+| Verificação de datas no validador (17 verificações) | `test_llm_exp.py` |
+| Conjuntos congelados (fase2-v1, fase3-v1) e respostas do template | `test_llm_conjunto_fase3.py`, `test_llm_rodada3.py` |
+| Planilhas cegas, análise e terceira avaliadora (r2, r3 e sazonalidade) | `test_llm_planilhas_validacao.py`, `test_llm_analise_validacao.py`, `test_llm_sazonalidade_tela.py` |
+| Modo experimental, acesso nominal e limites por sessão e por dia | `test_experimental_mode.py`, `test_llm_template_tela.py` |
+| Ícones e caixa da explicação (formato da tela, origem, contagens inteiras) | `test_llm_template_tela.py`, `test_llm_sazonalidade_tela.py` |
+| Contextos da sazonalidade (regra dos 8 anos, iguais aos casos validados) | `test_llm_sazonalidade_tela.py` |
 
 ## 3. Limitações conhecidas desta medição
 

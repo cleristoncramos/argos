@@ -3066,3 +3066,10 @@ Mensagem colada pelo autor (arquivar o texto original). Depois da análise das p
 **Ponto para o orientador antes de submeter (seção 11 do protocolo, marcado `[?]`):** as avaliações cegas já feitas (fase 1, rodadas 2 e 3 e sazonalidade) foram conduzidas como revisão técnica interna, no enquadramento de 11/10/2026, antes de qualquer parecer. É preciso confirmar se esses resultados ficam só como revisão técnica interna ou se passam a ser apresentados como dado de pesquisa. No segundo caso, novas avaliações com esse fim só depois do parecer.
 
 **Para a submissão:** gerar de novo os PDFs do protocolo e do TCLE dos avaliadores, porque os confirmados pela secretaria em 29/11/2026 ficaram desatualizados.
+
+**CEP-4 — decisão sobre o ponto `[?]` da seção 11 (03/12/2026):** mensagem do orientador (arquivar o texto original). Os resultados das avaliações cegas já feitas (fase 1, rodadas 2 e 3, sazonalidade) ficam **apenas como revisão técnica interna de qualidade**, no enquadramento ético provisório de 11/10/2026.
+- **Motivo:** foram controle de qualidade interno (depuração e decisão sobre a liberação da camada), análogo a testes de software, e não coleta de dados de pesquisa. Não tiveram dados pessoais além do mínimo, os materiais usaram códigos, e os resultados serviram à depuração e à decisão interna. Apresentá-los como dado de pesquisa criaria o problema de dado colhido antes do parecer.
+- **Daqui em diante:** qualquer nova avaliação com finalidade de pesquisa só ocorre depois do parecer favorável, com o TCLE dos avaliadores já previsto no protocolo.
+- **Consequência para a escrita:** relatórios, o texto do SBBD e a página Sobre o Projeto tratam essas avaliações como controle de qualidade interno da camada. Não as apresentam como resultado de pesquisa com seres humanos.
+- **Próximos passos:** gerar os PDFs novos do protocolo e do TCLE dos avaliadores; submeter na Plataforma Brasil até 15/12/2026 e registrar o CAAE.
+- **Execução:** seção 11 do protocolo atualizada com a decisão (o `[?]` saiu) e quadro de ajustes em `cep/checklist_submissao_cep.md`.

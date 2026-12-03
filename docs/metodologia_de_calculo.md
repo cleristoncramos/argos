@@ -72,6 +72,20 @@ Regras da janela:
 
 A média histórica representa o comportamento agregado dos anos disponíveis; um ano específico pode divergir significativamente dela, e a sazonalidade é evidência histórica descritiva, não padrão determinístico (texto obrigatório exibido na interface).
 
+### 2.1.1 Números enviados à explicação assistida da sazonalidade (desde 02/12/2026)
+
+Só no modo experimental restrito. Os números que o modelo de linguagem recebe nos dois gráficos de "Padrões Sazonais" são calculados por `experiments/llm_v1_exp/tela.py`, com as mesmas funções dos casos validados (`medias.sazonalidade`, `medias.frequencia` e `conjunto._contexto_media`):
+
+| Medida | Definição |
+| --- | --- |
+| Retorno mensal | O mesmo do mapa de calor: último fechamento do mês sobre o do mês anterior, menos 1. Meses sem dados e o mês seguinte a eles ficam de fora; o mês em andamento não entra. Por isso, a média citada é a mesma da barra do gráfico |
+| Mês elegível | Mês do calendário com **pelo menos 8 anos** de retorno no período (regra dos casos validados, mantida pelo orientador em 02/12/2026). Com menos de 2 meses elegíveis, a explicação não é gerada; meses fora da regra são informados na caixa |
+| Mês de maior e de menor média | Entre os elegíveis; em empate, o de menor desvio-padrão e, persistindo, o mais cedo no calendário. Para cada um: média, mediana, mínimo, máximo, desvio-padrão entre os anos (ddof = 1), anos positivos e anos na amostra |
+| Retorno anual | Último fechamento de dezembro sobre o do dezembro anterior, menos 1, só para anos consecutivos com dezembro completo |
+| Frequência histórica | Proporção de meses positivos, proporção de anos positivos e desvio-padrão do retorno anual. Exige um mês elegível e pelo menos 2 retornos anuais |
+
+Na base do piloto (PETR4.SA e VALE3.SA, até 30/12/2021), os contextos de maior e de menor média são idênticos aos casos validados M01, M02, M05 e M06 (teste em `tests/test_llm_sazonalidade_tela.py`).
+
 ---
 
 ## 2.2 Alertas de qualidade dos dados (`data_quality.py`)

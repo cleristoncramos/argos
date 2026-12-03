@@ -667,11 +667,11 @@ Revisão de todos os itens abertos, conferidos no repositório (código, testes,
 
 Onze itens já concluídos estavam abertos e foram fechados, cada um com o motivo na própria linha: a contagem automática no Sobre o Projeto, os pontos de controle da rodada 2, os segredos do Cloud, a validação da rodada 2 e as sete etapas da rodada 3. Pendências que continuam abertas, por prioridade (análise de 02/12/2026):
 - [x] Decidido em 03/12/2026 (CEP-4): ajustar o protocolo antes de submeter (opção b); `protocolo_pesquisa.md` e `tcle_avaliadores.md` ajustados
-- [ ] Orientador confirma o ponto `[?]` da seção 11 do protocolo (avaliações cegas já feitas: revisão técnica interna ou dado de pesquisa)
+- [x] Ponto `[?]` da seção 11 decidido em 03/12/2026 (CEP-4): as avaliações cegas já feitas ficam só como revisão técnica interna; nova avaliação com finalidade de pesquisa só após o parecer
 - [ ] Gerar de novo os PDFs do protocolo e do TCLE dos avaliadores e submeter na Plataforma Brasil até 15/12/2026; registrar o CAAE
 - [x] Conferir no Cloud a explicação com o v1.2: conferida em 03/12/2026 (explicação da KO no gráfico de barras, gerada pelo Gemini)
 - [ ] Decidir se a camada com modelo entra na versão congelada (define o escopo do congelamento)
-- [ ] Atualizar o README (a linha da camada ainda cita a v1.0-experimental), `docs/checkpoint_qualidade.md`, a metodologia e o `docs/pibiti/escopo_relatorios.md` com as rodadas da LLM
+- [x] README, `docs/checkpoint_qualidade.md`, a metodologia (seção 2.1.1) e o `docs/pibiti/escopo_relatorios.md` (alterações A12 e A13) atualizados com as rodadas da LLM e a sazonalidade (03/12/2026)
 
 - [x] Proposta da explicação em Padrões Sazonais (`docs/llm_sazonalidade_proposta.md`, 02/12/2026)
 - [x] Orientador decide a proposta da sazonalidade (02/12/2026): os dois gráficos, 8 anos mantidos, avaliação humana dos 6 casos, critério 5 de 6 sem item pior

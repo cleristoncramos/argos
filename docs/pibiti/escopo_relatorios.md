@@ -36,7 +36,12 @@
 | 07 a 09/10/2026 | Reunião com o orientador; decisões registradas; Plano 2 elaborado | `docs/ata_reuniao_2026-10-07.md`, `docs/plano_de_ajustes_2.md`, `docs/pibiti/decisoes_orientador.md` |
 | 09 e 10/10/2026 | Plano 2, blocos 1 a 6: consolidação; sazonalidade por anos, meses e janela; comparação ampliada; revisão da simulação; roteiros de leitura por gráfico; tendência histórica | 487 testes, `core/` a 100%; `docs/checkpoint_qualidade.md` |
 | 10/10/2026 | Modo de demonstração com dados salvos implementado e validado sem internet; minutas do protocolo, TCLE e instrumentos para o CEP (Bloco 9) | 518 testes, `core/` a 100%; `docs/pibiti/cep/` |
-| Previsto: out/2026 a fev/2027 | Blocos 7A/7B (explicação assistida, condicionada à validação), 9 (protocolo do CEP); congelamento da versão | `docs/plano_de_ajustes_2.md`, seção 5.3 |
+| 13/11 a 29/11/2026 | Camada de linguagem v1.0-experimental, fase 1 (Grok): avaliação cega abaixo do template (0 de 20); camada mantida desligada | `docs/llm_v1_exp_fase1.md`; DL2-I |
+| 28 e 29/11/2026 | Documentos do CEP revisados pelo orientador e confirmados como completos pela secretaria | `docs/pibiti/cep/`; CEP-1 e CEP-2 |
+| 01 a 03/12/2026 | Rodadas 2 e 3 com o Gemini (prompts v1.1 e v1.2): 20 de 20 casos igual ou acima do template; camada liberada no modo experimental restrito, inclusive na versão publicada, e depois na sazonalidade (6 de 6) | 1.620 testes, `core/` a 100%; `docs/llm_rodada2_plano.md`, `docs/llm_rodada3_plano.md`, `docs/llm_sazonalidade_proposta.md`; DL3 |
+| 03/12/2026 | Protocolo do CEP ajustado para descrever a camada atual (opção b); avaliações cegas tratadas como revisão técnica interna | CEP-4 |
+| Previsto: até 15/12/2026 | Submissão do protocolo na Plataforma Brasil | `docs/pibiti/cep/checklist_submissao_cep.md` |
+| Previsto: até fev/2027 | Congelamento da versão | `docs/versao_congelada.md` |
 | Previsto: até o congelamento da versão | Implementação e validação do modo de demonstração com dados salvos (`demo mode`), conforme `demonstracao.md`, seção 2.1. O modo deve permitir executar análises, gráficos, filtros e explicações sem dependência de internet. | `demonstracao.md`, seção 2.1; `docs/plano_de_ajustes_2.md` |
 | Previsto: mar/2027 | Relatório Parcial | — |
 | Previsto: mai a jul/2027 | Avaliação com usuários (O6), **somente com parecer favorável do CEP** | `docs/plano_de_ajustes_2.md`, Bloco 9 |
@@ -61,6 +66,8 @@ Atualizar a coluna "Evidência" a cada entrega e registrar aqui qualquer atraso.
 | A9 | **Nome do projeto e identidade visual** (fase 10) passam para o Plano 3 | Mudanças visuais devem vir depois das melhorias de conteúdo | Decisão do autor, 09/10/2026 |
 | A10 | Produção de **artigo para a trilha de demos do SBBD** e preparação de demonstração | Divulgação dos resultados | Orientação de 09/10/2026 |
 | A11 | Implementação do **modo de demonstração com dados salvos** antes do congelamento da versão | Garantir estabilidade, reprodutibilidade e disponibilidade da demonstração do SBBD, mesmo sem acesso à internet ou às fontes externas de dados | `demonstracao.md`, seção 2.1; decisão de 10/10/2026 |
+| A12 | **Linha preditiva encerrada** sem modelo elegível; nenhuma previsão exibida | Os pilotos não produziram modelo que superasse as referências; a plataforma segue descritiva | DV2; `docs/plano_reformulacao_preditiva.md` |
+| A13 | **Camada de linguagem com modelo liberada no modo experimental restrito** (Gemini, prompt v1.2), depois de três rodadas de avaliação cega contra um texto de regras fixas, e estendida à sazonalidade | Apoio à interpretação, com acesso nominal, 17 verificações, texto de reserva e tetos de custo; os participantes do O6 não a veem. As avaliações cegas são **revisão técnica interna de qualidade**, não dado de pesquisa com seres humanos (CEP-4) | DL3, 01 a 03/12/2026; CEP-4 |
 
 ---
 
@@ -77,6 +84,8 @@ Objetivo geral (ver `docs/validacao_academica.md`, seção 1.2): desenvolver e a
 | A8 | O6 | Avaliação da compreensão, com ética |
 | A9, A10 | — | Organização do trabalho e divulgação; sem alterar o objetivo geral |
 | A11 | O2, O5 | Reprodutibilidade: a mesma versão, com os mesmos dados salvos, produz os mesmos resultados em qualquer ambiente, o que também documenta os dados usados |
+| A12 | O2 | Delimita a plataforma ao histórico, sem afirmar capacidade preditiva |
+| A13 | O3, O4 | Explicação em linguagem simples, auditável, com critérios fixados antes de cada rodada e texto fixo de reserva |
 
 ---
 

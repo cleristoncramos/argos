@@ -7,7 +7,7 @@
 [![Aplicação online](https://img.shields.io/badge/app-online-C8102E)](https://argos-datalab.streamlit.app)
 ![Python](https://img.shields.io/badge/Python-3.12%2B-3776AB?logo=python&logoColor=white)
 ![Streamlit](https://img.shields.io/badge/Streamlit-1.63-FF4B4B?logo=streamlit&logoColor=white)
-![Testes](https://img.shields.io/badge/testes-1.534%20aprovados-2E7D32)
+![Testes](https://img.shields.io/badge/testes-1.620%20aprovados-2E7D32)
 ![Cobertura](https://img.shields.io/badge/cobertura%20do%20core-100%25-2E7D32)
 ![PIBITI UFPI](https://img.shields.io/badge/PIBITI-UFPI%202026%E2%80%932027-1F1F1F)
 
@@ -227,16 +227,18 @@ O Argos tem duas camadas de explicação por modelo de linguagem, com protocolos
 | Camada | Situação | Uso |
 | --- | --- | --- |
 | **v0.6** (etapa 7B) | Implementada e **desligada por padrão** (`ARGOS_LLM_MODE=off`) | Texto educativo a partir das métricas de uma tela, com prompt congelado (impressão `e3b3574b7430`), resposta em JSON validada antes de exibir, limites de uso e custo e texto fixo de reserva. No modo de demonstração, usa só respostas gravadas e validadas. Detalhes em [`docs/llm_7b_implementacao.md`](docs/llm_7b_implementacao.md) |
-| **v1.0-experimental** | **Liberada no modo experimental restrito** (01/12/2026), com acesso nominal ativado em Configurações, inclusive na versão publicada (02/12/2026) | Explica separadamente a observação histórica, a estimativa de um modelo autorizado e a conclusão de um motor de decisão. Como nenhum modelo preditivo nem motor de decisão está autorizado pela política, toda estimativa sai como abstenção. Protocolo em [`docs/protocolo_llm_v1.0-experimental.md`](docs/protocolo_llm_v1.0-experimental.md) |
+| **v1.0-experimental**, prompt **v1.2** | **Liberada no modo experimental restrito** (01/12/2026), com acesso nominal ativado em Configurações, inclusive na versão publicada (02/12/2026); prompt v1.2 ratificado em 02/12/2026 | O Gemini (`gemini-3.8-flash`) recebe só os números que o Argos calculou para o gráfico e escreve um parágrafo em linguagem simples. O ícone ✨ abre a explicação em 9 gráficos de 3 páginas: síntese do ativo, preço e médias móveis, RSI e MACD, volatilidade, drawdown e os dois gráficos de Padrões Sazonais (desde 02/12/2026). Cada texto passa por 17 verificações antes de aparecer; em qualquer falha, aparece o texto de regras fixas (template-v1). Estimativas e conclusões ficam em abstenção, porque nenhum modelo preditivo nem motor de decisão está autorizado. Protocolo em [`docs/protocolo_llm_v1.0-experimental.md`](docs/protocolo_llm_v1.0-experimental.md) |
 
-**Rodada de avaliação da v1.0-experimental (fase 1):**
+**Avaliações da camada (controle de qualidade interno).** Cada versão do prompt foi comparada ao template, em planilhas cegas, por dois avaliadores e uma terceira avaliadora nos desacordos, com critérios fixados antes de cada rodada:
 
-- conjunto congelado de casos (fase1-v2), comparado a um template determinístico, sem modelo de linguagem, que serve de referência;
-- provedor `grok-4.3` (xAI), pela Responses API, com temperatura 0 e esforço de raciocínio `low`;
-- cada chamada passa pela política, pelas 17 verificações do validador e por um contador de custo, que reserva o custo antes de cada tentativa e recusa a chamada antes de passar de US$ 16 ou de 200 tentativas;
-- rodada de 66 chamadas concluída em 13/11/2026; a avaliação cega com dois avaliadores começa em 15/11/2026.
+| Rodada | Prompt e provedor | Resultado |
+| --- | --- | --- |
+| Fase 1 (nov/2026) | v1.0, `grok-4.3` (xAI) | Modelo igual ou acima do template em 0 de 20 casos; camada mantida desligada |
+| Rodada 2 (01 e 02/12/2026) | v1.1, Gemini | 20 de 20 casos, nenhum item pior; camada liberada no modo restrito |
+| Rodada 3 (02/12/2026) | v1.2, Gemini, texto em parágrafo único | 20 de 20 casos, nenhum item pior; 56 de 56 saídas aprovadas nas 17 verificações |
+| Padrões Sazonais (02/12/2026) | v1.2, Gemini, saídas da rodada 3 | 6 de 6 casos, nenhum item pior; liberada nos dois gráficos sazonais |
 
-O registro completo está em [`docs/llm_v1_exp_fase1.md`](docs/llm_v1_exp_fase1.md) e em [`docs/pibiti/decisoes_orientador.md`](docs/pibiti/decisoes_orientador.md) (DL2-I).
+Por decisão do orientador (CEP-4, 03/12/2026), essas avaliações são **revisão técnica interna de qualidade**, análoga a testes de software, e não dado de pesquisa com seres humanos. O registro completo está em [`docs/llm_v1_exp_fase1.md`](docs/llm_v1_exp_fase1.md), nos planos das rodadas ([`docs/llm_rodada2_plano.md`](docs/llm_rodada2_plano.md) e [`docs/llm_rodada3_plano.md`](docs/llm_rodada3_plano.md)), na proposta da sazonalidade ([`docs/llm_sazonalidade_proposta.md`](docs/llm_sazonalidade_proposta.md)) e em [`docs/pibiti/decisoes_orientador.md`](docs/pibiti/decisoes_orientador.md).
 
 A **linha preditiva** é pesquisa à parte, com pilotos encerrados sem modelo elegível ([`docs/plano_reformulacao_preditiva.md`](docs/plano_reformulacao_preditiva.md)). Nenhuma previsão é exibida na plataforma.
 
@@ -382,7 +384,7 @@ Descrição de cada módulo em [`docs/arquitetura.md`](docs/arquitetura.md).
 | Persistência local | SQLite (biblioteca padrão) | Catálogo editável e preferências numa instalação local |
 | Qualidade | pytest e pytest-cov | Testes automatizados e medição de cobertura |
 | Publicação | GitHub, GitHub Actions e Streamlit Community Cloud | Versionamento, rotina de keep-alive e hospedagem |
-| Pesquisa com LLM | APIs de modelos de linguagem (OpenAI e xAI) | Explicação assistida, desligada por padrão, e rodadas de avaliação |
+| Pesquisa com LLM | APIs de modelos de linguagem (Google Gemini, xAI e OpenAI) | Explicação assistida no modo experimental restrito (Gemini) e rodadas de avaliação (xAI e Gemini); a v0.6 (OpenAI) fica desligada por padrão |
 
 Versões usadas em produção (fixadas em [`app/requirements.txt`](app/requirements.txt)): Streamlit 1.63, pandas 3.0, NumPy 2.5, Plotly 7.0 e yfinance 1.7.
 
@@ -509,7 +511,7 @@ Estratégia completa em [`docs/demonstracao.md`](docs/demonstracao.md) e [`docs/
 
 ## Testes e qualidade
 
-A suíte possui **1.534 testes automatizados**, com **100% de cobertura no pacote `core/`**. Ela verifica, entre outros pontos:
+A suíte possui **1.620 testes automatizados**, com **100% de cobertura no pacote `core/`**. Ela verifica, entre outros pontos:
 
 - integridade do catálogo, do catálogo local e da base de eventos (inclusive a fonte de cada evento);
 - validação de tickers, datas e do período disponível de cada ativo;

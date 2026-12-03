@@ -103,7 +103,7 @@ As minutas acima descrevem uma ferramenta **só descritiva**. Se a reformulaçã
 | Descrição da camada de linguagem experimental (o que o modelo recebe, onde aparece, para quem) | `protocolo_pesquisa.md`, seção 2 |
 | Por que os participantes não a veem: versão congelada local, modo experimental desligado, sem lista de acesso nem chave no computador da sessão | `protocolo_pesquisa.md`, seção 6 |
 | Salvaguardas da camada: acesso nominal, registro sem identidade, 17 verificações, texto de regras fixas em falha, tetos de custo, estimativas em abstenção; nenhum dado de pessoa enviado ao modelo | `protocolo_pesquisa.md`, seção 9 |
-| Situação das avaliações cegas já feitas (revisão técnica interna, enquadramento de 11/10/2026) e ponto `[?]` para o orientador confirmar se viram dado de pesquisa | `protocolo_pesquisa.md`, seção 11 |
+| Situação das avaliações cegas já feitas: ficam só como revisão técnica interna (decisão do orientador, CEP-4, 03/12/2026); nova avaliação com finalidade de pesquisa só após o parecer | `protocolo_pesquisa.md`, seção 11 |
 | Estimativa e códigos dos avaliadores no formato das rodadas atuais | `tcle_avaliadores.md` |
 
 **Atenção:** os PDFs de `protocolo_pesquisa.md` e de `tcle_avaliadores.md`, confirmados pela secretaria em 29/11/2026, ficaram desatualizados e precisam ser gerados de novo antes da submissão. O TCLE dos participantes, os instrumentos e o roteiro não mudaram.
