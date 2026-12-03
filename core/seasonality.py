@@ -56,6 +56,31 @@ def _as_of_period(as_of: Optional[pd.Timestamp]) -> pd.Period:
     return reference.to_period("M")
 
 
+def seasonal_source(
+    daily: Optional[pd.DataFrame],
+    fallback: Optional[pd.DataFrame] = None,
+    price_col: str = "Close",
+    date_col: str = "Date",
+) -> pd.DataFrame:
+    """
+    Série que alimenta a sazonalidade: fechamentos diários em (`Date`, `Value`).
+
+    O fechamento do mês é o último pregão do mês, qualquer que seja a
+    frequência escolhida na tela. Com a série semanal, a semana que cruza a
+    virada do mês ficava no mês seguinte e mudava esse fechamento (roteiro de
+    03/12/2026, S03 e S28). Sem a série diária (`daily` vazio ou sem a coluna
+    de preço), devolve `fallback` como está.
+    """
+    if daily is None or daily.empty or price_col not in daily.columns or date_col not in daily.columns:
+        return fallback if fallback is not None else pd.DataFrame(columns=[date_col, "Value"])
+
+    data = daily[[date_col, price_col]].rename(columns={price_col: "Value"}).copy()
+    data[date_col] = pd.to_datetime(data[date_col], errors="coerce")
+    data["Value"] = pd.to_numeric(data["Value"], errors="coerce")
+    data = data.dropna().sort_values(date_col)
+    return data.drop_duplicates(subset=date_col, keep="last").reset_index(drop=True)
+
+
 def monthly_closes(
     df: pd.DataFrame,
     value_col: str = "Value",

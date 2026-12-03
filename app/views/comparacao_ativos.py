@@ -90,7 +90,7 @@ from core.periods import (
     period_start_date,
 )
 from core.risk_metrics import build_risk_summary, calculate_drawdown
-from core.seasonality import SEASONALITY_METHOD_TEXT, compare_monthly_averages
+from core.seasonality import SEASONALITY_METHOD_TEXT, compare_monthly_averages, seasonal_source
 from core.trend import (
     RATIO_START_NOTE,
     ROLLING_NOTE,
@@ -1065,6 +1065,11 @@ if load_comparison:
     st.session_state["comparison_used_spans"] = used_spans
     st.session_state["comparison_fetched_at"] = now_brasilia()
     st.session_state["comparison_quality"] = quality_by_asset
+    # Sazonalidade e tendência usam os fechamentos diários (decisão de 03/12/2026, roteiro S28): o
+    # fechamento do mês é o último pregão do mês em qualquer frequência. Já vem cortado no período comum.
+    st.session_state["comparison_daily"] = {
+        symbol: seasonal_source(frame) for symbol, frame in downloaded.items() if symbol in asset_data
+    }
 
 
 # ==========================================================
@@ -1086,6 +1091,7 @@ if (
     st.stop()
 
 asset_data = st.session_state["comparison_asset_data"]
+monthly_source = st.session_state.get("comparison_daily") or asset_data
 failed_symbols = st.session_state["comparison_failed_symbols"]
 non_positive_symbols = st.session_state.get("comparison_non_positive_symbols", [])
 base_100_table = st.session_state["comparison_base_100_table"]
@@ -1387,7 +1393,7 @@ with tab_seasonality:
     st.caption(SEASONALITY_METHOD_TEXT)
     st.caption(SEASONALITY_COMPARISON_NOTE)
 
-    season_means, season_counts = compare_monthly_averages(asset_data)
+    season_means, season_counts = compare_monthly_averages(monthly_source)
 
     if season_means.empty:
         st.info(
@@ -1458,7 +1464,7 @@ with tab_trend:
     st.markdown("### Tendência Histórica")
     st.caption(TREND_DISCLAIMER)
 
-    trend_closes = monthly_close_table(asset_data)
+    trend_closes = monthly_close_table(monthly_source)
 
     trend_ref_col, trend_window_col = st.columns(2)
     with trend_ref_col:

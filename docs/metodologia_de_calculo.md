@@ -42,7 +42,7 @@ Este documento descreve **o que cada número significa e como é calculado**. Os
 
 **Volatilidade mensal anualizada (Análise Individual).** Para cada mês do calendário, calcula-se o desvio-padrão amostral (`ddof = 1`) dos retornos diários do mês e multiplica-se por `√252 × 100`. Meses com uma única observação não têm desvio-padrão e ficam de fora. Barras acima do percentil 95 da série são destacadas.
 
-**Matriz de retorno mensal (mapa de calor).** Para cada mês, `retorno = último valor do mês / último valor do mês anterior − 1`, em %. Usa o último fechamento de cada mês, **independentemente da frequência escolhida**, de modo que dados diários e mensais produzem o mesmo resultado. Ficam vazios: o primeiro mês da série, meses sem dados e o mês seguinte a uma lacuna.
+**Matriz de retorno mensal (mapa de calor).** Para cada mês, `retorno = último valor do mês / último valor do mês anterior − 1`, em %. Usa o último fechamento de cada mês, **independentemente da frequência escolhida**: desde 03/12/2026 a seção sazonal é calculada sempre sobre os **fechamentos diários** do período carregado (`seasonal_source` em `core/seasonality.py`), e qualquer frequência produz o mesmo resultado. Antes, a série semanal mudava o mapa, porque a semana que cruza a virada do mês ficava no mês do último pregão (roteiro de conferência, S03). Ficam vazios: o primeiro mês da série, meses sem dados e o mês seguinte a uma lacuna.
 
 **Média por mês do calendário.** Média, por mês (janeiro a dezembro), dos retornos mensais da matriz. Com poucos anos de histórico, a média é instável e não indica padrão que se repetirá.
 
@@ -50,7 +50,7 @@ Este documento descreve **o que cada número significa e como é calculado**. Os
 
 ## 2.1 Sazonalidade por anos, meses e janela de retorno (`seasonality.py`)
 
-Todas as funções trabalham em **percentual** e usam o **último fechamento de cada mês** (independente da frequência escolhida), como a matriz de retorno mensal da seção 2.
+Todas as funções trabalham em **percentual** e usam o **último fechamento de cada mês** (independente da frequência escolhida), como a matriz de retorno mensal da seção 2. A Análise Individual (mapa, médias por mês, "Explorar anos e meses" e explicação assistida dos dois gráficos sazonais) e as abas Sazonalidade e Tendência da Comparação recebem os fechamentos diários, já cortados no período comum quando essa opção está ligada.
 
 | Medida | Definição |
 | --- | --- |

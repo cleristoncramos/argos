@@ -110,6 +110,7 @@ from core.data_processor import (
     select_primary_variable,
 )
 from core.seasonality import (
+    seasonal_source,
     SEASONALITY_METHOD_TEXT,
     exclude_month_in_progress,
     filter_monthly_matrix,
@@ -796,7 +797,10 @@ st.markdown(
     unsafe_allow_html=True
 )
 
-df_matrix = create_monthly_return_matrix(df, "Value")
+# A seção sazonal usa sempre os fechamentos diários (decisão de 03/12/2026, roteiro S03/S28): com a série
+# semanal, a semana que cruza a virada do mês caía no mês seguinte e mudava o "fechamento do mês".
+df_sazonal = seasonal_source(st.session_state.get("asset_daily"), df)
+df_matrix = create_monthly_return_matrix(df_sazonal, "Value")
 
 if df_matrix.empty or df_matrix.isna().all().all():
     st.info(
@@ -842,7 +846,7 @@ else:
         render_chart_guide("mapa_sazonal")
         # Explicação assistida (decisão de 02/12/2026): frequência de meses e anos positivos, com a regra
         # validada de 8 anos por mês do calendário.
-        render_chart_explanation(df, symbol.upper(), frequency, currency.kind == "rate",
+        render_chart_explanation(df_sazonal, symbol.upper(), frequency, currency.kind == "rate",
                                  "sazonalidade_frequencia", key="ai_sazonal_frequencia")
 
     render_what_it_means("sazonalidade")
@@ -879,7 +883,7 @@ else:
         render_chart_tip("media_mensal")
         render_chart_guide("media_mensal")
         # Explicação assistida (decisão de 02/12/2026): o mês de maior e o de menor média, em sequência.
-        render_chart_explanation(df, symbol.upper(), frequency, currency.kind == "rate",
+        render_chart_explanation(df_sazonal, symbol.upper(), frequency, currency.kind == "rate",
                                  "sazonalidade_meses", key="ai_sazonal_meses")
 
     st.caption(
@@ -1150,7 +1154,7 @@ else:
         if entry_name == exit_name:
             st.warning("Escolha meses de partida e de chegada diferentes.")
         else:
-            window_all = window_returns(df, entry_name, exit_name, value_col="Value")
+            window_all = window_returns(df_sazonal, entry_name, exit_name, value_col="Value")
             stats_all = window_summary(window_all)
 
             st.markdown(describe_window(stats_all, entry_name, exit_name))
@@ -1197,9 +1201,9 @@ else:
                         entry_name,
                         exit_name,
                         symbol.upper(),
-                        df["Date"].iloc[0],
-                        df["Date"].iloc[-1],
-                        len(monthly_closes(df, "Value", "Date")),
+                        df_sazonal["Date"].iloc[0],
+                        df_sazonal["Date"].iloc[-1],
+                        len(monthly_closes(df_sazonal, "Value", "Date")),
                         incomplete_month=bool(
                             df_matrix.notna().sum().sum() != df_matrix_stats.notna().sum().sum()
                         ),
