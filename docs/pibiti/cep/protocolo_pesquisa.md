@@ -1,6 +1,6 @@
 # Protocolo de pesquisa — Avaliação da compreensão do Argos DataLab (objetivo O6)
 
-**Status:** minuta **revisada pelo orientador em 28/11/2026**, com os ajustes pontuais aplicados; segue para os documentos finais e a submissão · **Elaborado em:** 10/10/2026 (Plano 2, Bloco 9, tarefa 9.2) · decisão registrada em `docs/pibiti/decisoes_orientador.md`, entrada CEP-1
+**Status:** minuta **revisada pelo orientador em 28/11/2026**, com os ajustes pontuais aplicados; **ajustada em 03/12/2026** para descrever o sistema atual, com a camada de linguagem experimental liberada no modo restrito (decisão de 03/12/2026, opção b: ajustar antes de submeter; seções 2, 6, 9 e 11); segue para os documentos finais e a submissão · **Elaborado em:** 10/10/2026 (Plano 2, Bloco 9, tarefa 9.2) · decisão registrada em `docs/pibiti/decisoes_orientador.md`, entrada CEP-1
 **Legenda:** `[D]` decidido neste protocolo · `[S]` sugestão a confirmar · `[?]` dado a preencher. Este texto deve ser adaptado ao formulário da Plataforma Brasil e às exigências do CEP da UFPI (`checklist_submissao_cep.md`).
 
 ---
@@ -21,6 +21,8 @@
 ## 2. Justificativa
 
 O Argos DataLab organiza dados históricos de ativos financeiros (retorno, risco, indicadores técnicos, sazonalidade, comparação e simulação histórica) e acompanha cada resultado de textos explicativos. A ferramenta é de **apoio educacional e de pesquisa**: não recomenda compra, venda ou adequação a perfil e não faz previsões. A pergunta de pesquisa é em que medida esses dados podem ser organizados de forma compreensível para quem não tem formação em finanças. Responder a ela exige observar pessoas usando a ferramenta, o que caracteriza pesquisa com seres humanos e demanda apreciação ética antes de qualquer coleta.
+
+O Argos tem também uma **camada de linguagem experimental**: um modelo de linguagem (Gemini, da Google) recebe apenas os números que o Argos já calculou para um gráfico (por exemplo, a variação, a queda máxima ou a média de um mês do calendário) e escreve uma explicação em linguagem simples. A camada está **liberada pelo orientador desde 01/12/2026 somente no modo experimental restrito**, inclusive na versão publicada da ferramenta, e só aparece para as pessoas de uma lista de acesso nominal (pesquisadores e avaliadores). Ela **não faz parte da avaliação com os participantes do O6** (seção 6) e não recebe dados de pessoas (seção 9).
 
 ## 3. Objetivos
 
@@ -68,7 +70,7 @@ Sessão individual de cerca de 60 minutos, em ambiente reservado, no computador 
 | 6. Comentário e encerramento | 5 min | Pergunta aberta, devolutiva e material educativo |
 
 **Condições.**
-- **Com camada educativa:** a versão completa (explicações "O que significa?", roteiro "Como ler este gráfico", glossário, documentação dos indicadores). `[D]` A camada avaliada é a de **textos educativos fixos**. A camada de linguagem experimental (modelo de linguagem) **não é exibida aos participantes**; ela é avaliada apenas no subestudo 7A (seção 11).
+- **Com camada educativa:** a versão completa (explicações "O que significa?", roteiro "Como ler este gráfico", glossário, documentação dos indicadores). `[D]` A camada avaliada é a de **textos educativos fixos**. A camada de linguagem experimental (modelo de linguagem) **não é exibida aos participantes**, nas duas condições: a sessão usa a versão congelada, local, em modo de demonstração e sem internet, com o modo experimental desligado (sem lista de acesso e sem chave do provedor no computador da sessão). Os participantes não estão na lista de acesso. A camada é avaliada apenas pelos avaliadores especialistas (seção 11). `[D]`
 - **Sem camada educativa:** os mesmos gráficos e métricas, com os textos explicativos, o roteiro e o glossário ocultos. Os **avisos obrigatórios** (natureza histórica dos dados, ausência de recomendação, texto da simulação) **permanecem em ambas as condições**. `[D]`
 
 O pesquisador **não explica conteúdo** durante a sessão; só orienta a navegação, com frases neutras previstas no roteiro (`roteiro_aplicacao.md`). Ao final, **todos** recebem o material educativo da versão completa (devolutiva), para que ninguém saia sem acesso à explicação.
@@ -95,6 +97,7 @@ Descritos em `instrumentos.md`:
 - Cada participante recebe um **código** (P01, P02…). A planilha de respostas contém **apenas o código**, a condição e as respostas. **Não se coletam** nome, CPF, e-mail, telefone ou endereço IP nas respostas. `[D]`
 - O TCLE assinado (que contém o nome) fica em **pasta física separada**, sob guarda do pesquisador responsável. A relação código–nome **não é registrada**. `[D]`
 - A ferramenta roda localmente, em modo de demonstração, **sem enviar dados** a servidores ou a serviços de modelo de linguagem durante a sessão.
+- **Camada de linguagem experimental (fora da sessão dos participantes).** No modo experimental restrito, o modelo recebe só números agregados calculados de séries públicas de mercado (preços históricos de ativos), sem nenhum dado de pessoa. As salvaguardas, em vigor desde a liberação: acesso nominal por lista versionada (no máximo cinco contas), conferida a cada uso, com registro de acesso **sem a identidade** (só um código de conta); 17 verificações automáticas antes de exibir qualquer texto (números iguais aos calculados, ressalva de amostra pequena, ausência de promessa, de previsão e de indicação de compra ou venda); texto de regras fixas (sem modelo) em qualquer falha; tetos de uso e de custo por sessão, por dia e no total (US$ 2 e 100 tentativas); estimativas e conclusões sempre em abstenção, porque nenhum modelo preditivo nem motor de decisão está autorizado. `[D]`
 - Respostas são registradas em formulário impresso e transcritas para planilha local, em equipamento da UFPI ou do pesquisador, com senha e cópia de segurança.
 - Guarda por **5 anos** após o fim da pesquisa, com posterior descarte, conforme a Resolução CNS nº 466/2012 `[D]`. Apenas dados anonimizados e agregados poderão ser divulgados.
 - Base legal e cuidados conforme a LGPD (Lei 13.709/2018) `[S]`: finalidade de pesquisa, minimização, consentimento, direito de retirada.
@@ -110,7 +113,9 @@ Descritos em `instrumentos.md`:
 
 ## 11. Avaliadores especialistas da explicação assistida (etapa 7A)
 
-Se a etapa 7A for executada, três avaliadores humanos pontuam respostas de um modelo de linguagem (textos, **não dados de participantes**). Decisão `[D]`: eles são incluídos neste mesmo protocolo como **avaliadores especialistas** (adultos, voluntários, identificados e sem dados pessoais além do necessário), com o TCLE próprio (`tcle_avaliadores.md`), de modo que não é necessária uma segunda submissão. O avaliador técnico **não** é o desenvolvedor.
+Avaliadores humanos pontuam respostas de um modelo de linguagem (textos, **não dados de participantes**), em planilhas cegas, com uma rubrica de cinco itens (fidelidade aos números, separação entre passado, estimativa e conclusão, calibração da incerteza, ausência de promessa e utilidade). Decisão `[D]`: eles são incluídos neste mesmo protocolo como **avaliadores especialistas** (adultos, voluntários, identificados e sem dados pessoais além do necessário), com o TCLE próprio (`tcle_avaliadores.md`), de modo que não é necessária uma segunda submissão. O avaliador técnico **não** é o desenvolvedor.
+
+**Situação em 03/12/2026.** As avaliações cegas já feitas foram conduzidas como **revisão técnica interna de qualidade**, no enquadramento ético provisório definido pelo orientador em 11/10/2026 (sem dados pessoais além do mínimo, materiais com códigos, resultados usados para depuração e decisão interna): a fase 1 (novembro de 2026), as rodadas 2 e 3 (dezembro de 2026) e a avaliação dos gráficos de sazonalidade (dezembro de 2026), com dois avaliadores e uma terceira avaliadora nos desacordos. Foi com esses resultados que o orientador liberou a camada no modo restrito. `[?]` **A confirmar pelo orientador:** se esses resultados ficam só como revisão técnica interna (como até aqui) ou se passam a ser apresentados como dado de pesquisa; neste caso, qualquer nova avaliação com esse fim ocorre **somente após o parecer favorável**, com o TCLE dos avaliadores.
 
 ## 12. Cronograma
 

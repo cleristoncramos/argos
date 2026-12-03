@@ -3044,3 +3044,25 @@ As limitações ficam registradas e não alteram o veredito: o resultado não ge
 - **Observação para um próximo ciclo do prompt, sem mudança agora:**
   - o texto do mês de menor média repetiu o mínimo e o máximo;
   - há frases pouco naturais: "Em… a…", "intensidade das oscilações" no lugar de desvio-padrão e "números passados refletem oscilações ocorridas anteriormente".
+
+## CEP-4 — Camada de linguagem no protocolo: ajustar antes de submeter (03/12/2026)
+
+Mensagem colada pelo autor (arquivar o texto original). Depois da análise das pendências de 03/12/2026:
+- **Prioridade:** a decisão sobre o CEP e a camada publicada é o item mais urgente. O prazo é 15/12/2026, e ela bloqueia a avaliação com usuários (O6).
+- **Decisão:** ajustar o protocolo antes de submeter (opção b). O protocolo passa a descrever o sistema como é hoje: a camada de LLM ativa no modo restrito, as salvaguardas (texto de regras fixas em falha, 17 verificações, teto de custo, acesso nominal) e a sazonalidade chamando o modelo.
+- **Opções rejeitadas:**
+  - (a) manter o texto: descreve um sistema que não é mais o atual;
+  - (c) tirar a camada do Cloud até o parecer: desnecessariamente conservadora.
+- **Motivo:** a camada está validada (condição 5 cumprida para o v1.2), ratificada e em uso; descrever um sistema anterior criaria um descasamento entre o protocolo e a realidade.
+- **Ordem das próximas etapas:**
+  1. ajustar o protocolo do CEP, hoje;
+  2. atualizar o README e os documentos da LLM, nesta semana;
+  3. executar o roteiro do navegador (43 cenários), nesta semana;
+  4. submeter ao CEP, até 15/12;
+  5. base teórica, dados de demonstração e SBBD, de dezembro a janeiro.
+
+**Execução (03/12/2026):** `protocolo_pesquisa.md` (seções 2, 6, 9 e 11) e `tcle_avaliadores.md` ajustados; o quadro dos ajustes está em `cep/checklist_submissao_cep.md`. O TCLE dos participantes, os instrumentos e o roteiro não mudaram: os participantes continuam sem ver a camada.
+
+**Ponto para o orientador antes de submeter (seção 11 do protocolo, marcado `[?]`):** as avaliações cegas já feitas (fase 1, rodadas 2 e 3 e sazonalidade) foram conduzidas como revisão técnica interna, no enquadramento de 11/10/2026, antes de qualquer parecer. É preciso confirmar se esses resultados ficam só como revisão técnica interna ou se passam a ser apresentados como dado de pesquisa. No segundo caso, novas avaliações com esse fim só depois do parecer.
+
+**Para a submissão:** gerar de novo os PDFs do protocolo e do TCLE dos avaliadores, porque os confirmados pela secretaria em 29/11/2026 ficaram desatualizados.

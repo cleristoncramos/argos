@@ -95,3 +95,15 @@ As minutas acima descrevem uma ferramenta **só descritiva**. Se a reformulaçã
 | Sem ressarcimento de transporte (participação local, sem despesa prevista); cláusula de indenização por dano mantida | `protocolo_pesquisa.md`, seção 13, e `tcle_participantes.md`, item 7 |
 | Estimativa dos avaliadores: cerca de 2 a 3 horas, em momentos de sua escolha (60 aplicações por avaliador) | `tcle_avaliadores.md` |
 | Ativo e período de T1–T5 definidos antes da coleta, na versão congelada, com o exemplo-âncora da demonstração (por exemplo, Bitcoin) | `roteiro_aplicacao.md`; preencher antes da coleta, não agora |
+
+**Ajuste de 03/12/2026 (decisão: opção b, ajustar antes de submeter).** Desde 01/12/2026 a camada de linguagem está liberada no modo experimental restrito, inclusive na versão publicada, e desde 02/12/2026 também nos gráficos de sazonalidade. O protocolo passou a descrever o sistema como ele é hoje:
+
+| Ajuste | Onde foi aplicado |
+| --- | --- |
+| Descrição da camada de linguagem experimental (o que o modelo recebe, onde aparece, para quem) | `protocolo_pesquisa.md`, seção 2 |
+| Por que os participantes não a veem: versão congelada local, modo experimental desligado, sem lista de acesso nem chave no computador da sessão | `protocolo_pesquisa.md`, seção 6 |
+| Salvaguardas da camada: acesso nominal, registro sem identidade, 17 verificações, texto de regras fixas em falha, tetos de custo, estimativas em abstenção; nenhum dado de pessoa enviado ao modelo | `protocolo_pesquisa.md`, seção 9 |
+| Situação das avaliações cegas já feitas (revisão técnica interna, enquadramento de 11/10/2026) e ponto `[?]` para o orientador confirmar se viram dado de pesquisa | `protocolo_pesquisa.md`, seção 11 |
+| Estimativa e códigos dos avaliadores no formato das rodadas atuais | `tcle_avaliadores.md` |
+
+**Atenção:** os PDFs de `protocolo_pesquisa.md` e de `tcle_avaliadores.md`, confirmados pela secretaria em 29/11/2026, ficaram desatualizados e precisam ser gerados de novo antes da submissão. O TCLE dos participantes, os instrumentos e o roteiro não mudaram.
