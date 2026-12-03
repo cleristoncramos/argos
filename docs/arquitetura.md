@@ -132,7 +132,7 @@ argos/
 | `trailing_returns.py` | Variação por prazo (1 mês a 10 anos) até a última observação, com datas efetivas e taxa equivalente ao ano |
 | `currency.py` | Unidade de cotação de cada ativo (moeda, taxa em %, pontos) |
 | `formatters.py` | Formatação numérica no padrão brasileiro |
-| `exports.py` | Geração de CSV para download e nomes de arquivo seguros |
+| `exports.py` | Geração de CSV para download (padrão do Excel em português: `;`, vírgula decimal, BOM UTF-8) e nomes de arquivo seguros |
 
 ### 5.2 Análises e métricas
 

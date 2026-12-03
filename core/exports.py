@@ -1,5 +1,6 @@
 """Geração de arquivos para download (CSV). Sem dependência de UI."""
 
+import numbers
 import re
 import unicodedata
 
@@ -12,23 +13,47 @@ _INVALID_FILENAME_CHARS = re.compile(r"[^A-Za-z0-9._-]+")
 def dataframe_to_csv_bytes(
     df: pd.DataFrame | None,
     *,
-    sep: str = ",",
-    decimal: str = ".",
-    bom: bool = False,
+    sep: str = ";",
+    decimal: str = ",",
+    bom: bool = True,
 ) -> bytes:
     """
     Converte um DataFrame em CSV (UTF-8, sem a coluna de índice).
 
-    Os padrões reproduzem o formato usado até agora nas páginas (vírgula como
-    separador e ponto decimal). `sep=";"`, `decimal=","` e `bom=True` geram
-    um arquivo que o Excel em português abre com as colunas separadas.
+    Os padrões geram o formato do Excel em português (ponto e vírgula como
+    separador, vírgula decimal e BOM UTF-8 para os acentos), adotado em
+    03/12/2026 (roteiro de conferência, S18): antes, o arquivo abria com tudo
+    na coluna A. `sep=","`, `decimal="."` e `bom=False` dão o CSV
+    internacional, para pandas, R ou planilhas em inglês.
     Devolve bytes vazios quando `df` é None.
     """
     if df is None:
         return b""
 
+    if decimal != ".":
+        df = _object_floats_with_decimal(df, decimal)
     encoded = df.to_csv(index=False, sep=sep, decimal=decimal).encode("utf-8")
     return UTF8_BOM + encoded if bom else encoded
+
+
+def _object_floats_with_decimal(df: pd.DataFrame, decimal: str) -> pd.DataFrame:
+    """
+    O `decimal` do pandas só vale para colunas numéricas. Em colunas mistas (texto e número, como
+    "Valor" em `risk_metrics_frame`), os números saíam com ponto; aqui viram texto com o separador pedido.
+    """
+    object_cols = [col for col in df.columns if df[col].dtype == object]
+    if not object_cols:
+        return df
+
+    def convert(value):
+        if isinstance(value, numbers.Real) and not isinstance(value, (bool, numbers.Integral)):
+            return repr(float(value)).replace(".", decimal)
+        return value
+
+    result = df.copy()
+    for col in object_cols:
+        result[col] = result[col].map(convert)
+    return result
 
 
 def csv_filename(*parts: str) -> str:

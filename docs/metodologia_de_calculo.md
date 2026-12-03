@@ -288,7 +288,7 @@ Sharpe         = média(excesso) / desvio-padrão(excesso, ddof=1) × √k
 - **0% é a convenção base, não uma taxa fixa** (decisão complementar de 29/11/2026). A página Configurações, o Risco e Retorno e a Comparação permitem informar outra taxa, em % ao ano; nesse caso, o Sharpe muda.
 - **A taxa efetivamente usada fica registrada no resultado e na exportação:**
   - na tela, em "Detalhes do processamento" do Risco e Retorno e na metodologia da Comparação, junto com o fator `k`;
-  - nos arquivos, nos CSVs de métricas: "Baixar métricas e parâmetros em CSV", no Risco e Retorno, e "Baixar resumo comparativo em CSV", na Comparação. Os dois levam as colunas "Taxa livre de risco anual usada no Sharpe (%)" e "Fator de anualização".
+  - nos arquivos, nos CSVs de métricas: "Baixar métricas e parâmetros em CSV", no Risco e Retorno, e "Baixar resumo comparativo em CSV", na Comparação. Os dois levam as colunas "Taxa livre de risco anual usada no Sharpe (%)" e "Fator de anualização". Desde 03/12/2026, os CSVs saem no formato do Excel em português: ponto e vírgula como separador, vírgula decimal e UTF-8 com BOM.
 - O resultado é **vazio** quando há menos de 2 retornos ou quando o desvio-padrão é zero.
 - Depende diretamente do período, da frequência, da taxa e do fator `k`; alterar qualquer um altera o resultado.
 
