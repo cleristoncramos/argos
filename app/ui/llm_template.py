@@ -16,6 +16,7 @@ from __future__ import annotations
 
 import html
 import re
+from decimal import ROUND_HALF_UP, Decimal
 from typing import Optional
 
 import pandas as pd
@@ -103,6 +104,60 @@ def contagens_inteiras(texto: str) -> str:
     return _CONTAGEM.sub(r"\1", str(texto))
 
 
+# Ajustes só de exibição (pedido do autor, 03/12/2026), no mesmo espírito dos anteriores: a resposta já passou
+# inteira nas 17 verificações e fica registrada como veio; prompt, contexto, textos fixos e hashes não mudam.
+# - percentuais com três ou mais casas ("1,244%", que lembra o milhar americano) aparecem com duas ("1,24%"),
+#   como no resto do Argos;
+# - o período (datas de início e fim) aparece uma vez só, seguido da duração entre parênteses; as repetições
+#   do mesmo período em "No recorte de X a Y," saem, e a frase fica "No recorte,".
+_PCT_LONGO = re.compile(r"(?<![\d,.])(\d{1,3}(?:\.\d{3})+|\d+),(\d{3,})(?=\s?%)")
+_D = r"\d{2}/\d{2}/\d{4}"
+_PERIODO = re.compile(rf"\b([Ee]ntre|[Dd]e|[Dd]esde) ({_D}) (e|a|até) ({_D})")
+_PERIODO_REPETIDO = r"(\b(?:[Nn]o|[Nn]este|[Dd]urante o) (?:recorte|período)(?: selecionado| analisado)?),? {}(?=,)"
+
+
+def percentuais_com_duas_casas(texto: str) -> str:
+    """ "1,244%" vira "1,24%" (arredondamento comercial); com até duas casas ou abaixo de 0,005, nada muda."""
+    def arredondar(m: re.Match) -> str:
+        valor = Decimal(f"{m.group(1).replace('.', '')}.{m.group(2)}").quantize(Decimal("0.01"), ROUND_HALF_UP)
+        if not valor:                    # 0,004% não vira 0,00%: valores tão pequenos ficam como vieram
+            return m.group(0)
+        texto_valor = f"{valor:,.2f}".replace(",", "X").replace(".", ",").replace("X", ".")
+        return texto_valor if "." in m.group(1) else texto_valor.replace(".", "")
+    return _PCT_LONGO.sub(arredondar, str(texto))
+
+
+def duracao(inicio: pd.Timestamp, fim: pd.Timestamp) -> str:
+    """Tempo entre as datas em anos e meses completos ("4 anos e 11 meses"); abaixo de um mês, em dias."""
+    meses = (fim.year - inicio.year) * 12 + fim.month - inicio.month - (1 if fim.day < inicio.day else 0)
+    if meses < 1:
+        dias = max((fim - inicio).days, 0)
+        return f"{dias} dia" if dias == 1 else f"{dias} dias"
+    anos, resto = divmod(meses, 12)
+    partes = ([f"{anos} ano" if anos == 1 else f"{anos} anos"] if anos else []) + (
+        [f"{resto} mês" if resto == 1 else f"{resto} meses"] if resto else [])
+    return " e ".join(partes)
+
+
+def periodo_uma_vez(texto: str) -> str:
+    """Primeira menção do período com a duração entre parênteses; as repetições em "No recorte de X a Y," saem."""
+    texto = str(texto)
+    primeiro = _PERIODO.search(texto)
+    if primeiro is None:
+        return texto
+    inicio, fim = (pd.to_datetime(primeiro.group(i), format="%d/%m/%Y", errors="coerce") for i in (2, 4))
+    if pd.isna(inicio) or pd.isna(fim) or fim < inicio:
+        return texto
+    trecho = rf"(?:[Ee]ntre|[Dd]e|[Dd]esde) {re.escape(primeiro.group(2))} (?:e|a|até) {re.escape(primeiro.group(4))}"
+    resto = re.sub(_PERIODO_REPETIDO.format(trecho), r"\1", texto[primeiro.end():])
+    return f"{texto[:primeiro.end()]} ({duracao(inicio, fim)}){resto}"
+
+
+def texto_da_tela(dados: dict) -> str:
+    """Parágrafo exibido: datas dd/mm/aaaa, contagens inteiras, percentuais com duas casas e período uma vez."""
+    return periodo_uma_vez(percentuais_com_duas_casas(contagens_inteiras(tela.paragrafo_da_tela(dados))))
+
+
 def _mostrar(dados: dict) -> None:
     """
     Formato da tela do v1.2 (ratificado em 02/12/2026): um único parágrafo (resumo e observação histórica, e
@@ -110,7 +165,7 @@ def _mostrar(dados: dict) -> None:
     métricas e sem "Limitações" nem "O que não se pode concluir" (que continuam gerados e conferidos).
     Abaixo, a nota educativa. O template em falha aparece no mesmo formato.
     """
-    st.markdown(CSS_TEXTO + f'<div class="argos-texto" lang="pt-BR">{negatives_in_red(_e(contagens_inteiras(tela.paragrafo_da_tela(dados))))}</div>',
+    st.markdown(CSS_TEXTO + f'<div class="argos-texto" lang="pt-BR">{negatives_in_red(_e(texto_da_tela(dados)))}</div>',
                 unsafe_allow_html=True)
     st.caption(_br(dados["nota_educativa"]))
 
