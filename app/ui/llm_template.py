@@ -134,32 +134,6 @@ def _explicar(recurso: str, ctx: dict):
     return tela.explicar_com_modelo(recurso, ctx, provedor=provedor, chave=chave, ledger=ledger, limiter=limiter)
 
 
-def render_template_section(df: pd.DataFrame, symbol: str, frequency: str, is_rate: bool, key: str) -> None:
-    """Seção do template; no ambiente público não desenha nada, e só atua para quem está na lista."""
-    decisao = experimental_mode.ativo()
-    if decisao is None:
-        return
-    st.divider()
-    st.subheader(TITULO)
-    st.caption(AVISO)
-    st.caption(f"Modo experimental ativo: conta {decisao.codigo}.")
-    if frequency != "Diário":
-        st.info(SO_DIARIO)
-        return
-    if is_rate:
-        st.info(SO_PRECO)
-        return
-    serie = tela.serie_da_tela(df)
-    contextos = {recurso: tela.contexto(recurso, serie, symbol) for recurso, _ in tela.RECURSOS}
-    opcoes = [(recurso, nome) for recurso, nome in tela.RECURSOS if contextos[recurso] is not None]
-    if not opcoes:
-        st.info(SEM_DADOS)
-        return
-    nomes = dict(opcoes)
-    recurso = st.selectbox("O que explicar", [r for r, _ in opcoes], format_func=nomes.get, key=f"tpl_sel_{key}")
-    _botao_e_resultado(recurso, contextos[recurso], key)
-
-
 def _botao_e_resultado(recurso: str, ctx: dict, key: str, cabecalho: Optional[str] = None) -> None:
     """
     Botão "Explicar" e resultado: acesso conferido no clique, modelo validado ou template em falha.

@@ -76,14 +76,15 @@ ROTEIRO = """
 import pandas as pd
 import streamlit as st
 from experiments.llm_v1_exp import janelas
-from app.ui.llm_template import render_template_section
+from app.ui.llm_template import render_chart_explanation
 identidade = {identidade!r}
 if identidade is not None:
     st.session_state.setdefault("tpl_identidade", identidade)
 s = janelas.carregar_fechamento("PETR4.SA")
 s = s[s.index >= "2019-01-01"].iloc[:{n}]
 df = pd.DataFrame({{"Date": s.index, "Value": s.to_numpy()}})
-render_template_section(df, "PETR4.SA", "{frequencia}", {taxa}, key="teste")
+recurso = st.session_state.get("recurso_teste", "sintese")
+render_chart_explanation(df, "PETR4.SA", "{frequencia}", {taxa}, recurso, key="teste")
 """
 
 
@@ -117,7 +118,7 @@ def _linhas(registro):
 
 def test_versao_publica_nao_desenha_nada(monkeypatch, acesso):
     at = _app(monkeypatch, ambiente=None)
-    assert not at.exception and len(at.subheader) == 0 and len(at.button) == 0
+    assert not at.exception and len(at.get("popover")) == 0 and len(at.button) == 0
 
 
 def test_avisos_de_frequencia_taxa_e_dados(monkeypatch, acesso):
@@ -128,10 +129,8 @@ def test_avisos_de_frequencia_taxa_e_dados(monkeypatch, acesso):
 
 
 def test_explicacao_na_tela(monkeypatch, acesso):
-    at = _app(monkeypatch, n=150)        # 150 pregões: sem médias de 200, as outras opções aparecem
-    assert at.subheader[0].value == "Explicação assistida (ambiente experimental)"
-    assert any(c.value == "Modo experimental ativo: conta P01." for c in at.caption)
-    assert at.selectbox[0].options == ["Síntese do ativo", "RSI e MACD", "Volatilidade", "Quedas (drawdown)"]
+    at = _app(monkeypatch, n=150)
+    assert len(at.get("popover")) == 1 and [b.label for b in at.button] == ["Explicar"]
     at.button[0].click().run()
     textos = " ".join(m.value for m in at.markdown)
     # Formato do v1.2 (ratificado em 02/12/2026): um parágrafo, sem rótulos, sem limitações e sem
@@ -139,7 +138,8 @@ def test_explicacao_na_tela(monkeypatch, acesso):
     assert "No recorte selecionado, PETR4.SA" in textos and "Resumo." not in textos
     assert "Estimativa experimental" not in textos and "Conclusão experimental" not in textos
     assert "O que não se pode concluir" not in textos and "Limitações" not in textos
-    at.selectbox[0].set_value("volatilidade").run()        # contexto novo: resultado anterior some
+    at.session_state["recurso_teste"] = "volatilidade"
+    at.run()                                                # contexto novo: resultado anterior some
     assert "No recorte selecionado" not in " ".join(m.value for m in at.markdown)
     linha = _linhas(acesso.registro)[-1]
     assert (linha["evento"], linha["resultado"], linha["conta"]) == ("explicacao", "permitido", "P01")
@@ -160,17 +160,18 @@ def test_falha_mostra_aviso(monkeypatch, acesso):
 
 
 def test_outras_paginas_nao_pedem_identidade(monkeypatch, acesso):
-    """Sem identidade (ou fora da lista, ou com o modo desligado), a seção não aparece e nada é pedido."""
+    """Sem identidade (ou fora da lista, ou com o modo desligado), o ícone não aparece e nada é pedido."""
     for kw in (dict(identidade=None), dict(identidade="carla@exemplo.org"), dict(ambiente=None)):
         at = _app(monkeypatch, **kw)
-        assert not at.exception and len(at.subheader) == 0 and len(at.button) == 0 and len(at.text_input) == 0
+        assert not at.exception and len(at.get("popover")) == 0 and len(at.button) == 0
+        assert len(at.text_input) == 0
 
 
 def test_lista_ausente_ou_alterada_esconde_a_secao(monkeypatch, acesso):
     acesso.lista.write_bytes(acesso.lista.read_bytes().replace(b"ana@", b"eva@"))
-    assert len(_app(monkeypatch).subheader) == 0
+    assert len(_app(monkeypatch).get("popover")) == 0
     acesso.lista.unlink()
-    assert len(_app(monkeypatch).subheader) == 0
+    assert len(_app(monkeypatch).get("popover")) == 0
 
 
 def test_acesso_conferido_de_novo_no_clique(monkeypatch, acesso):
@@ -261,7 +262,7 @@ def test_fallback_ao_template_com_motivo(serie, tmp_path):
 def test_tela_sem_chave_mostra_o_template_e_o_motivo(monkeypatch, acesso):
     from app.ui import llm_template as ui
     at = _app(monkeypatch, n=150)
-    assert ui.AVISO in [c.value for c in at.caption]
+    assert ui.AVISO not in [c.value for c in at.caption]   # o aviso longo saiu da caixa
     at.button[0].click().run()
     assert "No recorte selecionado, PETR4.SA" in " ".join(m.value for m in at.markdown)
     assert any(c.value == ui.ORIGEM_TEMPLATE.format(motivo=ui.MOTIVOS["sem_chave"]) for c in at.caption)
@@ -438,7 +439,8 @@ def test_botao_explicar_some_depois_da_explicacao(monkeypatch, acesso):
     at.button[0].click().run()
     assert "No recorte selecionado" in " ".join(m.value for m in at.markdown)
     assert not any(b.label == "Explicar" for b in at.button)
-    at.selectbox[0].set_value("volatilidade").run()         # outros dados: o botão volta
+    at.session_state["recurso_teste"] = "volatilidade"
+    at.run()                                                # outros dados: o botão volta
     assert [b.label for b in at.button] == ["Explicar"]
 
 

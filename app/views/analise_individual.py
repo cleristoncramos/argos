@@ -43,7 +43,7 @@ from app.ui.catalog_state import active_catalog, find_asset, preferred_reference
 from app.ui.events_panel import add_events, render_events_panel
 from core.historical_events import monthly_event_notes
 from app.ui.llm_explain import asset_name, render_explain_section
-from app.ui.llm_template import render_chart_explanation, render_template_section
+from app.ui.llm_template import render_chart_explanation
 from app.ui.metric_card import render_metric_card
 from app.ui.season_explorer import (
     FULL_MONTH_NAMES,
@@ -453,7 +453,8 @@ render_explain_section(
     ),
     key="analise_individual",
 )
-render_template_section(df, symbol.upper(), frequency, currency.kind == "rate", key="analise_individual")
+# A seção "Explicação assistida" com o seletor saiu em 02/12/2026 (pedido do autor): as cinco explicações
+# ficam junto aos gráficos, pelo ícone ✨ (aqui, a síntese e a volatilidade; as outras nas suas páginas).
 
 # -------------------------------------------------------
 # Variação por prazo (A1): janelas fixas até a última observação

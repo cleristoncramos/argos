@@ -2958,3 +2958,21 @@ Depois, basta clicar no ícone de novo. Os padrões da página não mudaram. Tes
 - **Depois de gerar:** o botão some, e aparecem a caixa larga, o cabeçalho carmim com o nome do gráfico, a origem, o texto justificado e a nota educativa.
 - Os avisos que impedem a explicação (frequência não diária, taxa de juros, parâmetros fora dos validados, falta de dados) continuam aparecendo direto, sem cabeçalho.
 - **Testes:** atualizados; suíte completa passando.
+
+## Explicações junto aos gráficos: seção da Análise Individual removida (02/12/2026)
+
+**Pedido do autor**, com captura da tela publicada: analisar a necessidade da seção "Explicação assistida (ambiente experimental)" da Análise Individual, com o seletor "O que explicar", porque as mesmas explicações já aparecem ao lado dos gráficos. As explicações devem ficar junto aos gráficos.
+
+**Análise:** as cinco opções do seletor já existem como ícone ✨ junto ao gráfico correspondente, então a seção era redundante e sair dela não perde nenhuma explicação.
+
+| Opção do seletor | Ícone ✨ |
+| --- | --- |
+| Síntese do ativo | Análise Individual, "Evolução Temporal do Ativo" |
+| Volatilidade | Análise Individual, "Volatilidade Anualizada por Mês"; Indicadores Técnicos, volatilidade móvel |
+| Preço e médias móveis | Indicadores Técnicos, "Preço e Indicadores" |
+| RSI e MACD | Indicadores Técnicos, RSI e MACD |
+| Quedas (drawdown) | Risco e Retorno, drawdown |
+
+**Execução:** a seção e a função `render_template_section` foram removidas. Os testes que a usavam passaram a exercitar o ícone, cobrindo o mesmo comportamento: acesso conferido no clique, template em falha, botão que some e contexto novo. Suíte completa: 1604 testes.
+
+**Avaliação de explicações em outros gráficos** (pedido do autor; nada implementado): ver a nota seguinte.
