@@ -90,6 +90,17 @@ CSS_TEXTO = (
 )
 
 
+# Ajuste só de exibição (pedido do autor, 03/12/2026): contagens inteiras de anos e meses que o modelo copia
+# do contexto com uma casa decimal ("9,0 anos", "1,0 ano") aparecem sem ela ("9 anos"). O valor é o mesmo e a
+# resposta já passou inteira nas 17 verificações; prompt, textos fixos e hashes não mudam.
+_CONTAGEM = re.compile(r"\b(\d+),0+(?=\s+(?:anos?|m[eê]s(?:es)?)\b)")
+
+
+def contagens_inteiras(texto: str) -> str:
+    """Contagem "9,0 anos" vira "9 anos"; só antes de ano(s), mês ou meses, e só com a parte decimal zerada."""
+    return _CONTAGEM.sub(r"\1", str(texto))
+
+
 def _mostrar(dados: dict) -> None:
     """
     Formato da tela do v1.2 (ratificado em 02/12/2026): um único parágrafo (resumo e observação histórica, e
@@ -97,7 +108,7 @@ def _mostrar(dados: dict) -> None:
     métricas e sem "Limitações" nem "O que não se pode concluir" (que continuam gerados e conferidos).
     Abaixo, a nota educativa. O template em falha aparece no mesmo formato.
     """
-    st.markdown(CSS_TEXTO + f'<div class="argos-texto" lang="pt-BR">{_e(tela.paragrafo_da_tela(dados))}</div>',
+    st.markdown(CSS_TEXTO + f'<div class="argos-texto" lang="pt-BR">{_e(contagens_inteiras(tela.paragrafo_da_tela(dados)))}</div>',
                 unsafe_allow_html=True)
     st.caption(_br(dados["nota_educativa"]))
 
@@ -111,11 +122,18 @@ def _motivo(codigo: str) -> str:
     return MOTIVOS.get(base, base)
 
 
-def _origem(resultado) -> None:
+def _texto_origem(resultado) -> str:
     if resultado.origem == tela.ORIGEM_MODELO:
-        st.caption(ORIGEM_MODELO.format(provedor=lp.provider_label(preferred_provider())))
-    elif resultado.motivo_do_template:
-        st.caption(ORIGEM_TEMPLATE.format(motivo=_motivo(resultado.motivo_do_template)))
+        return ORIGEM_MODELO.format(provedor=lp.provider_label(preferred_provider()))
+    if resultado.motivo_do_template:
+        return ORIGEM_TEMPLATE.format(motivo=_motivo(resultado.motivo_do_template))
+    return ""
+
+
+def _origem(resultado) -> None:
+    texto = _texto_origem(resultado)
+    if texto:
+        st.caption(texto)
 
 
 @st.cache_resource
@@ -177,11 +195,17 @@ def _botao_e_resultado(recurso: str, ctx, key: str, cabecalho: Optional[str] = N
     if cabecalho and any(r.exibir for r in resultados):
         st.markdown(CSS_CAIXA + f'<div class="argos-cab"><small>{_e(TITULO)}</small>'
                     f'<strong>{_e(cabecalho)}</strong></div>', unsafe_allow_html=True)
+    # Origem uma vez só quando é a mesma para todas as partes exibidas (pedido do autor, 03/12/2026).
+    origens = {_texto_origem(r) for r in resultados if r.exibir}
+    unica = len(origens) == 1 and len(itens) > 1
+    if unica and next(iter(origens)):
+        st.caption(next(iter(origens)))
     for (subtitulo, _), resultado in zip(itens, resultados):
         if subtitulo:
             st.markdown(f"**{subtitulo}**")
         if resultado.exibir:
-            _origem(resultado)
+            if not unica:
+                _origem(resultado)
             _mostrar(resultado.dados)
         else:
             st.warning(FALHA.format(motivo=resultado.motivo))

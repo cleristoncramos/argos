@@ -174,7 +174,8 @@ def test_meses_de_maior_e_menor_media_na_tela(acesso):
     assert textos.count("No recorte selecionado") == 2 and len(at.button) == 0
     origens = [c.value for c in at.caption if c.value.startswith("Texto do template")]
     # Sem chave nos testes (conftest): o modelo não é chamado e o template aparece, com o motivo.
-    assert len(origens) == 2 and all(ui.MOTIVOS["sem_chave"] in o for o in origens)
+    # A origem é a mesma nas duas partes: aparece uma vez só, abaixo do cabeçalho (03/12/2026).
+    assert len(origens) == 1 and ui.MOTIVOS["sem_chave"] in origens[0]
 
 
 def test_frequencia_e_meses_de_fora_na_tela(acesso):
@@ -309,3 +310,12 @@ def test_analise_da_sazonalidade_nao_cumprida(tmp_path):
     texto = (pasta / "relatorio_validacao.md").read_text(encoding="utf-8")
     assert "**Critério da sazonalidade NÃO cumprido.**" in texto and "NÃO atendido: Utilidade" in texto
     assert av.relatorio.__defaults__ == ("r2",)
+
+
+def test_contagens_inteiras_so_na_exibicao():
+    from app.ui.llm_template import contagens_inteiras as c
+    assert c("fechou positivo em 9,0 anos. São 10,0 anos de amostra, com 1,0 ano") == (
+        "fechou positivo em 9 anos. São 10 anos de amostra, com 1 ano")
+    assert c("12,00 meses e 1,0 mês") == "12 meses e 1 mês"
+    for intacto in ("2,05 anos", "4,10 anos", "7,0% ao ano", "1,0 anomalia", "média de 3,64%"):
+        assert c(intacto) == intacto

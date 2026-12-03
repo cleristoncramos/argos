@@ -3036,3 +3036,11 @@ As limitações ficam registradas e não alteram o veredito: o resultado não ge
 **Decisão:** autorizada a remoção da trava `RECURSOS_EM_AVALIACAO`. Os dois gráficos passam a chamar o modelo (v1.2), dentro dos mesmos tetos de custo (US$ 2 e 100 tentativas no contador da tela, além dos limites por sessão e por dia), com o template em qualquer falha e as 17 verificações antes de exibir.
 
 **Execução (02/12/2026):** `tela.RECURSOS_EM_AVALIACAO` ficou vazio. O mecanismo continua no código para recursos futuros, cada um até a sua própria declaração. A página Sobre o Projeto ganhou a etapa "Padrões Sazonais". O gráfico de barras faz duas chamadas por explicação.
+
+**Revisão da explicação no gráfico de barras (03/12/2026, pedido do autor):** a explicação da Coca-Cola (KO), com 10 anos, foi conferida contra o recálculo da série. Os 14 números batem exatamente: julho com média 3,64%, mediana 4,11%, mínimo -4,04%, máximo 7,78%, desvio 3,29%, 9 de 10 anos positivos; setembro com -2,91%, -2,05%, -9,22%, 3,63%, 3,78%, 1 de 10.
+- **Ajustes só de exibição, aplicados a pedido do autor.** Não mudam o prompt, os textos fixos, os hashes nem as verificações:
+  - contagens inteiras de anos e meses aparecem sem a casa decimal: "9 anos" em vez de "9,0 anos" (`contagens_inteiras` em `app/ui/llm_template.py`). O modelo copia o valor do contexto, que guarda toda métrica como decimal;
+  - a linha de origem aparece uma vez só quando é a mesma nas duas partes da caixa.
+- **Observação para um próximo ciclo do prompt, sem mudança agora:**
+  - o texto do mês de menor média repetiu o mínimo e o máximo;
+  - há frases pouco naturais: "Em… a…", "intensidade das oscilações" no lugar de desvio-padrão e "números passados refletem oscilações ocorridas anteriormente".
