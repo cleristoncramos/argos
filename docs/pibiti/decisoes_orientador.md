@@ -2992,3 +2992,8 @@ Depois, basta clicar no ícone de novo. Os padrões da página não mudaram. Tes
 - maiores altas e quedas: o próximo ciclo já decidido, com eventos curados.
 
 Todos exigiriam contexto novo e validação.
+
+**Proposta: explicação em "Padrões Sazonais" (02/12/2026, a pedido do autor):** `docs/llm_sazonalidade_proposta.md`. Nada implementado nem chamado.
+- **Desenho:** ícone ✨ nos dois gráficos da seção. O mapa de calor explica a frequência histórica; o retorno médio por mês explica o mês de maior e o de menor média, com os mesmos contextos dos casos M.
+- **Validação proposta, sem chamadas novas:** avaliação humana cega das 18 saídas já geradas e aprovadas na validação da rodada 3 (template e duas execuções do v1.2 em M01, M02, M03, M05, M06 e M07 do `fase3-v1`). O critério é 5 de 6 casos igual ou acima do template e nenhum item pior.
+- **Para o orientador decidir:** o escopo (um ou os dois gráficos), os anos mínimos por mês (hoje 8; a tela abre com 3 anos), a avaliação humana ou a dispensa, e o critério.

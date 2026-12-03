@@ -670,3 +670,6 @@ Onze itens já concluídos estavam abertos e foram fechados, cada um com o motiv
 - [ ] Conferir no Cloud a explicação com o v1.2 depois da correção da recarga (se o erro persistir, Reboot app)
 - [ ] Decidir se a camada com modelo entra na versão congelada (define o escopo do congelamento)
 - [ ] Atualizar o README (a linha da camada ainda cita a v1.0-experimental), `docs/checkpoint_qualidade.md`, a metodologia e o `docs/pibiti/escopo_relatorios.md` com as rodadas da LLM
+
+- [x] Proposta da explicação em Padrões Sazonais (`docs/llm_sazonalidade_proposta.md`, 02/12/2026)
+- [ ] Orientador decide a proposta da sazonalidade (escopo, anos mínimos, validação humana ou dispensa, critério)
