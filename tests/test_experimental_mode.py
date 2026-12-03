@@ -36,13 +36,14 @@ def _registro(caminho):
 
 
 def _aba(at):
-    return [t for t in at.tabs if t.label == "Modo experimental"]
+    return [t for t in at.tabs if t.label.endswith("Modo experimental")]
 
 
 def test_versao_publica_sem_lista_nao_mostra_a_aba():
     at = _pagina()
+    # Rótulos com ícone (":material/tune: Padrões da análise"); compara só o texto.
     assert {"Padrões da análise", "Catálogo de ativos", "Instalação local e SQLite", "Ambiente"} <= {
-        t.label for t in at.tabs}
+        t.label.split(": ", 1)[-1] for t in at.tabs}
     assert not _aba(at) and not any(r.label == "Provedor preferido" for r in at.radio)
 
 

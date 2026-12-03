@@ -1,7 +1,7 @@
 # Checkpoint de Qualidade e Testes — Fase 8
 
 Referência: ata de 30/09/2026, item 15 ("Qualidade e testes").
-Última execução registrada (03/12/2026): **1.636 testes passando; cobertura de `core/` em 100% (4.414 instruções)**; Python 3.13.15, Windows. O único aviso da execução é do próprio `coverage` (`CoverageWarning: no-ctracer`), porque a política de Controle de Aplicativo do Windows bloqueia o rastreador em C nesta máquina; ele não vem de nenhum teste. (Execuções anteriores: 29/11/2026, 1.520 testes, sem nenhum aviso; 10/10/2026, 487 testes.) Roteiro de conferência no navegador executado em 03/12/2026 (S01–S43), com pandas 3.0.5 (`pct_change` devolve `[nan, nan, nan]`, sem preencher lacunas): 40 cenários OK (alguns com ressalva cosmética); falha que incomoda em S03 e S28 (frequência semanal na sazonalidade, mesma causa) e em S18 (CSV no Excel em português), as duas corrigidas no mesmo dia (sazonalidade pelos fechamentos diários; CSV com ponto e vírgula, vírgula decimal e BOM), assim como as ressalvas cosméticas (S05, S06, S08, S09, S11, S12, S30); detalhes em `docs/roteiro_conferencia_navegador.md`, seções 2 e 4.
+Última execução registrada (03/12/2026): **1.638 testes passando; cobertura de `core/` em 100% (4.414 instruções)**; Python 3.13.15, Windows. O único aviso da execução é do próprio `coverage` (`CoverageWarning: no-ctracer`), porque a política de Controle de Aplicativo do Windows bloqueia o rastreador em C nesta máquina; ele não vem de nenhum teste. (Execuções anteriores: 29/11/2026, 1.520 testes, sem nenhum aviso; 10/10/2026, 487 testes.) Roteiro de conferência no navegador executado em 03/12/2026 (S01–S43), com pandas 3.0.5 (`pct_change` devolve `[nan, nan, nan]`, sem preencher lacunas): 40 cenários OK (alguns com ressalva cosmética); falha que incomoda em S03 e S28 (frequência semanal na sazonalidade, mesma causa) e em S18 (CSV no Excel em português), as duas corrigidas no mesmo dia (sazonalidade pelos fechamentos diários; CSV com ponto e vírgula, vírgula decimal e BOM), assim como as ressalvas cosméticas (S05, S06, S08, S09, S11, S12, S30); detalhes em `docs/roteiro_conferencia_navegador.md`, seções 2 e 4.
 (mínimo exigido: 80%; meta do projeto: manter próximo ou acima de 95%).
 
 > Este documento é um checkpoint, não um relatório automático. Reexecute
@@ -54,7 +54,7 @@ Todos os módulos novos de `core/` (`returns_utils.py`, `seasonality.py`, `trend
 
 ## 2.2 Camada de linguagem (dezembro de 2026)
 
-Da liberação da camada com modelo (01/12/2026) à sazonalidade (02 e 03/12/2026), a suíte passou de 1.520 para 1.636 testes, sempre com `core/` a 100%. Nenhum teste chama a API de verdade: `tests/conftest.py` apaga as chaves do ambiente, bloqueia `urllib.request.urlopen` e aponta a lista de acesso para um caminho inexistente.
+Da liberação da camada com modelo (01/12/2026) à sazonalidade (02 e 03/12/2026), a suíte passou de 1.520 para 1.638 testes, sempre com `core/` a 100%. Nenhum teste chama a API de verdade: `tests/conftest.py` apaga as chaves do ambiente, bloqueia `urllib.request.urlopen` e aponta a lista de acesso para um caminho inexistente.
 
 | Área | Onde está coberto |
 | --- | --- |

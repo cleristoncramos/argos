@@ -81,23 +81,85 @@ WHERE_SAVED = (
 if FLASH_KEY in st.session_state:
     st.success(st.session_state.pop(FLASH_KEY))
 
+# Abas com ícones e visual mais leve que nas páginas de análise (pedido do autor, 03/12/2026): sublinhado
+# vermelho na aba ativa, sem os botões cheios. O CSS vale só dentro do contêiner "cfg_tabs" desta página.
+st.markdown(
+    """<style>
+[data-testid="stMain"] .st-key-cfg_tabs [data-testid="stTabs"] [role="tablist"] {
+    gap: 2px; border-bottom: 1px solid #E4E1DA; flex-wrap: wrap; }
+[data-testid="stMain"] .st-key-cfg_tabs [data-testid="stTab"] {
+    flex: 0 0 auto; padding: 8px 14px; background: transparent; border: none;
+    border-bottom: 2px solid transparent; box-shadow: none; }
+[data-testid="stMain"] .st-key-cfg_tabs [data-testid="stTab"]:hover { background: #F6F4EF; }
+[data-testid="stMain"] .st-key-cfg_tabs [data-testid="stTab"] p { font-weight: 500; color: #475569; }
+[data-testid="stMain"] .st-key-cfg_tabs [data-testid="stTab"][aria-selected="true"] {
+    background: transparent; border-bottom-color: #C8102E; box-shadow: none; }
+[data-testid="stMain"] .st-key-cfg_tabs [data-testid="stTab"][aria-selected="true"] p {
+    color: #C8102E; font-weight: 600; }
+.cfg-intro { border: 1px solid #E4E1DA; border-left: 3px solid #C8102E; background: #FBFAF7;
+    padding: 14px 18px; margin: 8px 0 18px; }
+.cfg-intro p { margin: 0 0 6px; color: #334155; }
+.cfg-intro ul { margin: 0; padding-left: 20px; color: #475569; }
+.cfg-intro li { margin: 2px 0; }
+.cfg-intro .cfg-where { margin: 8px 0 0; font-size: .85rem; color: #64748B; }
+</style>""",
+    unsafe_allow_html=True,
+)
+
+
+def section_intro(summary: str, items: list[str], where: str = "") -> None:
+    """Quadro no início de cada aba: o que ela permite fazer, em tópicos curtos (texto em HTML)."""
+    bullets = "".join(f"<li>{item}</li>" for item in items)
+    footer = f'<p class="cfg-where">{where}</p>' if where else ""
+    st.markdown(
+        f'<div class="cfg-intro"><p>{summary}</p><ul>{bullets}</ul>{footer}</div>',
+        unsafe_allow_html=True,
+    )
+
+
 # Modo experimental restrito (pedido do autor, 02/12/2026): a aba só existe numa instalação com lista de
 # acesso aprovada ou com ARGOS_AMBIENTE definida. Na versão pública, a página fica como antes.
-TAB_NAMES = ["Padrões da análise", "Catálogo de ativos", "Instalação local e SQLite", "Ambiente"]
+TAB_NAMES = [
+    ":material/tune: Padrões da análise",
+    ":material/inventory_2: Catálogo de ativos",
+    ":material/storage: Instalação local e SQLite",
+    ":material/terminal: Ambiente",
+]
+EXPERIMENTAL_TAB = ":material/science: Modo experimental"
 EXPERIMENTAL_AVAILABLE = experimental_mode.disponivel()
-tabs = st.tabs(TAB_NAMES + (["Modo experimental"] if EXPERIMENTAL_AVAILABLE else []))
+with st.container(key="cfg_tabs"):
+    tabs = st.tabs(TAB_NAMES + ([EXPERIMENTAL_TAB] if EXPERIMENTAL_AVAILABLE else []))
 tab_defaults, tab_catalog, tab_local, tab_env = tabs[:4]
 
 # ==========================================================
 # Padrões da análise
 # ==========================================================
 with tab_defaults:
-    st.markdown("### Referência de comparação padrão")
+    section_intro(
+        "Defina como as análises abrem. Os valores daqui são só o ponto de partida: em cada análise, "
+        "a barra lateral continua permitindo outras escolhas.",
+        [
+            "<b>Referência de comparação</b>: o índice ou ativo exibido ao lado do ativo analisado "
+            "na Análise Individual.",
+            "<b>Período padrão</b>: quantos anos de histórico são carregados ao abrir uma análise.",
+            "<b>Frequência padrão</b>: de quanto em quanto tempo os preços são lidos (diária, semanal, "
+            "mensal, semestral ou anual).",
+            "<b>Taxa livre de risco</b>: o rendimento anual sem risco descontado no Índice de Sharpe.",
+        ],
+        f"Onde ficam salvos: {WHERE_SAVED[0].lower() + WHERE_SAVED[1:]}",
+    )
+
+    st.markdown("#### Referência de comparação")
     st.markdown(
-        "Na Análise Individual, a trajetória do ativo pode ser vista ao lado de uma referência "
-        "de mercado, as duas começando em 100. Por padrão, o Argos **sugere a referência pela "
-        "classe do ativo** (por exemplo, Ibovespa para ações brasileiras). Aqui você pode fixar "
-        "outra referência para todas as análises. Ela é só um ponto de comparação, não uma meta."
+        "Na Análise Individual, a trajetória do ativo aparece ao lado de uma referência de mercado, "
+        "as duas começando em 100. A referência é só um ponto de comparação, não uma meta.\n\n"
+        "- **Automática (recomendado):** o Argos escolhe pela classe do ativo, por exemplo o "
+        "Ibovespa para ações brasileiras e o S&P 500 para ações americanas.\n"
+        "- **Fixa:** a mesma referência em todas as análises, escolhida na lista (índices de "
+        "referência e ativos do catálogo).\n"
+        "- **Digitada:** qualquer outro código do Yahoo Finance. O ticker é conferido na fonte antes "
+        "de ser salvo.\n\n"
+        "Para valer, clique em **Salvar referência**."
     )
 
     AUTOMATIC = "__automatica__"
@@ -154,13 +216,20 @@ with tab_defaults:
     )
 
     st.divider()
-    st.markdown("### Período, frequência e taxa livre de risco")
+    st.markdown("#### Período, frequência e taxa livre de risco")
     st.markdown(
-        "Valores que a barra lateral **Parâmetros** mostra nas análises, e a taxa livre de risco "
-        "do Risco e Retorno e da Comparação de Ativos. Ao salvar, os novos padrões valem para "
-        "todas as páginas: uma análise que já estava carregada é refeita com eles quando você "
-        "volta à página. Depois, você ainda pode mudar o período e a frequência na barra lateral "
-        "de cada análise. A logomarca clicada na página inicial abre sempre com 5 anos e "
+        "Estes valores aparecem já escolhidos na barra lateral **Parâmetros** das análises.\n\n"
+        "- **Período padrão:** 1, 3, 5 ou 10 anos até hoje. Datas personalizadas continuam disponíveis "
+        "na barra lateral de cada análise.\n"
+        "- **Frequência padrão:** a diária usa o fechamento de cada pregão e mostra mais detalhes. As "
+        "frequências semanal, mensal, semestral e anual usam o último fechamento de cada intervalo e "
+        "deixam as tendências longas mais fáceis de ver.\n"
+        "- **Taxa livre de risco anual (%):** usada no Índice de Sharpe do Risco e Retorno e da "
+        "Comparação de Ativos. Com 0,00, o Sharpe não desconta nenhum rendimento sem risco; para usar uma "
+        "taxa de 10% ao ano, por exemplo, informe 10,00.\n\n"
+        "**Salvar padrões** aplica os valores a todas as páginas: uma análise já carregada é refeita "
+        "com eles quando você volta a ela. **Voltar aos padrões do Argos** restaura 5 anos, frequência "
+        "diária e 0,00% ao ano. A logomarca clicada na página inicial abre sempre com 5 anos e "
         "frequência diária."
     )
     defaults = analysis_defaults()
@@ -204,7 +273,25 @@ with tab_defaults:
 # Catálogo de ativos
 # ==========================================================
 with tab_catalog:
-    st.markdown("### Catálogo de ativos")
+    section_intro(
+        "Veja quais ativos o Argos oferece prontos para análise e encontre um ativo pelo nome ou ticker.",
+        [
+            "<b>Resumo por grupo</b>: quantos ativos há em cada grupo do catálogo.",
+            "<b>Consultar ativos</b>: filtre por grupo ou busque por ticker ou nome; a tabela mostra "
+            "classe e mercado de cada ativo.",
+        ]
+        + (
+            [
+                "<b>Acrescentar ativo</b> e <b>criar grupo</b>: amplie o catálogo desta instalação.",
+                "<b>Seus ativos</b>: renomeie, mude de grupo, remova ou baixe em CSV o que você acrescentou.",
+            ]
+            if local
+            else []
+        ),
+        # Na versão pública, o aviso de catálogo somente leitura vem logo abaixo, sob "Resumo por grupo".
+        "Edição ligada nesta instalação: as alterações ficam no arquivo SQLite." if local else "",
+    )
+    st.markdown("#### Resumo por grupo")
     groups = [g["key"] for g in ASSET_GROUPS] + ([g["key"] for g in local.groups()] if local else [])
     summary = pd.DataFrame(
         [
@@ -305,6 +392,7 @@ with tab_catalog:
         mine = local.assets()
         if mine:
             st.markdown("#### Seus ativos")
+            st.caption("Abra um ativo para mudar o nome exibido ou o grupo, ou para removê-lo do seu catálogo.")
             for item in mine:
                 with st.expander(f"{item['name']} ({item['ticker']}) · {group_label(item['group'])}"):
                     with st.form(f"form_editar_{item['ticker']}"):
@@ -329,6 +417,7 @@ with tab_catalog:
         empty_groups = [g for g in local.groups() if not any(a["group"] == g["key"] for a in mine)]
         if empty_groups:
             st.markdown("#### Grupos vazios")
+            st.caption("Grupos criados por você que ainda não têm ativos. Só grupos vazios podem ser removidos.")
             for g in empty_groups:
                 col_info, col_remove = st.columns([4, 1], vertical_alignment="center")
                 col_info.markdown(f"{g['label']} · {g['class']}")
@@ -348,7 +437,19 @@ with tab_catalog:
 # Instalação local e SQLite
 # ==========================================================
 with tab_local:
-    st.markdown("### Versão pública e instalação local")
+    section_intro(
+        "Entenda a diferença entre a versão pública e uma instalação no seu computador, e como guardar "
+        "o seu catálogo e as suas preferências.",
+        [
+            "<b>Situação atual</b>: se a edição do catálogo está ligada nesta execução.",
+            "<b>Como ligar a edição</b>: o comando para Windows, macOS ou Linux.",
+            "<b>Arquivo SQLite</b>: onde as alterações ficam, como fazer cópia de segurança, levar para "
+            "outro computador ou recomeçar do zero.",
+        ]
+        + (["<b>Arquivo desta instalação</b>: tamanho, contagens, cópia de segurança e limpeza do "
+            "catálogo local."] if local else []),
+    )
+    st.markdown("#### Versão pública e instalação local")
     st.markdown(
         "A **versão pública** do Argos (no Streamlit Community Cloud) é compartilhada por todos os "
         "visitantes. Por isso, nela o catálogo é fixo, e as suas escolhas valem só até fechar o "
@@ -456,11 +557,18 @@ with tab_local:
 # Ambiente
 # ==========================================================
 with tab_env:
-    st.markdown("### Ambiente desta execução")
-    st.markdown(
-        "Variáveis de ambiente que o Argos lê ao abrir e o efeito de cada uma agora. Elas só podem ser "
-        "mudadas no terminal, antes de iniciar o Argos. Chaves de API não aparecem aqui."
+    section_intro(
+        "Consulte como esta execução do Argos foi iniciada. Esta aba é só para leitura: nada aqui muda "
+        "o funcionamento do Argos.",
+        [
+            "<b>Variável</b>: o nome que o Argos procura ao abrir.",
+            "<b>Valor lido</b> e <b>Efeito agora</b>: o que está definido e o que isso muda no Argos.",
+            "Para mudar uma variável, defina-a no terminal <b>antes</b> de iniciar o Argos (veja a aba "
+            "Instalação local e SQLite) e abra o Argos de novo.",
+        ],
+        "Chaves de API nunca aparecem nesta página.",
     )
+    st.markdown("#### Variáveis de ambiente desta execução")
     st.dataframe(pd.DataFrame(environment_status()), hide_index=True, use_container_width=True)
     st.caption("A descrição completa de cada variável está na seção Configuração do README do projeto.")
 
@@ -485,7 +593,16 @@ EXP_PEDIR = "Informe a identidade cadastrada na lista de acesso para ativar o mo
 
 if EXPERIMENTAL_AVAILABLE:
     with tabs[4]:
-        st.markdown("### Modo experimental restrito")
+        section_intro(
+            "Ligue ou desligue a Explicação assistida, gerada por modelo de linguagem, para as pessoas "
+            "autorizadas.",
+            [
+                "<b>Ativar o modo</b>: mostra a Explicação assistida nas outras páginas do Argos.",
+                "<b>Identidade</b>: só quem está na lista de acesso aprovada consegue entrar.",
+                "<b>Provedor</b>: com o modo ativo, escolha o provedor da camada de linguagem.",
+            ],
+        )
+        st.markdown("#### Modo experimental restrito")
         st.markdown(EXP_TEXTO)
         situacao = experimental_mode.situacao_da_lista()
         if situacao.problema_na_lista:
@@ -521,7 +638,7 @@ if EXPERIMENTAL_AVAILABLE:
         # modelo (01/12/2026), só o provedor validado (Gemini) chama o modelo na Explicação assistida.
         if experimental_mode.ativo() is not None:
             st.divider()
-            st.markdown("### Provedor da camada de linguagem (ambiente experimental)")
+            st.markdown("#### Provedor da camada de linguagem (ambiente experimental)")
             st.markdown(
                 "Escolha qual provedor a camada com modelo de linguagem usa na Explicação assistida. A camada "
                 "está **ativa só neste ambiente experimental**, liberada pelo orientador em 01/12/2026 depois da "
