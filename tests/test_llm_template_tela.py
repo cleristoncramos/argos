@@ -309,7 +309,7 @@ def test_icone_explica_o_grafico_com_template_sem_chave(monkeypatch, acesso):
     from app.ui import llm_template as ui
     at = _icone(monkeypatch)
     assert not at.exception and len(at.get("popover")) == 1
-    assert any(m.value == f"**{ui.TITULO}: Volatilidade**" for m in at.markdown)
+    assert any('class="argos-cab"' in m.value and "<strong>Volatilidade</strong>" in m.value for m in at.markdown)
     at.button[0].click().run()
     textos = " ".join(m.value for m in at.markdown)
     assert "No recorte selecionado" in textos and "volatilidade anualizada" in textos.lower()
@@ -412,3 +412,15 @@ def test_caixa_do_icone_sem_o_aviso_e_mais_larga(monkeypatch, acesso):
     assert not any(c.value == ui.AVISO for c in at.caption)
     estilos = [m.value for m in at.markdown if ui.MARCA_CAIXA in m.value]
     assert estilos and 'stPopoverBody"]:has(.argos-caixa-explicacao)' in estilos[0] and "94vw" in estilos[0]
+
+
+def test_cabecalho_com_as_cores_do_sistema_e_texto_justificado(monkeypatch, acesso):
+    """02/12/2026: faixa carmim no cabeçalho da caixa e corpo da explicação justificado."""
+    from app.ui import brand
+    from app.ui import llm_template as ui
+    assert f"background:{brand.CRIMSON}" in ui.CSS_CAIXA and "color:#ffffff" in ui.CSS_CAIXA
+    assert "text-align:justify" in ui.CSS_TEXTO and "hyphens:auto" in ui.CSS_TEXTO
+    at = _icone(monkeypatch)
+    at.button[0].click().run()
+    corpo = [m.value for m in at.markdown if 'class="argos-texto"' in m.value]
+    assert corpo and 'lang="pt-BR"' in corpo[0] and "text-align:justify" in corpo[0]

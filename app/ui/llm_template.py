@@ -22,6 +22,7 @@ import pandas as pd
 import streamlit as st
 
 from app.ui import experimental_mode
+from app.ui.brand import CRIMSON, INK
 from app.ui.catalog_state import preferred_provider
 from core import llm_provider as lp
 from core.llm_service import CombinedLimiter, DailyLimiter, UsageLimiter, context_key
@@ -75,6 +76,14 @@ def _e(texto) -> str:
     return html.escape(_br(texto))
 
 
+# Formatação do texto (pedido do autor, 02/12/2026): corpo justificado, com hifenização em português e
+# entrelinha mais aberta, na seção e na caixa do ícone.
+CSS_TEXTO = (
+    "<style>.argos-texto{text-align:justify;hyphens:auto;-webkit-hyphens:auto;line-height:1.75;"
+    "font-size:1rem;color:#111111;margin:4px 0 2px;}</style>"
+)
+
+
 def _mostrar(dados: dict) -> None:
     """
     Formato da tela do v1.2 (ratificado em 02/12/2026): um único parágrafo (resumo e observação histórica, e
@@ -82,7 +91,8 @@ def _mostrar(dados: dict) -> None:
     métricas e sem "Limitações" nem "O que não se pode concluir" (que continuam gerados e conferidos).
     Abaixo, a nota educativa. O template em falha aparece no mesmo formato.
     """
-    st.markdown(_e(tela.paragrafo_da_tela(dados)))
+    st.markdown(CSS_TEXTO + f'<div class="argos-texto" lang="pt-BR">{_e(tela.paragrafo_da_tela(dados))}</div>',
+                unsafe_allow_html=True)
     st.caption(_br(dados["nota_educativa"]))
 
 
@@ -181,9 +191,16 @@ PARAMETROS_DIFERENTES = ("A explicação deste gráfico foi validada com {valida
 # Caixa da explicação mais larga (pedido do autor, 02/12/2026): só os popovers que contêm a marca abaixo,
 # para não mudar outros popovers da página (como o "Adicionar evento").
 MARCA_CAIXA = "argos-caixa-explicacao"
+# Cabeçalho com as cores do sistema (pedido do autor, 02/12/2026): faixa carmim (cor primária do tema,
+# a dos botões) com texto branco; o rótulo pequeno em caixa alta e o recurso do gráfico em destaque.
 CSS_CAIXA = (
     "<style>div[data-testid=\"stPopoverBody\"]:has(.argos-caixa-explicacao)"
-    "{width:min(1100px,94vw)!important;max-width:94vw!important;}</style>"
+    "{width:min(1100px,94vw)!important;max-width:94vw!important;}"
+    f".argos-cab{{background:{CRIMSON};color:#ffffff;padding:12px 18px;margin:0 0 14px;"
+    f"border-left:6px solid {INK};}}"
+    ".argos-cab small{display:block;font-size:.72rem;font-weight:600;letter-spacing:.08em;"
+    "text-transform:uppercase;opacity:.88;}"
+    ".argos-cab strong{display:block;font-size:1.08rem;font-weight:650;margin-top:2px;}</style>"
     f'<span class="{MARCA_CAIXA}"></span>'
 )
 AJUSTAR_ROTULO = "Usar os parâmetros validados e gerar de novo"
@@ -214,7 +231,8 @@ def render_chart_explanation(df: pd.DataFrame, symbol: str, frequency: str, is_r
     nome = dict(tela.RECURSOS)[recurso]
     with st.popover("", icon=ICONE, help=ICONE_AJUDA, key=f"tpl_pop_{key}"):
         st.markdown(CSS_CAIXA, unsafe_allow_html=True)
-        st.markdown(f"**{TITULO}: {nome}**")
+        st.markdown(f'<div class="argos-cab"><small>{_e(TITULO)}</small><strong>{_e(nome)}</strong></div>',
+                    unsafe_allow_html=True)
         # O aviso longo (AVISO) saiu da caixa a pedido do autor (02/12/2026); a origem do texto continua
         # indicada abaixo de cada explicação, e a nota educativa também.
         if frequency != "Diário":

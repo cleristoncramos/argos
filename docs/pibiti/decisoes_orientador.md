@@ -2944,3 +2944,9 @@ Depois, basta clicar no ícone de novo. Os padrões da página não mudaram. Tes
   - **Como:** a regra de CSS vale só para os popovers que contêm uma marca invisível da explicação, então os outros popovers (como o "Adicionar evento") não mudam.
   - **Conferido no navegador com um popover real:** 311 px sem a marca e 963 px com ela, numa janela de 1024 px.
 - **Testes:** teste novo; suíte completa passando.
+
+**Layout da caixa da explicação (02/12/2026, pedido do autor, com captura da tela publicada):**
+- **Cabeçalho com as cores do sistema:** faixa carmim `#C8102E` (cor primária do tema, a dos botões) com filete de tinta `#111111` à esquerda e texto branco, com o rótulo "Explicação assistida (ambiente experimental)" pequeno em caixa alta e o recurso do gráfico em destaque.
+- **Corpo da explicação justificado,** com hifenização em português (`lang="pt-BR"`) e entrelinha de 1,75, na caixa do ícone e na seção da Análise Individual. O conteúdo não muda: o texto continua escapado e validado antes de aparecer.
+- **Conferido no navegador** com o HTML e o CSS exatos gerados pelo código, num popover real: o cabeçalho carmim aparece, o texto fica justificado e a caixa cabe na janela.
+- **Testes:** teste novo; suíte completa passando.
