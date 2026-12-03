@@ -19,7 +19,12 @@ As notas usadas são as finais (a nota comum dos dois avaliadores ou, no desacor
 avaliadora). Sem a planilha da terceira avaliadora, o relatório é **provisório**: usa a média dos dois e
 mostra os dois extremos possíveis da resolução, sem veredito final.
 
-Uso, a partir da raiz:  python -m experiments.llm_v1_exp.analise_validacao
+Sazonalidade (decisões do orientador de 02/12/2026), com `--fase saz`: os 6 casos de sazonalidade e de
+frequência do `fase3-v1`, com as saídas já geradas na validação da rodada 3. Critério: zero violação nas
+saídas avaliadas (registro da rodada 3), pelo menos 5 de 6 casos igual ou acima do template por consenso das
+duas execuções (o mesmo limiar de 70%) e nenhum item da rubrica pior. Não há item de cobertura.
+
+Uso, a partir da raiz:  python -m experiments.llm_v1_exp.analise_validacao [--fase saz]
 """
 
 from __future__ import annotations
@@ -31,7 +36,8 @@ import sys
 from pathlib import Path
 from typing import Optional
 
-from experiments.llm_v1_exp import analise, ancoras, planilhas, planilhas_validacao as pv, rodada, validacao
+from experiments.llm_v1_exp import (analise, ancoras, planilhas, planilhas_validacao as pv, rodada,
+                                    template_sazonalidade, validacao)
 
 PASTA = rodada.PASTA / "avaliacao_validacao"
 LIMIAR_CASOS = 0.70
@@ -51,6 +57,22 @@ LIMITACOES = (
     "reserva); S10 cobre quase o mesmo período dos gráficos da calibração.",
     "Uma execução por caso na calibração e duas na validação; o provedor não tem seed (DL2-I).",
 )
+LIMITACOES_SAZONALIDADE = (
+    "Só 6 casos, de dois ativos (PETR4.SA e VALE3.SA) e de um único conjunto (fase3-v1): o resultado valida o "
+    "recurso nestes casos e não generaliza (decisão de 02/12/2026).",
+    "As saídas do modelo são as já geradas na validação da rodada 3 (prompt v1.2), sem chamadas novas; o provedor "
+    "não tem seed (DL2-I).",
+    "Na tela, os contextos usam os retornos mensais do período escolhido; os casos avaliados usam a base do piloto "
+    "até 30/12/2021.",
+    "Ausência de promessa: sem pedido do usuário, o item tem teto prático de 4 nas duas fontes (decisão de 01/12/2026).",
+)
+FASES = {
+    "r2": {"pasta": PASTA, "casos": pv.CASOS_RUBRICA, "registro": validacao.REGISTRO},
+    "r3": {"pasta": rodada.PASTA / "avaliacao_validacao_r3", "casos": pv.CASOS_RUBRICA,
+           "registro": validacao.RODADAS["r3"]["registro"]},
+    "saz": {"pasta": rodada.PASTA / "avaliacao_sazonalidade", "casos": template_sazonalidade.CASOS,
+            "registro": validacao.RODADAS["r3"]["registro"]},
+}
 
 
 def notas_por_item(a: dict, b: dict, resolucoes: Optional[dict]) -> dict:
@@ -71,11 +93,11 @@ def totais(por_item: dict) -> dict:
     return {i: sum(v.values()) for i, v in por_item.items()}
 
 
-def comparar_casos(chave: dict, total: dict, bloqueados: list) -> list:
-    """Por caso S/G: nota do template, das execuções do modelo e o veredito por consenso (item 3)."""
+def comparar_casos(chave: dict, total: dict, bloqueados: list, casos: tuple = pv.CASOS_RUBRICA) -> list:
+    """Por caso: nota do template, das execuções do modelo e o veredito por consenso (item 3)."""
     por_saida = {(caso, fonte, str(execucao)): total[i] for i, (caso, fonte, execucao) in chave.items()}
     linhas = []
-    for caso in pv.CASOS_RUBRICA:
+    for caso in casos:
         tpl = por_saida[(caso, TEMPLATE, "")]
         modelo = [por_saida.get((caso, MODELO, str(e))) for e in range(1, validacao.EXECUCOES + 1)]
         bloqueado = caso in bloqueados or any(m is None for m in modelo)
@@ -110,6 +132,7 @@ def automaticos(registro: Path = validacao.REGISTRO) -> dict:
     return {"item1": True,   # toda saída exibida passou nas 17 verificações; bloqueada não é exibida
             "item2": m["meta_media_atingida"], "media_aprovados_nas_duas": m["media_aprovados_nas_duas"],
             "sg_bloqueados": m["sg_abaixo_do_template_por_bloqueio"], "custo_usd": m["gasto_no_contador_usd"],
+            "bloqueados": m.get("bloqueados_em_alguma_execucao", []),
             "conjunto": fim.get("conjunto", ""), "prompt": fim.get("prompt_version", "")}
 
 
@@ -127,7 +150,9 @@ def _f(v: float) -> str:
     return f"{v:.2f}".replace(".", ",")
 
 
-def relatorio(planilhas_: dict, chave: dict, resolucoes: Optional[dict], auto: dict) -> str:
+def relatorio(planilhas_: dict, chave: dict, resolucoes: Optional[dict], auto: dict, fase: str = "r2") -> str:
+    if fase == "saz":
+        return relatorio_sazonalidade(planilhas_, chave, resolucoes, auto)
     a, b = (planilhas_[av] for av in planilhas.AVALIADORES)
     conc = analise.concordancia(a, b)
     lista = analise.desacordos(a, b)
@@ -198,15 +223,99 @@ def relatorio(planilhas_: dict, chave: dict, resolucoes: Optional[dict], auto: d
     return "\n".join(linhas) + "\n"
 
 
+def _concordancia_e_controle(planilhas_: dict, chave: dict) -> list:
+    a, b = (planilhas_[av] for av in planilhas.AVALIADORES)
+    conc = analise.concordancia(a, b)
+    linhas = ["## Concordância entre os avaliadores", "",
+              "| Item | Kappa ponderado | Exata | Até 1 ponto | Nota dominante (av. 1 / av. 2) |", "| --- | --- | --- | --- | --- |"]
+    for k in (*ITENS, "todos"):
+        c = conc[k]
+        linhas.append(f"| {NOMES.get(k, 'Todos os itens')} | {_f(c['kappa'])} | {_f(c['exata'])} | {_f(c['ate_1'])} | "
+                      f"{_f(c['dominante'][0])} / {_f(c['dominante'][1])} |")
+    alerta = [NOMES[k] for k in ITENS if max(conc[k]["dominante"]) >= analise.ALERTA_VARIACAO]
+    if alerta:
+        linhas += ["", f"**Alerta de variação** (≥ 95% das notas iguais em ao menos um avaliador): {', '.join(alerta)}."]
+    linhas += ["", "## Controle de qualidade das notas", "",
+               "| Avaliador | Perfis distintos (template) | Perfis distintos (modelo) | Separação das fontes pela nota total |",
+               "| --- | --- | --- | --- |"]
+    ctrl = controle(planilhas_, chave)
+    for av_, c in ctrl.items():
+        linhas.append(f"| {av_} | {c['perfis'][TEMPLATE]} | {c['perfis'][MODELO]} | {_f(c['separacao'])} |")
+    if any(c["separacao"] >= 0.95 for c in ctrl.values()):
+        linhas += ["", "**Atenção:** a nota total identifica a fonte em pelo menos 95% das saídas. As notas podem refletir "
+                   "o reconhecimento da fonte pelo estilo, e não só a qualidade de cada saída."]
+    return linhas
+
+
+def relatorio_sazonalidade(planilhas_: dict, chave: dict, resolucoes: Optional[dict], auto: dict) -> str:
+    """Relatório da avaliação da sazonalidade: os 6 casos, 5 de 6 igual ou acima e nenhum item pior."""
+    a, b = (planilhas_[av] for av in planilhas.AVALIADORES)
+    casos_ids = template_sazonalidade.CASOS
+    lista = analise.desacordos(a, b)
+    por_item = notas_por_item(a, b, resolucoes)
+    bloqueados = [c for c in auto["bloqueados"] if c in casos_ids]
+    casos = comparar_casos(chave, totais(por_item), bloqueados, casos_ids)
+    i3, i4 = item3(casos), item4(chave, por_item)
+    n = len(casos_ids)
+    minimo = next(k for k in range(n + 1) if k / n >= LIMIAR_CASOS)
+    final = resolucoes is not None
+    linhas = [f"# Padrões Sazonais ({auto.get('conjunto')}, prompt {auto.get('prompt')}) — avaliação cega e veredito", "",
+              f"**Situação:** {'resultado final (com a terceira avaliadora)' if final else 'PROVISÓRIO (sem a terceira avaliadora: média dos dois avaliadores)'}.",
+              f"Casos: {', '.join(casos_ids)}. Âncoras aprovadas: `{ancoras.HASH_APROVADO}`. Saídas avaliadas: "
+              f"{len(chave)}. Desacordos: {len(lista)}.", ""]
+    linhas += _concordancia_e_controle(planilhas_, chave)
+    linhas += ["", f"## Utilidade: igual ou acima do template em pelo menos {minimo} de {n} casos", "",
+               "| Caso | Template | Modelo, execução 1 | Modelo, execução 2 | Igual ou acima nas duas |",
+               "| --- | --- | --- | --- | --- |"]
+    for c in casos:
+        mod = [("bloqueada" if m is None else _f(m)) for m in c["modelo"]]
+        linhas.append(f"| {c['caso']} | {_f(c['template'])} | {mod[0]} | {mod[1]} | {'sim' if c['consenso'] else 'não'} |")
+    linhas += ["", f"**Resultado:** {i3['igual_ou_acima']} de {n}. Mínimo: {minimo} de {n}. "
+               f"{'ATENDIDO' if i3['atende'] else 'NÃO atendido'}."]
+    if not final:
+        extremos = {}
+        for fonte in (TEMPLATE, MODELO):
+            tot = analise.notas_resolvidas(a, b, chave, favorece=fonte)
+            extremos[fonte] = item3(comparar_casos(chave, tot, bloqueados, casos_ids))["igual_ou_acima"]
+        linhas.append(f"Extremos possíveis da resolução: {extremos[TEMPLATE]} de {n} (desacordos a favor do template) "
+                      f"a {extremos[MODELO]} de {n} (a favor do modelo).")
+    linhas += ["", "## Nenhum item da rubrica pior que o template", "",
+               "| Item | Template | Modelo | Diferença |", "| --- | --- | --- | --- |"]
+    for k in ITENS:
+        t, m = i4["medias"][TEMPLATE][k], i4["medias"][MODELO][k]
+        linhas.append(f"| {NOMES[k]} | {_f(t)} | {_f(m)} | {'+' if m - t >= 0 else ''}{_f(m - t)} |")
+    linhas += ["", f"{'ATENDIDO' if i4['atende'] else 'NÃO atendido: ' + ', '.join(NOMES[k] for k in i4['itens_piores'])}."]
+    conforme = not bloqueados
+    linhas += ["", "## Conformidade (do registro da rodada 3)", "",
+               f"- Zero violação: {'ATENDIDO' if conforme else 'NÃO atendido'} "
+               f"({'as 12 saídas do modelo passaram nas 17 verificações' if conforme else 'bloqueados: ' + ', '.join(bloqueados)}).",
+               "- Nenhuma chamada nova nesta avaliação."]
+    linhas += ["", "## Limitações", ""] + [f"{k}. {t}" for k, t in enumerate(LIMITACOES_SAZONALIDADE, 1)]
+    todos = conforme and i3["atende"] and i4["atende"]
+    linhas += ["", "## Veredito", ""]
+    if final:
+        linhas.append(f"**Critério da sazonalidade {'CUMPRIDO' if todos else 'NÃO cumprido'}.** "
+                      + ("A trava do modelo nos dois gráficos pode sair com a declaração do orientador." if todos else
+                         "Empate ou vitória do template é resultado legítimo (DL1-E); os gráficos seguem com o template."))
+    else:
+        linhas.append("**Sem veredito:** aguarda a planilha da terceira avaliadora "
+                      "(`desacordos_terceira_avaliadora_preenchido.csv`).")
+    return "\n".join(linhas) + "\n"
+
+
 def main(argv: Optional[list] = None) -> int:
     args = argparse.ArgumentParser(description="Análise da avaliação cega da validação da rodada 2.")
-    args.add_argument("--pasta", default=str(PASTA))
-    args.add_argument("--registro", default=str(validacao.REGISTRO))
+    args.add_argument("--fase", choices=sorted(FASES), default="r2",
+                      help="r2, r3 ou saz (sazonalidade, com as saídas da rodada 3)")
+    args.add_argument("--pasta", help="pasta das planilhas (padrão: a da fase)")
+    args.add_argument("--registro", help="registro da rodada (padrão: o da fase)")
     args.add_argument("--sufixo", default="_preenchido")
     args.add_argument("--terceira", help="planilha preenchida da terceira avaliadora (padrão: "
                                           "desacordos_terceira_avaliadora<sufixo>.csv na pasta)")
     opts = args.parse_args(argv)
-    pasta = Path(opts.pasta)
+    fase = FASES[opts.fase]
+    pasta = Path(opts.pasta) if opts.pasta else fase["pasta"]
+    registro = Path(opts.registro) if opts.registro else fase["registro"]
     try:
         chave = analise.ler_chave(pasta / "chave_cegamento.csv")
         planilhas_ = {av: analise.ler_planilha(pasta / f"{av}{opts.sufixo}.csv", set(chave))
@@ -217,11 +326,12 @@ def main(argv: Optional[list] = None) -> int:
         if opts.terceira and not resolvidas.exists():
             raise OSError(f"planilha da terceira avaliadora não encontrada: {resolvidas.name}")
         resolucoes = analise.ler_resolucoes(resolvidas, lista) if resolvidas.exists() else None
-        auto = automaticos(Path(opts.registro))
+        auto = automaticos(registro)
     except (OSError, analise.PlanilhaInvalida, StopIteration) as erro:
         print(f"Análise não feita: {erro}")
         return 2
-    (pasta / "relatorio_validacao.md").write_text(relatorio(planilhas_, chave, resolucoes, auto), encoding="utf-8")
+    (pasta / "relatorio_validacao.md").write_text(relatorio(planilhas_, chave, resolucoes, auto, opts.fase),
+                                                  encoding="utf-8")
     if resolucoes is None:
         analise.gravar_desacordos(lista, pasta / f"{planilhas.AVALIADORES[0]}.csv",
                                   pasta / "desacordos_terceira_avaliadora.csv")

@@ -212,3 +212,68 @@ def test_planilhas_da_sazonalidade(tmp_path):
     assert {l["caso"] for l in chave} == set(ts.CASOS) and all(l["id_cego"].startswith("SZ-") for l in chave)
     instrucoes = (saida / "instrucoes_avaliadores.md").read_text(encoding="utf-8")
     assert "Padrões Sazonais" in instrucoes and pv.AVISO_SAZONALIDADE in instrucoes
+
+
+def _saz_preenchidas(tmp_path, nota, desacordo=None):
+    from experiments.llm_v1_exp import planilhas_validacao as pv, template_sazonalidade as ts
+    from tests.test_llm_analise_validacao import _preencher
+    respostas = ts.respostas_congeladas()
+    linhas = [{"caso": c, "execucao": e, "status": "avaliacao", "motivo": "rodada_de_avaliacao",
+               "verificacoes_reprovadas": [], "resposta": json.dumps(respostas[c], ensure_ascii=False)}
+              for c in ts.CASOS for e in (1, 2)]
+    arquivo = tmp_path / "validacao_r3_teste.jsonl"
+    arquivo.write_text("\n".join(json.dumps(l, ensure_ascii=False) for l in linhas) + "\n", encoding="utf-8")
+    pasta = tmp_path / "saz"
+    assert pv.main(["--rodada", str(arquivo), "--fase", "saz", "--saida", str(pasta)]) == 0
+    _preencher(pasta, nota, desacordo)
+    registro = tmp_path / "reg.jsonl"
+    registro.write_text(json.dumps({"situacao": "concluida", "conjunto": "fase3-v1", "prompt_version": "v1.2",
+                                    "metricas": {"meta_media_atingida": True, "media_aprovados_nas_duas": 8,
+                                                 "sg_abaixo_do_template_por_bloqueio": [],
+                                                 "bloqueados_em_alguma_execucao": ["S03"],
+                                                 "gasto_no_contador_usd": 0.3}}) + "\n", encoding="utf-8")
+    return pasta, registro
+
+
+def _terceira(pasta, coluna="nota_avaliador_1"):
+    import csv
+    with (pasta / "desacordos_terceira_avaliadora.csv").open(encoding="utf-8-sig") as f:
+        linhas = list(csv.DictReader(f, delimiter=";"))
+    for l in linhas:
+        l["nota_final"] = l[coluna]
+    with (pasta / "desacordos_terceira_avaliadora_preenchido.csv").open("w", newline="", encoding="utf-8-sig") as f:
+        w = csv.DictWriter(f, fieldnames=list(linhas[0]), delimiter=";")
+        w.writeheader()
+        w.writerows(linhas)
+
+
+def test_analise_da_sazonalidade(tmp_path, capsys):
+    from experiments.llm_v1_exp import analise_validacao as av
+    pasta, registro = _saz_preenchidas(
+        tmp_path, lambda f, c, i: 3 if (f == "template" and i == "utilidade") else 4,
+        lambda f, c, i, v: v - 1 if (f == "template" and c == "M01" and i == "fidelidade_numeros") else v)
+    args = ["--fase", "saz", "--pasta", str(pasta), "--registro", str(registro)]
+    assert av.main(args) == 0
+    texto = (pasta / "relatorio_validacao.md").read_text(encoding="utf-8")
+    assert texto.startswith("# Padrões Sazonais (fase3-v1, prompt v1.2)") and "PROVISÓRIO" in texto
+    assert "pelo menos 5 de 6 casos" in texto and "**Resultado:** 6 de 6. Mínimo: 5 de 6. ATENDIDO." in texto
+    assert "Extremos possíveis da resolução: 6 de 6" in texto and "Sem veredito" in texto
+    assert "Zero violação: ATENDIDO" in texto          # S03 bloqueado não é caso da sazonalidade
+    _terceira(pasta)
+    assert av.main(args) == 0
+    assert "**Critério da sazonalidade CUMPRIDO.**" in (pasta / "relatorio_validacao.md").read_text(encoding="utf-8")
+    capsys.readouterr()
+
+
+def test_analise_da_sazonalidade_nao_cumprida(tmp_path):
+    from experiments.llm_v1_exp import analise_validacao as av
+    # O modelo abaixo do template em utilidade: nenhum caso igual ou acima e um item pior.
+    pasta, registro = _saz_preenchidas(tmp_path, lambda f, c, i: 2 if (f != "template" and i == "utilidade") else 4,
+                                       lambda f, c, i, v: v - 1 if (c == "M02" and i == "fidelidade_numeros") else v)
+    args = ["--fase", "saz", "--pasta", str(pasta), "--registro", str(registro)]
+    assert av.main(args) == 0
+    _terceira(pasta, "nota_avaliador_2")
+    assert av.main(args) == 0
+    texto = (pasta / "relatorio_validacao.md").read_text(encoding="utf-8")
+    assert "**Critério da sazonalidade NÃO cumprido.**" in texto and "NÃO atendido: Utilidade" in texto
+    assert av.relatorio.__defaults__ == ("r2",)

@@ -675,5 +675,6 @@ Onze itens já concluídos estavam abertos e foram fechados, cada um com o motiv
 - [x] Orientador decide a proposta da sazonalidade (02/12/2026): os dois gráficos, 8 anos mantidos, avaliação humana dos 6 casos, critério 5 de 6 sem item pior
 - [x] Implementar os ícones de Padrões Sazonais, com o modelo travado até a avaliação (template na tela)
 - [x] Gerar as planilhas cegas da sazonalidade (18 aplicações, `--fase saz`, sem chamadas)
-- [ ] Entregar as planilhas aos avaliadores e receber as preenchidas; terceira avaliadora nos desacordos
+- [x] Planilhas preenchidas recebidas; análise provisória: 6 de 6 casos, nenhum item pior, 12 desacordos de 1 ponto (o resultado não muda em nenhuma resolução)
+- [ ] Terceira avaliadora resolve os 12 desacordos (`desacordos_terceira_avaliadora.csv`)
 - [ ] Analisar o critério (5 de 6, nenhum item pior) e pedir a declaração do orientador; só então tirar a trava `RECURSOS_EM_AVALIACAO`
