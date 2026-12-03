@@ -280,7 +280,7 @@ Resumo das principais convenções. A descrição completa, com fórmulas, unida
 | Drawdown | `V_t / máximo(V_1..V_t) − 1`; o drawdown máximo é o menor valor da série |
 | Base 100 | Cada série dividida pelo seu primeiro valor válido e multiplicada por 100 |
 | Correlação | Pearson entre retornos simples coincidentes |
-| SMA / EMA | Janelas padrão 20 e 50 (SMA) e 12 e 26 (EMA) |
+| SMA / EMA | Janelas padrão 50 e 200 (SMA, desde 02/12/2026) e 12 e 26 (EMA) |
 | Bandas de Bollinger | `SMA_20 ± 2 × desvio-padrão amostral` |
 | RSI | Janela 14, suavização de Wilder, níveis de referência 30 e 70 |
 | MACD | `EMA_12 − EMA_26`, linha de sinal `EMA_9`. **Limitação desta versão:** o MACD não tem controles próprios e usa as EMAs curta e longa escolhidas na barra lateral; controles próprios ficam para depois do congelamento |

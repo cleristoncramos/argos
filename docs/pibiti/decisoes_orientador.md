@@ -2933,3 +2933,7 @@ Itens do critério:
 - **volatilidade móvel:** 20 pregões, exibida.
 
 Depois, basta clicar no ícone de novo. Os padrões da página não mudaram. Teste novo do botão, que leva aos parâmetros validados e faz o "Explicar" aparecer; suíte completa passando.
+
+**Padrão das médias móveis em Indicadores Técnicos (02/12/2026, pedido do autor):** a página passou a abrir com as médias simples de **50 e 200** (antes, 20 e 50). São os parâmetros validados da explicação assistida, que assim já fica disponível ao abrir. O botão de ajuste continua para quem mudar os controles. README e metodologia atualizados.
+- **Efeito para todos os usuários:** a média de 200 só aparece com pelo menos 200 pregões no período escolhido; em períodos curtos ou em frequências semanais e mensais, ela fica parcial ou vazia.
+- **Conferido no navegador:** a página abre com 50 e 200. Suíte completa: 1600 testes.

@@ -178,11 +178,13 @@ with st.sidebar:
         key="indicators_show_sma_short",
     )
 
+    # Padrão 50 e 200 desde 02/12/2026 (pedido do autor): são os parâmetros validados da explicação
+    # assistida, que assim já fica disponível ao abrir a página.
     sma_short_window = st.slider(
         "Período da SMA curta",
         min_value=2,
         max_value=100,
-        value=20,
+        value=50,
         key="indicators_sma_short_window",
     )
 
@@ -196,7 +198,7 @@ with st.sidebar:
         "Período da SMA longa",
         min_value=2,
         max_value=250,
-        value=50,
+        value=200,
         key="indicators_sma_long_window",
     )
 

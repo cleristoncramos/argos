@@ -222,7 +222,7 @@ Os indicadores são **transformações matemáticas do histórico**. O Argos os 
 
 | Indicador | Categoria | Fórmula | Parâmetros (padrão) |
 | --- | --- | --- | --- |
-| SMA | Tendência | `SMA_t = (C_t + C_{t-1} + … + C_{t-N+1}) / N` | curta 20, longa 50 |
+| SMA | Tendência | `SMA_t = (C_t + C_{t-1} + … + C_{t-N+1}) / N` | curta 50, longa 200 (padrão da página desde 02/12/2026; antes, 20 e 50) |
 | EMA | Tendência | `EMA_t = α·C_t + (1 − α)·EMA_{t-1}`, `α = 2/(N+1)` | curta 12, longa 26 |
 | Bandas de Bollinger | Volatilidade | Central = `SMA_N`; bandas = `SMA_N ± k·s_N`, com `s_N` desvio-padrão **amostral** (`ddof = 1`) | janela 20, `k` = 2,0 |
 | RSI | Momentum | `RSI = 100 − 100/(1 + RS)`, `RS` = média de ganhos / média de perdas, ambas com suavização de Wilder (`α = 1/N`) | janela 14; níveis 30 e 70 |
