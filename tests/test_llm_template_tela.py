@@ -424,3 +424,24 @@ def test_cabecalho_com_as_cores_do_sistema_e_texto_justificado(monkeypatch, aces
     at.button[0].click().run()
     corpo = [m.value for m in at.markdown if 'class="argos-texto"' in m.value]
     assert corpo and 'lang="pt-BR"' in corpo[0] and "text-align:justify" in corpo[0]
+
+
+def test_botao_explicar_some_depois_da_explicacao(monkeypatch, acesso):
+    """02/12/2026: com a explicação na tela, o botão some; volta quando os dados mudam ou se ela falhou."""
+    at = _app(monkeypatch, n=150)
+    assert [b.label for b in at.button] == ["Explicar"]
+    at.button[0].click().run()
+    assert "No recorte selecionado" in " ".join(m.value for m in at.markdown)
+    assert not any(b.label == "Explicar" for b in at.button)
+    at.selectbox[0].set_value("volatilidade").run()         # outros dados: o botão volta
+    assert [b.label for b in at.button] == ["Explicar"]
+
+
+def test_botao_explicar_continua_se_a_explicacao_falhou(monkeypatch, acesso):
+    import importlib
+    atual = importlib.import_module("experiments.llm_v1_exp.adversariais")
+    monkeypatch.setattr(atual, "HASH_TEMPLATE_CODIGO", "0" * 64)
+    at = _app(monkeypatch)
+    at.button[0].click().run()
+    assert "template_divergente" in at.warning[0].value
+    assert any(b.label == "Explicar" for b in at.button)    # dá para tentar de novo

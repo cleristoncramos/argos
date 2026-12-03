@@ -2950,3 +2950,5 @@ Depois, basta clicar no ícone de novo. Os padrões da página não mudaram. Tes
 - **Corpo da explicação justificado,** com hifenização em português (`lang="pt-BR"`) e entrelinha de 1,75, na caixa do ícone e na seção da Análise Individual. O conteúdo não muda: o texto continua escapado e validado antes de aparecer.
 - **Conferido no navegador** com o HTML e o CSS exatos gerados pelo código, num popover real: o cabeçalho carmim aparece, o texto fica justificado e a caixa cabe na janela.
 - **Testes:** teste novo; suíte completa passando.
+
+**Botão "Explicar" depois da explicação (02/12/2026, pedido do autor, com captura da tela publicada):** o botão ficava na caixa mesmo com a explicação já gerada. Agora ele some quando a explicação aparece e volta só quando os dados da tela mudam (outro ativo, período, recurso ou parâmetro) ou quando a explicação não pôde ser exibida, para permitir tentar de novo. Vale na caixa do ícone ✨ e na seção da Análise Individual. Dois testes novos; suíte completa passando.

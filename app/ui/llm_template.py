@@ -161,25 +161,33 @@ def render_template_section(df: pd.DataFrame, symbol: str, frequency: str, is_ra
 
 
 def _botao_e_resultado(recurso: str, ctx: dict, key: str) -> None:
-    """Botão "Explicar" e resultado: acesso conferido no clique, modelo validado ou template em falha."""
+    """
+    Botão "Explicar" e resultado: acesso conferido no clique, modelo validado ou template em falha.
+
+    Depois que a explicação aparece, o botão some (pedido do autor, 02/12/2026): ele só volta quando os dados
+    da tela mudam (outro ativo, período ou parâmetro) ou quando a explicação não pôde ser exibida.
+    """
     estado = f"tpl_result_{key}"
-    if st.button("Explicar", key=f"tpl_btn_{key}"):
-        decisao = experimental_mode.decisao_atual()          # confere de novo no momento da ação
-        experimental_mode.registrar(decisao, "explicacao", key)
-        if not decisao.permitido:
-            st.session_state.pop(estado, None)
-            st.error(FORA_DA_LISTA)
-            return
-        with st.spinner("Gerando a explicação..."):
-            st.session_state[estado] = (context_key(ctx), _explicar(recurso, ctx))
     salvo = st.session_state.get(estado)
-    if salvo and salvo[0] == context_key(ctx):        # só mostra se os dados da tela não mudaram
-        resultado = salvo[1]
-        if resultado.exibir:
-            _origem(resultado)
-            _mostrar(resultado.dados)
-        else:
-            st.warning(FALHA.format(motivo=resultado.motivo))
+    resultado = salvo[1] if salvo and salvo[0] == context_key(ctx) else None   # só vale para os dados da tela
+    if resultado is None or not resultado.exibir:
+        if st.button("Explicar", key=f"tpl_btn_{key}"):
+            decisao = experimental_mode.decisao_atual()          # confere de novo no momento da ação
+            experimental_mode.registrar(decisao, "explicacao", key)
+            if not decisao.permitido:
+                st.session_state.pop(estado, None)
+                st.error(FORA_DA_LISTA)
+                return
+            with st.spinner("Gerando a explicação..."):
+                st.session_state[estado] = (context_key(ctx), _explicar(recurso, ctx))
+            st.rerun()                                       # a próxima execução já mostra sem o botão
+    if resultado is None:
+        return
+    if resultado.exibir:
+        _origem(resultado)
+        _mostrar(resultado.dados)
+    else:
+        st.warning(FALHA.format(motivo=resultado.motivo))
 
 
 # ---------------------------------------------------------------- ícone ao lado de cada gráfico (DL3)
