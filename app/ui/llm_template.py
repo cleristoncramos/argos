@@ -160,12 +160,15 @@ def render_template_section(df: pd.DataFrame, symbol: str, frequency: str, is_ra
     _botao_e_resultado(recurso, contextos[recurso], key)
 
 
-def _botao_e_resultado(recurso: str, ctx: dict, key: str) -> None:
+def _botao_e_resultado(recurso: str, ctx: dict, key: str, cabecalho: Optional[str] = None) -> None:
     """
     Botão "Explicar" e resultado: acesso conferido no clique, modelo validado ou template em falha.
 
     Depois que a explicação aparece, o botão some (pedido do autor, 02/12/2026): ele só volta quando os dados
     da tela mudam (outro ativo, período ou parâmetro) ou quando a explicação não pôde ser exibida.
+
+    `cabecalho` (caixa do ícone): o nome do recurso. O cabeçalho carmim e a caixa larga só aparecem junto com a
+    explicação; antes de gerar, a caixa mostra apenas o botão "Explicar" (pedido do autor, 02/12/2026).
     """
     estado = f"tpl_result_{key}"
     salvo = st.session_state.get(estado)
@@ -184,6 +187,9 @@ def _botao_e_resultado(recurso: str, ctx: dict, key: str) -> None:
     if resultado is None:
         return
     if resultado.exibir:
+        if cabecalho:
+            st.markdown(CSS_CAIXA + f'<div class="argos-cab"><small>{_e(TITULO)}</small>'
+                        f'<strong>{_e(cabecalho)}</strong></div>', unsafe_allow_html=True)
         _origem(resultado)
         _mostrar(resultado.dados)
     else:
@@ -238,9 +244,6 @@ def render_chart_explanation(df: pd.DataFrame, symbol: str, frequency: str, is_r
         return
     nome = dict(tela.RECURSOS)[recurso]
     with st.popover("", icon=ICONE, help=ICONE_AJUDA, key=f"tpl_pop_{key}"):
-        st.markdown(CSS_CAIXA, unsafe_allow_html=True)
-        st.markdown(f'<div class="argos-cab"><small>{_e(TITULO)}</small><strong>{_e(nome)}</strong></div>',
-                    unsafe_allow_html=True)
         # O aviso longo (AVISO) saiu da caixa a pedido do autor (02/12/2026); a origem do texto continua
         # indicada abaixo de cada explicação, e a nota educativa também.
         if frequency != "Diário":
@@ -259,4 +262,4 @@ def render_chart_explanation(df: pd.DataFrame, symbol: str, frequency: str, is_r
         if ctx is None:
             st.info(SEM_DADOS)
             return
-        _botao_e_resultado(recurso, ctx, key)
+        _botao_e_resultado(recurso, ctx, key, cabecalho=nome)

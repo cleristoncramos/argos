@@ -309,8 +309,11 @@ def test_icone_explica_o_grafico_com_template_sem_chave(monkeypatch, acesso):
     from app.ui import llm_template as ui
     at = _icone(monkeypatch)
     assert not at.exception and len(at.get("popover")) == 1
-    assert any('class="argos-cab"' in m.value and "<strong>Volatilidade</strong>" in m.value for m in at.markdown)
+    # Antes de gerar (02/12/2026): só o botão, sem o cabeçalho carmim.
+    assert [b.label for b in at.button] == ["Explicar"]
+    assert not any('class="argos-cab"' in m.value for m in at.markdown)
     at.button[0].click().run()
+    assert any('class="argos-cab"' in m.value and "<strong>Volatilidade</strong>" in m.value for m in at.markdown)
     textos = " ".join(m.value for m in at.markdown)
     assert "No recorte selecionado" in textos and "volatilidade anualizada" in textos.lower()
     assert any(c.value == ui.ORIGEM_TEMPLATE.format(motivo=ui.MOTIVOS["sem_chave"]) for c in at.caption)
@@ -409,6 +412,8 @@ def test_caixa_do_icone_sem_o_aviso_e_mais_larga(monkeypatch, acesso):
     """02/12/2026: a caixa não mostra o aviso longo e ganha largura (CSS só nos popovers com a marca)."""
     from app.ui import llm_template as ui
     at = _icone(monkeypatch)
+    assert not any(m.value for m in at.markdown if ui.MARCA_CAIXA in m.value)   # antes: caixa estreita
+    at.button[0].click().run()
     assert not any(c.value == ui.AVISO for c in at.caption)
     estilos = [m.value for m in at.markdown if ui.MARCA_CAIXA in m.value]
     assert estilos and 'stPopoverBody"]:has(.argos-caixa-explicacao)' in estilos[0] and "94vw" in estilos[0]

@@ -2952,3 +2952,9 @@ Depois, basta clicar no ícone de novo. Os padrões da página não mudaram. Tes
 - **Testes:** teste novo; suíte completa passando.
 
 **Botão "Explicar" depois da explicação (02/12/2026, pedido do autor, com captura da tela publicada):** o botão ficava na caixa mesmo com a explicação já gerada. Agora ele some quando a explicação aparece e volta só quando os dados da tela mudam (outro ativo, período, recurso ou parâmetro) ou quando a explicação não pôde ser exibida, para permitir tentar de novo. Vale na caixa do ícone ✨ e na seção da Análise Individual. Dois testes novos; suíte completa passando.
+
+**Caixa do ícone antes e depois da explicação (02/12/2026, pedido do autor, com captura da tela publicada):**
+- **Antes de gerar:** ao clicar no ícone ✨, a caixa mostra só o botão "Explicar", estreita e sem o cabeçalho carmim.
+- **Depois de gerar:** o botão some, e aparecem a caixa larga, o cabeçalho carmim com o nome do gráfico, a origem, o texto justificado e a nota educativa.
+- Os avisos que impedem a explicação (frequência não diária, taxa de juros, parâmetros fora dos validados, falta de dados) continuam aparecendo direto, sem cabeçalho.
+- **Testes:** atualizados; suíte completa passando.
