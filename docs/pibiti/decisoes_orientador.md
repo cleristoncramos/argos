@@ -2976,3 +2976,19 @@ Depois, basta clicar no ícone de novo. Os padrões da página não mudaram. Tes
 **Execução:** a seção e a função `render_template_section` foram removidas. Os testes que a usavam passaram a exercitar o ícone, cobrindo o mesmo comportamento: acesso conferido no clique, template em falha, botão que some e contexto novo. Suíte completa: 1604 testes.
 
 **Avaliação de explicações em outros gráficos** (pedido do autor; nada implementado): ver a nota seguinte.
+
+**Avaliação: explicação assistida em outros gráficos (02/12/2026, desenvolvedor; para decisão do orientador).** As explicações liberadas cobrem só os cinco recursos validados na avaliação humana (sínteses e gráficos S/G). Cada gráfico novo é um recurso fora do que foi validado.
+
+| Gráfico | O que o protocolo já tem | O que falta | Esforço e risco | Recomendação |
+| --- | --- | --- | --- | --- |
+| **Padrões sazonais** (Análise Individual) | O contexto de sazonalidade e de frequência histórica já existe (casos M), e o modelo passou nas 17 verificações nos 8 casos M nas duas execuções, nas rodadas 2 e 3. O template compõe a sazonalidade por mês | Os casos M **nunca passaram pela avaliação humana** (a rubrica foi só S/G). A tela precisa montar o contexto a partir do gráfico (por exemplo, o mês de maior e o de menor média) | Baixo a médio; a ressalva de amostra limitada já é verificada | **Viável primeiro.** Uma validação curta com rubrica humana só nos casos de sazonalidade, ou a decisão do orientador de aceitar a validação automática |
+| **Comparação de Ativos** | Nada: o contexto e o validador são de **um ativo só**. A verificação `ativo_consistente` reprova qualquer texto que cite outro ativo do catálogo | Contexto com vários ativos, regras de prompt para comparar sem ranquear nem sugerir escolha, validador novo, conjunto e rodada novos | Alto. Comparar ativos aproxima o texto de "qual é melhor", perto do que o protocolo proíbe | **Ciclo futuro**, com nova versão do protocolo |
+| **Aporte único ou aportes periódicos** (Simulação) | Nada: valores em dinheiro hipotéticos e resultados de estratégia não estão no protocolo | Tipo de gráfico novo, regras contra a leitura de promessa ("se tivesse investido…"), verificação de valores monetários e rodada nova | Alto: é o recurso mais perto de sugerir decisão de investimento | **Não recomendado agora;** reavaliar depois do O6 |
+
+**Outros gráficos ainda sem ícone:**
+- "Comparação com uma referência" (Análise Individual): dois ativos, mesmo caso da Comparação de Ativos;
+- Bollinger, EMA, ATR e Volume (Indicadores Técnicos);
+- distribuição de retornos (Risco e Retorno);
+- maiores altas e quedas: o próximo ciclo já decidido, com eventos curados.
+
+Todos exigiriam contexto novo e validação.
