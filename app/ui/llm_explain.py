@@ -20,6 +20,7 @@ from typing import Callable, Optional
 
 import streamlit as st
 
+from app.ui.loading import argos_loading
 from core import demo_mode, llm_mode, llm_service
 from core.assets import ASSETS
 from core.llm_render import explanation_view
@@ -118,7 +119,7 @@ def render_explain_section(build_context: Callable[[], Optional[dict]], key: str
     state_key = f"llm_result_{key}"
     context_key = llm_service.context_key(context)
     if st.button("Explicar com IA", key=f"llm_btn_{key}"):
-        with st.spinner("Gerando e validando a explicação..."):
+        with argos_loading("Gerando e validando a explicação..."):
             result = llm_service.explain(
                 context,
                 mode=mode,

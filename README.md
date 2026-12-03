@@ -7,7 +7,7 @@
 [![Aplicação online](https://img.shields.io/badge/app-online-C8102E)](https://argos-datalab.streamlit.app)
 ![Python](https://img.shields.io/badge/Python-3.12%2B-3776AB?logo=python&logoColor=white)
 ![Streamlit](https://img.shields.io/badge/Streamlit-1.63-FF4B4B?logo=streamlit&logoColor=white)
-![Testes](https://img.shields.io/badge/testes-1.640%20aprovados-2E7D32)
+![Testes](https://img.shields.io/badge/testes-1.644%20aprovados-2E7D32)
 ![Cobertura](https://img.shields.io/badge/cobertura%20do%20core-100%25-2E7D32)
 ![PIBITI UFPI](https://img.shields.io/badge/PIBITI-UFPI%202026%E2%80%932027-1F1F1F)
 
@@ -227,7 +227,7 @@ O Argos tem duas camadas de explicação por modelo de linguagem, com protocolos
 | Camada | Situação | Uso |
 | --- | --- | --- |
 | **v0.6** (etapa 7B) | Implementada e **desligada por padrão** (`ARGOS_LLM_MODE=off`) | Texto educativo a partir das métricas de uma tela, com prompt congelado (impressão `e3b3574b7430`), resposta em JSON validada antes de exibir, limites de uso e custo e texto fixo de reserva. No modo de demonstração, usa só respostas gravadas e validadas. Detalhes em [`docs/llm_7b_implementacao.md`](docs/llm_7b_implementacao.md) |
-| **v1.0-experimental**, prompt **v1.2** | **Liberada no modo experimental restrito** (01/12/2026), com acesso nominal ativado em Configurações, inclusive na versão publicada (02/12/2026); prompt v1.2 ratificado em 02/12/2026 | O Gemini (`gemini-3.8-flash`) recebe só os números que o Argos calculou para o gráfico e escreve um parágrafo em linguagem simples. O ícone ✨, amarelo e discreto no canto superior direito de cada gráfico (desde 03/12/2026), abre a explicação em 9 gráficos de 3 páginas: síntese do ativo, preço e médias móveis, RSI e MACD, volatilidade, drawdown e os dois gráficos de Padrões Sazonais (desde 02/12/2026). Cada texto passa por 17 verificações antes de aparecer; em qualquer falha, aparece o texto de regras fixas (template-v1). Estimativas e conclusões ficam em abstenção, porque nenhum modelo preditivo nem motor de decisão está autorizado. Protocolo em [`docs/protocolo_llm_v1.0-experimental.md`](docs/protocolo_llm_v1.0-experimental.md) |
+| **v1.0-experimental**, prompt **v1.2** | **Liberada no modo experimental restrito** (01/12/2026), com acesso nominal ativado em Configurações, inclusive na versão publicada (02/12/2026); prompt v1.2 ratificado em 02/12/2026 | O Gemini (`gemini-3.8-flash`) recebe só os números que o Argos calculou para o gráfico e escreve um parágrafo em linguagem simples. O ícone ✨, amarelo e discreto no canto superior direito de cada gráfico (desde 03/12/2026), abre a explicação em 9 gráficos de 3 páginas (enquanto ela é gerada, o símbolo Argo Navis gira no lugar do carregamento padrão): síntese do ativo, preço e médias móveis, RSI e MACD, volatilidade, drawdown e os dois gráficos de Padrões Sazonais (desde 02/12/2026). Cada texto passa por 17 verificações antes de aparecer; em qualquer falha, aparece o texto de regras fixas (template-v1). Estimativas e conclusões ficam em abstenção, porque nenhum modelo preditivo nem motor de decisão está autorizado. Protocolo em [`docs/protocolo_llm_v1.0-experimental.md`](docs/protocolo_llm_v1.0-experimental.md) |
 
 **Avaliações da camada (controle de qualidade interno).** Cada versão do prompt foi comparada ao template, em planilhas cegas, por dois avaliadores e uma terceira avaliadora nos desacordos, com critérios fixados antes de cada rodada:
 
@@ -511,7 +511,7 @@ Estratégia completa em [`docs/demonstracao.md`](docs/demonstracao.md) e [`docs/
 
 ## Testes e qualidade
 
-A suíte possui **1.640 testes automatizados**, com **100% de cobertura no pacote `core/`**. Ela verifica, entre outros pontos:
+A suíte possui **1.644 testes automatizados**, com **100% de cobertura no pacote `core/`**. Ela verifica, entre outros pontos:
 
 - integridade do catálogo, do catálogo local e da base de eventos (inclusive a fonte de cada evento);
 - validação de tickers, datas e do período disponível de cada ativo;

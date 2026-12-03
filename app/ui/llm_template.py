@@ -24,6 +24,7 @@ import streamlit as st
 from app.ui import experimental_mode
 from app.ui.brand import CRIMSON, INK
 from app.ui.catalog_state import preferred_provider
+from app.ui.loading import argos_loading
 from core import llm_provider as lp
 from core.llm_service import CombinedLimiter, DailyLimiter, UsageLimiter, context_key
 from experiments.llm_v1_exp import gemini, tela
@@ -187,7 +188,7 @@ def _botao_e_resultado(recurso: str, ctx, key: str, cabecalho: Optional[str] = N
                 st.session_state.pop(estado, None)
                 st.error(FORA_DA_LISTA)
                 return
-            with st.spinner("Gerando a explicação..."):
+            with argos_loading("Gerando a explicação..."):
                 st.session_state[estado] = (_chave(itens), [_explicar(recurso, c) for _, c in itens])
             st.rerun()                                       # a próxima execução já mostra sem o botão
     if resultados is None:
