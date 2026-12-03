@@ -12,11 +12,19 @@ from core.periods import CUSTOM_PERIOD, PERIOD_OPTIONS, period_start_date
 
 
 def test_period_start_regular():
-    assert period_start_date("5 anos", date(2026, 10, 6)) == date(2021, 11, 1)
+    # Mesmo dia, N anos atrás (desde 03/12/2026; antes, primeiro dia do mês seguinte).
+    assert period_start_date("5 anos", date(2026, 10, 6)) == date(2021, 10, 6)
+    assert period_start_date("5 anos", date(2026, 12, 3)) == date(2021, 12, 3)
 
 
-def test_period_start_december_rolls_year():
-    assert period_start_date("1 ano", date(2026, 12, 15)) == date(2026, 1, 1)
+def test_period_start_december():
+    assert period_start_date("1 ano", date(2026, 12, 15)) == date(2025, 12, 15)
+    assert period_start_date("10 anos", date(2026, 1, 1)) == date(2016, 1, 1)
+
+
+def test_period_start_leap_day():
+    assert period_start_date("1 ano", date(2028, 2, 29)) == date(2027, 2, 28)
+    assert period_start_date("4 anos", date(2028, 2, 29)) == date(2024, 2, 29)
 
 
 @pytest.mark.parametrize("bad", [CUSTOM_PERIOD, "abc", "", "anos 5"])

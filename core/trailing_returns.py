@@ -26,8 +26,8 @@ from typing import Optional
 import pandas as pd
 
 # Tolerância para o início da série depois da data-alvo, em dias corridos.
-# Para janelas de 1 ano ou mais, cobre os atalhos de período da barra
-# lateral, que começam no primeiro dia do mês seguinte (core/periods.py).
+# Para janelas de 1 ano ou mais, cobre o início em fim de semana ou feriado
+# e períodos personalizados que começam poucos dias depois da data-alvo.
 SHORT_WINDOW_TOLERANCE_DAYS = 7
 LONG_WINDOW_TOLERANCE_DAYS = 31
 
