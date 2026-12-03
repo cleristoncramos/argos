@@ -14,12 +14,14 @@ Configuração (segredos do Streamlit ou variáveis de ambiente):
 
 from __future__ import annotations
 
+import html
 import os
 from pathlib import Path
 from typing import Callable, Optional
 
 import streamlit as st
 
+from app.ui.colors import negatives_in_red
 from app.ui.loading import argos_loading
 from core import demo_mode, llm_mode, llm_service
 from core.assets import ASSETS
@@ -74,6 +76,11 @@ def _log_writer(page: str) -> Callable:
     return write
 
 
+def _red(text) -> str:
+    """Texto escapado para HTML, com os valores negativos em vermelho."""
+    return negatives_in_red(html.escape(str(text), quote=False))
+
+
 def _show(result: llm_service.Explanation, context: dict) -> None:
     if not result.shown:
         st.info(llm_service.FALLBACK_TEXT)
@@ -82,16 +89,18 @@ def _show(result: llm_service.Explanation, context: dict) -> None:
     view = explanation_view(result.data, context)
     if result.status == llm_service.STATUS_DEMO:
         st.caption("🧪 Resposta de demonstração (salva), não gerada agora.")
-    st.markdown(f"**Resumo.** {view['resumo']}")
-    st.markdown(f"**O que o gráfico mostra.** {view['grafico']}")
+    # Valores negativos em vermelho (pedido do autor, 03/12/2026): o texto é escapado antes, e só o span da
+    # cor entra como HTML.
+    st.markdown(f"**Resumo.** {_red(view['resumo'])}", unsafe_allow_html=True)
+    st.markdown(f"**O que o gráfico mostra.** {_red(view['grafico'])}", unsafe_allow_html=True)
     for label, value, reading in view["metricas"]:
-        st.markdown(f"- **{label}:** {value}. {reading}")
+        st.markdown(f"- **{_red(label)}:** {_red(value)}. {_red(reading)}", unsafe_allow_html=True)
     st.markdown("**Limitações**")
     for item in view["limitacoes"]:
-        st.markdown(f"- {item}")
+        st.markdown(f"- {_red(item)}", unsafe_allow_html=True)
     st.markdown("**O que não se pode concluir**")
     for item in view["nao_concluir"]:
-        st.markdown(f"- {item}")
+        st.markdown(f"- {_red(item)}", unsafe_allow_html=True)
     st.caption(view["nota"])
 
 

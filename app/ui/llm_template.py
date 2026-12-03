@@ -23,6 +23,7 @@ import streamlit as st
 
 from app.ui import experimental_mode
 from app.ui.brand import CRIMSON, INK
+from app.ui.colors import negatives_in_red
 from app.ui.catalog_state import preferred_provider
 from app.ui.loading import argos_loading
 from core import llm_provider as lp
@@ -109,7 +110,7 @@ def _mostrar(dados: dict) -> None:
     métricas e sem "Limitações" nem "O que não se pode concluir" (que continuam gerados e conferidos).
     Abaixo, a nota educativa. O template em falha aparece no mesmo formato.
     """
-    st.markdown(CSS_TEXTO + f'<div class="argos-texto" lang="pt-BR">{_e(contagens_inteiras(tela.paragrafo_da_tela(dados)))}</div>',
+    st.markdown(CSS_TEXTO + f'<div class="argos-texto" lang="pt-BR">{negatives_in_red(_e(contagens_inteiras(tela.paragrafo_da_tela(dados))))}</div>',
                 unsafe_allow_html=True)
     st.caption(_br(dados["nota_educativa"]))
 
