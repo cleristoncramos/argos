@@ -2937,3 +2937,10 @@ Depois, basta clicar no ícone de novo. Os padrões da página não mudaram. Tes
 **Padrão das médias móveis em Indicadores Técnicos (02/12/2026, pedido do autor):** a página passou a abrir com as médias simples de **50 e 200** (antes, 20 e 50). São os parâmetros validados da explicação assistida, que assim já fica disponível ao abrir. O botão de ajuste continua para quem mudar os controles. README e metodologia atualizados.
 - **Efeito para todos os usuários:** a média de 200 só aparece com pelo menos 200 pregões no período escolhido; em períodos curtos ou em frequências semanais e mensais, ela fica parcial ou vazia.
 - **Conferido no navegador:** a página abre com 50 e 200. Suíte completa: 1600 testes.
+
+**Caixa da explicação no ícone ✨ (02/12/2026, pedido do autor, com captura da tela publicada):**
+- **Sem o aviso longo:** saiu do painel o texto "Explicação dos dados deste período em linguagem simples, gerada por modelo de linguagem (Gemini, prompt v1.2 aprovado) ou, se o modelo não estiver disponível, por regras fixas…". Continuam a indicação de origem abaixo de cada explicação ("Gerado por modelo de linguagem…" ou o motivo do template) e a nota educativa. Na seção da Análise Individual, o aviso continua.
+- **Mais larga:** a caixa abre com até 1100 px, ou 94% da largura da janela, para o texto ficar em menos linhas.
+  - **Como:** a regra de CSS vale só para os popovers que contêm uma marca invisível da explicação, então os outros popovers (como o "Adicionar evento") não mudam.
+  - **Conferido no navegador com um popover real:** 311 px sem a marca e 963 px com ela, numa janela de 1024 px.
+- **Testes:** teste novo; suíte completa passando.

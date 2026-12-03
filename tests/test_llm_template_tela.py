@@ -403,3 +403,12 @@ def test_botao_leva_aos_parametros_validados(monkeypatch, acesso):
     assert at.session_state["janela_curta"] == 50 and at.session_state["recarregar"] is True
     assert any(m.value == "janela=50" for m in at.markdown)
     assert any(b.label == "Explicar" for b in at.button)       # com os validados, a explicação aparece
+
+
+def test_caixa_do_icone_sem_o_aviso_e_mais_larga(monkeypatch, acesso):
+    """02/12/2026: a caixa não mostra o aviso longo e ganha largura (CSS só nos popovers com a marca)."""
+    from app.ui import llm_template as ui
+    at = _icone(monkeypatch)
+    assert not any(c.value == ui.AVISO for c in at.caption)
+    estilos = [m.value for m in at.markdown if ui.MARCA_CAIXA in m.value]
+    assert estilos and 'stPopoverBody"]:has(.argos-caixa-explicacao)' in estilos[0] and "94vw" in estilos[0]

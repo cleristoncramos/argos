@@ -178,6 +178,14 @@ ICONE = ":material/auto_awesome:"
 ICONE_AJUDA = "Explicação assistida deste gráfico (ambiente experimental)"
 PARAMETROS_DIFERENTES = ("A explicação deste gráfico foi validada com {validados}. Com os parâmetros "
                          "escolhidos agora, ela não está disponível.")
+# Caixa da explicação mais larga (pedido do autor, 02/12/2026): só os popovers que contêm a marca abaixo,
+# para não mudar outros popovers da página (como o "Adicionar evento").
+MARCA_CAIXA = "argos-caixa-explicacao"
+CSS_CAIXA = (
+    "<style>div[data-testid=\"stPopoverBody\"]:has(.argos-caixa-explicacao)"
+    "{width:min(1100px,94vw)!important;max-width:94vw!important;}</style>"
+    f'<span class="{MARCA_CAIXA}"></span>'
+)
 AJUSTAR_ROTULO = "Usar os parâmetros validados e gerar de novo"
 AJUSTAR_AJUDA = "Ajusta os controles da barra lateral aos parâmetros validados e refaz a análise; depois, clique no ícone de novo."
 
@@ -205,8 +213,10 @@ def render_chart_explanation(df: pd.DataFrame, symbol: str, frequency: str, is_r
         return
     nome = dict(tela.RECURSOS)[recurso]
     with st.popover("", icon=ICONE, help=ICONE_AJUDA, key=f"tpl_pop_{key}"):
+        st.markdown(CSS_CAIXA, unsafe_allow_html=True)
         st.markdown(f"**{TITULO}: {nome}**")
-        st.caption(AVISO)
+        # O aviso longo (AVISO) saiu da caixa a pedido do autor (02/12/2026); a origem do texto continua
+        # indicada abaixo de cada explicação, e a nota educativa também.
         if frequency != "Diário":
             st.info(SO_DIARIO)
             return
