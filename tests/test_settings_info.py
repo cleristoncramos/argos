@@ -8,6 +8,7 @@ import pytest
 from core.local_catalog import LocalCatalog
 from core.settings_info import (
     ARGOS_DEFAULTS,
+    frequency_text,
     DEFAULT_FREQUENCY_CHOICES,
     DEFAULT_PERIOD_CHOICES,
     FREQUENCY_SETTING,
@@ -39,7 +40,7 @@ def clean_env(monkeypatch):
 
 
 def test_padroes_do_argos():
-    assert ARGOS_DEFAULTS == AnalysisDefaults("5 anos", "Mensal", 0.0)
+    assert ARGOS_DEFAULTS == AnalysisDefaults("5 anos", "Diário", 0.0)  # diária desde 03/12/2026
     assert "Personalizado" not in DEFAULT_PERIOD_CHOICES
     assert DEFAULT_FREQUENCY_CHOICES == ("Diário", "Semanal", "Mensal", "Semestral", "Anual")
 
@@ -47,7 +48,9 @@ def test_padroes_do_argos():
 def test_valores_invalidos_voltam_ao_padrao():
     assert clean_period("10 anos") == "10 anos"
     assert clean_period("Personalizado") == "5 anos" and clean_period(None) == "5 anos"
-    assert clean_frequency("Diário") == "Diário" and clean_frequency("Horária") == "Mensal"
+    assert clean_frequency("Mensal") == "Mensal" and clean_frequency("Horária") == "Diário"
+    assert frequency_text("Diário") == "diária" and frequency_text("Mensal") == "mensal"
+    assert frequency_text("Outra") == "outra"
     assert clean_risk_free("10,5") == 10.5 and clean_risk_free(12.345) == 12.35
     assert clean_risk_free(-3) == 0.0 and clean_risk_free(250) == 100.0
     assert clean_risk_free("abc") == 0.0 and clean_risk_free(None) == 0.0
@@ -59,9 +62,9 @@ def test_preferencias_ida_e_volta():
     assert settings_from_defaults(ARGOS_DEFAULTS) == {
         PERIOD_SETTING: None, FREQUENCY_SETTING: None, RISK_FREE_SETTING: None,
     }
-    mine = AnalysisDefaults("1 ano", "Diário", 10.75)
+    mine = AnalysisDefaults("1 ano", "Semanal", 10.75)
     saved = settings_from_defaults(mine)
-    assert saved == {PERIOD_SETTING: "1 ano", FREQUENCY_SETTING: "Diário", RISK_FREE_SETTING: "10.75"}
+    assert saved == {PERIOD_SETTING: "1 ano", FREQUENCY_SETTING: "Semanal", RISK_FREE_SETTING: "10.75"}
     assert defaults_from_settings(saved) == mine
     broken = {PERIOD_SETTING: "2 anos", FREQUENCY_SETTING: "x", RISK_FREE_SETTING: "dez"}
     assert defaults_from_settings(broken) == ARGOS_DEFAULTS

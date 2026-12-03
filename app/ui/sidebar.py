@@ -454,7 +454,7 @@ def render_asset_controls(
 
         current_frequency = st.session_state.get(
             "asset_frequency",
-            "Mensal",
+            "Diário",
         )
 
         frequency = st.selectbox(

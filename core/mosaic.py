@@ -24,14 +24,12 @@ from typing import Iterable, Mapping, Optional
 from core.asset_logos import STOCK_LOGO_BASE_URL, get_asset_logo_url
 from core.assets import ASSET_GROUPS
 from core.demo_mode import is_demo_mode
+from core.settings_info import frequency_text
 
 # Destino do clique numa logomarca (pedido do orientador, 16/11/2026). Frequência diária desde
 # 03/12/2026, a pedido do autor (antes, mensal).
 TARGET_PERIOD = "5 anos"
 TARGET_FREQUENCY = "Diário"
-# Frequência como adjetivo feminino, para os textos do mosaico ("frequência diária", não "diário").
-FREQUENCY_TEXT = {"Diário": "diária", "Semanal": "semanal", "Mensal": "mensal",
-                  "Semestral": "semestral", "Anual": "anual"}
 
 FLAG_URL = "https://flagcdn.com/w80/{code}.png"
 
@@ -199,4 +197,4 @@ def mosaic_data(assets: Iterable[Mapping[str, str]], lanes: int = 4, demo: Optio
     ]
     return {"tiles": tiles, "categories": categories, "lanes": lanes,
             "period": TARGET_PERIOD, "frequency": TARGET_FREQUENCY,
-            "frequency_text": FREQUENCY_TEXT.get(TARGET_FREQUENCY, TARGET_FREQUENCY.lower())}
+            "frequency_text": frequency_text(TARGET_FREQUENCY)}

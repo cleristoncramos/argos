@@ -43,6 +43,7 @@ from core.demo_mode import is_demo_mode
 from core.local_catalog import DB_ENV_VAR, DB_FILE, ENV_VAR, CatalogError, db_path, local_group_labels
 from core.settings_info import (
     ARGOS_DEFAULTS,
+    frequency_text,
     DEFAULT_FREQUENCY_CHOICES,
     DEFAULT_PERIOD_CHOICES,
     MAX_RISK_FREE_PCT,
@@ -194,9 +195,9 @@ with tab_defaults:
         st.rerun()
     defaults = analysis_defaults()
     st.caption(
-        f"Em uso: {defaults.period}, frequência {defaults.frequency.lower()} e taxa livre de risco de "
+        f"Em uso: {defaults.period}, frequência {frequency_text(defaults.frequency)} e taxa livre de risco de "
         f"{format_rate(defaults.risk_free_pct)}. {WHERE_SAVED} Padrões do Argos: "
-        f"{ARGOS_DEFAULTS.period}, {ARGOS_DEFAULTS.frequency.lower()} e {format_rate(ARGOS_DEFAULTS.risk_free_pct)}."
+        f"{ARGOS_DEFAULTS.period}, {frequency_text(ARGOS_DEFAULTS.frequency)} e {format_rate(ARGOS_DEFAULTS.risk_free_pct)}."
     )
 
 # ==========================================================

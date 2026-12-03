@@ -216,16 +216,16 @@ def test_pagina_local_padroes_consulta_e_arquivo(monkeypatch, tmp_path):
 
     # Padrões da análise gravados no SQLite.
     at.selectbox[1].set_value("10 anos")
-    at.selectbox[2].set_value("Diário")
+    at.selectbox[2].set_value("Semanal")
     at.number_input[0].set_value(10.5)
     next(b for b in at.button if b.label == "Salvar padrões").click().run()
     assert not at.exception, [e.message for e in at.exception]
     saved = LocalCatalog(path)
-    assert saved.get_setting(PERIOD_SETTING) == "10 anos" and saved.get_setting(FREQUENCY_SETTING) == "Diário"
+    assert saved.get_setting(PERIOD_SETTING) == "10 anos" and saved.get_setting(FREQUENCY_SETTING) == "Semanal"
     assert saved.get_setting(RISK_FREE_SETTING) == "10.5"
     assert any("Padrões da análise salvos" in s.value for s in at.success)
     # Análises ainda não consultadas passam a abrir com os novos padrões.
-    assert at.session_state["asset_period"] == "10 anos" and at.session_state["asset_frequency"] == "Diário"
+    assert at.session_state["asset_period"] == "10 anos" and at.session_state["asset_frequency"] == "Semanal"
     assert at.session_state["comparison_risk_free_rate_pct"] == 10.5
     next(b for b in at.button if b.label == "Voltar aos padrões do Argos").click().run()
     assert LocalCatalog(path).get_setting(PERIOD_SETTING) is None

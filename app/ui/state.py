@@ -21,7 +21,7 @@ ASSET_DEFAULTS = {
     "asset_period": DEFAULT_PERIOD,
     "asset_start_date": get_default_start_date(),
     "asset_end_date": today_brasilia(),
-    "asset_frequency": "Mensal",
+    "asset_frequency": "Diário",
     "asset_loaded": False,
     "asset_query": None,
 }
@@ -32,7 +32,7 @@ COMPARISON_DEFAULTS = {
     "comparison_period": DEFAULT_PERIOD,
     "comparison_start_date": get_default_start_date(),
     "comparison_end_date": today_brasilia(),
-    "comparison_frequency": "Mensal",
+    "comparison_frequency": "Diário",
     "comparison_risk_free_rate_pct": 0.0,
     "comparison_loaded": False,
     "comparison_query": None,

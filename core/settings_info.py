@@ -37,7 +37,8 @@ PERIOD_SETTING = "periodo_padrao"
 FREQUENCY_SETTING = "frequencia_padrao"
 RISK_FREE_SETTING = "taxa_livre_risco_padrao"
 
-DEFAULT_FREQUENCY = "Mensal"
+# Frequência diária desde 03/12/2026, a pedido do autor (antes, mensal), igual à do clique na logomarca.
+DEFAULT_FREQUENCY = "Diário"
 DEFAULT_RISK_FREE_PCT = 0.0
 MAX_RISK_FREE_PCT = 100.0
 
@@ -58,6 +59,15 @@ ARGOS_DEFAULTS = AnalysisDefaults()
 
 def clean_period(value: Optional[str]) -> str:
     return value if value in DEFAULT_PERIOD_CHOICES else DEFAULT_PERIOD
+
+
+# Frequência como adjetivo feminino, para textos como "frequência diária" (e não "diário").
+FREQUENCY_TEXT = {"Diário": "diária", "Semanal": "semanal", "Mensal": "mensal",
+                  "Semestral": "semestral", "Anual": "anual"}
+
+
+def frequency_text(frequency: str) -> str:
+    return FREQUENCY_TEXT.get(frequency, str(frequency).lower())
 
 
 def clean_frequency(value: Optional[str]) -> str:
