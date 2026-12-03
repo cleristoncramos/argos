@@ -232,7 +232,7 @@ Correções da revisão de 07/10 (`risk_metrics.py`, `analyzer.py`, `visualizati
 
 Interface e conteúdo:
 - [ ] MACD com controles próprios (hoje reutiliza os períodos das EMAs) — **depois do congelamento** (decisão de 29/11/2026); limitação documentada no README, na nota do indicador e na legenda do gráfico
-- [ ] Contagens automáticas (ativos, grupos, classes) em "Sobre o Projeto"
+- [x] Contagens automáticas (ativos, grupos, classes) em "Sobre o Projeto" — feito: a página usa `catalog_stats` e `group_counts`, calculados do catálogo
 - [x] Padronizar a terminologia "grupos" × "classes" — feito em 24/10/2026: a interface usa "Grupo de ativos" para os 13 itens do menu (campo `group`) e "classe" para os 9 tipos (campo `class`)
 - [x] Selo "protótipo evolutivo" — feito em 29/11/2026
 
@@ -597,19 +597,19 @@ Etapa 0 — revisão de escopo:
   - [x] Planilhas cegas da validação geradas (60 saídas, ids F2), sem marca da fonte
   - [x] Entrega das planilhas da validação autorizada (02/12/2026)
   - [x] Avaliação cega devolvida (01/12/2026): provisório com item 3 em 20/20 e item 4 atendido; 8 desacordos
-  - [ ] Orientador avalia os pontos de controle (notas constantes por fonte, cegamento por estilo, forma do preenchimento)
+  - [x] Orientador avalia os pontos de controle (notas constantes por fonte, cegamento por estilo, forma do preenchimento) — avaliados na manifestação favorável de 01/12/2026
   - [x] Terceira avaliadora resolveu os 8 desacordos; relatório final (02/12/2026): itens 1 a 4 atendidos, condição 5 cumprida pelo critério
   - [x] Manifestação favorável do orientador (01/12/2026): condição 5 cumprida e camada com modelo liberada no ambiente experimental restrito
   - [x] Camada ativa no código (Gemini validado, fallback ao template, contador da tela de US$ 2 e 100 tentativas); versão pública sem mudança
   - [x] Ativação do modo experimental e identificação movidas para Configurações (02/12/2026); outras páginas sem pedido de identidade
   - [ ] Conferência no navegador pelo orientador (Configurações → Modo experimental, identidade da lista, "Explicar" na seção e no ícone, indicação "Gerado por modelo de linguagem")
   - [x] Suporte ao modo experimental na versão publicada (02/12/2026): lista por segredo, limites por sessão e por dia
-  - [ ] Autor configura no Streamlit Cloud os segredos `GEMINI_API_KEY` e `ARGOS_ACESSO_LISTA_B64` (comando `python -m scripts.lista_acesso segredo`)
+  - [x] Autor configura no Streamlit Cloud os segredos `GEMINI_API_KEY` e `ARGOS_ACESSO_LISTA_B64` (comando `python -m scripts.lista_acesso segredo`) — configurados pelo autor em 02/12/2026 (o modo experimental já rodou no Cloud)
   - [ ] Orientador confirma se a camada na versão publicada exige comunicação ou emenda ao CEP (participantes do O6 fora da lista)
   - [ ] Anexar ao índice de mensagens a autorização do orientador para a versão publicada
   - [x] Teto da tela confirmado (01/12/2026): US$ 2 e 100 tentativas
   - [x] Conjunto de validação `fase2-v1` montado e congelado (01/12/2026, sha256 `c4d70371…`), sem chamadas
-  - [ ] Validação: respostas novas (2 execuções), avaliação cega com os mesmos avaliadores, relatório e veredito da condição 5
+  - [x] Validação: respostas novas (2 execuções), avaliação cega com os mesmos avaliadores, relatório e veredito da condição 5 — feita na rodada 2 (v1.1, 02/12/2026) e na rodada 3 (v1.2, 02/12/2026)
   - [x] Ícone de explicação ao lado de cada gráfico (01/12/2026): 7 gráficos em 3 páginas, só no ambiente experimental, só com os parâmetros validados
   - [ ] **Próximo ciclo** (decisão de 29/11/2026): explicação das maiores altas e quedas com os eventos curados, em nova versão do protocolo e com nova ratificação; sem evento correspondente, o texto diz "não há explicação curada"
   - [x] Condição 3 do portão atendida (29/11/2026): lista de acesso versionada fora do Git, 4 contas, hash `6ad03dc2c4e2…`; identidade no início da sessão, conferida a cada clique, e registro de acesso sem identidade
@@ -641,24 +641,32 @@ Revisão de todos os itens abertos, conferidos no repositório (código, testes,
 - [ ] Ciclo futuro: texto corrido, remoção de boilerplate dos textos fixos e conclusão experimental com conteúdo, só com motor de decisão autorizado e nova validação (ou dispensa do orientador)
 
 - [x] Prompt v1.2 no código como versão de avaliação (02/12/2026, `0d02e1612b1d`) e desenho da rodada 3 (`docs/llm_rodada3_plano.md`), sem chamadas
-- [ ] Orientador decide os pontos da rodada 3 (limitações fora da tela, conjunto de validação, limite de 900 caracteres, formato das planilhas, verificação de datas)
-- [ ] Rodada 3: calibração, validação, avaliação cega e ratificação do v1.2; só então a tela passa ao parágrafo único
+- [x] Orientador decide os pontos da rodada 3 (limitações fora da tela, conjunto de validação, limite de 900 caracteres, formato das planilhas, verificação de datas) — decididos em 02/12/2026
+- [x] Rodada 3: calibração, validação, avaliação cega e ratificação do v1.2; só então a tela passa ao parágrafo único — concluída em 02/12/2026
 
 - [x] Rodada 3 (02/12/2026): verificação de datas no validador, conjunto fase3-v1 congelado (`a7730c14…`), formato da tela e calibração, iteração 1 (27 de 28; M 8 de 8; G05 bloqueado por data errada)
-- [ ] Rodada 3: decidir a iteração 2 (reforço da cópia das datas do período) ou encerrar a calibração; depois, ratificação do v1.2
+- [x] Rodada 3: decidir a iteração 2 (reforço da cópia das datas do período) ou encerrar a calibração; depois, ratificação do v1.2 — iteração 2 rodada (28 de 28) em 02/12/2026
 
 - [x] Rodada 3, calibração, iteração 2 (02/12/2026): 28 de 28 aprovados, médias 8 de 8; v1.2 `cfa583aab8f6`
-- [ ] Encerrar a calibração da rodada 3 e ratificar o v1.2; depois, validação no fase3-v1, planilhas no formato da tela e avaliação cega
+- [x] Encerrar a calibração da rodada 3 e ratificar o v1.2; depois, validação no fase3-v1, planilhas no formato da tela e avaliação cega — feito em 02/12/2026
 
 - [x] Calibração da rodada 3 encerrada na iteração 2 (02/12/2026); v1.2 congelado (`cfa583aab8f6`); template do fase3-v1 congelado (20/20), runner e planilhas no formato da tela prontos, sem chamadas
-- [ ] Orientador ratifica o v1.2; depois: hashes em `APPROVED_HASHES`, tela no parágrafo único, validação no fase3-v1 e avaliação cega
+- [x] Orientador ratifica o v1.2; depois: hashes em `APPROVED_HASHES`, tela no parágrafo único, validação no fase3-v1 e avaliação cega — ratificado e aplicado em 02/12/2026
 
 - [x] v1.2 ratificado (02/12/2026) e tela no parágrafo único; validação da rodada 3 no fase3-v1: 56 de 56 aprovadas, médias 8 de 8, US$ 0,30
 - [x] Planilhas cegas da rodada 3 geradas no formato da tela (60 saídas, ids F3)
-- [ ] Entrega das planilhas da rodada 3, avaliação cega, terceira avaliadora e veredito da condição 5
+- [x] Entrega das planilhas da rodada 3, avaliação cega, terceira avaliadora e veredito da condição 5 — feito em 02/12/2026
 
 - [x] Rodada 3: avaliação cega devolvida (02/12/2026); provisório com item 3 em 20/20 e item 4 atendido; 18 desacordos para a terceira avaliadora
-- [ ] Rodada 3: terceira avaliadora resolve os 18 desacordos; relatório final e veredito da condição 5 para o v1.2
+- [x] Rodada 3: terceira avaliadora resolve os 18 desacordos; relatório final e veredito da condição 5 para o v1.2 — feito em 02/12/2026; condição 5 declarada formalmente
 
 - [x] Rodada 3: terceira avaliadora (18 desacordos, todos com o avaliador 1) e relatório final (02/12/2026): condição 5 cumprida para o v1.2 (20/20, nenhum item pior)
 - [x] Condição 5 declarada formalmente para o v1.2 (02/12/2026)
+
+### Limpeza (02/12/2026)
+
+Onze itens já concluídos estavam abertos e foram fechados, cada um com o motivo na própria linha: a contagem automática no Sobre o Projeto, os pontos de controle da rodada 2, os segredos do Cloud, a validação da rodada 2 e as sete etapas da rodada 3. Pendências que continuam abertas, por prioridade (análise de 02/12/2026):
+- [ ] **Até 15/12/2026:** decidir com o orientador como fica a camada com modelo na versão publicada diante do protocolo do CEP (manter o texto, ajustar antes de submeter ou tirar a camada do Cloud até o parecer); depois, submeter na Plataforma Brasil e registrar o CAAE
+- [ ] Conferir no Cloud a explicação com o v1.2 depois da correção da recarga (se o erro persistir, Reboot app)
+- [ ] Decidir se a camada com modelo entra na versão congelada (define o escopo do congelamento)
+- [ ] Atualizar o README (a linha da camada ainda cita a v1.0-experimental), `docs/checkpoint_qualidade.md`, a metodologia e o `docs/pibiti/escopo_relatorios.md` com as rodadas da LLM
