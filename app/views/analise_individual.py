@@ -532,11 +532,12 @@ if not period_events.empty:
     fig_line.update_layout(hovermode="x unified")
 
 with st.container(border=True):
-    st.plotly_chart(fig_line, use_container_width=True, config=PLOTLY_CONFIG)
-    render_chart_guide("evolucao_temporal")
-    # Ícone da explicação assistida (só no ambiente experimental): síntese do ativo no período.
+    # Ícone da explicação assistida (só no ambiente experimental): síntese do ativo no período. Vem antes
+    # do gráfico porque flutua no canto superior direito dele (pedido do autor, 03/12/2026).
     render_chart_explanation(df, symbol.upper(), frequency, currency.kind == "rate", "sintese",
                              key="ai_evolucao")
+    st.plotly_chart(fig_line, use_container_width=True, config=PLOTLY_CONFIG)
+    render_chart_guide("evolucao_temporal")
 
 # -------------------------------------------------------
 # Comparação com uma referência (A2): contexto em Base 100
@@ -696,10 +697,10 @@ if df_monthly_vol is not None and not df_monthly_vol.empty:
     fig_vol.update_traces(hoverinfo="skip", hovertemplate=None, selector=lambda trace: trace.type == "scatter")
 
     with st.container(border=True):
-        st.plotly_chart(fig_vol, use_container_width=True, config=PLOTLY_CONFIG)
-        render_chart_guide("volatilidade_mensal")
         render_chart_explanation(df, symbol.upper(), frequency, currency.kind == "rate", "volatilidade",
                                  key="ai_volatilidade")
+        st.plotly_chart(fig_vol, use_container_width=True, config=PLOTLY_CONFIG)
+        render_chart_guide("volatilidade_mensal")
 
     if currency.kind == "rate":
         st.caption(
@@ -843,13 +844,13 @@ else:
 
     with st.container(border=True):
         st.markdown("<h5 style='text-align: center; color: #334155; margin-bottom: 10px; font-size: 1rem;'>Variação Mensal Histórica</h5>", unsafe_allow_html=True)
-        st.plotly_chart(fig_heatmap, use_container_width=True, config=PLOTLY_CONFIG)
-        render_chart_tip("mapa_sazonal")
-        render_chart_guide("mapa_sazonal")
         # Explicação assistida (decisão de 02/12/2026): frequência de meses e anos positivos, com a regra
         # validada de 8 anos por mês do calendário.
         render_chart_explanation(df_sazonal, symbol.upper(), frequency, currency.kind == "rate",
                                  "sazonalidade_frequencia", key="ai_sazonal_frequencia")
+        st.plotly_chart(fig_heatmap, use_container_width=True, config=PLOTLY_CONFIG)
+        render_chart_tip("mapa_sazonal")
+        render_chart_guide("mapa_sazonal")
 
     render_what_it_means("sazonalidade")
     # DL2-G: aviso obrigatório, fora da camada educativa (aparece sempre).
@@ -881,12 +882,12 @@ else:
 
     with st.container(border=True):
         st.markdown("<h5 style='text-align: center; color: #334155; margin-top: 10px; margin-bottom: 10px; font-size: 1rem;'>Média Consolidada por Mês do Calendário</h5>", unsafe_allow_html=True)
-        st.plotly_chart(fig_bar_season, use_container_width=True, config=PLOTLY_CONFIG)
-        render_chart_tip("media_mensal")
-        render_chart_guide("media_mensal")
         # Explicação assistida (decisão de 02/12/2026): o mês de maior e o de menor média, em sequência.
         render_chart_explanation(df_sazonal, symbol.upper(), frequency, currency.kind == "rate",
                                  "sazonalidade_meses", key="ai_sazonal_meses")
+        st.plotly_chart(fig_bar_season, use_container_width=True, config=PLOTLY_CONFIG)
+        render_chart_tip("media_mensal")
+        render_chart_guide("media_mensal")
 
     st.caption(
         "A média por mês do calendário usa poucos anos de histórico; amostras curtas "

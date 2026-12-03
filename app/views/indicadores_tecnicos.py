@@ -638,11 +638,6 @@ price_figure = create_price_indicator_chart(
 
 price_figure.update_xaxes(title_text="")
 
-st.plotly_chart(
-    price_figure,
-    width="stretch",
-)
-render_chart_guide("preco_indicadores")
 # Ícones da explicação assistida (só no ambiente experimental): a explicação foi validada com os
 # parâmetros do conjunto (médias de 50 e 200; RSI de 14 e MACD de 12, 26 e 9; volatilidade de 20).
 IS_RATE = currency_info(symbol).kind == "rate"
@@ -659,6 +654,11 @@ render_chart_explanation(
     parametros=None if SMA_VALIDADAS else "as médias móveis simples de 50 e 200 pregões, as duas exibidas",
     ajustar=AJUSTE_SMA,
 )
+st.plotly_chart(
+    price_figure,
+    width="stretch",
+)
+render_chart_guide("preco_indicadores")
 
 st.caption(
     "Preço exibido na moeda de origem do ativo. "
@@ -731,16 +731,16 @@ if show_rsi:
 
     rsi_figure.update_xaxes(title_text="")
 
-    st.plotly_chart(
-        rsi_figure,
-        width="stretch",
-    )
-    render_chart_guide("rsi")
     render_chart_explanation(
         df, symbol.upper(), frequency, IS_RATE, "rsi_macd", key="ai_rsi",
         parametros=None if RSI_MACD_VALIDADOS else "o RSI de 14 períodos e o MACD de 12, 26 e 9",
         ajustar=AJUSTE_RSI_MACD,
     )
+    st.plotly_chart(
+        rsi_figure,
+        width="stretch",
+    )
+    render_chart_guide("rsi")
 
     st.caption(
         "O RSI varia entre 0 e 100. Os níveis de referência ajudam a "
@@ -764,16 +764,16 @@ if show_macd:
 
     macd_figure.update_xaxes(title_text="")
 
-    st.plotly_chart(
-        macd_figure,
-        width="stretch",
-    )
-    render_chart_guide("macd")
     render_chart_explanation(
         df, symbol.upper(), frequency, IS_RATE, "rsi_macd", key="ai_macd",
         parametros=None if RSI_MACD_VALIDADOS else "o RSI de 14 períodos e o MACD de 12, 26 e 9",
         ajustar=AJUSTE_RSI_MACD,
     )
+    st.plotly_chart(
+        macd_figure,
+        width="stretch",
+    )
+    render_chart_guide("macd")
 
     st.caption(
         f"O MACD desta análise usa EMA curta de {ema_short_window} e EMA longa "
@@ -813,6 +813,11 @@ if show_vol and f"VOL_{vol_window}" in df.columns:
     st.header("Volatilidade Móvel")
 
     with st.container(border=True):
+        render_chart_explanation(
+            df, symbol.upper(), frequency, IS_RATE, "volatilidade", key="ai_vol_movel",
+            parametros=None if vol_window == 20 else "a volatilidade móvel de 20 pregões",
+            ajustar=AJUSTE_VOL,
+        )
         st.plotly_chart(
             build_simple_line_chart(
                 df,
@@ -826,11 +831,6 @@ if show_vol and f"VOL_{vol_window}" in df.columns:
             config=PLOTLY_CONFIG,
         )
         render_chart_guide("volatilidade_movel")
-        render_chart_explanation(
-            df, symbol.upper(), frequency, IS_RATE, "volatilidade", key="ai_vol_movel",
-            parametros=None if vol_window == 20 else "a volatilidade móvel de 20 pregões",
-            ajustar=AJUSTE_VOL,
-        )
 
     render_indicator_note("volatilidade_movel")
 

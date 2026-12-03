@@ -213,7 +213,32 @@ def _botao_e_resultado(recurso: str, ctx, key: str, cabecalho: Optional[str] = N
 
 # ---------------------------------------------------------------- ícone ao lado de cada gráfico (DL3)
 
-ICONE = ":material/auto_awesome:"
+# Ícone na cor natural (emoji amarelo), sem caixa, no canto superior direito do gráfico (pedido do autor,
+# 03/12/2026). Por isso render_chart_explanation é chamada logo ANTES do st.plotly_chart do gráfico.
+ICONE = "✨"
+# Faixa sem altura (CHAVE_ICONE + key): o ícone flutua sobre o canto superior direito do gráfico seguinte, sem
+# ocupar uma linha própria; a barra de ferramentas do Plotly desse gráfico se afasta 30 px para a esquerda,
+# para que um não cubra o outro. Antes da explicação, a caixa do popover some e fica só o botão "Explicar",
+# em pílula dourada; com a explicação na tela (ou um aviso), a caixa volta ao normal.
+CHAVE_ICONE = "argos_ai_"
+CSS_ICONE = (
+    "<style>"
+    f'div[class*="st-key-{CHAVE_ICONE}"]{{height:0;min-height:0;position:relative;z-index:5;overflow:visible;}}'
+    f'div[class*="st-key-{CHAVE_ICONE}"] [data-testid="stPopover"]{{position:absolute;top:2px;right:0;width:auto;}}'
+    f'div[class*="st-key-{CHAVE_ICONE}"] [data-testid="stPopoverButton"]{{padding:0 4px;min-height:0;height:26px;'
+    "background:transparent;border:none;box-shadow:none;}"
+    f'div[class*="st-key-{CHAVE_ICONE}"] [data-testid="stPopoverButton"]:hover{{background:rgba(212,160,23,.10);}}'
+    f'div[class*="st-key-{CHAVE_ICONE}"] [data-testid="stPopoverButton"] [data-testid="stIconMaterial"]{{display:none;}}'
+    f'div:has(> div[class*="st-key-{CHAVE_ICONE}"]) + div .modebar-container{{right:30px!important;}}'
+    'div[data-testid="stPopoverBody"]:has([class*="st-key-tpl_btn_"]):not(:has([data-testid="stAlert"]))'
+    "{background:transparent;box-shadow:none;border:none;padding:4px;min-width:0;width:auto;}"
+    '[class*="st-key-tpl_btn_"] button{background:#FFFDF5;border:1px solid #D4A017;border-radius:999px;'
+    "color:#8A6A00;padding:2px 14px;min-height:0;height:30px;letter-spacing:.02em;"
+    "box-shadow:0 1px 3px rgba(138,106,0,.15);}"
+    '[class*="st-key-tpl_btn_"] button p{font-size:.85rem;}'
+    '[class*="st-key-tpl_btn_"] button:hover{background:#FFF6D6;color:#6B5200;border-color:#B8860B;}'
+    "</style>"
+)
 ICONE_AJUDA = "Explicação assistida deste gráfico (ambiente experimental)"
 PARAMETROS_DIFERENTES = ("A explicação deste gráfico foi validada com {validados}. Com os parâmetros "
                          "escolhidos agora, ela não está disponível.")
@@ -259,7 +284,10 @@ def render_chart_explanation(df: pd.DataFrame, symbol: str, frequency: str, is_r
         return
     nome = {**dict(tela.RECURSOS), **tela.RECURSOS_SAZONAIS}[recurso]
     sazonal = recurso in tela.RECURSOS_SAZONAIS
-    with st.popover("", icon=ICONE, help=ICONE_AJUDA, key=f"tpl_pop_{key}"):
+    with st.container(key=f"{CHAVE_ICONE}{key}"):
+        st.markdown(CSS_ICONE, unsafe_allow_html=True)
+        caixa = st.popover("", icon=ICONE, help=ICONE_AJUDA, type="tertiary", key=f"tpl_pop_{key}")
+    with caixa:
         # O aviso longo (AVISO) saiu da caixa a pedido do autor (02/12/2026); a origem do texto continua
         # indicada abaixo de cada explicação, e a nota educativa também.
         # Os retornos mensais não dependem da frequência da tela (último fechamento de cada mês).

@@ -591,6 +591,9 @@ if highlighted:
     add_episode_highlight(drawdown_figure, highlighted)
 
 with st.container(border=True):
+    # Ícone da explicação assistida (só no ambiente experimental): quedas (drawdown) no período.
+    render_chart_explanation(df_risk, symbol.upper(), frequency, currency_info(symbol).kind == "rate",
+                             "drawdown", key="ai_drawdown")
     st.plotly_chart(
         drawdown_figure,
         use_container_width=True,
@@ -613,9 +616,6 @@ with st.container(border=True):
     else:
         st.caption(NO_DRAWDOWN)
     render_chart_guide("drawdown")
-    # Ícone da explicação assistida (só no ambiente experimental): quedas (drawdown) no período.
-    render_chart_explanation(df_risk, symbol.upper(), frequency, currency_info(symbol).kind == "rate",
-                             "drawdown", key="ai_drawdown")
 
 
 # =====================
