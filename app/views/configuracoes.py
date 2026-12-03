@@ -160,7 +160,7 @@ with tab_defaults:
         "todas as páginas: uma análise que já estava carregada é refeita com eles quando você "
         "volta à página. Depois, você ainda pode mudar o período e a frequência na barra lateral "
         "de cada análise. A logomarca clicada na página inicial abre sempre com 5 anos e "
-        "frequência mensal."
+        "frequência diária."
     )
     defaults = analysis_defaults()
     with st.form("form_padroes_analise"):

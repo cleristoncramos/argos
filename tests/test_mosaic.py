@@ -84,7 +84,8 @@ def test_faixas_categorias_e_destino():
     cats = {c["key"]: c["count"] for c in data["categories"]}
     assert cats["todos"] == 148 and sum(v for k, v in cats.items() if k != "todos") == 148
     assert [c["key"] for c in data["categories"][1:]] == [key for key, _, _ in CATEGORIES]
-    assert data["period"] == TARGET_PERIOD == "5 anos" and data["frequency"] == TARGET_FREQUENCY == "Mensal"
+    assert data["period"] == TARGET_PERIOD == "5 anos" and data["frequency"] == TARGET_FREQUENCY == "Diário"
+    assert data["frequency_text"] == "diária"  # concordância no rótulo "frequência diária"
     # Grupo fora das categorias (catálogo local): categoria "outros", não some do mosaico.
     extra = mosaic_data([_asset("AMD", "local_tec")], demo=False)
     assert extra["tiles"][0]["cat"] == "outros" and extra["categories"] == [

@@ -116,7 +116,7 @@ O menu principal tem oito páginas: seis módulos de análise, a página Configu
 - Nome, subtítulo e o botão **Get Started**, que abre a Análise Individual.
 - Texto de apresentação, quadro com os números do catálogo e cartões de "Primeiros passos" para os seis módulos de análise.
 - Vídeo com um tour pelos recursos.
-- **Mosaico do catálogo:** as logomarcas dos 148 ativos em faixas animadas, com filtro por categoria (ações, cripto, ETFs, imobiliário, índices, câmbio, commodities e juros) e busca por nome ou ticker. Fundos e ETFs sem logo próprio mostram a logomarca da gestora, índices, câmbio e juros mostram a bandeira do país, e as commodities mostram um emblema (por exemplo, Au para o ouro). **Clicar numa logomarca abre a Análise Individual do ativo, já carregada com 5 anos e frequência mensal.**
+- **Mosaico do catálogo:** as logomarcas dos 148 ativos em faixas animadas, com filtro por categoria (ações, cripto, ETFs, imobiliário, índices, câmbio, commodities e juros) e busca por nome ou ticker. Fundos e ETFs sem logo próprio mostram a logomarca da gestora, índices, câmbio e juros mostram a bandeira do país, e as commodities mostram um emblema (por exemplo, Au para o ouro). **Clicar numa logomarca abre a Análise Individual do ativo, já carregada com 5 anos e frequência diária.**
 - Botão **Informações acadêmicas**, que abre um quadro com a identificação do trabalho, as instituições, as tecnologias e as bases de dados.
 
 ### Análise Individual
