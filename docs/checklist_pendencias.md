@@ -38,7 +38,7 @@ Decisões já tomadas (registro):
 - [~] Separar claramente análise histórica de recomendação (Fase 1, transversal) — avisos centralizados e lista de frases proibidas testada; revisar a cada nova página
 - [x] Corrigir e documentar a seleção de ativos (Fase 0/5) — `docs/catalogo-de-ativos.md` revisado e testado
 - [ ] Validar todos os fluxos atuais após alterações (Fase 8, contínuo) — checkpoint em `docs/checkpoint_qualidade.md`
-- [~] Implementar e validar digitação livre de ticker (ver Seção 2) — lógica testada (`core/ticker_input.py`); falta conferência final na barra lateral
+- [x] Implementar e validar digitação livre de ticker (ver Seção 2) — lógica testada (`core/ticker_input.py`); falta conferência final na barra lateral — conferido no navegador em 03/12/2026 (S19, S20)
 
 ## Prioridade média
 
@@ -72,24 +72,24 @@ Decisões já tomadas (registro):
 - [x] Documentar o critério usado para escolher os ativos do catálogo
 - [x] Registrar que a seleção atual é amostra inicial, não o universo do mercado (aviso em `core/catalog_notice.py`)
 - [x] Avaliar digitação opcional de ticker para usuários avançados → **decidido: incluir nesta fase**
-- [~] Implementar campo de digitação livre de ticker (modo alternativo à seleção hierárquica)
-- [~] Validar ticker digitado contra o yfinance antes de prosseguir
-- [~] Exibir mensagem de erro clara quando o ticker não existir ou não retornar dados
+- [x] Implementar campo de digitação livre de ticker (modo alternativo à seleção hierárquica) — conferido no navegador em 03/12/2026 (S19, S20)
+- [x] Validar ticker digitado contra o yfinance antes de prosseguir — conferido no navegador em 03/12/2026 (S19, S20)
+- [x] Exibir mensagem de erro clara quando o ticker não existir ou não retornar dados — conferido no navegador em 03/12/2026 (S19)
 - [~] Manter seleção hierárquica como fluxo principal/padrão para iniciantes
 
 ### 3. Período e frequência
-- [~] Informar quando o ativo não possui histórico suficiente
+- [x] Informar quando o ativo não possui histórico suficiente — conferido no navegador em 03/12/2026 (S07, S20)
 - [~] Não sugerir que "10 anos" garante dez anos de dados reais
-- [~] Exibir período efetivamente utilizado após a consulta
-- [~] Exibir quantidade real de observações
-- [~] Diferenciar "período solicitado" de "período disponível"
+- [x] Exibir período efetivamente utilizado após a consulta — conferido no navegador em 03/12/2026 (S06)
+- [x] Exibir quantidade real de observações — conferido no navegador em 03/12/2026 (S06)
+- [x] Diferenciar "período solicitado" de "período disponível" — conferido no navegador em 03/12/2026 (S06)
 - [x] Documentar que criptos e ativos recentes podem ter histórico menor — `docs/fontes_e_tratamento_de_dados.md`, seções 5 e 8
-- [~] Tratar corretamente ativos com datas de início diferentes — período comum e alinhamento por fim de período (PeriodEnd) aplicados em `core/`; integrado na página de comparação em 07/10; falta conferir no navegador
+- [x] Tratar corretamente ativos com datas de início diferentes — período comum e alinhamento por fim de período (PeriodEnd) aplicados em `core/`; integrado na página de comparação em 07/10; falta conferir no navegador — conferido no navegador em 03/12/2026 (S13, S14, S43)
 - [x] Avaliar frequências semestral e anual — implementadas em 24/10/2026 (semestres de janeiro a junho e de julho a dezembro; ano civil; fatores de anualização 2 e 1; aviso de último período em andamento)
 
 ### 4. Análise Individual
 - [~] Exibir fonte dos dados e data da última atualização
-- [~] Mensagem quando houver dados insuficientes
+- [x] Mensagem quando houver dados insuficientes — conferido no navegador em 03/12/2026 (S07, S12)
 - [~] Indicar que lacunas podem vir de indisponibilidade do ativo
 - [x] Revisar fallback de logos (URL indisponível → emoji) — coberto por `test_asset_logos.py`
 - [~] Confirmar rótulo "anualizada" na volatilidade
@@ -123,7 +123,7 @@ Decisões já tomadas (registro):
 - [x] Não confundir acurácia com rentabilidade (registrar no relatório metodológico) — **não se aplica** (encerrado em 29/11/2026): registrado no capítulo da linha preditiva (`docs/pibiti/capitulo_linha_preditiva.md`)
 
 ### 7-8. Risco/Retorno e Educação Financeira
-- [~] Exibir data do pior drawdown — `get_max_drawdown_date` integrada à página de risco e retorno em 07/10; falta conferir no navegador
+- [x] Exibir data do pior drawdown — `get_max_drawdown_date` integrada à página de risco e retorno em 07/10; falta conferir no navegador — conferido no navegador em 03/12/2026 (S09)
 - [~] Texto explicativo por métrica (textos prontos na ata)
 - [~] Indicar se maior/menor é desejável, com ressalva de contexto
 - [~] Exibir unidades (%, R$/US$, índice)
@@ -138,13 +138,13 @@ Decisões já tomadas (registro):
 - [~] Simulação de aporte hipotético (não personalizado ao perfil real)
 - [~] Cenários positivo, negativo, neutro — implementados como pior, mediana e melhor janela histórica
 - [~] Comparar aporte único vs. periódico
-- [~] Disclaimer de simulação histórica (texto pronto na ata)
+- [x] Disclaimer de simulação histórica (texto pronto na ata) — conferido no navegador em 03/12/2026 (S31)
 - [~] Nunca declarar ativo "barato" ou "caro"
 
 ### 10. Comparação de ativos
 - [~] Avaliar cards de destaque reaproveitados da Análise Individual
 - [~] Exibir metadados dos ativos comparados
-- [~] Avisar sobre períodos históricos divergentes entre ativos
+- [x] Avisar sobre períodos históricos divergentes entre ativos — conferido no navegador em 03/12/2026 (S13)
 - [~] Evitar comparação direta com frequências incompatíveis sem explicação
 
 ### 11. Interface
@@ -210,20 +210,20 @@ Decisões já tomadas (registro):
 
 Fase 6 (comparação):
 - [x] Alinhamento por fim de período (`PeriodEnd`) em `data_processor.py` e `comparison.py` — aplicado e coberto por testes (393 passando em 07/10; 405 em 09/10)
-- [~] Usar `PeriodEnd` na página de comparação quando a frequência for semanal ou mensal — já aplicado na página; falta conferir no navegador
-- [~] Proteção do Base 100 na página: ativos com preços ≤ 0 são excluídos com aviso (`calculate_drawdown` levanta `ValueError`); falta conferir no navegador com `CL=F`
+- [x] Usar `PeriodEnd` na página de comparação quando a frequência for semanal ou mensal — já aplicado na página; falta conferir no navegador — conferido no navegador em 03/12/2026 (S14)
+- [x] Proteção do Base 100 na página: ativos com preços ≤ 0 são excluídos com aviso (`calculate_drawdown` levanta `ValueError`); falta conferir no navegador com `CL=F` — conferido no navegador em 03/12/2026 (S12)
 - [x] Commit da Fase 6 após aplicar e testar — **feito** (encerrado em 29/11/2026): alinhamento por `PeriodEnd` versionado e coberto por testes
 
 Fase 7 e navegação:
-- [~] Registrar a página "Simulação de Aportes" em `app/main.py` (arquivo entregue; conferir no navegador)
+- [x] Registrar a página "Simulação de Aportes" em `app/main.py` (arquivo entregue; conferir no navegador) — conferido no navegador em 03/12/2026 (S17)
 - [x] Rodar `python -m pytest` com os testes novos (`test_simulation.py`, `test_review_adjustments.py`, `test_visualizations_br.py`, `test_data_processor_edges.py`, `test_comparison_edges.py`) — 393 passando em 07/10/2026; 405 em 09/10/2026
 
 Correções da revisão de 07/10 (`risk_metrics.py`, `analyzer.py`, `visualizations.py`, `state.py`):
 - [x] Versões corrigidas aplicadas e testadas (393 passando em 07/10; 405 em 09/10); as integrações nas páginas estão listadas abaixo
-- [~] Integrar `get_max_drawdown_date` à página de risco e retorno — feito; conferir no navegador
-- [~] Trocar `create_year_month_matrix` por `create_monthly_return_matrix` no mapa de calor — feito; conferir em frequência diária e mensal
-- [~] Passar a moeda do ativo (`price_label`) aos gráficos de preço — feito em Indicadores Técnicos; conferir no navegador
-- [~] Capturar `ValueError` de valores ≤ 0 nas páginas de risco e de comparação (ex.: petróleo WTI negativo em abril de 2020) com mensagem clara — feito; conferir com `CL=F`
+- [x] Integrar `get_max_drawdown_date` à página de risco e retorno — feito; conferir no navegador — conferido no navegador em 03/12/2026 (S09)
+- [x] Trocar `create_year_month_matrix` por `create_monthly_return_matrix` no mapa de calor — feito; conferir em frequência diária e mensal — conferido no navegador em 03/12/2026 (S01, S02; o semanal ficou como item aberto)
+- [x] Passar a moeda do ativo (`price_label`) aos gráficos de preço — feito em Indicadores Técnicos; conferir no navegador — conferido no navegador em 03/12/2026 (S16)
+- [x] Capturar `ValueError` de valores ≤ 0 nas páginas de risco e de comparação (ex.: petróleo WTI negativo em abril de 2020) com mensagem clara — feito; conferir com `CL=F` — conferido no navegador em 03/12/2026 (S10–S12)
 - [ ] Conferir no navegador as 5 páginas alteradas em 07/10 (Análise Individual, Risco e Retorno, Indicadores Técnicos, Comparação, Simulação de Aportes) e os 4 downloads de CSV
 - [x] Decidir se volatilidade e retorno médio sem dados passam a retornar `NaN` em vez de `0.0` — decidido e feito em 29/11/2026: `NaN` sem dados; série constante continua 0,0
 - [x] Confirmar com `Select-String` se `sync_asset_widget_state` e `persist_asset_widget_state` são usadas; remover se não forem — nenhum uso encontrado; removidas de `app/ui/state.py`
@@ -299,9 +299,12 @@ Decisões registradas:
 ### D. Plano 2 — tarefas por bloco
 
 Bloco 1 — Consolidação e contribuições:
-- [~] Executar o roteiro de navegador das 5 páginas e dos 4 downloads de CSV e converter os `[~]` em `[x]` — roteiro pronto em `docs/roteiro_conferencia_navegador.md`; falta executar
-- [~] Verificar a versão do pandas e tratar o preenchimento de lacunas em `pct_change` — ajuste aplicado com `core/returns_utils.py` (`simple_returns`) em `comparison.py`, `analyzer.py`, `indicators_extra.py` e `analise_individual.py`; 8 testes novos; falta rodar o `pytest` (405 esperados) e o diagnóstico de versão
+- [x] Executar o roteiro de navegador das 5 páginas e dos 4 downloads de CSV e converter os `[~]` em `[x]` — roteiro pronto em `docs/roteiro_conferencia_navegador.md`; falta executar — conferido no navegador em 03/12/2026 (S01–S43; resultados em `docs/roteiro_conferencia_navegador.md`, seção 4)
+- [x] Verificar a versão do pandas e tratar o preenchimento de lacunas em `pct_change` — ajuste aplicado com `core/returns_utils.py` (`simple_returns`) em `comparison.py`, `analyzer.py`, `indicators_extra.py` e `analise_individual.py`; 8 testes novos; falta rodar o `pytest` (405 esperados) e o diagnóstico de versão — conferido no navegador em 03/12/2026 (pandas 3.0.5, `[nan, nan, nan]`; pytest com 1.620 testes)
 - [~] Criar `docs/contribuicoes.md` sem trabalho colaborativo não confirmado — criado; o autor revisa papéis e a declaração de uso de IA
+- [ ] Frequência semanal no mapa "Variação Mensal Histórica" e nas médias sazonais (Análise Individual e aba Sazonalidade da Comparação): os valores diferem dos da frequência diária porque a semana que cruza a virada do mês fica no mês do último pregão (roteiro, S03 e S28, 03/12/2026). Decidir: calcular a seção sazonal sempre pelos fechamentos diários (alinha com o texto "independentemente da frequência escolhida" e com os ícones de explicação) ou ajustar o texto
+- [ ] CSV para o Excel em português: usar `sep=";"`, `decimal=","` e BOM, já previstos em `dataframe_to_csv_bytes`, ou oferecer as duas versões (roteiro, S18)
+- [ ] Ajustes cosméticos do roteiro de 03/12/2026: mensagem em inglês da data futura (S05); eixo Y do mapa com um só ano (S06); eixos "Pct_Change"/"Date" e cabeçalho da tabela "Dados Processados" (S08); ponto decimal em "Pior Queda" e "0.00% ao ano" (S09, S30); coluna Sharpe cortada e legenda sob a barra do Plotly (S30); "Histórico curto na fonte" baseado no período carregado (S11, S12)
 
 Bloco 2 — Sazonalidade por anos, meses e janela (só Análise Individual):
 - [x] `core/seasonality.py`: filtro da matriz, resumo (média geral, média do recorte, diferença em p.p., mediana, proporção de anos positivos, N), retorno de janela composta — **feito** (encerrado em 29/11/2026): Bloco 2 entregue (commit `de32483`)
@@ -380,29 +383,29 @@ Em aberto:
 - [x] Retorno por variação percentual sem preenchimento de lacunas (`core/returns_utils.py`, `simple_returns`; usado em `analyzer.py`, `indicators_extra.py`, `analise_individual.py`; `comparison.py` já usava fórmula equivalente) — 8 testes em `tests/test_returns_gap.py`
 - [x] Alinhamento por `PeriodEnd` coberto por `tests/test_comparison_align.py` (4 testes)
 - [x] `pytest`: 405 passando, 1081 instruções, `core/` em 100% (pandas 3.0.5)
-- [~] Roteiro de conferência no navegador (`docs/roteiro_conferencia_navegador.md`, S01–S20) — executar e registrar
+- [x] Roteiro de conferência no navegador (`docs/roteiro_conferencia_navegador.md`, S01–S20) — executar e registrar — conferido no navegador em 03/12/2026 (S01–S43)
 - [~] `docs/contribuicoes.md` — conferir o texto da seção de uso de IA ("a confirmar pelo autor")
 - [x] Commit do Bloco 1 — **feito** (encerrado em 29/11/2026): commit `41800b2`
 
 ### Bloco 2 — Sazonalidade por anos, meses e janela (código entregue)
 - [~] `core/seasonality.py` (`filter_monthly_matrix`, `seasonal_summary`, `window_returns`, `window_summary`, `monthly_closes`, `exclude_month_in_progress`) — 20 testes em `tests/test_seasonality.py`; rodar a suíte real
-- [~] Bloco "Recorte por anos e meses" na Análise Individual (anos, meses, janela, botão "Aplicar filtro", texto metodológico obrigatório) — conferir no navegador (cenários S21–S24)
+- [x] Bloco "Recorte por anos e meses" na Análise Individual (anos, meses, janela, botão "Aplicar filtro", texto metodológico obrigatório) — conferir no navegador (cenários S21–S24) — conferido no navegador em 03/12/2026 (S21–S24, no layout atual sem botão)
 - [~] Médias do gráfico "Média Consolidada por Mês" passam a excluir o mês em andamento (o mapa de calor continua mostrando o mês, com aviso)
 - [ ] Conferir no navegador o caso do orientador: Bitcoin, setembro → outubro
 - [x] Commit do Bloco 2 — **feito** (encerrado em 29/11/2026): commit `de32483`
 
 ### Bloco 3 — Comparação ampliada (código entregue em 09/10/2026)
-- [~] 3.1 Sazonalidade comparada: `compare_monthly_averages` em `core/seasonality.py`, nova aba "Sazonalidade" em `comparacao_ativos.py` (gráfico por mês e ativo, tabela com média e N por ativo) — 4 testes em `tests/test_seasonality_compare.py`
-- [~] 3.2 Legenda: o gráfico Base 100 usa a legenda padrão do Plotly (clicar oculta/exibe a série, dois cliques isolam); adicionada uma linha de ajuda (`LEGEND_HINT`) — confirmar no navegador (S25)
+- [x] 3.1 Sazonalidade comparada: `compare_monthly_averages` em `core/seasonality.py`, nova aba "Sazonalidade" em `comparacao_ativos.py` (gráfico por mês e ativo, tabela com média e N por ativo) — 4 testes em `tests/test_seasonality_compare.py` — conferido no navegador em 03/12/2026 (S26–S28)
+- [x] 3.2 Legenda: o gráfico Base 100 usa a legenda padrão do Plotly (clicar oculta/exibe a série, dois cliques isolam); adicionada uma linha de ajuda (`LEGEND_HINT`) — confirmar no navegador (S25) — conferido no navegador em 03/12/2026 (S25)
 - [x] 3.3 Hierarquia do seletor — **achado:** a barra lateral oferece **Classe (13 grupos) → Ativos** (mais digitação livre de ticker). O catálogo (`core/assets.py`) já tem os campos `subcategory` e `market`; **desde 24/10/2026 eles são filtros opcionais na Comparação** (Grupo → Subclasse e Mercado → Ativos, com opções encadeadas). A hierarquia completa Classe → Subclasse → Mercado → Ativos **não está presente**. Proposta (não implementada, depende de decisão): dois filtros opcionais "Mercado" e "Subclasse" abaixo da classe, que apenas reduzem a lista do `multiselect`. Fica como candidato do Plano 3, para não mexer nos callbacks do seletor agora
-- [~] 3.4 Rótulos dos destaques em redação descritiva (`core/comparison_texts.py`): "Maior/Menor retorno acumulado no período analisado", "Menor queda máxima observada", "Maior Sharpe no período analisado"; teste de linguagem neutra
+- [x] 3.4 Rótulos dos destaques em redação descritiva (`core/comparison_texts.py`): "Maior/Menor retorno acumulado no período analisado", "Menor queda máxima observada", "Maior Sharpe no período analisado"; teste de linguagem neutra — conferido no navegador em 03/12/2026 (S29)
 - [x] Commit do Bloco 3 — **feito** (encerrado em 29/11/2026): commit `46eacf9` (tag `plano2-bloco3`)
 
 ### Bloco 4 — Simulação histórica: revisão e texto (código entregue em 09/10/2026)
-- [~] 4.1 Texto obrigatório palavra por palavra (`SIMULATION_MANDATORY_TEXT`), exibido no topo da página; o aviso anterior continua abaixo e no rodapé
+- [x] 4.1 Texto obrigatório palavra por palavra (`SIMULATION_MANDATORY_TEXT`), exibido no topo da página; o aviso anterior continua abaixo e no rodapé — conferido no navegador em 03/12/2026 (S31)
 - [~] 4.2 Redação no passado ("teria ocorrido"); sem "vai ocorrer", "quanto investir" (teste varre os textos literais da página)
-- [~] 4.3 Rótulos da tabela de janelas: "Menor retorno histórico", "Maior retorno histórico", "Mediana" (antes: pior/melhor janela); a frase "terminou melhor" virou "terminou com maior valor final". Chaves internas de `core/simulation.py` não mudaram
-- [~] 4.4 Premissas explícitas (`SIMULATION_ASSUMPTIONS`): preço de fechamento, sem ajuste por dividendos, sem corretagem, taxas e impostos, valores na moeda do ativo
+- [x] 4.3 Rótulos da tabela de janelas: "Menor retorno histórico", "Maior retorno histórico", "Mediana" (antes: pior/melhor janela); a frase "terminou melhor" virou "terminou com maior valor final". Chaves internas de `core/simulation.py` não mudaram — conferido no navegador em 03/12/2026 (S33)
+- [x] 4.4 Premissas explícitas (`SIMULATION_ASSUMPTIONS`): preço de fechamento, sem ajuste por dividendos, sem corretagem, taxas e impostos, valores na moeda do ativo — conferido no navegador em 03/12/2026 (S32)
 - [x] 4.5 `^IRX`, `^FVX`, `^TNX`, `^TYX` seguem fora da simulação (teste novo)
 - [~] 4.6 Teste de linguagem neutra estendido à página (`tests/test_simulation_texts.py`, 6 testes; total esperado 435)
 - [x] Commit do Bloco 4 — **feito** (encerrado em 29/11/2026): commit `3bedb95` (tag `plano2-bloco4`)
@@ -412,15 +415,15 @@ Em aberto:
 - [~] 5.2 Roteiro padrão (mede · mostra · cuidado · não permite concluir) para os 22 gráficos: `core/chart_guides.py`
 - [~] 5.3 Textos dos recursos novos: Blocos 2, 3 e 4 já incluídos (`recorte_anos`, `janela_retorno`, `sazonalidade_comparada`, `simulacao_*`); o Bloco 6 acrescenta os seus
 - [~] 5.4 Os 10 termos no glossário: conferido por teste (`test_glossary_covers_the_ten_required_terms`); se falhar, ele lista os termos ausentes
-- [~] 5.5 Botão "Como ler este gráfico" (`app/ui/chart_guide.py`) em todas as páginas com gráfico
+- [x] 5.5 Botão "Como ler este gráfico" (`app/ui/chart_guide.py`) em todas as páginas com gráfico — conferido no navegador em 03/12/2026 (S35–S37)
 - [ ] 5.6 Revisão por pessoa da área de educação — depois do congelamento (N23); registro em `docs/pibiti/revisao_textos_educativos.md`
 - [~] 5.7 Teste de linguagem neutra em todos os textos de `app/ui/` e nos roteiros
 - [x] Commit do Bloco 5 — **feito** (encerrado em 29/11/2026): commit `7ee1526` (tag `plano2-bloco5`)
 
 ### Bloco 6 — Tendência histórica: retorno móvel e razão de desempenho (código entregue em 09/10/2026)
 - [~] `core/trend.py` (`rolling_return`, `rolling_return_gap`, `performance_ratio`, `rebase_common_start`, `monthly_close_table`), em decimal — 19 testes em `tests/test_trend.py` (inclui: série que dobra em 12 meses = 1,0; razão de séries idênticas = 0; históricos diferentes; janela maior que a série = vazio; dependência da data inicial)
-- [~] Aba "📐 Tendência" na Comparação: janelas de 3, 6 e 12 meses, ativo de referência escolhido pelo usuário, gráfico de retorno móvel, gráfico de razão de desempenho e tabela com a diferença em pontos percentuais; roteiros `tendencia_retorno_movel` e `tendencia_razao`
-- [~] Rótulo "tendência histórica"; janela no título; aviso de que a razão depende da data inicial e de que a tendência passada pode mudar
+- [x] Aba "📐 Tendência" na Comparação: janelas de 3, 6 e 12 meses, ativo de referência escolhido pelo usuário, gráfico de retorno móvel, gráfico de razão de desempenho e tabela com a diferença em pontos percentuais; roteiros `tendencia_retorno_movel` e `tendencia_razao` — conferido no navegador em 03/12/2026 (S38–S43)
+- [x] Rótulo "tendência histórica"; janela no título; aviso de que a razão depende da data inicial e de que a tendência passada pode mudar — conferido no navegador em 03/12/2026 (S38, S42)
 - [ ] Conferir no navegador com dois ativos (S38–S42)
 - [x] Commit do Bloco 6 — **feito** (encerrado em 29/11/2026): commit `5e620b8`
 - Decisões minhas por delegação (N25–N30 em aberto): retorno móvel sobre **fechamentos mensais**; mês em andamento fora; razão calculada por par com início na primeira data em que os dois têm dados; sem regressão e sem detecção de cruzamentos [D N07]
