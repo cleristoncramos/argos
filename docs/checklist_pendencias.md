@@ -678,4 +678,5 @@ Onze itens já concluídos estavam abertos e foram fechados, cada um com o motiv
 - [x] Planilhas preenchidas recebidas; análise provisória: 6 de 6 casos, nenhum item pior, 12 desacordos de 1 ponto (o resultado não muda em nenhuma resolução)
 - [x] Terceira avaliadora resolveu os 12 desacordos (todos com a nota do avaliador 1); resultado final: 6 de 6, nenhum item pior, critério CUMPRIDO
 - [x] Analisar o critério (5 de 6, nenhum item pior)
-- [ ] Declaração formal do orientador; só então tirar a trava `RECURSOS_EM_AVALIACAO`
+- [x] Declaração formal do orientador (02/12/2026); trava `RECURSOS_EM_AVALIACAO` retirada: os dois gráficos sazonais chamam o modelo (v1.2)
+- [ ] Conferir no Cloud os dois ícones de Padrões Sazonais com um período de 8 anos ou mais

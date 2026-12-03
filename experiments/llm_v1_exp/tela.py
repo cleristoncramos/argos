@@ -215,8 +215,9 @@ def paragrafo_da_tela(dados: dict) -> str:
 # 2. anos mínimos: MANTIDOS em 8 por mês do calendário (`medias.MINIMO_OBSERVACOES_MES`), como nos casos
 #    validados. Abaixo disso, o ícone diz que faltam dados;
 # 3. validação: avaliação humana dos 6 casos, com as saídas já geradas na rodada 3, sem chamadas novas.
-#    Até a declaração do critério (5 de 6 casos igual ou acima do template, nenhum item pior), o modelo NÃO
-#    é chamado nestes gráficos: a tela mostra o template (template-v1, verificado), com o motivo dito.
+#    Critério CUMPRIDO (6 de 6, nenhum item pior, zero violação) e declarado formalmente pelo orientador em
+#    02/12/2026, que autorizou tirar a trava: os dois gráficos chamam o modelo (v1.2), nos mesmos tetos, com
+#    as 17 verificações e o template em qualquer falha.
 #
 # Os contextos usam as MESMAS funções dos conjuntos (`medias.sazonalidade`, `medias.frequencia` e
 # `conjunto._contexto_media`). Os retornos mensais seguem a regra da tela (`core/analyzer.py`): último
@@ -230,9 +231,10 @@ RECURSOS_SAZONAIS = {
     SAZONAL_MESES: "Meses de maior e de menor média",
 }
 SUBTITULOS = {"maior_media": "Mês de maior média", "menor_media": "Mês de menor média"}
-# Recursos em que o modelo ainda não é chamado (a avaliação humana não terminou). Sai daqui só com a
-# declaração do orientador.
-RECURSOS_EM_AVALIACAO = frozenset(RECURSOS_SAZONAIS)
+# Recursos em que o modelo ainda não é chamado (avaliação humana não terminada): a tela mostra o template.
+# Vazio desde a declaração do orientador de 02/12/2026 (critério da sazonalidade cumprido). Um recurso novo
+# entra aqui até a sua própria declaração.
+RECURSOS_EM_AVALIACAO: frozenset = frozenset()
 MINIMO_DE_ANOS = medias.MINIMO_OBSERVACOES_MES
 
 

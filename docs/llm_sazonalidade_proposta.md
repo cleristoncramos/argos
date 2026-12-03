@@ -1,6 +1,6 @@
 # Explicação assistida em "Padrões Sazonais" — proposta
 
-**Situação:** proposta do desenvolvedor, 02/12/2026, **aprovada pelo orientador em 02/12/2026** (os dois gráficos, 8 anos mantidos, avaliação humana, critério 5 de 6). Implementada com o modelo travado até a avaliação; ver `docs/pibiti/decisoes_orientador.md`. A explicação assistida está liberada só para os cinco recursos validados na avaliação humana (sínteses e gráficos). A sazonalidade seria o sexto.
+**Situação:** proposta do desenvolvedor, 02/12/2026, **aprovada pelo orientador em 02/12/2026** (os dois gráficos, 8 anos mantidos, avaliação humana, critério 5 de 6). Implementada; avaliação cega com o critério cumprido (6 de 6, nenhum item pior) e declaração formal do orientador em 02/12/2026, que liberou o modelo nos dois gráficos. Ver `docs/pibiti/decisoes_orientador.md`. A explicação assistida está liberada só para os cinco recursos validados na avaliação humana (sínteses e gráficos). A sazonalidade seria o sexto.
 
 ## 1. Por que a sazonalidade é a candidata mais madura
 

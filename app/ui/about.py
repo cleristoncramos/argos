@@ -140,6 +140,10 @@ LANGUAGE_STEPS = (
     ("Liberação · 01 e 02/12/2026",
      "Atendidos os critérios fixados antes de cada rodada, o orientador liberou a camada no modo experimental "
      "restrito e, depois, o formato em parágrafo único."),
+    ("Padrões Sazonais · 02/12/2026",
+     "Os dois gráficos sazonais ganharam a explicação, com a regra de pelo menos 8 anos por mês do calendário. "
+     "Na avaliação cega de 6 casos, o modelo ficou igual ou acima do texto de regras fixas em 6 de 6, sem "
+     "nenhum item pior, e o orientador liberou o recurso."),
 )
 LANGUAGE_LIMITS = (
     "Descreve só o passado: não faz previsão nem indica compra ou venda",

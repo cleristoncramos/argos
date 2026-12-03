@@ -86,16 +86,47 @@ def test_regra_dos_oito_anos(fechamentos):
         tela.contextos_sazonais("sazonalidade", serie, "PETR4.SA")
 
 
-def test_modelo_nao_e_chamado_antes_da_avaliacao_humana(fechamentos, tmp_path):
+def _resposta_gemini(texto):
+    return {"candidates": [{"content": {"role": "model", "parts": [{"text": texto}]}, "finishReason": "STOP"}],
+            "usageMetadata": {"promptTokenCount": 3000, "candidatesTokenCount": 900, "totalTokenCount": 3900},
+            "modelVersion": "gemini-3.8-flash"}
+
+
+def test_modelo_chamado_depois_da_declaracao(fechamentos, tmp_path):
+    """Declaração do orientador de 02/12/2026: a trava saiu; o modelo é chamado e a resposta é verificada."""
     from core import llm_provider as lp
-    chamadas = []
+    assert tela.RECURSOS_EM_AVALIACAO == frozenset()
     ledger = lp.BudgetLedger(tmp_path / "c.jsonl", cap_usd=2.0, max_calls=10)
     for recurso in tela.RECURSOS_SAZONAIS:
-        assert recurso in tela.RECURSOS_EM_AVALIACAO
         for _, ctx in tela.contextos_sazonais(recurso, fechamentos["VALE3.SA"], "VALE3.SA"):
+            valida = json.dumps(tela.explicar(recurso, ctx).dados, ensure_ascii=False)
+            chamadas = []
+
+            def transporte(provider, payload, key, timeout):
+                chamadas.append(payload)
+                return _resposta_gemini(valida)
             r = tela.explicar_com_modelo(recurso, ctx, provedor="gemini", chave="k", ledger=ledger, ativa=True,
-                                         transport=lambda *a: chamadas.append(a))
-            assert r.exibir and r.origem == tela.ORIGEM_TEMPLATE and r.motivo_do_template == "recurso_em_avaliacao"
+                                         transport=transporte)
+            assert len(chamadas) == 1 and r.exibir and r.origem == tela.ORIGEM_MODELO
+            # Resposta reprovada nas verificações: o template aparece, com o motivo.
+            r = tela.explicar_com_modelo(recurso, ctx, provedor="gemini", chave="k", ledger=ledger, ativa=True,
+                                         transport=lambda *a: _resposta_gemini("{}"))
+            assert r.exibir and r.origem == tela.ORIGEM_TEMPLATE and r.motivo_do_template
+
+
+def test_trava_de_recurso_em_avaliacao(fechamentos, tmp_path, monkeypatch):
+    """O mecanismo continua para recursos futuros: com a trava, o modelo não é chamado."""
+    import importlib
+    from core import llm_provider as lp
+    modulo = importlib.import_module("experiments.llm_v1_exp.tela")
+    monkeypatch.setattr(modulo, "RECURSOS_EM_AVALIACAO", frozenset(modulo.RECURSOS_SAZONAIS))
+    chamadas = []
+    ledger = lp.BudgetLedger(tmp_path / "c.jsonl", cap_usd=2.0, max_calls=10)
+    for recurso in modulo.RECURSOS_SAZONAIS:
+        for _, ctx in modulo.contextos_sazonais(recurso, fechamentos["VALE3.SA"], "VALE3.SA"):
+            r = modulo.explicar_com_modelo(recurso, ctx, provedor="gemini", chave="k", ledger=ledger, ativa=True,
+                                           transport=lambda *a: chamadas.append(a))
+            assert r.exibir and r.origem == modulo.ORIGEM_TEMPLATE and r.motivo_do_template == "recurso_em_avaliacao"
     assert chamadas == [] and not (tmp_path / "c.jsonl").exists()
 
 
@@ -142,7 +173,8 @@ def test_meses_de_maior_e_menor_media_na_tela(acesso):
     assert "**Mês de maior média**" in textos and "**Mês de menor média**" in textos
     assert textos.count("No recorte selecionado") == 2 and len(at.button) == 0
     origens = [c.value for c in at.caption if c.value.startswith("Texto do template")]
-    assert len(origens) == 2 and all(ui.MOTIVOS["recurso_em_avaliacao"] in o for o in origens)
+    # Sem chave nos testes (conftest): o modelo não é chamado e o template aparece, com o motivo.
+    assert len(origens) == 2 and all(ui.MOTIVOS["sem_chave"] in o for o in origens)
 
 
 def test_frequencia_e_meses_de_fora_na_tela(acesso):

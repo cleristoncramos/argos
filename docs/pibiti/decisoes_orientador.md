@@ -3025,3 +3025,14 @@ Todos exigiriam contexto novo e validação.
 - **Conformidade:** zero violação (as 12 saídas passaram nas 17 verificações); nenhuma chamada nova.
 - **Veredito do relatório:** critério da sazonalidade **CUMPRIDO**. Ficam registradas a limitação de não generalizar (6 casos, dois ativos, um conjunto) e a ressalva de controle de qualidade do resultado provisório.
 - **Pendente:** declaração formal do orientador. Só depois dela sai a trava `tela.RECURSOS_EM_AVALIACAO`, e os dois gráficos passam a chamar o modelo.
+
+**Declaração formal — critério da sazonalidade cumprido (02/12/2026):** mensagem do orientador (arquivar o texto original). Declarou **CUMPRIDO** o critério da explicação por LLM nos dois gráficos de "Padrões Sazonais" (mapa de calor e retorno médio por mês):
+1. pelo menos 5 de 6 casos igual ou acima do template: atendido (6 de 6, nas duas execuções; template com 17, modelo de 18 a 19);
+2. nenhum item da rubrica pior: atendido (fidelidade +1,00 e utilidade +0,25; os outros três empatados);
+3. zero violação: atendido (12 saídas nas 17 verificações; nenhuma chamada nova).
+
+As limitações ficam registradas e não alteram o veredito: o resultado não generaliza (6 casos, dois ativos, um conjunto); as notas variaram pouco e a nota total quase identifica a fonte, o mesmo sinal das rodadas 2 e 3.
+
+**Decisão:** autorizada a remoção da trava `RECURSOS_EM_AVALIACAO`. Os dois gráficos passam a chamar o modelo (v1.2), dentro dos mesmos tetos de custo (US$ 2 e 100 tentativas no contador da tela, além dos limites por sessão e por dia), com o template em qualquer falha e as 17 verificações antes de exibir.
+
+**Execução (02/12/2026):** `tela.RECURSOS_EM_AVALIACAO` ficou vazio. O mecanismo continua no código para recursos futuros, cada um até a sua própria declaração. A página Sobre o Projeto ganhou a etapa "Padrões Sazonais". O gráfico de barras faz duas chamadas por explicação.
