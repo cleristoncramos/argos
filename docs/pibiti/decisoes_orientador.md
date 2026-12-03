@@ -2997,3 +2997,16 @@ Todos exigiriam contexto novo e validação.
 - **Desenho:** ícone ✨ nos dois gráficos da seção. O mapa de calor explica a frequência histórica; o retorno médio por mês explica o mês de maior e o de menor média, com os mesmos contextos dos casos M.
 - **Validação proposta, sem chamadas novas:** avaliação humana cega das 18 saídas já geradas e aprovadas na validação da rodada 3 (template e duas execuções do v1.2 em M01, M02, M03, M05, M06 e M07 do `fase3-v1`). O critério é 5 de 6 casos igual ou acima do template e nenhum item pior.
 - **Para o orientador decidir:** o escopo (um ou os dois gráficos), os anos mínimos por mês (hoje 8; a tela abre com 3 anos), a avaliação humana ou a dispensa, e o critério.
+
+**Proposta de sazonalidade — decisões (02/12/2026):** mensagem do orientador (arquivar o texto original). Confirmou que a proposta (commit `390fc74`) estava pronta, sem implementação e sem chamadas, e que a lacuna era a falta de avaliação humana dos casos de sazonalidade.
+1. **Escopo:** os dois gráficos, o mapa de calor e o retorno médio por mês, cobrindo a seção inteira. O custo de 2 chamadas por explicação no gráfico de barras é aceitável dentro do teto.
+2. **Anos mínimos:** **mantidos em 8** por mês do calendário. Baixar mudaria a regra e exigiria validação própria. Com 3 anos na tela, o ícone diz que faltam dados até o período ter 8 anos ou mais.
+3. **Validação:** avaliação humana dos 6 casos, com 18 respostas (template e duas execuções do v1.2 por caso). As verificações automáticas sozinhas não bastam.
+4. **Critério:** 5 de 6 casos igual ou acima do template e nenhum item pior. Fica registrada a limitação: o resultado não generaliza.
+5. **Próximo passo:** implementar conforme a seção 4 da proposta.
+
+**Execução (02/12/2026):**
+- **Tela:** `experiments/llm_v1_exp/tela.py` monta os contextos com `medias.sazonalidade`, `medias.frequencia` e `conjunto._contexto_media`, sobre os retornos mensais da tela (a mesma regra do mapa de calor: lacunas fora e mês em andamento fora; o retorno anual só com dezembro completo). Conferido: na base do piloto, os contextos do mês de maior e de menor média são idênticos aos casos M01, M02, M05 e M06 do `fase1-v2`.
+- **Ícones:** um em cada gráfico de "Padrões Sazonais" (`app/views/analise_individual.py`). O de barras gera os dois meses no mesmo clique e os mostra em sequência; quando algum mês do calendário fica fora pela regra dos 8 anos, a caixa diz quantos.
+- **Trava até a avaliação:** enquanto o critério não for declarado, o modelo **não é chamado** nesses dois gráficos (`tela.RECURSOS_EM_AVALIACAO`). A tela mostra o template verificado, com o motivo "aguarda a avaliação humana". A trava sai só com a declaração do orientador.
+- **Avaliação:** respostas do template congeladas em `respostas_template_sazonalidade.json` (SHA-256 `08544edd…`, 6 de 6 aprovadas, sem chamadas). Planilhas cegas geradas com `planilhas_validacao --fase saz` a partir de `validacao_r3_20261202T225517Z.jsonl`: 18 aplicações (6 do template e 12 do modelo, nenhuma fora da rubrica), ids `SZ-`, semente 20261204, formato da tela, mesmas âncoras, com um aviso a mais sobre a ressalva de amostra limitada. Pasta `experiments/llm_v1_exp/resultados/avaliacao_sazonalidade/` (fora do Git; entregar só `avaliador_1.csv`, `avaliador_2.csv` e as instruções).

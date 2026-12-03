@@ -47,11 +47,17 @@ MOTIVOS = {
     "limite_de_custo": "o limite de custo desta sessão foi atingido",
     "limite_de_uso_diario": "o limite diário de explicações com o modelo foi atingido",
     "limite_de_custo_diario": "o limite diário de custo foi atingido",
+    "recurso_em_avaliacao": "a explicação com modelo deste gráfico aguarda a avaliação humana",
 }
 LIMITER_KEY = "tpl_limiter"
 SO_DIARIO = "A explicação assistida está disponível só na frequência diária: o texto descreve pregões."
 SO_PRECO = "A explicação assistida não está disponível para taxas de juros: o texto descreve variação de preço."
 SEM_DADOS = "O período escolhido não tem dados suficientes para nenhuma explicação."
+# Padrões Sazonais (decisão de 02/12/2026): a regra validada exige 8 anos por mês do calendário.
+SEM_ANOS = ("A explicação deste gráfico precisa de pelo menos {anos} anos de dados por mês do calendário, "
+            "como nos casos validados. Escolha um período de {anos} anos ou mais.")
+MESES_DE_FORA = ("Só entram na comparação os meses do calendário com pelo menos {anos} anos de dados no "
+                 "período; {fora} de {total} meses ficaram de fora.")
 FALHA = "A explicação não passou nas verificações e não será exibida. Motivo técnico: {motivo}."
 FORA_DA_LISTA = ("O acesso do modo experimental não foi confirmado agora (a identidade ou a lista mudou). "
                  "Confira na página Configurações.")
@@ -134,7 +140,11 @@ def _explicar(recurso: str, ctx: dict):
     return tela.explicar_com_modelo(recurso, ctx, provedor=provedor, chave=chave, ledger=ledger, limiter=limiter)
 
 
-def _botao_e_resultado(recurso: str, ctx: dict, key: str, cabecalho: Optional[str] = None) -> None:
+def _chave(itens: list) -> str:
+    return "|".join(context_key(ctx) for _, ctx in itens)
+
+
+def _botao_e_resultado(recurso: str, ctx, key: str, cabecalho: Optional[str] = None) -> None:
     """
     Botão "Explicar" e resultado: acesso conferido no clique, modelo validado ou template em falha.
 
@@ -143,11 +153,15 @@ def _botao_e_resultado(recurso: str, ctx: dict, key: str, cabecalho: Optional[st
 
     `cabecalho` (caixa do ícone): o nome do recurso. O cabeçalho carmim e a caixa larga só aparecem junto com a
     explicação; antes de gerar, a caixa mostra apenas o botão "Explicar" (pedido do autor, 02/12/2026).
+
+    `ctx` é um contexto ou uma lista de (subtítulo, contexto): o gráfico de médias mensais explica o mês de
+    maior e o de menor média, gerados no mesmo clique e mostrados em sequência (decisão de 02/12/2026).
     """
+    itens = list(ctx) if isinstance(ctx, list) else [(None, ctx)]
     estado = f"tpl_result_{key}"
     salvo = st.session_state.get(estado)
-    resultado = salvo[1] if salvo and salvo[0] == context_key(ctx) else None   # só vale para os dados da tela
-    if resultado is None or not resultado.exibir:
+    resultados = salvo[1] if salvo and salvo[0] == _chave(itens) else None   # só vale para os dados da tela
+    if resultados is None or not any(r.exibir for r in resultados):
         if st.button("Explicar", key=f"tpl_btn_{key}"):
             decisao = experimental_mode.decisao_atual()          # confere de novo no momento da ação
             experimental_mode.registrar(decisao, "explicacao", key)
@@ -156,18 +170,21 @@ def _botao_e_resultado(recurso: str, ctx: dict, key: str, cabecalho: Optional[st
                 st.error(FORA_DA_LISTA)
                 return
             with st.spinner("Gerando a explicação..."):
-                st.session_state[estado] = (context_key(ctx), _explicar(recurso, ctx))
+                st.session_state[estado] = (_chave(itens), [_explicar(recurso, c) for _, c in itens])
             st.rerun()                                       # a próxima execução já mostra sem o botão
-    if resultado is None:
+    if resultados is None:
         return
-    if resultado.exibir:
-        if cabecalho:
-            st.markdown(CSS_CAIXA + f'<div class="argos-cab"><small>{_e(TITULO)}</small>'
-                        f'<strong>{_e(cabecalho)}</strong></div>', unsafe_allow_html=True)
-        _origem(resultado)
-        _mostrar(resultado.dados)
-    else:
-        st.warning(FALHA.format(motivo=resultado.motivo))
+    if cabecalho and any(r.exibir for r in resultados):
+        st.markdown(CSS_CAIXA + f'<div class="argos-cab"><small>{_e(TITULO)}</small>'
+                    f'<strong>{_e(cabecalho)}</strong></div>', unsafe_allow_html=True)
+    for (subtitulo, _), resultado in zip(itens, resultados):
+        if subtitulo:
+            st.markdown(f"**{subtitulo}**")
+        if resultado.exibir:
+            _origem(resultado)
+            _mostrar(resultado.dados)
+        else:
+            st.warning(FALHA.format(motivo=resultado.motivo))
 
 
 # ---------------------------------------------------------------- ícone ao lado de cada gráfico (DL3)
@@ -216,11 +233,13 @@ def render_chart_explanation(df: pd.DataFrame, symbol: str, frequency: str, is_r
     """
     if experimental_mode.ativo() is None:
         return
-    nome = dict(tela.RECURSOS)[recurso]
+    nome = {**dict(tela.RECURSOS), **tela.RECURSOS_SAZONAIS}[recurso]
+    sazonal = recurso in tela.RECURSOS_SAZONAIS
     with st.popover("", icon=ICONE, help=ICONE_AJUDA, key=f"tpl_pop_{key}"):
         # O aviso longo (AVISO) saiu da caixa a pedido do autor (02/12/2026); a origem do texto continua
         # indicada abaixo de cada explicação, e a nota educativa também.
-        if frequency != "Diário":
+        # Os retornos mensais não dependem da frequência da tela (último fechamento de cada mês).
+        if frequency != "Diário" and not sazonal:
             st.info(SO_DIARIO)
             return
         if is_rate:
@@ -232,7 +251,20 @@ def render_chart_explanation(df: pd.DataFrame, symbol: str, frequency: str, is_r
                 st.button(AJUSTAR_ROTULO, key=f"tpl_ajustar_{key}", help=AJUSTAR_AJUDA,
                           on_click=_aplicar, args=(ajustar,))
             return
-        ctx = tela.contexto(recurso, tela.serie_da_tela(df), symbol)
+        serie = tela.serie_da_tela(df)
+        if sazonal:
+            itens = tela.contextos_sazonais(recurso, serie, symbol)
+            if itens is None:
+                st.info(SEM_ANOS.format(anos=tela.MINIMO_DE_ANOS))
+                return
+            _botao_e_resultado(recurso, itens, key, cabecalho=nome)
+            if recurso == tela.SAZONAL_MESES:
+                mensais, _ = tela.mensais_da_tela(serie)
+                total, elegiveis = tela.meses_com_dados(mensais), tela.meses_elegiveis(mensais)
+                if elegiveis < total:
+                    st.caption(MESES_DE_FORA.format(anos=tela.MINIMO_DE_ANOS, fora=total - elegiveis, total=total))
+            return
+        ctx = tela.contexto(recurso, serie, symbol)
         if ctx is None:
             st.info(SEM_DADOS)
             return

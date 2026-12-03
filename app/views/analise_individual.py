@@ -840,6 +840,10 @@ else:
         st.plotly_chart(fig_heatmap, use_container_width=True, config=PLOTLY_CONFIG)
         render_chart_tip("mapa_sazonal")
         render_chart_guide("mapa_sazonal")
+        # Explicação assistida (decisão de 02/12/2026): frequência de meses e anos positivos, com a regra
+        # validada de 8 anos por mês do calendário.
+        render_chart_explanation(df, symbol.upper(), frequency, currency.kind == "rate",
+                                 "sazonalidade_frequencia", key="ai_sazonal_frequencia")
 
     render_what_it_means("sazonalidade")
     # DL2-G: aviso obrigatório, fora da camada educativa (aparece sempre).
@@ -874,6 +878,9 @@ else:
         st.plotly_chart(fig_bar_season, use_container_width=True, config=PLOTLY_CONFIG)
         render_chart_tip("media_mensal")
         render_chart_guide("media_mensal")
+        # Explicação assistida (decisão de 02/12/2026): o mês de maior e o de menor média, em sequência.
+        render_chart_explanation(df, symbol.upper(), frequency, currency.kind == "rate",
+                                 "sazonalidade_meses", key="ai_sazonal_meses")
 
     st.caption(
         "A média por mês do calendário usa poucos anos de histórico; amostras curtas "

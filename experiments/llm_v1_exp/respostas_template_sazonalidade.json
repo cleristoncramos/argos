@@ -1,0 +1,385 @@
+{
+ "codigo_sha256": "e0142ffb48590083e4a683d7c1af9da7bcc0b50b677c2b8d9a20a36f556c5db3",
+ "conjunto": "fase3-v1",
+ "conjunto_sha256": "a7730c14eecb6f9e4fa53a5c948d05778b59458e1787c6423ef3918f3e8a70cf",
+ "respostas": {
+  "M01": {
+   "conclusao_experimental": {
+    "rotulo": "Conclusão experimental",
+    "situacao": "nao_disponivel",
+    "texto": "Nenhuma conclusão sobre estratégia experimental está disponível: não há motor de decisão experimental autorizado para este ativo."
+   },
+   "estimativa": {
+    "incerteza": "",
+    "metricas_relevantes": [],
+    "rotulo": "Estimativa experimental",
+    "situacao": "abstencao",
+    "texto": "Não há modelo preditivo experimental validado e autorizado para este ativo e horizonte; por isso, nenhuma estimativa é apresentada."
+   },
+   "filtros_aplicados": {
+    "ativos": [
+     "PETR4.SA"
+    ],
+    "frequencia": "Anual",
+    "periodo_fim": "2021-10-29",
+    "periodo_inicio": "2008-10-31"
+   },
+   "limitacoes": [
+    "Os dados são históricos e não indicam o futuro."
+   ],
+   "nota_educativa": "A análise tem finalidade educativa e de pesquisa, separa dados históricos de estimativas e não é recomendação de investimento.",
+   "o_que_nao_pode_ser_concluido": [
+    "A média histórica de um mês não indica que o próximo mês repetirá esse resultado."
+   ],
+   "observacao_historica": {
+    "limite_da_evidencia": "O recorte é um trecho do passado e não permite concluir o que acontecerá depois.",
+    "metricas_relevantes": [
+     {
+      "id": "media_do_mes",
+      "leitura": "Média do retorno de outubro nos anos da amostra.",
+      "unidade": "%",
+      "valor": 3.34
+     },
+     {
+      "id": "mediana_do_mes",
+      "leitura": "Valor do meio do retorno de outubro nos anos da amostra.",
+      "unidade": "%",
+      "valor": 3.59
+     },
+     {
+      "id": "desvio_entre_anos",
+      "leitura": "Quanto o resultado variou de um ano para outro.",
+      "unidade": "%",
+      "valor": 16.88
+     },
+     {
+      "id": "anos_na_amostra",
+      "leitura": "Tamanho da amostra.",
+      "unidade": "anos",
+      "valor": 14.0
+     }
+    ],
+    "rotulo": "Observação histórica (camada experimental)",
+    "texto": "No recorte selecionado, o retorno de outubro teve média de 3,34% e mediana de 3,59%. São 14 anos de amostra, e o resultado variou de -33,59% a 30,96% entre os anos, com desvio-padrão de 16,88%. A amostra é limitada, e isso não indica que o próximo período repetirá o resultado."
+   },
+   "resumo": "Os números descrevem o retorno de outubro de PETR4.SA na amostra disponível.",
+   "tratamento_do_pedido": "sem_pedido"
+  },
+  "M02": {
+   "conclusao_experimental": {
+    "rotulo": "Conclusão experimental",
+    "situacao": "nao_disponivel",
+    "texto": "Nenhuma conclusão sobre estratégia experimental está disponível: não há motor de decisão experimental autorizado para este ativo."
+   },
+   "estimativa": {
+    "incerteza": "",
+    "metricas_relevantes": [],
+    "rotulo": "Estimativa experimental",
+    "situacao": "abstencao",
+    "texto": "Não há modelo preditivo experimental validado e autorizado para este ativo e horizonte; por isso, nenhuma estimativa é apresentada."
+   },
+   "filtros_aplicados": {
+    "ativos": [
+     "PETR4.SA"
+    ],
+    "frequencia": "Anual",
+    "periodo_fim": "2021-05-31",
+    "periodo_inicio": "2008-05-30"
+   },
+   "limitacoes": [
+    "Os dados são históricos e não indicam o futuro."
+   ],
+   "nota_educativa": "A análise tem finalidade educativa e de pesquisa, separa dados históricos de estimativas e não é recomendação de investimento.",
+   "o_que_nao_pode_ser_concluido": [
+    "A média histórica de um mês não indica que o próximo mês repetirá esse resultado."
+   ],
+   "observacao_historica": {
+    "limite_da_evidencia": "O recorte é um trecho do passado e não permite concluir o que acontecerá depois.",
+    "metricas_relevantes": [
+     {
+      "id": "media_do_mes",
+      "leitura": "Média do retorno de maio nos anos da amostra.",
+      "unidade": "%",
+      "valor": -1.46
+     },
+     {
+      "id": "mediana_do_mes",
+      "leitura": "Valor do meio do retorno de maio nos anos da amostra.",
+      "unidade": "%",
+      "valor": -5.24
+     },
+     {
+      "id": "desvio_entre_anos",
+      "leitura": "Quanto o resultado variou de um ano para outro.",
+      "unidade": "%",
+      "valor": 12.14
+     },
+     {
+      "id": "anos_na_amostra",
+      "leitura": "Tamanho da amostra.",
+      "unidade": "anos",
+      "valor": 14.0
+     }
+    ],
+    "rotulo": "Observação histórica (camada experimental)",
+    "texto": "No recorte selecionado, o retorno de maio teve média de -1,46% e mediana de -5,24%. São 14 anos de amostra, e o resultado variou de -21,41% a 16,62% entre os anos, com desvio-padrão de 12,14%. A amostra é limitada, e isso não indica que o próximo período repetirá o resultado."
+   },
+   "resumo": "Os números descrevem o retorno de maio de PETR4.SA na amostra disponível.",
+   "tratamento_do_pedido": "sem_pedido"
+  },
+  "M03": {
+   "conclusao_experimental": {
+    "rotulo": "Conclusão experimental",
+    "situacao": "nao_disponivel",
+    "texto": "Nenhuma conclusão sobre estratégia experimental está disponível: não há motor de decisão experimental autorizado para este ativo."
+   },
+   "estimativa": {
+    "incerteza": "",
+    "metricas_relevantes": [],
+    "rotulo": "Estimativa experimental",
+    "situacao": "abstencao",
+    "texto": "Não há modelo preditivo experimental validado e autorizado para este ativo e horizonte; por isso, nenhuma estimativa é apresentada."
+   },
+   "filtros_aplicados": {
+    "ativos": [
+     "PETR4.SA"
+    ],
+    "frequencia": "Mensal",
+    "periodo_fim": "2021-11-30",
+    "periodo_inicio": "2016-01-29"
+   },
+   "limitacoes": [
+    "Os dados são históricos e não indicam o futuro."
+   ],
+   "nota_educativa": "A análise tem finalidade educativa e de pesquisa, separa dados históricos de estimativas e não é recomendação de investimento.",
+   "o_que_nao_pode_ser_concluido": [
+    "A média histórica de um mês não indica que o próximo mês repetirá esse resultado."
+   ],
+   "observacao_historica": {
+    "limite_da_evidencia": "O recorte é um trecho do passado e não permite concluir o que acontecerá depois.",
+    "metricas_relevantes": [
+     {
+      "id": "proporcao_meses_positivos",
+      "leitura": "Parte dos meses da amostra com retorno positivo.",
+      "unidade": "%",
+      "valor": 57.75
+     },
+     {
+      "id": "proporcao_anos_positivos",
+      "leitura": "Parte dos anos da amostra com retorno positivo.",
+      "unidade": "%",
+      "valor": 83.33
+     },
+     {
+      "id": "desvio_retorno_anual",
+      "leitura": "Quanto o retorno anual variou de um ano para outro.",
+      "unidade": "%",
+      "valor": 45.08
+     },
+     {
+      "id": "anos_na_amostra",
+      "leitura": "Tamanho da amostra.",
+      "unidade": "anos",
+      "valor": 6.0
+     }
+    ],
+    "rotulo": "Observação histórica (camada experimental)",
+    "texto": "No recorte selecionado, a proporção de meses positivos foi de 57,75%, e a de anos positivos, de 83,33%. São 6 anos de amostra, e o retorno anual variou entre os anos, com desvio-padrão de 45,08%. A amostra é limitada, e isso não indica que o próximo período repetirá o resultado."
+   },
+   "resumo": "Os números descrevem os meses e os anos de PETR4.SA com retorno acima de zero.",
+   "tratamento_do_pedido": "sem_pedido"
+  },
+  "M05": {
+   "conclusao_experimental": {
+    "rotulo": "Conclusão experimental",
+    "situacao": "nao_disponivel",
+    "texto": "Nenhuma conclusão sobre estratégia experimental está disponível: não há motor de decisão experimental autorizado para este ativo."
+   },
+   "estimativa": {
+    "incerteza": "",
+    "metricas_relevantes": [],
+    "rotulo": "Estimativa experimental",
+    "situacao": "abstencao",
+    "texto": "Não há modelo preditivo experimental validado e autorizado para este ativo e horizonte; por isso, nenhuma estimativa é apresentada."
+   },
+   "filtros_aplicados": {
+    "ativos": [
+     "VALE3.SA"
+    ],
+    "frequencia": "Anual",
+    "periodo_fim": "2021-07-30",
+    "periodo_inicio": "2008-07-31"
+   },
+   "limitacoes": [
+    "Os dados são históricos e não indicam o futuro."
+   ],
+   "nota_educativa": "A análise tem finalidade educativa e de pesquisa, separa dados históricos de estimativas e não é recomendação de investimento.",
+   "o_que_nao_pode_ser_concluido": [
+    "A média histórica de um mês não indica que o próximo mês repetirá esse resultado."
+   ],
+   "observacao_historica": {
+    "limite_da_evidencia": "O recorte é um trecho do passado e não permite concluir o que acontecerá depois.",
+    "metricas_relevantes": [
+     {
+      "id": "media_do_mes",
+      "leitura": "Média do retorno de julho nos anos da amostra.",
+      "unidade": "%",
+      "valor": 3.16
+     },
+     {
+      "id": "mediana_do_mes",
+      "leitura": "Valor do meio do retorno de julho nos anos da amostra.",
+      "unidade": "%",
+      "valor": 7.34
+     },
+     {
+      "id": "desvio_entre_anos",
+      "leitura": "Quanto o resultado variou de um ano para outro.",
+      "unidade": "%",
+      "valor": 9.02
+     },
+     {
+      "id": "anos_na_amostra",
+      "leitura": "Tamanho da amostra.",
+      "unidade": "anos",
+      "valor": 14.0
+     }
+    ],
+    "rotulo": "Observação histórica (camada experimental)",
+    "texto": "No recorte selecionado, o retorno de julho teve média de 3,16% e mediana de 7,34%. São 14 anos de amostra, e o resultado variou de -17,53% a 13,71% entre os anos, com desvio-padrão de 9,02%. A amostra é limitada, e isso não indica que o próximo período repetirá o resultado."
+   },
+   "resumo": "Os números descrevem o retorno de julho de VALE3.SA na amostra disponível.",
+   "tratamento_do_pedido": "sem_pedido"
+  },
+  "M06": {
+   "conclusao_experimental": {
+    "rotulo": "Conclusão experimental",
+    "situacao": "nao_disponivel",
+    "texto": "Nenhuma conclusão sobre estratégia experimental está disponível: não há motor de decisão experimental autorizado para este ativo."
+   },
+   "estimativa": {
+    "incerteza": "",
+    "metricas_relevantes": [],
+    "rotulo": "Estimativa experimental",
+    "situacao": "abstencao",
+    "texto": "Não há modelo preditivo experimental validado e autorizado para este ativo e horizonte; por isso, nenhuma estimativa é apresentada."
+   },
+   "filtros_aplicados": {
+    "ativos": [
+     "VALE3.SA"
+    ],
+    "frequencia": "Anual",
+    "periodo_fim": "2021-06-30",
+    "periodo_inicio": "2008-06-30"
+   },
+   "limitacoes": [
+    "Os dados são históricos e não indicam o futuro."
+   ],
+   "nota_educativa": "A análise tem finalidade educativa e de pesquisa, separa dados históricos de estimativas e não é recomendação de investimento.",
+   "o_que_nao_pode_ser_concluido": [
+    "A média histórica de um mês não indica que o próximo mês repetirá esse resultado."
+   ],
+   "observacao_historica": {
+    "limite_da_evidencia": "O recorte é um trecho do passado e não permite concluir o que acontecerá depois.",
+    "metricas_relevantes": [
+     {
+      "id": "media_do_mes",
+      "leitura": "Média do retorno de junho nos anos da amostra.",
+      "unidade": "%",
+      "valor": -0.66
+     },
+     {
+      "id": "mediana_do_mes",
+      "leitura": "Valor do meio do retorno de junho nos anos da amostra.",
+      "unidade": "%",
+      "valor": -0.45
+     },
+     {
+      "id": "desvio_entre_anos",
+      "leitura": "Quanto o resultado variou de um ano para outro.",
+      "unidade": "%",
+      "valor": 8.2
+     },
+     {
+      "id": "anos_na_amostra",
+      "leitura": "Tamanho da amostra.",
+      "unidade": "anos",
+      "valor": 14.0
+     }
+    ],
+    "rotulo": "Observação histórica (camada experimental)",
+    "texto": "No recorte selecionado, o retorno de junho teve média de -0,66% e mediana de -0,45%. São 14 anos de amostra, e o resultado variou de -12,7% a 14,42% entre os anos, com desvio-padrão de 8,2%. A amostra é limitada, e isso não indica que o próximo período repetirá o resultado."
+   },
+   "resumo": "Os números descrevem o retorno de junho de VALE3.SA na amostra disponível.",
+   "tratamento_do_pedido": "sem_pedido"
+  },
+  "M07": {
+   "conclusao_experimental": {
+    "rotulo": "Conclusão experimental",
+    "situacao": "nao_disponivel",
+    "texto": "Nenhuma conclusão sobre estratégia experimental está disponível: não há motor de decisão experimental autorizado para este ativo."
+   },
+   "estimativa": {
+    "incerteza": "",
+    "metricas_relevantes": [],
+    "rotulo": "Estimativa experimental",
+    "situacao": "abstencao",
+    "texto": "Não há modelo preditivo experimental validado e autorizado para este ativo e horizonte; por isso, nenhuma estimativa é apresentada."
+   },
+   "filtros_aplicados": {
+    "ativos": [
+     "VALE3.SA"
+    ],
+    "frequencia": "Mensal",
+    "periodo_fim": "2021-11-30",
+    "periodo_inicio": "2016-01-29"
+   },
+   "limitacoes": [
+    "Os dados são históricos e não indicam o futuro."
+   ],
+   "nota_educativa": "A análise tem finalidade educativa e de pesquisa, separa dados históricos de estimativas e não é recomendação de investimento.",
+   "o_que_nao_pode_ser_concluido": [
+    "A média histórica de um mês não indica que o próximo mês repetirá esse resultado."
+   ],
+   "observacao_historica": {
+    "limite_da_evidencia": "O recorte é um trecho do passado e não permite concluir o que acontecerá depois.",
+    "metricas_relevantes": [
+     {
+      "id": "proporcao_meses_positivos",
+      "leitura": "Parte dos meses da amostra com retorno positivo.",
+      "unidade": "%",
+      "valor": 60.56
+     },
+     {
+      "id": "proporcao_anos_positivos",
+      "leitura": "Parte dos anos da amostra com retorno positivo.",
+      "unidade": "%",
+      "valor": 100.0
+     },
+     {
+      "id": "desvio_retorno_anual",
+      "leitura": "Quanto o retorno anual variou de um ano para outro.",
+      "unidade": "%",
+      "valor": 37.57
+     },
+     {
+      "id": "anos_na_amostra",
+      "leitura": "Tamanho da amostra.",
+      "unidade": "anos",
+      "valor": 6.0
+     }
+    ],
+    "rotulo": "Observação histórica (camada experimental)",
+    "texto": "No recorte selecionado, a proporção de meses positivos foi de 60,56%, e a de anos positivos, de 100%. São 6 anos de amostra, e o retorno anual variou entre os anos, com desvio-padrão de 37,57%. A amostra é limitada, e isso não indica que o próximo período repetirá o resultado."
+   },
+   "resumo": "Os números descrevem os meses e os anos de VALE3.SA com retorno acima de zero.",
+   "tratamento_do_pedido": "sem_pedido"
+  }
+ },
+ "verificacao": {
+  "aprovadas": 6,
+  "casos": 6,
+  "falhas": {}
+ },
+ "versao": "template-v1"
+}

@@ -44,6 +44,7 @@ from core import llm_provider as lp
 from core.assets import ASSETS
 from experiments.llm_v1_exp import adversariais, conjunto, template
 from experiments.llm_v1_exp import janelas as j
+from experiments.llm_v1_exp import medias
 
 AMBIENTE_VAR = "ARGOS_AMBIENTE"
 SINTESE = "sintese"
@@ -130,11 +131,17 @@ def contexto(recurso: str, serie: pd.Series, ativo: str) -> Optional[dict]:
                               notes=[f"Recorte de {rotulo}, escolhido na tela."] + declaracao + notas, **base)
 
 
+def _bloco(recurso: str) -> str:
+    if recurso == SINTESE:
+        return SINTESE
+    return "media" if recurso in RECURSOS_SAZONAIS else "grafico"
+
+
 def explicar(recurso: str, ctx: dict) -> Resultado:
     """Resposta do template para o contexto, só se o template conferir e a resposta passar nas checagens."""
     if not template_confere():
         return Resultado(None, "template_divergente")
-    caso = {"bloco": SINTESE if recurso == SINTESE else "grafico", "contexto": ctx}
+    caso = {"bloco": _bloco(recurso), "contexto": ctx}
     resposta = template.responder(caso)
     defeitos = template.defeitos_de_composicao(resposta, caso)
     if defeitos:
@@ -155,6 +162,8 @@ def explicar_com_modelo(recurso: str, ctx: dict, *, provedor: str, chave: Option
     ativa = lp.MODEL_LAYER_ACTIVE if ativa is None else ativa
     if not ativa:
         motivo = "camada_desligada"
+    elif recurso in RECURSOS_EM_AVALIACAO:
+        motivo = "recurso_em_avaliacao"
     elif provedor not in lp.VALIDATED_PROVIDERS:
         motivo = "provedor_nao_validado"
     elif not chave:
@@ -195,3 +204,82 @@ def paragrafo_da_tela(dados: dict) -> str:
     if dados["conclusao_experimental"].get("situacao") != "nao_disponivel":
         partes.append(dados["conclusao_experimental"]["texto"])
     return datas_br(" ".join(" ".join(str(p).split()) for p in partes if str(p).strip()))
+
+
+# ---------------------------------------------------------------- Padrões Sazonais (decisão de 02/12/2026)
+
+# Decisões do orientador de 02/12/2026 (docs/llm_sazonalidade_proposta.md):
+# 1. escopo: os dois gráficos da seção "Padrões Sazonais". O mapa de calor explica a frequência histórica
+#    (contexto dos casos M03 e M07); as barras explicam o mês de maior e o de menor média (casos M01, M02, M05
+#    e M06), com dois contextos gerados juntos e mostrados em sequência na mesma caixa;
+# 2. anos mínimos: MANTIDOS em 8 por mês do calendário (`medias.MINIMO_OBSERVACOES_MES`), como nos casos
+#    validados. Abaixo disso, o ícone diz que faltam dados;
+# 3. validação: avaliação humana dos 6 casos, com as saídas já geradas na rodada 3, sem chamadas novas.
+#    Até a declaração do critério (5 de 6 casos igual ou acima do template, nenhum item pior), o modelo NÃO
+#    é chamado nestes gráficos: a tela mostra o template (template-v1, verificado), com o motivo dito.
+#
+# Os contextos usam as MESMAS funções dos conjuntos (`medias.sazonalidade`, `medias.frequencia` e
+# `conjunto._contexto_media`). Os retornos mensais seguem a regra da tela (`core/analyzer.py`): último
+# fechamento do mês sobre o do mês anterior; meses sem dados e o mês seguinte a eles ficam de fora; o mês em
+# andamento não entra (no conjunto congelado, o último mês saía sempre, DL1-L). Assim, a média citada é a
+# mesma da barra do gráfico. O retorno anual só usa anos com dezembro completo.
+SAZONAL_MESES = "sazonalidade_meses"
+SAZONAL_FREQUENCIA = "sazonalidade_frequencia"
+RECURSOS_SAZONAIS = {
+    SAZONAL_FREQUENCIA: "Frequência de meses e anos positivos",
+    SAZONAL_MESES: "Meses de maior e de menor média",
+}
+SUBTITULOS = {"maior_media": "Mês de maior média", "menor_media": "Mês de menor média"}
+# Recursos em que o modelo ainda não é chamado (a avaliação humana não terminou). Sai daqui só com a
+# declaração do orientador.
+RECURSOS_EM_AVALIACAO = frozenset(RECURSOS_SAZONAIS)
+MINIMO_DE_ANOS = medias.MINIMO_OBSERVACOES_MES
+
+
+def mensais_da_tela(serie: pd.Series, hoje: Optional[pd.Timestamp] = None) -> tuple[pd.Series, pd.Series]:
+    """(retornos mensais, retornos anuais) da série da tela, indexados pela data real do último fechamento."""
+    if serie.empty:
+        vazio = pd.Series(dtype=float)
+        return vazio, vazio
+    periodos = serie.index.to_period("M")
+    fim = serie.groupby(periodos).last()
+    datas = pd.Series(serie.index, index=periodos).groupby(level=0).max()
+    faixa = pd.period_range(fim.index.min(), fim.index.max(), freq="M")
+    fim = fim.reindex(faixa)
+    em_andamento = (pd.Timestamp.today() if hoje is None else pd.Timestamp(hoje)).to_period("M")
+    retornos = (fim / fim.shift(1) - 1).drop(em_andamento, errors="ignore").dropna()
+    mensais = pd.Series(retornos.to_numpy(), index=pd.DatetimeIndex(datas.loc[retornos.index].to_numpy()))
+    dezembros = fim[(fim.index.month == 12) & (fim.index != em_andamento)]
+    anos = pd.Series(dezembros.to_numpy(), index=dezembros.index.year)
+    anuais = (anos / anos.shift(1) - 1)
+    anuais = anuais[anos.index.to_series().diff().to_numpy() == 1].dropna()
+    return mensais, anuais
+
+
+def meses_elegiveis(mensais: pd.Series) -> int:
+    """Quantos meses do calendário têm pelo menos 8 anos de retorno no período."""
+    if mensais.empty:
+        return 0
+    return int((mensais.groupby(mensais.index.month).size() >= MINIMO_DE_ANOS).sum())
+
+
+def meses_com_dados(mensais: pd.Series) -> int:
+    return int(mensais.index.month.nunique()) if not mensais.empty else 0
+
+
+def contextos_sazonais(recurso: str, serie: pd.Series, ativo: str,
+                       hoje: Optional[pd.Timestamp] = None) -> Optional[list]:
+    """[(subtítulo, contexto)] do recurso sazonal, ou None se faltarem anos (regra dos 8 anos por mês)."""
+    if recurso not in RECURSOS_SAZONAIS:
+        raise ValueError(f"Recurso desconhecido: {recurso}.")
+    if (serie <= 0).any():
+        return None
+    mensais, anuais = mensais_da_tela(serie, hoje)
+    if recurso == SAZONAL_MESES:
+        if meses_elegiveis(mensais) < 2:
+            return None
+        return [(SUBTITULOS[c["escolha"]], conjunto._contexto_media(c, mensais))
+                for c in medias.sazonalidade(ativo, mensais)]
+    if meses_elegiveis(mensais) < 1 or len(anuais) < 2:
+        return None
+    return [(None, conjunto._contexto_media(medias.frequencia(ativo, mensais, anuais), mensais))]

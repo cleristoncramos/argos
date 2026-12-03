@@ -672,4 +672,8 @@ Onze itens já concluídos estavam abertos e foram fechados, cada um com o motiv
 - [ ] Atualizar o README (a linha da camada ainda cita a v1.0-experimental), `docs/checkpoint_qualidade.md`, a metodologia e o `docs/pibiti/escopo_relatorios.md` com as rodadas da LLM
 
 - [x] Proposta da explicação em Padrões Sazonais (`docs/llm_sazonalidade_proposta.md`, 02/12/2026)
-- [ ] Orientador decide a proposta da sazonalidade (escopo, anos mínimos, validação humana ou dispensa, critério)
+- [x] Orientador decide a proposta da sazonalidade (02/12/2026): os dois gráficos, 8 anos mantidos, avaliação humana dos 6 casos, critério 5 de 6 sem item pior
+- [x] Implementar os ícones de Padrões Sazonais, com o modelo travado até a avaliação (template na tela)
+- [x] Gerar as planilhas cegas da sazonalidade (18 aplicações, `--fase saz`, sem chamadas)
+- [ ] Entregar as planilhas aos avaliadores e receber as preenchidas; terceira avaliadora nos desacordos
+- [ ] Analisar o critério (5 de 6, nenhum item pior) e pedir a declaração do orientador; só então tirar a trava `RECURSOS_EM_AVALIACAO`

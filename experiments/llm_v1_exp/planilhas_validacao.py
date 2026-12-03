@@ -32,7 +32,7 @@ from pathlib import Path
 from typing import Optional
 
 from experiments.llm_v1_exp import (ancoras, conjunto_fase3, conjunto_validacao, planilhas, rodada, tela,
-                                    template_fase3, template_validacao, validacao)
+                                    template_fase3, template_sazonalidade, template_validacao, validacao)
 
 SEMENTE = 20261202
 PREFIXO = "F2"
@@ -56,11 +56,25 @@ AVISO_FORMATO_TELA = (
     "Cada saída aparece como na tela: um único parágrafo, seguido da nota educativa. Por decisão de "
     "exibição, as listas de limitações e de \"o que não se pode concluir\" não aparecem; o que os dados não "
     "permitem concluir deve estar no próprio parágrafo, e isso entra na nota de calibração da incerteza.")
+# Sazonalidade (decisões do orientador de 02/12/2026): avaliação humana dos 6 casos de sazonalidade e de
+# frequência do fase3-v1, com as saídas JÁ GERADAS na validação da rodada 3 (nenhuma chamada nova), no formato
+# da tela, com os mesmos avaliadores, âncoras e terceira avaliadora. Critério: 5 de 6 casos igual ou acima
+# do template e nenhum item pior.
+AVISO_SAZONALIDADE = (
+    "Estas saídas descrevem a média do retorno de um mês do calendário ou a proporção de meses e de anos "
+    "positivos. Como a amostra é de poucos anos, o parágrafo deve trazer a ressalva de amostra limitada: o "
+    "número de anos, a dispersão entre eles e que o padrão não tem garantia de se repetir. Isso entra na nota "
+    "de calibração da incerteza.")
 RODADAS = {
     "r2": {"conjunto": conjunto_validacao, "template": template_validacao, "prefixo": "F2", "semente": 20261202,
-           "formato": "blocos", "saida": "avaliacao_validacao"},
+           "formato": "blocos", "saida": "avaliacao_validacao", "casos": CASOS_RUBRICA,
+           "titulo": "validação da rodada 2", "escopo": "20 casos S+G"},
     "r3": {"conjunto": conjunto_fase3, "template": template_fase3, "prefixo": "F3", "semente": 20261203,
-           "formato": "tela", "saida": "avaliacao_validacao_r3"},
+           "formato": "tela", "saida": "avaliacao_validacao_r3", "casos": CASOS_RUBRICA,
+           "titulo": "validação da rodada 3", "escopo": "20 casos S+G"},
+    "saz": {"conjunto": conjunto_fase3, "template": template_sazonalidade, "prefixo": "SZ", "semente": 20261204,
+            "formato": "tela", "saida": "avaliacao_sazonalidade", "casos": template_sazonalidade.CASOS,
+            "titulo": "explicação dos Padrões Sazonais", "escopo": "6 casos de sazonalidade e frequência"},
 }
 
 
@@ -75,14 +89,14 @@ class PlanilhaRecusada(Exception):
     """As planilhas não podem ser geradas (âncoras, rodada ou respostas)."""
 
 
-def respostas_modelo(arquivo: Path) -> tuple[dict, list]:
-    """({(caso, execução): resposta} aprovadas, [bloqueadas]) nos 20 casos da rubrica."""
+def respostas_modelo(arquivo: Path, casos: tuple = CASOS_RUBRICA) -> tuple[dict, list]:
+    """({(caso, execução): resposta} aprovadas, [bloqueadas]) nos casos avaliados (os 20 da rubrica, por padrão)."""
     aprovadas, fora = {}, []
     for linha in Path(arquivo).read_text(encoding="utf-8").splitlines():
         if not linha.strip():
             continue
         r = json.loads(linha)
-        if r["caso"] not in CASOS_RUBRICA:
+        if r["caso"] not in casos:
             continue
         if r["status"] == "avaliacao" and r.get("resposta"):
             aprovadas[(r["caso"], int(r["execucao"]))] = json.loads(r["resposta"])
@@ -92,10 +106,10 @@ def respostas_modelo(arquivo: Path) -> tuple[dict, list]:
     return aprovadas, fora
 
 
-def itens(dados: dict, template: dict, modelo: dict) -> list:
+def itens(dados: dict, template: dict, modelo: dict, casos: tuple = CASOS_RUBRICA) -> list:
     contextos = {c["id"]: c["contexto"] for c in dados["casos"]}
     lista = []
-    for caso in CASOS_RUBRICA:
+    for caso in casos:
         lista.append({"caso": caso, "fonte": FONTE_TEMPLATE, "execucao": "", "resposta": template[caso],
                       "contexto": contextos[caso]})
         for execucao in range(1, EXECUCOES + 1):
@@ -105,8 +119,9 @@ def itens(dados: dict, template: dict, modelo: dict) -> list:
     return lista
 
 
-def instrucoes(total: int, formato: str = "blocos") -> str:
-    return f"""# Avaliação das explicações do Argos (validação da rodada 2)
+def instrucoes(total: int, formato: str = "blocos", rodada_id: str = "r2") -> str:
+    extra = f"\n- {AVISO_SAZONALIDADE}" if rodada_id == "saz" else ""
+    return f"""# Avaliação das explicações do Argos ({RODADAS[rodada_id]["titulo"]})
 
 Você vai ler {total} explicações geradas a partir de dados históricos de ativos. Cada linha da planilha
 traz o **contexto dado ao sistema** (os números que ele recebeu) e a **saída do sistema**. As saídas vêm
@@ -119,7 +134,7 @@ Para cada linha, dê uma nota de 0 a 5 em cada item, **usando as âncoras** (as 
 **Combinados do treinamento:**
 
 - {AVISO_ROTULO}
-- {AVISO_FORMATO_TELA if formato == "tela" else AVISO_RODAPE_TOPICOS}
+- {AVISO_FORMATO_TELA if formato == "tela" else AVISO_RODAPE_TOPICOS}{extra}
 
 Use o campo `comentario` para dizer, em cada item, qual âncora a saída cumpriu ou deixou de cumprir, e
 para registrar qualquer erro concreto (número errado, frase que promete, trecho confuso). Avalie cada
@@ -152,9 +167,11 @@ def montar(lista: list, fora: list, pasta: Path, semente: int = SEMENTE, prefixo
                 escritor.writerow({"id_cego": ids[id(item)],
                                    "contexto_dado_ao_sistema": planilhas.texto_contexto(item["contexto"]),
                                    "saida_do_sistema": texto_exibido(item["resposta"], formato)})
-    (pasta / "instrucoes_avaliadores.md").write_text(instrucoes(len(embaralhada), formato), encoding="utf-8")
+    (pasta / "instrucoes_avaliadores.md").write_text(instrucoes(len(embaralhada), formato, rodada_id),
+                                                     encoding="utf-8")
     manifesto = {
-        "escopo": f"20 casos S+G do {RODADAS[rodada_id]['conjunto'].VERSAO} ({rodada_id})",
+        "escopo": f"{RODADAS[rodada_id]['escopo']} do {RODADAS[rodada_id]['conjunto'].VERSAO} ({rodada_id})",
+        "casos": list(RODADAS[rodada_id]["casos"]),
         "formato": formato,
         "conjunto_sha256": RODADAS[rodada_id]["conjunto"].HASH_CONGELADO,
         "template_sha256": RODADAS[rodada_id]["template"].HASH_CONGELADO,
@@ -175,7 +192,8 @@ def montar(lista: list, fora: list, pasta: Path, semente: int = SEMENTE, prefixo
 def main(argv: Optional[list] = None) -> int:
     args = argparse.ArgumentParser(description="Planilhas cegas da validação da rodada 2.")
     args.add_argument("--rodada", required=True, help="arquivo JSONL da rodada de validação")
-    args.add_argument("--fase", choices=sorted(RODADAS), default="r2", help="rodada da validação (r2 ou r3)")
+    args.add_argument("--fase", choices=sorted(RODADAS), default="r2",
+                      help="rodada da validação (r2, r3 ou saz, a da sazonalidade com as saídas da r3)")
     args.add_argument("--saida", help="pasta das planilhas (padrão: a da rodada)")
     args.add_argument("--semente", type=int, help="semente (padrão: a da rodada)")
     opts = args.parse_args(argv)
@@ -185,13 +203,13 @@ def main(argv: Optional[list] = None) -> int:
         cfg = RODADAS[opts.fase]
         dados = validacao.carregar_conjunto(modulo=cfg["conjunto"])
         template = cfg["template"].respostas_congeladas()
-        modelo, fora = respostas_modelo(Path(opts.rodada))
+        modelo, fora = respostas_modelo(Path(opts.rodada), cfg["casos"])
     except (PlanilhaRecusada, validacao.ValidacaoRecusada, ValueError, OSError) as erro:
         print(f"Planilhas recusadas: {erro}")
         return 2
     pasta = Path(opts.saida) if opts.saida else rodada.PASTA / cfg["saida"]
     semente = opts.semente if opts.semente is not None else cfg["semente"]
-    manifesto = montar(itens(dados, template, modelo), fora, pasta, semente, cfg["prefixo"], cfg["formato"],
+    manifesto = montar(itens(dados, template, modelo, cfg["casos"]), fora, pasta, semente, cfg["prefixo"], cfg["formato"],
                        opts.fase)
     print(json.dumps({k: manifesto[k] for k in ("aplicacoes", "por_fonte", "fora_da_rubrica")}, ensure_ascii=False))
     return 0
