@@ -373,3 +373,33 @@ def test_paragrafo_da_tela_do_v1_2():
     com_motor = {**dados, "conclusao_experimental": {"situacao": "emitida_pelo_motor", "texto": "Conclusão do motor."}}
     assert tela.paragrafo_da_tela(com_motor).endswith("Conclusão do motor.")
     assert tela.datas_br("2021-13-01") == "2021-13-01"
+
+
+ROTEIRO_AJUSTE = """
+import pandas as pd
+import streamlit as st
+from experiments.llm_v1_exp import janelas
+from app.ui.llm_template import render_chart_explanation
+st.session_state.setdefault("tpl_identidade", "ana@exemplo.org")
+s = janelas.carregar_fechamento("PETR4.SA")
+s = s[s.index >= "2019-01-01"].iloc[:800]
+df = pd.DataFrame({"Date": s.index, "Value": s.to_numpy()})
+janela = st.session_state.get("janela_curta", 20)
+st.write(f"janela={janela}")
+render_chart_explanation(df, "PETR4.SA", "Diário", False, "preco_medias", key="g",
+                         parametros=None if janela == 50 else "as médias de 50 e 200",
+                         ajustar={"janela_curta": 50, "recarregar": True})
+"""
+
+
+def test_botao_leva_aos_parametros_validados(monkeypatch, acesso):
+    """02/12/2026: com parâmetros fora dos validados, o painel oferece o ajuste num clique."""
+    from app.ui import llm_template as ui
+    monkeypatch.setenv("ARGOS_AMBIENTE", "experimental_restrito")
+    at = AppTest.from_string(ROTEIRO_AJUSTE, default_timeout=60).run()
+    assert at.info[0].value == ui.PARAMETROS_DIFERENTES.format(validados="as médias de 50 e 200")
+    botao = next(b for b in at.button if b.label == ui.AJUSTAR_ROTULO)
+    botao.click().run()
+    assert at.session_state["janela_curta"] == 50 and at.session_state["recarregar"] is True
+    assert any(m.value == "janela=50" for m in at.markdown)
+    assert any(b.label == "Explicar" for b in at.button)       # com os validados, a explicação aparece

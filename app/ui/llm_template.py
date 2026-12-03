@@ -178,10 +178,18 @@ ICONE = ":material/auto_awesome:"
 ICONE_AJUDA = "Explicação assistida deste gráfico (ambiente experimental)"
 PARAMETROS_DIFERENTES = ("A explicação deste gráfico foi validada com {validados}. Com os parâmetros "
                          "escolhidos agora, ela não está disponível.")
+AJUSTAR_ROTULO = "Usar os parâmetros validados e gerar de novo"
+AJUSTAR_AJUDA = "Ajusta os controles da barra lateral aos parâmetros validados e refaz a análise; depois, clique no ícone de novo."
+
+
+def _aplicar(valores: dict) -> None:
+    """Callback do botão: muda o estado dos controles antes da próxima execução da página."""
+    st.session_state.update(valores)
 
 
 def render_chart_explanation(df: pd.DataFrame, symbol: str, frequency: str, is_rate: bool, recurso: str,
-                             key: str, parametros: Optional[str] = None) -> None:
+                             key: str, parametros: Optional[str] = None,
+                             ajustar: Optional[dict] = None) -> None:
     """
     Ícone discreto ao lado de um gráfico (desenho da DL3, autorizado em 01/12/2026): abre a explicação do
     recurso daquele gráfico, no mesmo padrão do botão "Explicar" (acesso nominal, Gemini com o prompt v1.2,
@@ -189,6 +197,9 @@ def render_chart_explanation(df: pd.DataFrame, symbol: str, frequency: str, is_r
 
     `parametros`: quando o gráfico usa parâmetros escolhidos pelo usuário diferentes dos validados (por
     exemplo, médias de 20 e 50 em vez de 50 e 200), a descrição dos validados; o ícone avisa e não explica.
+
+    `ajustar` (02/12/2026): valores de `st.session_state` que levam a página aos parâmetros validados. Com ele,
+    o aviso ganha um botão que aplica esses valores num clique (a página refaz a análise); sem ele, só o aviso.
     """
     if experimental_mode.ativo() is None:
         return
@@ -204,6 +215,9 @@ def render_chart_explanation(df: pd.DataFrame, symbol: str, frequency: str, is_r
             return
         if parametros:
             st.info(PARAMETROS_DIFERENTES.format(validados=parametros))
+            if ajustar:
+                st.button(AJUSTAR_ROTULO, key=f"tpl_ajustar_{key}", help=AJUSTAR_AJUDA,
+                          on_click=_aplicar, args=(ajustar,))
             return
         ctx = tela.contexto(recurso, tela.serie_da_tela(df), symbol)
         if ctx is None:

@@ -151,7 +151,8 @@ symbol = asset_params["symbol"]
 start_date = asset_params["start_date"]
 end_date = asset_params["end_date"]
 frequency = asset_params["frequency"]
-load_analysis = asset_params["submitted"]
+# O botão "Usar os parâmetros validados" do ícone da explicação pede uma nova análise (02/12/2026).
+load_analysis = asset_params["submitted"] or st.session_state.pop("indicators_force_load", False)
 
 
 # =====================
@@ -645,9 +646,16 @@ render_chart_guide("preco_indicadores")
 IS_RATE = currency_info(symbol).kind == "rate"
 SMA_VALIDADAS = show_sma_short and show_sma_long and (sma_short_window, sma_long_window) == (50, 200)
 RSI_MACD_VALIDADOS = rsi_window == 14 and (ema_short_window, ema_long_window) == (12, 26)
+# Valores dos controles que levam cada gráfico aos parâmetros validados (botão do ícone, 02/12/2026).
+AJUSTE_SMA = {"indicators_show_sma_short": True, "indicators_sma_short_window": 50,
+              "indicators_show_sma_long": True, "indicators_sma_long_window": 200, "indicators_force_load": True}
+AJUSTE_RSI_MACD = {"indicators_rsi_window": 14, "indicators_ema_short_window": 12,
+                   "indicators_ema_long_window": 26, "indicators_force_load": True}
+AJUSTE_VOL = {"indicators_show_vol": True, "indicators_vol_window": 20, "indicators_force_load": True}
 render_chart_explanation(
     df, symbol.upper(), frequency, IS_RATE, "preco_medias", key="ai_preco",
     parametros=None if SMA_VALIDADAS else "as médias móveis simples de 50 e 200 pregões, as duas exibidas",
+    ajustar=AJUSTE_SMA,
 )
 
 st.caption(
@@ -729,6 +737,7 @@ if show_rsi:
     render_chart_explanation(
         df, symbol.upper(), frequency, IS_RATE, "rsi_macd", key="ai_rsi",
         parametros=None if RSI_MACD_VALIDADOS else "o RSI de 14 períodos e o MACD de 12, 26 e 9",
+        ajustar=AJUSTE_RSI_MACD,
     )
 
     st.caption(
@@ -761,6 +770,7 @@ if show_macd:
     render_chart_explanation(
         df, symbol.upper(), frequency, IS_RATE, "rsi_macd", key="ai_macd",
         parametros=None if RSI_MACD_VALIDADOS else "o RSI de 14 períodos e o MACD de 12, 26 e 9",
+        ajustar=AJUSTE_RSI_MACD,
     )
 
     st.caption(
@@ -817,6 +827,7 @@ if show_vol and f"VOL_{vol_window}" in df.columns:
         render_chart_explanation(
             df, symbol.upper(), frequency, IS_RATE, "volatilidade", key="ai_vol_movel",
             parametros=None if vol_window == 20 else "a volatilidade móvel de 20 pregões",
+            ajustar=AJUSTE_VOL,
         )
 
     render_indicator_note("volatilidade_movel")

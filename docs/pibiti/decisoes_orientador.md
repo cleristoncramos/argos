@@ -2922,3 +2922,14 @@ Itens do critério:
 - janelas parecidas e template reconhecível (limitações do conjunto e do estilo).
 
 **Situação:** o v1.2 está ratificado e em uso na tela, no modo experimental restrito, com a explicação em parágrafo único. O portão de ativação fica com as seis condições atendidas para o v1.2. A página Sobre o Projeto passa a citar a rodada 3.
+
+## Ícone de explicação em Indicadores Técnicos: botão de ajuste (02/12/2026)
+
+**Problema apontado pelo autor**, com captura da tela publicada: em Indicadores Técnicos, o gráfico "Preço e Indicadores" abre com as médias de 20 e 50 (padrão da página). O ícone ✨ só dizia que a explicação foi validada com as médias de 50 e 200 e não oferecia saída, então parecia impossível gerar a explicação.
+
+**Correção, sem mudar o protocolo validado:** quando os parâmetros do gráfico não são os validados, o painel do ícone mantém o aviso e ganha o botão **"Usar os parâmetros validados e gerar de novo"**. Ele ajusta os controles da barra lateral e refaz a análise num clique:
+- **preço:** médias simples de 50 e 200, as duas exibidas;
+- **RSI e MACD:** RSI de 14 e EMAs de 12 e 26;
+- **volatilidade móvel:** 20 pregões, exibida.
+
+Depois, basta clicar no ícone de novo. Os padrões da página não mudaram. Teste novo do botão, que leva aos parâmetros validados e faz o "Explicar" aparecer; suíte completa passando.
