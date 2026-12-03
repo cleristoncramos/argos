@@ -46,6 +46,7 @@ from app.ui.tables import (
     percent_cell,
     render_table,
     text_cell,
+    wrapped_text_cell,
 )
 
 from core.clock import now_brasilia, today_brasilia
@@ -506,17 +507,20 @@ def render_asset_metadata_table(tickers: list[str], used_spans) -> None:
         pd.DataFrame(rows),
         ["Ativo", "Classe", "Subclasse", "Mercado", "Unidade", "Início", "Fim", "Obs. diárias"],
         {
-            "Ativo": text_cell,
-            "Classe": text_cell,
-            "Subclasse": text_cell,
-            "Mercado": text_cell,
-            "Unidade": text_cell,
+            "Ativo": wrapped_text_cell,
+            "Classe": wrapped_text_cell,
+            "Subclasse": wrapped_text_cell,
+            "Mercado": wrapped_text_cell,
+            "Unidade": wrapped_text_cell,
             "Início": date_cell,
             "Fim": date_cell,
             "Obs. diárias": integer_cell,
         },
         max_height=None,
-        min_width=900,
+        # Sem largura mínima e com texto quebrando linha: com 900 px fixos, a tabela rolava na horizontal
+        # dentro do expansor da metodologia (conferência no Streamlit Cloud, 03/12/2026).
+        min_width=0,
+        wrap_header=True,
     )
 
 

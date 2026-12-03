@@ -79,6 +79,11 @@ def text_cell(value) -> Cell:
     return ("—" if value is None or pd.isna(value) else str(value)), _LEFT
 
 
+def wrapped_text_cell(value) -> Cell:
+    """Texto à esquerda que pode quebrar linha, para tabelas que precisam caber na largura da página."""
+    return ("—" if value is None or pd.isna(value) else str(value)), "text-align:left;white-space:normal;"
+
+
 # ----------------------------------------------------------
 # Construção e renderização
 # ----------------------------------------------------------

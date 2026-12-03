@@ -49,3 +49,14 @@ def test_comparison_metrics_table_and_legend_fit():
     comparison = _page("comparacao_ativos.py")
     assert "min_width=0,\n        wrap_header=True," in comparison
     assert '"yanchor": "top",\n                "y": -0.15,' in comparison
+
+
+def test_comparison_asset_table_fits_page_width():
+    """Conferência no Streamlit Cloud (03/12/2026): a tabela de ativos do expansor rolava na horizontal."""
+    from app.ui.tables import wrapped_text_cell
+
+    assert wrapped_text_cell("Petrobras PN (PETR4.SA)") == ("Petrobras PN (PETR4.SA)", "text-align:left;white-space:normal;")
+    assert wrapped_text_cell(None)[0] == "—"
+    comparison = _page("comparacao_ativos.py")
+    assert "min_width=900" not in comparison
+    assert comparison.count('wrapped_text_cell,\n') == 6  # import + 5 colunas
