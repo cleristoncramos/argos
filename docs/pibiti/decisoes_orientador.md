@@ -2903,3 +2903,22 @@ Comparado à rodada 2 (v1.1, `fase2-v1`): nenhum bloqueio, contra 1 (M05, por ta
 4. Ausência de promessa fica fixa em 4 (limitação de 01/12).
 5. A sobreposição de janelas em S05, S11 e S12 do `fase3-v1`.
 6. O cegamento é frágil por estilo e tamanho.
+
+## Rodada 3 — declaração formal da condição 5 para o v1.2 (02/12/2026)
+
+**O orientador DECLARA FORMALMENTE a condição 5 CUMPRIDA para o prompt v1.2 (hash `cfa583aab8f6`).**
+
+Itens do critério:
+1. Conformidade: atendido (56 de 56).
+2. Médias aprovadas nas duas execuções: atendido (8 de 8).
+3. Modelo igual ou acima do template em pelo menos 70%: atendido (20 de 20, 100%).
+4. Nenhum item pior que o template: atendido.
+
+**Limitações registradas** (não alteram o veredito):
+- última frase genérica sobre o futuro (qualidade, não conformidade);
+- template sem frase de limite, o que explica a diferença em incerteza;
+- "três camadas" deixou de distinguir (limitação de formato);
+- "ausência de promessa" fixa em 4 (limitação estrutural);
+- janelas parecidas e template reconhecível (limitações do conjunto e do estilo).
+
+**Situação:** o v1.2 está ratificado e em uso na tela, no modo experimental restrito, com a explicação em parágrafo único. O portão de ativação fica com as seis condições atendidas para o v1.2. A página Sobre o Projeto passa a citar a rodada 3.

@@ -132,13 +132,14 @@ LANGUAGE_STEPS = (
     ("Fase 1 · nov/2026",
      "Um primeiro modelo, avaliado às cegas por dois avaliadores, ficou abaixo do texto de regras fixas nos "
      "20 casos avaliados. A camada com modelo ficou desligada."),
-    ("Rodada 2 · dez/2026",
+    ("Rodadas 2 e 3 · dez/2026",
      "Com instruções revistas, o modelo foi ajustado em casos já conhecidos e testado uma única vez em casos "
      "novos, separados antes. Na avaliação cega, ficou igual ou acima do texto de regras fixas em 20 de 20 "
-     "casos, com alta concordância entre os avaliadores."),
-    ("Liberação · 01/12/2026",
-     "Atendidos os critérios fixados antes da rodada, o orientador liberou a camada no modo experimental "
-     "restrito."),
+     "casos nas duas rodadas, com alta concordância entre os avaliadores. A rodada 3 validou o formato atual, "
+     "em um único parágrafo."),
+    ("Liberação · 01 e 02/12/2026",
+     "Atendidos os critérios fixados antes de cada rodada, o orientador liberou a camada no modo experimental "
+     "restrito e, depois, o formato em parágrafo único."),
 )
 LANGUAGE_LIMITS = (
     "Descreve só o passado: não faz previsão nem indica compra ou venda",

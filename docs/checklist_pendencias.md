@@ -661,4 +661,4 @@ Revisão de todos os itens abertos, conferidos no repositório (código, testes,
 - [ ] Rodada 3: terceira avaliadora resolve os 18 desacordos; relatório final e veredito da condição 5 para o v1.2
 
 - [x] Rodada 3: terceira avaliadora (18 desacordos, todos com o avaliador 1) e relatório final (02/12/2026): condição 5 cumprida para o v1.2 (20/20, nenhum item pior)
-- [ ] Orientador declara formalmente a condição 5 para o v1.2
+- [x] Condição 5 declarada formalmente para o v1.2 (02/12/2026)
