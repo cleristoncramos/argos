@@ -57,6 +57,11 @@ MAX_GAP_DAYS = 15
 # início pedido (ou seja, o ativo não tem mais dados na fonte).
 SHORT_HISTORY_YEARS = 3
 
+# Folga entre o início pedido e o primeiro pregão que ainda conta como "começou no início pedido":
+# fins de semana e feriados (Ano-Novo, Carnaval) adiam o primeiro dado em alguns dias. Sem ela, um
+# período de 2023 com início em 03/01 era tratado como "histórico curto na fonte" (roteiro S11/S12).
+START_TOLERANCE_DAYS = 10
+
 VOLATILITY_INDEXES = {"^VIX"}
 RATE_TICKERS = {"^IRX", "^FVX", "^TNX", "^TYX"}
 MAX_LISTED_EVENTS = 3
@@ -274,7 +279,7 @@ def assess_data_quality(
 
     first = data["Date"].iloc[0]
     years = (data["Date"].iloc[-1] - first).days / 365.25
-    starts_late = requested_start is None or first.date() > requested_start
+    starts_late = requested_start is None or (first.date() - requested_start).days > START_TOLERANCE_DAYS
     if starts_late and years < SHORT_HISTORY_YEARS:
         alerts.append(QualityAlert(
             "info",

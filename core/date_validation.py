@@ -19,13 +19,16 @@ def _as_date(value) -> date | None:
     return None
 
 
-def validate_date_range(start, end, today: date | None = None) -> DateRangeCheck:
+def validate_date_range(start, end, today: date | None = None, earliest=None) -> DateRangeCheck:
     """
     Verifica se o intervalo [start, end] pode ser consultado.
 
     Regras: as duas datas devem existir, a data inicial deve ser anterior à
-    final (são necessários ao menos dois dias para calcular retornos) e a data
-    final não pode estar no futuro.
+    final (são necessários ao menos dois dias para calcular retornos), a data
+    final não pode estar no futuro e, com `earliest` (início do histórico do
+    ativo), a data inicial não pode ser anterior a ele. As mensagens ficam em
+    português aqui, e não nos limites do campo de data, cuja recusa o Streamlit
+    mostra em inglês (roteiro de 03/12/2026, S05).
     """
     start_date = _as_date(start)
     end_date = _as_date(end)
@@ -44,6 +47,13 @@ def validate_date_range(start, end, today: date | None = None) -> DateRangeCheck
         return DateRangeCheck(
             False,
             f"A data final não pode estar no futuro (hoje é {reference.strftime('%d/%m/%Y')}).",
+        )
+
+    first = _as_date(earliest)
+    if first is not None and start_date < first:
+        return DateRangeCheck(
+            False,
+            f"A data inicial não pode ser anterior ao início do histórico do ativo ({first.strftime('%d/%m/%Y')}).",
         )
 
     return DateRangeCheck(True)

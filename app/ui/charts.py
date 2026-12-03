@@ -20,6 +20,8 @@ def apply_custom_layout(fig, *, show_legend: bool = False, hide_x_title: bool = 
         xaxis=xaxis,
         yaxis=dict(showgrid=True, gridcolor="#F1F5F9", zeroline=False),
         font=dict(family="Inter, Arial, sans-serif", color="#334155"),
+        # Vírgula decimal e ponto de milhar nos eixos e nos formatos do hover (roteiro de 03/12/2026, S06).
+        separators=",.",
     )
     if not show_legend:
         layout["showlegend"] = False

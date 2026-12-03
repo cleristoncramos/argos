@@ -725,7 +725,8 @@ st.markdown(
 df_chart = df.dropna(subset=["Pct_Change"]).copy()
 fig_bar = px.bar(
     df_chart, x="Date", y="Pct_Change", color="Pct_Change",
-    color_continuous_scale="RdYlGn", template="plotly_white"
+    color_continuous_scale="RdYlGn", template="plotly_white",
+    labels={"Date": "Data", "Pct_Change": "Variação (%)"},
 )
 fig_bar = apply_custom_layout(fig_bar)
 fig_bar.update_layout(coloraxis_showscale=False)
@@ -820,7 +821,8 @@ else:
         data=go.Heatmap(
             z=df_matrix.values,
             x=df_matrix.columns,
-            y=df_matrix.index,
+            # Anos como texto: com um só ano, o eixo numérico mostrava 2,022.8 … 2,023.4 (roteiro S06).
+            y=[str(year) for year in df_matrix.index],
             colorscale=[[0.0, "#ef4444"], [0.5, "#ffffff"], [1.0, "#22c55e"]],
             zmid=0,
             text=text_matrix.values,
@@ -837,7 +839,7 @@ else:
 
     fig_heatmap = apply_custom_layout(fig_heatmap)
     fig_heatmap.update_layout(margin=dict(l=40, r=20, t=20, b=40))
-    fig_heatmap.update_yaxes(autorange="reversed")
+    fig_heatmap.update_yaxes(autorange="reversed", type="category")
 
     with st.container(border=True):
         st.markdown("<h5 style='text-align: center; color: #334155; margin-bottom: 10px; font-size: 1rem;'>Variação Mensal Histórica</h5>", unsafe_allow_html=True)
@@ -1291,6 +1293,11 @@ else:
 # =====================
 st.header("Dados Processados")
 
+# Cabeçalhos em português (roteiro S08); o CSV mantém os nomes das colunas do processamento.
+PROCESSED_HEADER_LABELS = {
+    "Date": "Data", "Open": "Abertura", "High": "Máxima", "Low": "Mínima",
+    "Close": "Fechamento", "Pct_Change": "Variação (%)",
+}
 df_display = df.rename(columns={"Value": "Close"}).copy()
 display_columns = ["Date", "Open", "High", "Low", "Close", "Pct_Change"]
 available_columns = [col for col in display_columns if col in df_display.columns]
@@ -1306,6 +1313,7 @@ render_table(
         "Close": number_cell,
         "Pct_Change": percent_cell(fraction=False, colored=True),
     },
+    header_labels=PROCESSED_HEADER_LABELS,
     max_height=450,
 )
 

@@ -416,11 +416,11 @@ def render_asset_controls(
             if min_date is not None:
                 default_start = min(max(default_start, min_date), today)
                 default_end = min(max(default_end, min_date), today)
+            # Sem min_value/max_value: a recusa do próprio campo aparece em inglês. Os limites são
+            # conferidos por validate_date_range, com mensagem em português e botão desabilitado (S05).
             start_date = st.date_input(
                 "Data inicial",
                 value=default_start,
-                min_value=min_date,
-                max_value=today,
                 format="DD/MM/YYYY",
                 key=f"{button_key}_start_date",
             )
@@ -428,8 +428,6 @@ def render_asset_controls(
             end_date = st.date_input(
                 "Data final",
                 value=default_end,
-                min_value=min_date,
-                max_value=today,
                 format="DD/MM/YYYY",
                 key=f"{button_key}_end_date",
             )
@@ -443,7 +441,7 @@ def render_asset_controls(
         # Valida o intervalo digitado; períodos predefinidos já são válidos
         dates_valid = True
         if selected_period == "Personalizado":
-            date_check = validate_date_range(start_date, end_date, today)
+            date_check = validate_date_range(start_date, end_date, today, earliest=min_date)
             if not date_check.ok:
                 dates_valid = False
                 st.error(date_check.message)

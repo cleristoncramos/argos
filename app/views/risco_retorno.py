@@ -60,6 +60,7 @@ from app.ui.tables import (
     render_table,
 )
 from core.clock import now_brasilia
+from core.formatters import format_number_br
 from core.currency import currency_info
 from core.analysis_feasibility import diagnose_series, infeasibility_markdown, unknown_infeasibility
 from core.analyzer import calculate_returns
@@ -399,7 +400,7 @@ st.header("Métricas Principais")
 best_period_val = df_risk["Simple_Return"].max()
 worst_period_val = df_risk["Simple_Return"].min()
 sharpe_value = metrics["Sharpe"]
-str_sharpe = "N/A" if pd.isna(sharpe_value) else f"{sharpe_value:.2f}"
+str_sharpe = "N/A" if pd.isna(sharpe_value) else format_number_br(sharpe_value)
 
 # Data do pior drawdown (fundo da queda), calculada em core/risk_metrics.py
 worst_drawdown_date = get_max_drawdown_date(df_risk)
@@ -516,7 +517,7 @@ if cumulative_values.size and not np.isnan(cumulative_values).all():
         x=[max_date], y=[max_val],
         mode="markers+text",
         marker=dict(color="#166534", size=12, symbol="triangle-up"),
-        text=[f"Máx: {max_val:.2f}%"],
+        text=[f"Máx: {format_number_br(max_val)}%"],
         textposition="top center",
         textfont=dict(color="#166534", size=11, family="Inter, Arial, sans-serif"),
         hoverinfo="skip"
@@ -526,7 +527,7 @@ if cumulative_values.size and not np.isnan(cumulative_values).all():
         x=[min_date], y=[min_val],
         mode="markers+text",
         marker=dict(color="#991b1b", size=12, symbol="triangle-down"),
-        text=[f"Mín: {min_val:.2f}%"],
+        text=[f"Mín: {format_number_br(min_val)}%"],
         textposition="bottom center",
         textfont=dict(color="#991b1b", size=11, family="Inter, Arial, sans-serif"),
         hoverinfo="skip"
@@ -573,7 +574,7 @@ if worst_drawdown_date is not None and drawdown_values.size and not np.isnan(dra
         x=[min_dd_date], y=[min_dd_val],
         mode="markers+text",
         marker=dict(color="#991b1b", size=10, symbol="x"),
-        text=[f"Pior Queda: {min_dd_val:.2f}%"],
+        text=[f"Pior Queda: {format_number_br(min_dd_val)}%"],
         textposition="bottom center",
         textfont=dict(color="#991b1b", size=11, family="Inter, Arial, sans-serif"),
         hoverinfo="skip"
@@ -719,7 +720,7 @@ st.download_button(
 # =====================
 render_methodology_limitations([
     "O Índice de Sharpe depende diretamente da taxa livre de risco e do fator de anualização escolhidos; alterar esses parâmetros altera o resultado.",
-    f"Nesta análise, o fator de anualização utilizado foi **{annualization_factor}**, correspondente à frequência **{frequency}**, e a taxa livre de risco anual informada foi **{risk_free_rate_pct:.2f}%**.",
+    f"Nesta análise, o fator de anualização utilizado foi **{annualization_factor}**, correspondente à frequência **{frequency}**, e a taxa livre de risco anual informada foi **{format_number_br(risk_free_rate_pct)}%**.",
     "O drawdown máximo reflete um único evento histórico dentro do período selecionado e não indica a frequência com que perdas dessa magnitude costumam ocorrer.",
     "Todas as métricas desta página dependem do período e da frequência escolhidos -- resultados podem variar significativamente ao alterar esses parâmetros.",
     "Nenhuma métrica apresentada nesta página deve ser interpretada isoladamente como indicação de compra, venda ou adequação do ativo ao perfil do usuário.",

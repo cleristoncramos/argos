@@ -55,3 +55,19 @@ def test_datetime_values_are_accepted():
 def test_today_defaults_to_current_date():
     assert validate_date_range(date(2000, 1, 1), date(2000, 12, 31)).ok is True
     assert validate_date_range(date(2000, 1, 1), date(9999, 1, 1)).ok is False
+
+def test_start_before_asset_history_is_rejected_in_portuguese():
+    """Roteiro S05 (03/12/2026): os limites saem do campo de data e a mensagem fica em português."""
+    check = validate_date_range(date(2014, 1, 1), date(2020, 1, 1), TODAY, earliest=date(2014, 9, 17))
+    assert check.ok is False
+    assert check.message == "A data inicial não pode ser anterior ao início do histórico do ativo (17/09/2014)."
+    assert validate_date_range(date(2014, 9, 17), date(2020, 1, 1), TODAY, earliest=date(2014, 9, 17)).ok
+    assert validate_date_range(date(2014, 1, 1), date(2020, 1, 1), TODAY, earliest=None).ok
+
+
+def test_sidebar_date_fields_have_no_streamlit_limits():
+    from pathlib import Path
+
+    sidebar = (Path(__file__).resolve().parents[1] / "app/ui/sidebar.py").read_text(encoding="utf-8")
+    assert "max_value=today" not in sidebar
+    assert "validate_date_range(start_date, end_date, today, earliest=min_date)" in sidebar

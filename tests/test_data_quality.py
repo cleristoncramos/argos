@@ -177,6 +177,16 @@ def test_short_history_only_when_source_starts_late():
     assert codes(assess_data_quality(df, "HYPE-USD")) == ["short_history"]
 
 
+def test_short_history_ignores_holidays_at_the_requested_start():
+    """Roteiro S11/S12 (03/12/2026): começar em 03/01 num período pedido desde 01/01 não é histórico curto."""
+    df, _ = make_series(noisy(300), start="2023-01-03")
+
+    assert assess_data_quality(df, "CL=F", requested_start=date(2023, 1, 1)) == []
+    assert assess_data_quality(df, "CL=F", requested_start=date(2022, 12, 24)) == []   # 10 dias: ainda tolera
+    late = assess_data_quality(df, "CL=F", requested_start=date(2022, 12, 23))
+    assert codes(late) == ["short_history"]
+
+
 def test_summary_and_neutral_wording():
     prices = noisy(300)
     level = prices[150]

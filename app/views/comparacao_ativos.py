@@ -456,6 +456,9 @@ def render_asset_metrics_table(dataframe: pd.DataFrame) -> None:
             "Sharpe": number_cell,
         },
         header_labels={"Percentual positivo": "Períodos positivos"},
+        # Sem largura mínima e com cabeçalhos quebrando linha: a coluna Sharpe ficava cortada (roteiro S30).
+        min_width=0,
+        wrap_header=True,
         max_height=None,
     )
 
@@ -1169,7 +1172,7 @@ with st.expander(
     )
     st.markdown(
         f"**Índice de Sharpe:** taxa livre de risco de "
-        f"**{risk_free_rate_pct:.2f}% ao ano** e fator de anualização "
+        f"**{format_number_br(risk_free_rate_pct)}% ao ano** e fator de anualização "
         f"**{annualization_factor}**."
     )
     st.markdown(
@@ -1322,11 +1325,14 @@ with tab_performance:
             legend={
                 "title": "",
                 "orientation": "h",
-                "yanchor": "bottom",
-                "y": 1.02,
-                "xanchor": "right",
-                "x": 1,
+                # Abaixo do gráfico: no topo, a barra de ferramentas do Plotly cobria parte da legenda
+                # (roteiro S30), e com 5 ativos em tela estreita a legenda quebra em duas linhas.
+                "yanchor": "top",
+                "y": -0.15,
+                "xanchor": "left",
+                "x": 0,
             },
+            margin=dict(l=10, r=20, t=30, b=70),
         )
 
         fig_base_100.update_xaxes(title_text="")
@@ -1361,7 +1367,7 @@ with tab_risk:
     st.markdown("### Métricas de Risco e Retorno por Ativo")
     st.caption(
         f"Volatilidade e Sharpe anualizados com fator **{annualization_factor}** "
-        f"(frequência {frequency}) e taxa livre de risco de **{risk_free_rate_pct:.2f}% ao ano**."
+        f"(frequência {frequency}) e taxa livre de risco de **{format_number_br(risk_free_rate_pct)}% ao ano**."
     )
     render_asset_metrics_table(summary_numeric)
 
@@ -1638,7 +1644,7 @@ render_methodology_limitations([
     "Quando os ativos têm históricos de tamanhos diferentes, as métricas de cada um valem para o período dele, a menos que a opção \"Comparar apenas o período comum\" esteja ativa.",
     "Ativos em moedas diferentes não têm variação cambial incorporada nos retornos percentuais nem na Base 100.",
     "Taxas de juros (yields) medem o nível da taxa; seus retornos não são equivalentes aos de preços de ativos.",
-    f"O fator de anualização usado foi {annualization_factor} (frequência {frequency}) e a taxa livre de risco anual foi {risk_free_rate_pct:.2f}%; alterar esses parâmetros altera Sharpe e volatilidade.",
+    f"O fator de anualização usado foi {annualization_factor} (frequência {frequency}) e a taxa livre de risco anual foi {format_number_br(risk_free_rate_pct)}%; alterar esses parâmetros altera Sharpe e volatilidade.",
     "Os destaques descrevem desempenho histórico no período analisado e não indicam qual ativo é melhor, nem compra ou venda.",
     "A sazonalidade comparada usa todos os anos disponíveis de cada ativo; ativos com históricos mais curtos têm menos anos (N) e médias menos estáveis.",
     "A tendência é histórica: o retorno móvel usa fechamentos mensais, a razão de desempenho depende da data inicial comum e nenhum dos dois indica o que ocorrerá depois.",
