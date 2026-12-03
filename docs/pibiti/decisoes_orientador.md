@@ -3018,3 +3018,10 @@ Todos exigiriam contexto novo e validação.
 - **Conformidade:** as 12 saídas do modelo passaram nas 17 verificações (registro da rodada 3). Nenhuma chamada nova.
 - **Os extremos da resolução não mudam o resultado:** com todos os desacordos a favor do template ou todos a favor do modelo, ficam 6 de 6 casos e nenhum item pior. Mesmo assim, o veredito formal aguarda a terceira avaliadora, como no protocolo.
 - **Controle de qualidade:** pouca variação. Cada avaliador deu o mesmo perfil de notas a todas as saídas do template. Três camadas, calibração e ausência de promessa ficaram iguais em todas as saídas. A nota total separa as fontes em 100% (avaliador 1) e em 83% (avaliador 2), o mesmo sinal das rodadas 2 e 3.
+
+**Avaliação cega da sazonalidade — resultado final (02/12/2026):** com a planilha da terceira avaliadora (`desacordos_terceira_avaliadora_preenchido.csv`). Ela resolveu os 12 desacordos com a nota do avaliador 1: 3 em fidelidade nas 6 saídas do template e 3 em utilidade nas 6 saídas do modelo.
+- **Utilidade:** modelo igual ou acima do template em **6 de 6** casos, nas duas execuções (mínimo: 5 de 6). Template com 17 em todos os casos; modelo de 18 a 19.
+- **Nenhum item pior:** fidelidade +1,00 e utilidade +0,25 para o modelo; três camadas, calibração e ausência de promessa empatadas.
+- **Conformidade:** zero violação (as 12 saídas passaram nas 17 verificações); nenhuma chamada nova.
+- **Veredito do relatório:** critério da sazonalidade **CUMPRIDO**. Ficam registradas a limitação de não generalizar (6 casos, dois ativos, um conjunto) e a ressalva de controle de qualidade do resultado provisório.
+- **Pendente:** declaração formal do orientador. Só depois dela sai a trava `tela.RECURSOS_EM_AVALIACAO`, e os dois gráficos passam a chamar o modelo.
