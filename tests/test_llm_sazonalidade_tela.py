@@ -172,10 +172,12 @@ def test_meses_de_maior_e_menor_media_na_tela(acesso):
     assert "Meses de maior e de menor média" in textos
     assert "**Mês de maior média**" in textos and "**Mês de menor média**" in textos
     assert textos.count("No recorte selecionado") == 2 and len(at.button) == 0
-    origens = [c.value for c in at.caption if c.value.startswith("Texto do template")]
     # Sem chave nos testes (conftest): o modelo não é chamado e o template aparece, com o motivo.
-    # A origem é a mesma nas duas partes: aparece uma vez só, abaixo do cabeçalho (03/12/2026).
-    assert len(origens) == 1 and ui.MOTIVOS["sem_chave"] in origens[0]
+    # A origem é a mesma nas duas partes: aparece uma vez só, atrás do ícone "i" do cabeçalho (03/12/2026).
+    assert not any(c.value.startswith("Texto do template") for c in at.caption)
+    cabecalhos = [m.value for m in at.markdown if 'class="argos-origem"' in m.value]
+    assert len(cabecalhos) == 1 and cabecalhos[0].count("<p>Texto do template") == 1
+    assert ui._e(ui.MOTIVOS["sem_chave"]) in cabecalhos[0]
 
 
 def test_frequencia_e_meses_de_fora_na_tela(acesso):

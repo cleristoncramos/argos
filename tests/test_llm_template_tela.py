@@ -265,7 +265,10 @@ def test_tela_sem_chave_mostra_o_template_e_o_motivo(monkeypatch, acesso):
     assert ui.AVISO not in [c.value for c in at.caption]   # o aviso longo saiu da caixa
     at.button[0].click().run()
     assert "No recorte selecionado, PETR4.SA" in " ".join(m.value for m in at.markdown)
-    assert any(c.value == ui.ORIGEM_TEMPLATE.format(motivo=ui.MOTIVOS["sem_chave"]) for c in at.caption)
+    # A origem fica atrás do ícone "i" do cabeçalho (03/12/2026), não mais numa legenda.
+    origem = f"<p>{ui._e(ui.ORIGEM_TEMPLATE.format(motivo=ui.MOTIVOS['sem_chave']))}</p>"
+    assert any('class="argos-origem"' in m.value and origem in m.value for m in at.markdown)
+    assert not any(c.value.startswith("Texto do template") for c in at.caption)
 
 
 def test_motivos_legiveis():
@@ -317,7 +320,8 @@ def test_icone_explica_o_grafico_com_template_sem_chave(monkeypatch, acesso):
     assert any('class="argos-cab"' in m.value and "<strong>Volatilidade</strong>" in m.value for m in at.markdown)
     textos = " ".join(m.value for m in at.markdown)
     assert "No recorte selecionado" in textos and "volatilidade anualizada" in textos.lower()
-    assert any(c.value == ui.ORIGEM_TEMPLATE.format(motivo=ui.MOTIVOS["sem_chave"]) for c in at.caption)
+    origem = f"<p>{ui._e(ui.ORIGEM_TEMPLATE.format(motivo=ui.MOTIVOS['sem_chave']))}</p>"
+    assert any('<details class="argos-origem">' in m.value and origem in m.value for m in at.markdown)
     assert _linhas(acesso.registro)[-1]["evento"] == "explicacao"
 
 

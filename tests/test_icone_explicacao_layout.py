@@ -43,3 +43,26 @@ def test_caixa_da_explicacao_flutua_com_borda_preta_e_sombra():
     assert 'stPopoverBody\\"]:has(.argos-caixa-explicacao)' in css or 'stPopoverBody"]:has(.argos-caixa-explicacao)' in css
     assert "border:1px solid rgba(17,17,17,.55)!important" in css
     assert "box-shadow:0 2px 6px rgba(17,17,17,.10),0 18px 40px -8px rgba(17,17,17,.28)!important" in css
+
+
+def test_origem_atras_do_icone_i_do_cabecalho():
+    """Pedido do autor (03/12/2026): a origem do texto só aparece ao clicar no "i" do cabeçalho."""
+    html = ui.cabecalho_html("RSI e MACD", ["Gerado por modelo <x>."])
+    assert html.startswith('<div class="argos-cab"><div><small>') and "<strong>RSI e MACD</strong>" in html
+    assert '<details class="argos-origem"><summary title="Como este texto foi gerado"' in html
+    assert '<div class="argos-origem-txt"><p>Gerado por modelo &lt;x&gt;.</p></div></details></div>' in html
+    assert "<details" not in ui.cabecalho_html("RSI e MACD", [])       # sem origem, sem ícone
+    assert ".argos-origem-txt{position:absolute" in ui.CSS_CAIXA
+
+
+def test_origens_do_cabecalho_juntam_as_iguais_e_separam_as_diferentes(monkeypatch):
+    from types import SimpleNamespace as R
+    monkeypatch.setattr(ui, "_texto_origem", lambda r: r.texto)
+    itens = [("Mês de maior média", None), ("Mês de menor média", None)]
+    iguais = [R(exibir=True, texto="Modelo."), R(exibir=True, texto="Modelo.")]
+    assert ui._origens_do_cabecalho(itens, iguais) == ["Modelo."]
+    diferentes = [R(exibir=True, texto="Modelo."), R(exibir=True, texto="Template.")]
+    assert ui._origens_do_cabecalho(itens, diferentes) == ["Mês de maior média: Modelo.",
+                                                            "Mês de menor média: Template."]
+    assert ui._origens_do_cabecalho([(None, None)] * 2, diferentes) == ["Modelo.", "Template."]
+    assert ui._origens_do_cabecalho(itens, [R(exibir=False, texto="x"), R(exibir=True, texto="")]) == []

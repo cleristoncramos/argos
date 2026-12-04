@@ -223,6 +223,29 @@ def _chave(itens: list) -> str:
     return "|".join(context_key(ctx) for _, ctx in itens)
 
 
+ORIGEM_ICONE_AJUDA = "Como este texto foi gerado"
+
+
+def _origens_do_cabecalho(itens: list, resultados: list) -> list[str]:
+    """Textos de origem das partes exibidas: um só quando todos coincidem; senão, um por parte, com o subtítulo."""
+    partes = [(sub, _texto_origem(r)) for (sub, _), r in zip(itens, resultados) if r.exibir and _texto_origem(r)]
+    if len({texto for _, texto in partes}) <= 1:
+        return [texto for _, texto in partes[:1]]
+    return [f"{sub}: {texto}" if sub else texto for sub, texto in partes]
+
+
+def cabecalho_html(cabecalho: str, origens: list[str]) -> str:
+    """Faixa carmim com o recurso e, à direita, o ícone "i" que mostra a origem do texto ao ser clicado."""
+    icone = ""
+    if origens:
+        paragrafos = "".join(f"<p>{_e(texto)}</p>" for texto in origens)
+        icone = (f'<details class="argos-origem"><summary title="{ORIGEM_ICONE_AJUDA}" '
+                 f'aria-label="{ORIGEM_ICONE_AJUDA}">i</summary>'
+                 f'<div class="argos-origem-txt">{paragrafos}</div></details>')
+    return (f'<div class="argos-cab"><div><small>{_e(TITULO)}</small><strong>{_e(cabecalho)}</strong></div>'
+            f"{icone}</div>")
+
+
 def _botao_e_resultado(recurso: str, ctx, key: str, cabecalho: Optional[str] = None) -> None:
     """
     Botão "Explicar" e resultado: acesso conferido no clique, modelo validado ou template em falha.
@@ -253,19 +276,20 @@ def _botao_e_resultado(recurso: str, ctx, key: str, cabecalho: Optional[str] = N
             st.rerun()                                       # a próxima execução já mostra sem o botão
     if resultados is None:
         return
-    if cabecalho and any(r.exibir for r in resultados):
-        st.markdown(CSS_CAIXA + f'<div class="argos-cab"><small>{_e(TITULO)}</small>'
-                    f'<strong>{_e(cabecalho)}</strong></div>', unsafe_allow_html=True)
+    no_cabecalho = bool(cabecalho) and any(r.exibir for r in resultados)
+    if no_cabecalho:
+        st.markdown(CSS_CAIXA + cabecalho_html(cabecalho, _origens_do_cabecalho(itens, resultados)),
+                    unsafe_allow_html=True)
     # Origem uma vez só quando é a mesma para todas as partes exibidas (pedido do autor, 03/12/2026).
     origens = {_texto_origem(r) for r in resultados if r.exibir}
     unica = len(origens) == 1 and len(itens) > 1
-    if unica and next(iter(origens)):
+    if unica and next(iter(origens)) and not no_cabecalho:
         st.caption(next(iter(origens)))
     for (subtitulo, _), resultado in zip(itens, resultados):
         if subtitulo:
             st.markdown(f"**{subtitulo}**")
         if resultado.exibir:
-            if not unica:
+            if not unica and not no_cabecalho:
                 _origem(resultado)
             _mostrar(resultado.dados)
         else:
@@ -316,10 +340,26 @@ CSS_CAIXA = (
     "border:1px solid rgba(17,17,17,.55)!important;border-radius:6px!important;"
     "box-shadow:0 2px 6px rgba(17,17,17,.10),0 18px 40px -8px rgba(17,17,17,.28)!important;}"
     f".argos-cab{{background:{CRIMSON};color:#ffffff;padding:12px 18px;margin:0 0 14px;"
-    f"border-left:6px solid {INK};}}"
+    f"border-left:6px solid {INK};position:relative;display:flex;align-items:flex-start;"
+    "justify-content:space-between;gap:16px;}"
     ".argos-cab small{display:block;font-size:.72rem;font-weight:600;letter-spacing:.08em;"
     "text-transform:uppercase;opacity:.88;}"
-    ".argos-cab strong{display:block;font-size:1.08rem;font-weight:650;margin-top:2px;}</style>"
+    ".argos-cab strong{display:block;font-size:1.08rem;font-weight:650;margin-top:2px;}"
+    # Origem do texto atrás de um ícone discreto (pedido do autor, 03/12/2026): o "i" no canto direito do
+    # cabeçalho abre um balão com a origem; clicar de novo fecha. <details> nativo, sem recarregar a página.
+    ".argos-origem{flex:0 0 auto;margin:0;}"
+    ".argos-origem summary{list-style:none;cursor:pointer;width:22px;height:22px;border-radius:50%;"
+    "border:1.5px solid rgba(255,255,255,.6);color:#ffffff;opacity:.7;display:flex;align-items:center;"
+    "justify-content:center;font:italic 700 13px/1 Georgia,'Times New Roman',serif;"
+    "transition:opacity .15s,background .15s;}"
+    ".argos-origem summary::-webkit-details-marker{display:none;}"
+    ".argos-origem summary:hover,.argos-origem[open] summary{opacity:1;background:rgba(255,255,255,.16);}"
+    ".argos-origem summary:focus-visible{outline:2px solid #ffffff;outline-offset:2px;}"
+    ".argos-origem-txt{position:absolute;right:12px;top:calc(100% + 6px);z-index:20;width:min(460px,80vw);"
+    "background:#ffffff;color:#475569;border:1px solid rgba(17,17,17,.18);border-radius:6px;"
+    "box-shadow:0 8px 24px -6px rgba(17,17,17,.25);padding:10px 14px;font-size:.82rem;line-height:1.5;"
+    "letter-spacing:normal;text-transform:none;font-weight:400;}"
+    ".argos-origem-txt p{margin:0;}.argos-origem-txt p+p{margin-top:6px;}</style>"
     f'<span class="{MARCA_CAIXA}"></span>'
 )
 AJUSTAR_ROTULO = "Usar os parâmetros validados e gerar de novo"
