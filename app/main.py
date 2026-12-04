@@ -19,7 +19,6 @@ reload_if_changed(Path(PROJECT_ROOT))
 from app.ui.brand import ICON_PATH, LOGO_PATH, page_icon
 from app.ui.demo_banner import render_demo_banner
 from app.ui.design import apply_global_style
-from app.ui.memory_monitor import render_memory_monitor
 from app.ui.pages import FOOTER_PAGES, HOME_PAGE, MENU_PAGES
 from app.ui.prototype_badge import render_prototype_badge
 from app.ui.sidebar_footer import render_sidebar_footer
@@ -167,9 +166,8 @@ render_demo_banner()
 # Selo de protótipo evolutivo na barra lateral, em todas as páginas.
 render_prototype_badge()
 
-# Monitor de RAM (limite do Streamlit Cloud). Fica antes de pg.run() porque as
-# páginas podem interromper a execução com st.stop(); fica fixo no canto inferior esquerdo.
-render_memory_monitor()
+# O uso de RAM saiu do canto inferior esquerdo (03/12/2026): fica em Configurações › Ambiente, e o rodapé
+# da barra lateral só mostra um aviso perto do limite (render_sidebar_footer, acima).
 
 
 # ==========================================================

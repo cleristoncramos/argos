@@ -1,11 +1,12 @@
 """
-Monitor do uso de memória (RAM) do aplicativo, em um selo discreto no canto
-inferior esquerdo da tela.
+Uso de memória (RAM) do aplicativo, para acompanhar o limite de 1 GB do Streamlit Community Cloud.
 
-Lê o consumo do próprio processo com psutil e se atualiza sozinho a cada
-REFRESH_SECONDS segundos, sem recarregar a página. Serve para acompanhar o
-limite de RAM do Streamlit Community Cloud. O selo fica quase transparente e
-mostra os detalhes ao passar o mouse; perto do limite, fica vermelho.
+Desde 03/12/2026 (pedido do autor), o selo que ficava no canto inferior esquerdo de todas as páginas saiu do
+rodapé da barra lateral, que ficou só com Configurações e "Sobre o Projeto":
+- o acompanhamento contínuo fica em Configurações › Ambiente (`render_memory_panel`), atualizado a cada
+  REFRESH_SECONDS segundos só enquanto a página está aberta;
+- nas demais páginas, nada aparece; só perto do limite (acima de MEMORY_WARNING_MB) surge um aviso discreto
+  no rodapé (`render_memory_alert`), lido a cada execução da página.
 """
 
 from __future__ import annotations
@@ -16,7 +17,7 @@ import psutil
 import streamlit as st
 
 MEMORY_LIMIT_MB = 1024  # limite de RAM do Streamlit Community Cloud (1 GB)
-MEMORY_WARNING_MB = 850  # a partir daqui, o selo fica vermelho
+MEMORY_WARNING_MB = 850  # a partir daqui, o aviso aparece no rodapé
 REFRESH_SECONDS = 10
 
 
@@ -35,41 +36,41 @@ def is_near_limit(usage_mb: float, warning_mb: float = MEMORY_WARNING_MB) -> boo
     return usage_mb > warning_mb
 
 
-def memory_badge_html(usage_mb: float) -> str:
-    """Selo com o uso atual; o percentual do limite aparece ao passar o mouse."""
-    level = "high" if is_near_limit(usage_mb) else "ok"
-    detail = f"{memory_share(usage_mb):.0%} de {MEMORY_LIMIT_MB} MB"
-    if level == "high":
-        detail += " · próximo do limite"
+def usage_text(usage_mb: float) -> str:
+    """ "246 MB de 1024 MB (24%)" """
+    return f"{usage_mb:.0f} MB de {MEMORY_LIMIT_MB} MB ({memory_share(usage_mb):.0%})"
+
+
+ALERT_CLASS = "argos-ram-alerta"
+
+
+def memory_alert_html(usage_mb: float) -> str:
+    """Aviso do rodapé: vazio abaixo do limite de atenção; perto dele, uma linha vermelha discreta."""
+    if not is_near_limit(usage_mb):
+        return ""
     return (
-        f'<div class="ram-badge {level}" title="Uso de RAM do aplicativo: {usage_mb:.2f} MB ({detail})">'
-        f'<i></i>RAM {usage_mb:.0f} MB<span> · {detail}</span></div>'
+        f"<style>.{ALERT_CLASS}{{margin:2px 8px 0;font-size:.74rem;line-height:1.35;color:#b50e29;}}</style>"
+        f'<div class="{ALERT_CLASS}" role="status">Memória alta: {usage_text(usage_mb)}. '
+        "Detalhes em Configurações › Ambiente.</div>"
     )
 
 
-# O selo é fixo na tela; o bloco sai do fluxo da página para não deixar espaço vazio.
-_STYLE = """<style>
-[data-testid="stVerticalBlock"] > :has(> .st-key-memory_monitor) { position: absolute; }
-[data-testid="stSidebarUserContent"] { padding-bottom: 44px !important; }
-.ram-badge { position: fixed; left: 10px; bottom: 8px; z-index: 1000000; display: flex; align-items: center; gap: 6px;
-  padding: 3px 9px; font: 600 .64rem/1.4 "JetBrains Mono", ui-monospace, Consolas, monospace; letter-spacing: .04em;
-  color: #6b6b6b; background: rgba(255, 255, 255, .75); border: 1px solid #e4e1da; opacity: .5;
-  transition: opacity .2s ease; white-space: nowrap; }
-.ram-badge:hover { opacity: 1; }
-.ram-badge i { width: 6px; height: 6px; border-radius: 50% !important; background: #16a34a; }
-.ram-badge span { display: none; }
-.ram-badge:hover span { display: inline; }
-.ram-badge.high { opacity: 1; color: #b50e29; border-color: #b50e29; }
-.ram-badge.high i { background: #c8102e; }
-</style>"""
+def render_memory_alert() -> None:
+    """Aviso perto do limite, no lugar onde é chamado (rodapé da barra lateral); abaixo dele, nada."""
+    html = memory_alert_html(get_memory_usage())
+    if html:
+        st.markdown(html, unsafe_allow_html=True)
 
 
 @st.fragment(run_every=REFRESH_SECONDS)
-def _memory_badge() -> None:
-    st.markdown(_STYLE + memory_badge_html(get_memory_usage()), unsafe_allow_html=True)
-
-
-def render_memory_monitor() -> None:
-    """Desenha o selo de RAM, em todas as páginas."""
-    with st.container(key="memory_monitor"):
-        _memory_badge()
+def render_memory_panel() -> None:
+    """Quadro da aba Ambiente: uso atual, parte do limite e situação; atualiza sozinho, sem recarregar."""
+    usage = get_memory_usage()
+    st.metric("Uso de RAM agora", f"{usage:.0f} MB")
+    st.progress(memory_share(usage), text=f"{usage_text(usage)} do limite do Streamlit Community Cloud")
+    if is_near_limit(usage):
+        st.warning(f"Uso próximo do limite (acima de {MEMORY_WARNING_MB} MB). Se passar de "
+                   f"{MEMORY_LIMIT_MB} MB, o Streamlit Cloud reinicia o aplicativo.")
+    else:
+        st.caption(f"Atualizado a cada {REFRESH_SECONDS} segundos. Acima de {MEMORY_WARNING_MB} MB, "
+                   "um aviso aparece no rodapé da barra lateral, em todas as páginas.")

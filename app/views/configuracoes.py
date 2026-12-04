@@ -35,6 +35,7 @@ from app.ui.catalog_state import (
     set_preferred_provider,
     set_preferred_reference,
 )
+from app.ui.memory_monitor import render_memory_panel
 from app.ui.sidebar import fetch_recent
 from app.ui.state import apply_defaults
 from core.assets import ASSET_GROUPS, CATALOG_SIZE, CATEGORY_METADATA
@@ -565,12 +566,18 @@ with tab_env:
             "<b>Valor lido</b> e <b>Efeito agora</b>: o que está definido e o que isso muda no Argos.",
             "Para mudar uma variável, defina-a no terminal <b>antes</b> de iniciar o Argos (veja a aba "
             "Instalação local e SQLite) e abra o Argos de novo.",
+            "<b>Uso de memória</b>: quanto da memória (RAM) o Argos usa agora, diante do limite de 1 GB do "
+            "Streamlit Community Cloud.",
         ],
         "Chaves de API nunca aparecem nesta página.",
     )
     st.markdown("#### Variáveis de ambiente desta execução")
     st.dataframe(pd.DataFrame(environment_status()), hide_index=True, use_container_width=True)
     st.caption("A descrição completa de cada variável está na seção Configuração do README do projeto.")
+
+    # Uso de RAM (03/12/2026): saiu do canto inferior esquerdo de todas as páginas para cá.
+    st.markdown("#### Uso de memória")
+    render_memory_panel()
 
 
 # ==========================================================

@@ -14,6 +14,7 @@ from pathlib import PurePosixPath
 
 import streamlit as st
 
+from app.ui.memory_monitor import render_memory_alert
 from app.ui.pages import FOOTER_ICONS, FOOTER_PAGES
 
 CHAVE = "argos_rodape"
@@ -37,14 +38,14 @@ def footer_css() -> str:
         # A área dos parâmetros ocupa todo o espaço que sobra abaixo do menu, sem passar da altura da tela.
         '[data-testid="stSidebarContent"]{display:flex;flex-direction:column;}'
         '[data-testid="stSidebarUserContent"]{flex:1 0 auto;display:flex;flex-direction:column;}'
-        # O espaço do indicador de RAM (memory_monitor.py) passa a ser reservado pelo próprio rodapé.
+        # Sem folga embaixo da barra lateral: o rodapé fica encostado no pé da tela.
         '[data-testid="stSidebarContent"] [data-testid="stSidebarUserContent"]{padding-bottom:0!important;}'
         f'[data-testid="stSidebarUserContent"] > div:has(.st-key-{CHAVE}){{flex:1 0 auto;display:flex;flex-direction:column;}}'
         f'[data-testid="stSidebarUserContent"] [data-testid="stVerticalBlock"]:has(> div > .st-key-{CHAVE})'
         "{flex:1 0 auto;}"
         f'[data-testid="stSidebarUserContent"] div:has(> .st-key-{CHAVE})'
         f"{{order:9999;margin-top:auto;position:sticky;bottom:0;z-index:5;background:{SIDEBAR_BG};}}"
-        f".st-key-{CHAVE}{{border-top:1px solid #D9D5CC;padding:8px 0 34px;gap:2px!important;}}"
+        f".st-key-{CHAVE}{{border-top:1px solid #D9D5CC;padding:8px 0 12px;gap:2px!important;}}"
         f".st-key-{CHAVE} [data-testid='stPageLink'] a{{padding:4px 8px;border-radius:6px;}}"
         f".st-key-{CHAVE} [data-testid='stPageLink'] a:hover{{background:rgba(17,17,17,.05);}}"
         f".st-key-{CHAVE} [data-testid='stPageLink'] p{{font-size:.88rem;color:#475569;}}"
@@ -59,3 +60,5 @@ def render_sidebar_footer(pages: list) -> None:
         st.markdown(footer_css(), unsafe_allow_html=True)
         for spec, page in zip(FOOTER_PAGES, pages):
             st.page_link(page, label=spec.title, icon=FOOTER_ICONS[spec.path])
+        # Uso de RAM: só aparece aqui perto do limite; o acompanhamento fica em Configurações › Ambiente.
+        render_memory_alert()

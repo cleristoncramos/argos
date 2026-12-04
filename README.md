@@ -7,7 +7,7 @@
 [![Aplicação online](https://img.shields.io/badge/app-online-C8102E)](https://argos-datalab.streamlit.app)
 ![Python](https://img.shields.io/badge/Python-3.12%2B-3776AB?logo=python&logoColor=white)
 ![Streamlit](https://img.shields.io/badge/Streamlit-1.63-FF4B4B?logo=streamlit&logoColor=white)
-![Testes](https://img.shields.io/badge/testes-1.661%20aprovados-2E7D32)
+![Testes](https://img.shields.io/badge/testes-1.664%20aprovados-2E7D32)
 ![Cobertura](https://img.shields.io/badge/cobertura%20do%20core-100%25-2E7D32)
 ![PIBITI UFPI](https://img.shields.io/badge/PIBITI-UFPI%202026%E2%80%932027-1F1F1F)
 
@@ -175,7 +175,7 @@ O menu principal tem os seis módulos de análise. As páginas Configurações e
 
 ### Configurações
 
-Organizada em quatro abas, com ícones (mais a aba Modo experimental, só onde o modo está disponível). Cada aba abre com um quadro que resume o que dá para fazer nela e onde as escolhas ficam salvas:
+Organizada em quatro abas, com ícones (mais a aba Modo experimental, só onde o modo está disponível). A aba Ambiente também mostra o uso de memória (RAM) diante do limite de 1 GB do Streamlit Cloud; nas outras páginas, só aparece um aviso no rodapé da barra lateral quando o uso passa de 850 MB. Cada aba abre com um quadro que resume o que dá para fazer nela e onde as escolhas ficam salvas:
 
 - **Padrões da análise:**
   - **referência de comparação padrão:** automática pela classe do ativo (o padrão), uma das quatro referências fixas, qualquer ativo do catálogo ou um ticker digitado, conferido na fonte;
@@ -511,7 +511,7 @@ Estratégia completa em [`docs/demonstracao.md`](docs/demonstracao.md) e [`docs/
 
 ## Testes e qualidade
 
-A suíte possui **1.661 testes automatizados**, com **100% de cobertura no pacote `core/`**. Ela verifica, entre outros pontos:
+A suíte possui **1.664 testes automatizados**, com **100% de cobertura no pacote `core/`**. Ela verifica, entre outros pontos:
 
 - integridade do catálogo, do catálogo local e da base de eventos (inclusive a fonte de cada evento);
 - validação de tickers, datas e do período disponível de cada ativo;
