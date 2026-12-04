@@ -576,6 +576,7 @@ Etapa 0 — revisão de escopo:
   - [x] Exploração do Gemini encerrada como achado registrado (DL2-I, 29/11/2026); nenhuma revisão de prompt neste ciclo; hipótese para versão futura registrada
   - [x] Template ligado à "Explicação assistida" da Análise Individual só com `ARGOS_AMBIENTE=experimental_restrito` (29/11/2026); versão pública sem a camada
   - [x] Escolha do provedor (xAI ou Gemini) na página Configurações, só no ambiente experimental e só como preferência, sem chamadas enquanto a camada com modelo estiver em abstenção (29/11/2026)
+  - [x] Escolha do provedor retirada da tela (03/12/2026, pedido do autor): Configurações só informa o provedor validado (Gemini); o xAI Grok continua no código para reproduzir a fase 1, e uma escolha antiga de "xai" volta ao Gemini
   - [x] DL3 (01/12/2026): sair da abstenção autorizado, com as sete correções; LLM só no ambiente experimental até nova decisão depois do O6
   - [x] Prompt v1.1 proposto (`docs/prompt_v1.1_proposta.md`) e desenho da rodada 2 (`docs/llm_rodada2_plano.md`), 01/12/2026, sem chamadas
   - [x] Orientador decidiu (01/12/2026): Gemini; outras janelas do mesmo snapshot; "igual ou acima" em pelo menos 70%; revisar as âncoras da rubrica

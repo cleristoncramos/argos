@@ -249,22 +249,22 @@ def test_pagina_local_padroes_consulta_e_arquivo(monkeypatch, tmp_path):
     assert LocalCatalog(path).groups() == []
 
 
-# ---------------------------------------------------------------- escolha do provedor (29/11/2026)
+# ---------------------------------------------------------------- provedor (só informação desde 03/12/2026)
 
-def test_escolha_do_provedor_so_no_ambiente_experimental(monkeypatch):
+def test_provedor_so_no_ambiente_experimental(monkeypatch):
     monkeypatch.delenv(ENV_VAR, raising=False)
     monkeypatch.delenv("ARGOS_AMBIENTE", raising=False)
     at = _settings_page()
     at.run()
     assert not at.exception
-    assert not any(r.label == "Provedor preferido" for r in at.radio)
+    assert not any("Provedor da camada de linguagem" in m.value for m in at.markdown)
 
 
-def test_escolha_do_provedor_grava_preferencia_sem_chamar_o_modelo(monkeypatch, tmp_path):
+def test_provedor_aparece_so_como_informacao_e_escolha_antiga_de_xai_volta_ao_gemini(monkeypatch, tmp_path):
     from core import llm_provider as lp
 
     def proibido(*a, **k):
-        raise AssertionError("a escolha do provedor não pode chamar o modelo")
+        raise AssertionError("abrir Configurações não pode chamar o modelo")
 
     monkeypatch.setattr(lp, "http_transport", proibido)
     # O provedor só aparece com o modo experimental ativo e identificado (Configurações, 02/12/2026).
@@ -277,19 +277,18 @@ def test_escolha_do_provedor_grava_preferencia_sem_chamar_o_modelo(monkeypatch, 
     monkeypatch.setenv(ENV_VAR, "on")
     monkeypatch.delenv("ARGOS_DEMO_MODE", raising=False)
     monkeypatch.setenv("ARGOS_CATALOGO_ARQUIVO", str(tmp_path / "catalogo.sqlite"))
+    # Uma instalação que tinha escolhido o xAI antes de 03/12/2026: a escolha antiga não vale mais.
+    LocalCatalog(tmp_path / "catalogo.sqlite").set_setting(lp.PROVIDER_SETTING, "xai")
     at = _settings_page()
     at.session_state["modo_experimental_ativo"] = True
     at.session_state["tpl_identidade"] = "ana@exemplo.org"
     at.run()
     assert not at.exception, [e.message for e in at.exception]
-    radio = next(r for r in at.radio if r.label == "Provedor preferido")
-    assert radio.value == "gemini" and any("ativa (provedor validado)" in c.value for c in at.caption)
-    radio.set_value("xai").run()
-    assert not at.exception, [e.message for e in at.exception]
-    assert any("Nenhuma chamada foi feita" in s.value for s in at.success)
-    assert any("este provedor não foi validado" in c.value for c in at.caption)
-    assert LocalCatalog(tmp_path / "catalogo.sqlite").get_setting(lp.PROVIDER_SETTING) == "xai"
-    assert at.session_state["provedor_llm_preferido"] == "xai"
+    assert not any(r.label == "Provedor preferido" for r in at.radio)     # sem escolha na tela
+    textos = " ".join(m.value for m in at.markdown)
+    assert "**Google · gemini-3.8-flash** (prompt v1.2), o provedor validado" in textos
+    assert "grok" not in textos.lower() and "xAI" not in textos
+    assert any(c.value == "Camada com modelo: ativa." for c in at.caption)
 
 
 def test_provedores_e_camada_ativa_so_com_o_validado():

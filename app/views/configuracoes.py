@@ -32,7 +32,6 @@ from app.ui.catalog_state import (
     preferred_provider,
     preferred_reference,
     set_analysis_defaults,
-    set_preferred_provider,
     set_preferred_reference,
 )
 from app.ui.memory_monitor import render_memory_panel
@@ -56,7 +55,7 @@ from core.settings_info import (
     format_rate,
     local_assets_csv,
 )
-from core.llm_provider import MODEL_LAYER_ACTIVE, PROVIDERS, VALIDATED_PROVIDERS, provider_label
+from core.llm_provider import MODEL_LAYER_ACTIVE, provider_label
 from core.ticker_input import validate_ticker
 
 st.set_page_config(page_title="Argos", page_icon=page_icon(), layout="wide", initial_sidebar_state="expanded")
@@ -606,7 +605,7 @@ if EXPERIMENTAL_AVAILABLE:
             [
                 "<b>Ativar o modo</b>: mostra a Explicação assistida nas outras páginas do Argos.",
                 "<b>Identidade</b>: só quem está na lista de acesso aprovada consegue entrar.",
-                "<b>Provedor</b>: com o modo ativo, escolha o provedor da camada de linguagem.",
+                "<b>Provedor</b>: com o modo ativo, veja qual modelo de linguagem gera as explicações.",
             ],
         )
         st.markdown("#### Modo experimental restrito")
@@ -641,34 +640,15 @@ if EXPERIMENTAL_AVAILABLE:
                             st.rerun()
                         st.error(EXP_FORA)
 
-        # Escolha do provedor (decisão de 29/11/2026), só com o modo ativo. Desde a liberação da camada com
-        # modelo (01/12/2026), só o provedor validado (Gemini) chama o modelo na Explicação assistida.
+        # Provedor (03/12/2026, pedido do autor): só informação, sem escolha. Só o Gemini foi validado; o
+        # xAI Grok (fase 1) continua no código para reproduzir os experimentos, mas não aparece mais aqui.
         if experimental_mode.ativo() is not None:
             st.divider()
-            st.markdown("#### Provedor da camada de linguagem (ambiente experimental)")
+            st.markdown("#### Provedor da camada de linguagem")
             st.markdown(
-                "Escolha qual provedor a camada com modelo de linguagem usa na Explicação assistida. A camada "
-                "está **ativa só neste ambiente experimental**, liberada pelo orientador em 01/12/2026 depois da "
-                "validação da rodada 2. **Só o Gemini foi validado** (prompt v1.2): com ele, a explicação é gerada "
-                "pelo modelo e conferida nas 17 verificações. Com outro provedor, ou se o modelo falhar, o texto "
-                "é o do template, sem chamada."
+                f"**{provider_label(preferred_provider())}** (prompt v1.2), o provedor validado. A explicação é "
+                "gerada pelo modelo e conferida nas 17 verificações; se o modelo falhar ou o texto não passar "
+                "nelas, aparece o texto de regras fixas (template)."
             )
-            provider_keys = list(PROVIDERS)
-            choice = st.radio(
-                "Provedor preferido",
-                provider_keys,
-                index=provider_keys.index(preferred_provider()),
-                format_func=provider_label,
-                horizontal=True,
-                key="config_provedor_llm",
-            )
-            if choice != preferred_provider():
-                set_preferred_provider(choice)
-                st.success(f"Provedor preferido: {provider_label(choice)}. Nenhuma chamada foi feita agora.")
-            st.caption(
-                f"Em uso como preferência: {provider_label(preferred_provider())}. "
-                + (("Camada com modelo: ativa (provedor validado)." if choice in VALIDATED_PROVIDERS
-                    else "Camada com modelo: ativa, mas este provedor não foi validado; a explicação usa o template.")
-                   if MODEL_LAYER_ACTIVE else "Camada com modelo: em abstenção, sem chamadas.")
-                + (" Fica salvo nesta instalação." if local else " Vale até você fechar o navegador.")
-            )
+            st.caption("Camada com modelo: ativa." if MODEL_LAYER_ACTIVE
+                       else "Camada com modelo: em abstenção, sem chamadas.")

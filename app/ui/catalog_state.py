@@ -80,21 +80,19 @@ def set_preferred_reference(ticker: Optional[str]) -> None:
 
 
 def preferred_provider() -> str:
-    """Provedor da camada de linguagem escolhido em Configurações (só preferência; não chama o modelo)."""
-    from core.llm_provider import PROVIDER_SETTING, chosen_provider
+    """
+    Provedor da camada de linguagem: sempre um provedor validado (hoje, o Gemini).
+
+    A escolha do provedor saiu da página Configurações em 03/12/2026 (pedido do autor): o xAI Grok, o modelo
+    da fase 1, nunca era chamado pela tela e só trocava a explicação pelo texto de regras fixas. Uma escolha
+    antiga de "xai", gravada numa instalação local, volta ao provedor padrão validado.
+    """
+    from core.llm_provider import DEFAULT_PROVIDER, PROVIDER_SETTING, VALIDATED_PROVIDERS, chosen_provider
     if PROVIDER_KEY not in st.session_state:
         local = local_catalog()
         st.session_state[PROVIDER_KEY] = chosen_provider(local.get_setting(PROVIDER_SETTING) if local else None)
-    return st.session_state[PROVIDER_KEY]
-
-
-def set_preferred_provider(key: str) -> None:
-    from core.llm_provider import PROVIDER_SETTING, chosen_provider
-    key = chosen_provider(key)
-    st.session_state[PROVIDER_KEY] = key
-    local = local_catalog()
-    if local:
-        local.set_setting(PROVIDER_SETTING, key)
+    key = st.session_state[PROVIDER_KEY]
+    return key if key in VALIDATED_PROVIDERS else DEFAULT_PROVIDER
 
 
 def analysis_defaults() -> AnalysisDefaults:

@@ -44,7 +44,7 @@ def test_versao_publica_sem_lista_nao_mostra_a_aba():
     # Rótulos com ícone (":material/tune: Padrões da análise"); compara só o texto.
     assert {"Padrões da análise", "Catálogo de ativos", "Instalação local e SQLite", "Ambiente"} <= {
         t.label.split(": ", 1)[-1] for t in at.tabs}
-    assert not _aba(at) and not any(r.label == "Provedor preferido" for r in at.radio)
+    assert not _aba(at) and not any("Provedor da camada de linguagem" in m.value for m in at.markdown)
 
 
 def test_variavel_sem_lista_mostra_o_aviso(monkeypatch):
@@ -68,7 +68,7 @@ def test_ativar_identificar_e_sair(lista):
     campo.set_value("  ANA@exemplo.org ").run()
     next(b for b in at.button if b.label == "Entrar").click().run()
     assert any(s.value == "Modo experimental ativo: conta P01 (identidade declarada)." for s in at.success)
-    assert any(r.label == "Provedor preferido" for r in at.radio)      # provedor só com o modo ativo
+    assert any("Provedor da camada de linguagem" in m.value for m in at.markdown)   # só com o modo ativo
     eventos = [(l["evento"], l["resultado"]) for l in _registro(lista.registro)]
     assert ("ativacao", "negado") in eventos and ("identificacao", "negado") in eventos
     assert ("identificacao", "permitido") in eventos
