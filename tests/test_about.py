@@ -130,6 +130,16 @@ def test_selo_de_prototipo_evolutivo():
     assert "render_prototype_badge()" in main
 
 
+def test_selo_fica_ao_lado_do_logo_sem_linha_propria():
+    """Pedido do autor (03/12/2026): o selo sai do meio da barra lateral e vai para o lado do logo ARGOS."""
+    from app.ui import prototype_badge as selo
+    html = selo.badge_html()
+    assert ">Protótipo<br>em evolução</div>" in html                     # duas linhas curtas
+    assert f"position:absolute;top:{selo.TOP}px;left:{selo.LEFT}px" in selo.BADGE_CSS
+    # o contêiner do Streamlit não ocupa espaço: nada entre o menu e os parâmetros
+    assert ':has(.argos-prototype){position:static!important;height:0!important' in selo.BADGE_CSS
+
+
 def test_secao_da_camada_de_linguagem():
     """Atualizada em 02/12/2026: modo experimental restrito, validação da rodada 2 e limites."""
     from core.disclaimers import contains_forbidden_phrase

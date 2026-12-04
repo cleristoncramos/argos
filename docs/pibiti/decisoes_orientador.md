@@ -1854,6 +1854,7 @@ Decisões:
    - **Sobre o Projeto:** a mesma frase abre o quadro final, antes do aviso legal.
    - **Código:** os textos ficam em `core/disclaimers.py`, sujeitos ao teste de frases proibidas; o componente está em `app/ui/prototype_badge.py`.
    - **Ajuste a pedido do autor (29/11/2026):** a barra lateral mostra só o selo, de forma discreta. A frase completa aparece ao passar o mouse e é lida pelos leitores de tela; no Sobre o Projeto, ela continua visível.
+   - **Ajuste a pedido do autor (03/12/2026):** para deixar a barra lateral mais limpa e compacta, o selo saiu da linha entre o menu e os parâmetros e passou para o lado do logo ARGOS, no topo da barra lateral, em duas linhas curtas ("Protótipo / em evolução"). Continua na barra lateral e em todas as páginas, com a mesma frase ao passar o mouse e no Sobre o Projeto.
 
 **Verificação:**
 - **Testes:** a suíte tem 1.520 testes, com 100% de cobertura do `core/`.
