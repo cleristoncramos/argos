@@ -35,3 +35,11 @@ def test_icone_vem_logo_antes_do_grafico_em_todas_as_paginas():
                 posicao = depois.find(outro)
                 assert posicao == -1 or posicao > grafico, (pagina, outro)
     assert total == 9
+
+
+def test_caixa_da_explicacao_flutua_com_borda_preta_e_sombra():
+    """Pedido do autor (03/12/2026): borda preta fina e sombra em duas camadas, só na caixa com explicação."""
+    css = ui.CSS_CAIXA
+    assert 'stPopoverBody\\"]:has(.argos-caixa-explicacao)' in css or 'stPopoverBody"]:has(.argos-caixa-explicacao)' in css
+    assert "border:1px solid rgba(17,17,17,.55)!important" in css
+    assert "box-shadow:0 2px 6px rgba(17,17,17,.10),0 18px 40px -8px rgba(17,17,17,.28)!important" in css

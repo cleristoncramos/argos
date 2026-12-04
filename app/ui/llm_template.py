@@ -306,7 +306,11 @@ MARCA_CAIXA = "argos-caixa-explicacao"
 # a dos botões) com texto branco; o rótulo pequeno em caixa alta e o recurso do gráfico em destaque.
 CSS_CAIXA = (
     "<style>div[data-testid=\"stPopoverBody\"]:has(.argos-caixa-explicacao)"
-    "{width:min(1100px,94vw)!important;max-width:94vw!important;}"
+    "{width:min(1100px,94vw)!important;max-width:94vw!important;"
+    # Elemento flutuante (pedido do autor, 03/12/2026): borda preta fina e sombra em duas camadas, uma curta
+    # que marca o contorno e outra longa e difusa que descola a caixa do gráfico ao fundo.
+    "border:1px solid rgba(17,17,17,.55)!important;border-radius:6px!important;"
+    "box-shadow:0 2px 6px rgba(17,17,17,.10),0 18px 40px -8px rgba(17,17,17,.28)!important;}"
     f".argos-cab{{background:{CRIMSON};color:#ffffff;padding:12px 18px;margin:0 0 14px;"
     f"border-left:6px solid {INK};}}"
     ".argos-cab small{display:block;font-size:.72rem;font-weight:600;letter-spacing:.08em;"
