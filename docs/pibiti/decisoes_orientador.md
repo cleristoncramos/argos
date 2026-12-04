@@ -2103,7 +2103,7 @@ Caminho:
 Decisões:
 1. **Iteração 1 da calibração: autorizada.** Estimativa de cerca de US$ 0,25, dentro do limite de US$ 2 e 180 chamadas.
 2. **Âncoras da rubrica (notas 3 a 5):** redigir em paralelo, antes do envio das planilhas de validação. Não bloqueiam a calibração.
-3. **Checklist do Claude Docs:** atualizar na próxima rodada.
+3. **Checklist externo de conclusão do projeto:** atualizar na próxima rodada.
 
 **Nota do desenvolvedor (01/12/2026):** a proposta de âncoras está em `docs/rubrica_ancoras_rodada2.md`. Cumprir a regra vale 3, e as notas 4 e 5 exigem qualidades que a verificação automática não mede. Os itens, a escala e o kappa não mudam. Ainda não está nas planilhas; aguarda a aprovação do texto e a decisão sobre um exercício de treinamento dos avaliadores.
 
