@@ -112,7 +112,9 @@ render_sidebar_footer(footer_pages)
 apply_global_style()
 
 if pg != home_page:
-    st.markdown("""
+    # A casinha fica DENTRO da barra lateral e rola junto com o menu (correção de 03/12/2026: com
+    # position:fixed ela ficava parada na tela e cobria os itens do menu ao rolar).
+    st.sidebar.markdown("""
         <style>
         /* Oculta rigorosamente a primeira opção ("Início") do menu nativo */
         [data-testid="stSidebarNav"] ul li:first-of-type {
@@ -125,11 +127,18 @@ if pg != home_page:
             margin-top: 60px !important;
         }
         
-        /* POSITION FIXED: posiciona a casinha ABAIXO do botão nativo
-           de recolher/expandir o sidebar, alinhada à esquerda, e
-           acima do "Menu Principal" */
+        /* POSITION ABSOLUTE em relação à área que rola da barra lateral
+           (stSidebarContent): abaixo do botão de recolher/expandir,
+           alinhada à esquerda, acima do "Menu Principal", e rolando
+           junto com ele. O contêiner do Streamlit em volta do link
+           perde o position:relative e não ocupa espaço. */
+        [data-testid="stSidebar"] [data-testid="stElementContainer"]:has(.fixed-home-btn) {
+            position: static !important;
+            margin-bottom: -1rem !important;
+        }
+
         .fixed-home-btn {
-            position: fixed !important;
+            position: absolute !important;
             top: 55px !important;
             left: 25px !important;
             font-size: 1.5rem !important;
