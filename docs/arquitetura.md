@@ -179,7 +179,7 @@ argos/
 
 ## 6. Páginas e navegação
 
-A navegação é registrada em `app/main.py` com `st.navigation`, a partir da lista única de `app/ui/pages.py`, que também define a ordem dos atalhos "Primeiros passos" da página inicial (só os módulos de análise; "Sobre o Projeto" fica apenas no menu) e o destino do botão **Get Started** (a primeira página). A ordem segue o fluxo de estudo: análises primeiro e "Sobre o Projeto" por último, como informação institucional. A página inicial é a padrão; nas demais, o item "Início" fica oculto no menu e um ícone de casa leva de volta a ela.
+A navegação é registrada em `app/main.py` com `st.navigation`, a partir da lista única de `app/ui/pages.py`, que também define a ordem dos atalhos "Primeiros passos" da página inicial (só os módulos de análise) e o destino do botão **Get Started** (a primeira página). O menu principal mostra só as análises, na ordem do fluxo de estudo. Desde 03/12/2026, "Configurações" e "Sobre o Projeto" (`FOOTER_PAGES`) ficam no rodapé fixo da barra lateral (`app/ui/sidebar_footer.py`): continuam registradas em `st.navigation`, para que os links (`st.page_link`) troquem de página sem recarregar e sem perder os parâmetros, e o CSS do rodapé as esconde da lista do menu. A página inicial é a padrão; nas demais, o item "Início" fica oculto no menu e um ícone de casa leva de volta a ela.
 
 | Página | Arquivo | O que faz |
 | --- | --- | --- |
