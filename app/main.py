@@ -20,8 +20,9 @@ from app.ui.brand import ICON_PATH, LOGO_PATH, page_icon
 from app.ui.demo_banner import render_demo_banner
 from app.ui.design import apply_global_style
 from app.ui.memory_monitor import render_memory_monitor
-from app.ui.pages import HOME_PAGE, MENU_PAGES
+from app.ui.pages import FOOTER_PAGES, HOME_PAGE, MENU_PAGES
 from app.ui.prototype_badge import render_prototype_badge
+from app.ui.sidebar_footer import render_sidebar_footer
 
 # ==========================================================
 # 0. Bloqueio do tradutor via injeção JS no documento pai
@@ -89,14 +90,20 @@ st.logo(str(LOGO_PATH), size="large", icon_image=str(ICON_PATH))
 # análises primeiro, "Sobre o Projeto" por último.
 home_page = st.Page(HOME_PAGE.path, title=HOME_PAGE.title, icon=HOME_PAGE.icon, default=True)
 menu_pages = [st.Page(spec.path, title=spec.title, icon=spec.icon) for spec in MENU_PAGES]
+# Configurações e "Sobre o Projeto" continuam registradas na navegação (os links do rodapé trocam de página
+# sem recarregar e sem perder os parâmetros), mas o CSS do rodapé as tira da lista do menu.
+footer_pages = [st.Page(spec.path, title=spec.title, icon=spec.icon) for spec in FOOTER_PAGES]
 
 
 # ==========================================================
 # 3. Configuração do Menu de Navegação Nativo
 # ==========================================================
 pg = st.navigation({
-    "Menu Principal": [home_page, *menu_pages]
+    "Menu Principal": [home_page, *menu_pages, *footer_pages]
 })
+
+# Rodapé fixo da barra lateral com Configurações e "Sobre o Projeto" (pedido do autor, 03/12/2026).
+render_sidebar_footer(footer_pages)
 
 
 # ==========================================================

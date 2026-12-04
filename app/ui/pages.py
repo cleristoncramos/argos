@@ -2,10 +2,11 @@
 Ordem oficial das páginas do sistema.
 
 O menu principal (`app/main.py`) e os atalhos "Primeiros passos" da página
-inicial são montados a partir desta lista, para nunca divergirem. Os atalhos
-mostram só os módulos de análise; "Configurações" e "Sobre o Projeto" ficam apenas
-no menu. As análises vêm primeiro, na ordem do fluxo de estudo, e "Sobre o Projeto"
-fica no fim, como informação institucional. O botão "Get Started" abre a primeira página.
+inicial são montados a partir desta lista, para nunca divergirem. O menu e os
+atalhos mostram só os módulos de análise, na ordem do fluxo de estudo. Desde
+03/12/2026 (pedido do autor), "Configurações" e "Sobre o Projeto" saíram do menu e
+ficam no rodapé fixo da barra lateral (`FOOTER_PAGES`), como nas configurações de
+VS Code, Slack e Notion. O botão "Get Started" abre a primeira página.
 """
 
 from dataclasses import dataclass
@@ -43,8 +44,11 @@ SETTINGS_PAGE = PageSpec("views/configuracoes.py", "Configurações", "⚙️",
 ABOUT_PAGE = PageSpec("views/sobre_projeto.py", "Sobre o Projeto", "📊",
                       "Objetivos, metodologia de cálculo, fontes de dados e limitações.")
 
-# Menu: análises primeiro; Configurações e "Sobre o Projeto" (institucional) no fim.
-MENU_PAGES = (*ANALYSIS_PAGES, SETTINGS_PAGE, ABOUT_PAGE)
+# Menu principal: só as análises. Configurações e "Sobre o Projeto" ficam no rodapé da barra lateral.
+MENU_PAGES = ANALYSIS_PAGES
+FOOTER_PAGES = (SETTINGS_PAGE, ABOUT_PAGE)
+# Ícones do rodapé, discretos (Material, monocromáticos), no lugar dos emojis do menu.
+FOOTER_ICONS = {SETTINGS_PAGE.path: ":material/settings:", ABOUT_PAGE.path: ":material/info:"}
 
 # Destino do botão "Get Started": a primeira página do menu.
 START_PAGE = MENU_PAGES[0]

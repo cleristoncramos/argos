@@ -6,7 +6,7 @@ from pathlib import Path
 import pytest
 
 from app.ui.page_header import ANALYSIS_PAGES, build_page_header_html
-from app.ui.pages import MENU_PAGES
+from app.ui.pages import ABOUT_PAGE
 
 APP = Path(__file__).resolve().parents[1] / "app"
 # Título que começa com ícone: st.title/header/subheader("…"), markdown "## …" ou title="…"
@@ -21,10 +21,10 @@ def test_header_uses_menu_title_and_numbering():
 
 
 def test_about_page_is_not_numbered_as_analysis():
-    assert MENU_PAGES[-1].title == "Sobre o Projeto"
-    assert MENU_PAGES[-1] not in ANALYSIS_PAGES
+    assert ABOUT_PAGE.title == "Sobre o Projeto"
+    assert ABOUT_PAGE not in ANALYSIS_PAGES
     with pytest.raises(ValueError):
-        build_page_header_html(MENU_PAGES[-1].path, "x")
+        build_page_header_html(ABOUT_PAGE.path, "x")
 
 
 def test_every_analysis_page_uses_the_standard_header():
