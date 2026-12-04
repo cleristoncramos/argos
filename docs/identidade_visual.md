@@ -85,4 +85,4 @@ Todos em `app/assets/marca/`, gerados por `python scripts/gerar_marca.py` a part
 - Não distorcer, girar nem trocar as cores fora das variantes acima.
 - Deixar uma margem livre ao redor do símbolo de pelo menos a altura da estrela-guia.
 - Em tamanhos até ~40 px, usar sempre a versão `icon`.
-- O **vídeo "Tour pelos recursos"** da página inicial (regravado em 28/11/2026) usa a marca na barra superior e abre com o símbolo se desenhando como uma constelação. A animação fica em `scripts/video_recursos/animacao.html`; ao mudar a marca, ajuste-a e regrave com `scripts/gravar_video_recursos.py`.
+- O **vídeo "Tour pelos recursos"** da página inicial (regravado em 28/11/2026 e refeito em 03/12/2026) usa a marca na barra superior e abre com o símbolo se desenhando como uma constelação. A versão de 03/12/2026 tem 12 cenas (cerca de 85 s), transições com desfoque suave e uma cena da explicação assistida em que o símbolo Argo Navis gira enquanto o texto é gerado, como no sistema. A animação fica em `scripts/video_recursos/animacao.html`; ao mudar a marca, ajuste-a e regrave com `scripts/gravar_video_recursos.py`.

@@ -272,8 +272,9 @@ with col_video:
         else:
             st.markdown('<div class="video-missing">Vídeo indisponível</div>', unsafe_allow_html=True)
     st.markdown(
-        '<div class="video-caption">Análise individual, comparação, indicadores técnicos, '
-        "risco e retorno, sazonalidade, simulação de aportes e panorama do catálogo.</div>",
+        '<div class="video-caption">Análise individual com eventos históricos, explicação assistida ✨, '
+        "comparação, indicadores técnicos, risco e retorno, sazonalidade, simulação de aportes, "
+        "panorama do catálogo e transparência dos dados.</div>",
         unsafe_allow_html=True,
     )
 
