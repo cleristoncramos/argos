@@ -317,5 +317,9 @@ def test_contagens_inteiras_so_na_exibicao():
     assert c("fechou positivo em 9,0 anos. São 10,0 anos de amostra, com 1,0 ano") == (
         "fechou positivo em 9 anos. São 10 anos de amostra, com 1 ano")
     assert c("12,00 meses e 1,0 mês") == "12 meses e 1 mês"
-    for intacto in ("2,05 anos", "4,10 anos", "7,0% ao ano", "1,0 anomalia", "média de 3,64%"):
+    # dias, pregões e semanas (03/12/2026): o caso da tela do drawdown, "398,0 dias corridos"
+    assert c("levando 398,0 dias corridos; 1.120,0 dias; 1,0 dia; 20,0 pregões; 1,0 pregão; 2,0 semanas") == (
+        "levando 398 dias corridos; 1.120 dias; 1 dia; 20 pregões; 1 pregão; 2 semanas")
+    for intacto in ("2,05 anos", "4,10 anos", "7,0% ao ano", "1,0 anomalia", "média de 3,64%",
+                    "12,5 dias", "49,0 pontos", "3,0 diaristas", "2,0%"):
         assert c(intacto) == intacto

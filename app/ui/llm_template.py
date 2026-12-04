@@ -96,11 +96,15 @@ CSS_TEXTO = (
 # Ajuste só de exibição (pedido do autor, 03/12/2026): contagens inteiras de anos e meses que o modelo copia
 # do contexto com uma casa decimal ("9,0 anos", "1,0 ano") aparecem sem ela ("9 anos"). O valor é o mesmo e a
 # resposta já passou inteira nas 17 verificações; prompt, textos fixos e hashes não mudam.
-_CONTAGEM = re.compile(r"\b(\d+),0+(?=\s+(?:anos?|m[eê]s(?:es)?)\b)")
+# Também dias, pregões e semanas (pedido do autor, 03/12/2026): "398,0 dias corridos" aparece "398 dias corridos".
+_CONTAGEM = re.compile(
+    r"(?<![\d.,])(\d{1,3}(?:\.\d{3})+|\d+),0+(?=\s+(?:anos?|m[eê]s(?:es)?|dias?|preg[õo]es|preg[ãa]o|semanas?)\b)"
+)
 
 
 def contagens_inteiras(texto: str) -> str:
-    """Contagem "9,0 anos" vira "9 anos"; só antes de ano(s), mês ou meses, e só com a parte decimal zerada."""
+    """Contagem "9,0 anos" vira "9 anos"; só antes de ano(s), mês(es), dia(s), pregão(ões) ou semana(s), e só com a
+    parte decimal zerada."""
     return _CONTAGEM.sub(r"\1", str(texto))
 
 
