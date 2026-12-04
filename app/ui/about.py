@@ -109,7 +109,7 @@ QUALITY = (
     ("Documentação", "Arquitetura, metodologia, fontes de dados e decisões registradas no repositório."),
 )
 
-# Seção "Explicação assistida" (camada de linguagem), atualizada em 02/12/2026.
+# Seção "Explicação assistida" (camada de linguagem), atualizada em 02/12/2026 e resumida em 03/12/2026.
 LANGUAGE_LEAD = (
     "A explicação assistida descreve, em linguagem simples, o que um gráfico mostrou no período escolhido "
     "e o que esses dados não permitem concluir. Ela só aparece no modo experimental restrito, para as "
@@ -128,22 +128,18 @@ LANGUAGE_HOW = (
     ("Acesso", "Modo experimental restrito, ligado na página Configurações por quem está na lista de acesso, "
                "com limites de uso por sessão e por dia. Nos gráficos validados, o ícone ✨ abre a explicação."),
 )
+# "Como foi validada" (revisto em 03/12/2026, a pedido do autor): só o método e o resultado, sem o histórico
+# das rodadas nem as decisões de liberação, que ficam na documentação do repositório.
 LANGUAGE_STEPS = (
-    ("Fase 1 · nov/2026",
-     "Um primeiro modelo, avaliado às cegas por dois avaliadores, ficou abaixo do texto de regras fixas nos "
-     "20 casos avaliados. A camada com modelo ficou desligada."),
-    ("Rodadas 2 e 3 · dez/2026",
-     "Com instruções revistas, o modelo foi ajustado em casos já conhecidos e testado uma única vez em casos "
-     "novos, separados antes. Na avaliação cega, ficou igual ou acima do texto de regras fixas em 20 de 20 "
-     "casos nas duas rodadas, com alta concordância entre os avaliadores. A rodada 3 validou o formato atual, "
-     "em um único parágrafo."),
-    ("Liberação · 01 e 02/12/2026",
-     "Atendidos os critérios fixados antes de cada rodada, o orientador liberou a camada no modo experimental "
-     "restrito e, depois, o formato em parágrafo único."),
-    ("Padrões Sazonais · 02/12/2026",
-     "Os dois gráficos sazonais ganharam a explicação, com a regra de pelo menos 8 anos por mês do calendário. "
-     "Na avaliação cega de 6 casos, o modelo ficou igual ou acima do texto de regras fixas em 6 de 6, sem "
-     "nenhum item pior, e o orientador liberou o recurso."),
+    ("Avaliação cega",
+     "Avaliadores compararam, sem saber a origem, os textos do modelo e os textos de regras fixas sobre os "
+     "mesmos gráficos, item a item."),
+    ("Casos novos",
+     "Os ajustes foram feitos em casos já conhecidos; o teste final usou casos novos, separados antes e "
+     "avaliados uma única vez."),
+    ("Resultado",
+     "O modelo ficou igual ou acima do texto de regras fixas em todos os casos avaliados: 20 de 20 nos gráficos "
+     "de preço, risco e indicadores, e 6 de 6 nos gráficos sazonais."),
 )
 LANGUAGE_LIMITS = (
     "Descreve só o passado: não faz previsão nem indica compra ou venda",
@@ -373,8 +369,8 @@ def build_language_html() -> str:
         f'<table class="ab-table ab-kv"><tbody>{how}</tbody></table>'
         f'<h3 class="ab-sub">Como foi validada</h3><div class="ab-cards ab-cards-3">{steps}</div>'
         f'<h3 class="ab-sub">Limites</h3><ul class="ab-list">{limits}</ul>'
-        '<p class="ab-note">Protocolo, critérios e resultados estão em docs/pibiti/decisoes_orientador.md (DL3), '
-        "no repositório do projeto.</p>"
+        '<p class="ab-note">Protocolo, critérios e resultados completos estão na documentação do repositório '
+        "do projeto.</p>"
     )
     return _section("07 · Explicação assistida", "A camada de linguagem", body, LANGUAGE_LEAD)
 

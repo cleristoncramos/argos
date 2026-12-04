@@ -137,6 +137,9 @@ def test_secao_da_camada_de_linguagem():
     assert "07 · Explicação assistida" in html and "A camada de linguagem" in html
     assert html.count("<tr>") == len(about.LANGUAGE_HOW) and html.count('class="ab-card"') == len(about.LANGUAGE_STEPS)
     assert "20 de 20" in html and "modo experimental restrito" in html and "17 verificações" in html
+    # Resumida em 03/12/2026: sem o histórico das rodadas nem as decisões e liberações do orientador.
+    for termo in ("orientador", "liberou", "Rodada", "Fase 1", "decisoes_orientador", "DL3"):
+        assert termo not in html, termo
     assert "08 · Equipe" in about.build_team_html()
     textos = [about.LANGUAGE_LEAD, *dict(about.LANGUAGE_HOW).values(), *dict(about.LANGUAGE_STEPS).values(),
               *about.LANGUAGE_LIMITS, dict(about.QUALITY)["Explicação assistida"]]
