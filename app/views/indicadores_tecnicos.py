@@ -517,7 +517,8 @@ if (
     or "indicators_df" not in st.session_state
 ):
     st.info(
-        "Configure os parâmetros na barra lateral e clique em "
+        "Escolha o ativo e os parâmetros na barra lateral, o período e a frequência no topo da página "
+        "e clique em "
         "**Gerar análise técnica**."
     )
     st.stop()

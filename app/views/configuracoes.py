@@ -218,9 +218,11 @@ with tab_defaults:
     st.divider()
     st.markdown("#### Período, frequência e taxa livre de risco")
     st.markdown(
-        "Estes valores aparecem já escolhidos na barra lateral **Parâmetros** das análises.\n\n"
-        "- **Período padrão:** 1, 3, 5 ou 10 anos até hoje. Datas personalizadas continuam disponíveis "
-        "na barra lateral de cada análise.\n"
+        "Estes valores aparecem já escolhidos na faixa de período, no topo de cada análise, e a taxa "
+        "na barra lateral **Parâmetros**.\n\n"
+        "- **Período padrão:** a série completa (da primeira à última data do ativo) ou 1, 3, 5 ou 10 "
+        "anos até hoje. Datas personalizadas podem ser digitadas nos campos \"De\" e \"Até\" de cada "
+        "análise.\n"
         "- **Frequência padrão:** a diária usa o fechamento de cada pregão e mostra mais detalhes. As "
         "frequências semanal, mensal, semestral e anual usam o último fechamento de cada intervalo e "
         "deixam as tendências longas mais fáceis de ver.\n"

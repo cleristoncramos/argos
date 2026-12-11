@@ -404,7 +404,7 @@ if (
     or "simulation_prices" not in st.session_state
 ):
     st.info(
-        "Escolha o ativo e o período na barra lateral e clique em "
+        "Escolha o ativo na barra lateral, o período e a frequência no topo da página e clique em "
         "**Carregar histórico**. Os valores do aporte podem ser ajustados "
         "depois, sem recarregar os dados."
     )
@@ -497,7 +497,7 @@ with col_period:
         period_options,
         index=0,
         key="what_if_period",
-        help="Os prazos aparecem conforme o histórico carregado na barra lateral.",
+        help="Os prazos aparecem conforme o histórico carregado (período no topo da página).",
     )
 
 with col_date:

@@ -51,7 +51,7 @@ def test_cells():
 
 def test_texts():
     intro = trailing_intro(pd.Timestamp("2021-11-01"), pd.Timestamp("2026-10-23"))
-    assert "Base: o período carregado na barra lateral" in intro
+    assert "Base: o período carregado**" in intro and "amplie o período no topo da página" in intro
     assert "de 01/11/2021 a 23/10/2026" in intro and "o preço variou" in intro
     assert "o nível da taxa" in trailing_intro(pd.Timestamp("2021-11-01"), pd.Timestamp("2026-10-23"), rate=True)
 

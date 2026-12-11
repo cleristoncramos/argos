@@ -78,9 +78,9 @@ def trailing_intro(start: pd.Timestamp, end: pd.Timestamp, rate: bool = False) -
     subject = "o nível da taxa" if rate else "o preço"
     return (
         f"Quanto {subject} variou em prazos fixos até a última observação "
-        f"({end:%d/%m/%Y}). **Base: o período carregado na barra lateral**, de "
+        f"({end:%d/%m/%Y}). **Base: o período carregado**, de "
         f"{start:%d/%m/%Y} a {end:%d/%m/%Y}. Prazos mais longos que esse período "
-        "aparecem como \"—\"; para vê-los, amplie o período e carregue os dados de novo."
+        "aparecem como \"—\"; para vê-los, amplie o período no topo da página e carregue os dados de novo."
     )
 
 

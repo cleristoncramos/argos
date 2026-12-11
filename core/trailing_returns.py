@@ -6,8 +6,8 @@ anos e "neste ano"), compara o último valor disponível com o valor do início
 da janela e informa as datas efetivamente usadas.
 
 Regras (detalhes em docs/metodologia_de_calculo.md, seção 2.3):
-- Base: a série recebida (na interface, o período carregado na barra
-  lateral). Janelas mais longas que essa base ficam indisponíveis ("—").
+- Base: a série recebida (na interface, o período carregado na faixa
+  do topo da página; antes de 10/12/2026, na barra lateral). Janelas mais longas que essa base ficam indisponíveis ("—").
 - Data-alvo do início: último dia da série menos o prazo da janela; em
   "Neste ano", o último dia do ano anterior.
 - Valor inicial: última observação na data-alvo ou antes dela. Se a série

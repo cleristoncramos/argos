@@ -1,6 +1,6 @@
 """
 Painel "Eventos históricos" (recurso trazido do projeto Previsão Financial Risk
-em 13/11/2026). O período é o carregado na barra lateral. A lógica fica em
+em 13/11/2026). O período é o carregado na faixa do topo da página (na barra lateral até 10/12/2026). A lógica fica em
 core/historical_events.py.
 """
 
@@ -103,7 +103,7 @@ def _user_events_popover(data_min: date, data_max: date) -> None:
 def render_events_panel(df: pd.DataFrame, ticker: str | None = None, date_col: str = "Date") -> pd.DataFrame:
     """
     Escolha das categorias de eventos e eventos do usuário. Devolve os eventos que caem
-    no período carregado na barra lateral (o mesmo dos gráficos) e que valem para o
+    no período carregado na faixa do topo da página (o mesmo dos gráficos) e que valem para o
     ativo analisado: os gerais e os ligados a ele (categoria "Do ativo").
     """
     data_min = df[date_col].min().date()
@@ -111,7 +111,7 @@ def render_events_panel(df: pd.DataFrame, ticker: str | None = None, date_col: s
 
     st.markdown("#### Eventos históricos")
     st.caption(
-        "Veja o que acontecia no mundo no período carregado na barra lateral. Os eventos "
+        "Veja o que acontecia no mundo no período carregado (faixa no topo da página). Os eventos "
         "aparecem nos gráficos de preço e de volatilidade abaixo."
     )
 
