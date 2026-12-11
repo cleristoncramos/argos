@@ -101,15 +101,26 @@ Argo Navis era a grande constelação do navio Argo, usada pelos navegadores ant
 
 ## Funcionalidades
 
-O menu principal tem os seis módulos de análise. As páginas Configurações e Sobre o Projeto ficam no rodapé fixo da barra lateral, sempre visível (desde 03/12/2026). Nos módulos de análise, a barra lateral **Parâmetros** reúne a escolha do ativo, o período e a frequência.
+O menu principal tem os seis módulos de análise. As páginas Configurações e Sobre o Projeto ficam no rodapé fixo da barra lateral, sempre visível (desde 03/12/2026). Nos módulos de análise, a barra lateral **Parâmetros** reúne a escolha do ativo e o botão de carregar; o período e a frequência ficam numa faixa no topo da página (desde 10/12/2026).
 
-### Escolha do ativo e do período (barra lateral "Parâmetros")
+### Escolha do ativo (barra lateral "Parâmetros")
 
 - Escolha guiada por **grupo de ativos** ou digitação livre do **ticker**, com validação do formato e da existência na fonte.
-- Assim que o ativo é escolhido, a barra mostra o **período disponível** ("Dados disponíveis de … a …"), e o seletor de datas fica limitado a esse período.
-- **Faixa de período no topo da página**, logo abaixo do título: atalhos em pílulas (1, 3, 5 e 10 anos e série completa, o padrão) as datas "De" e "Até" sempre visíveis e a frequência, todos na mesma linha (em telas estreitas, datas e frequência descem juntas para baixo dos atalhos); digitar outras datas forma um intervalo personalizado. Com a análise já carregada, trocar o período ou a frequência refaz a análise na hora, sem clicar no botão. A análise feita numa página de um ativo (ativo, período e frequência) já aparece carregada ao abrir as outras: Análise Individual, Indicadores Técnicos, Risco e Retorno e Simulação de Aportes. A Comparação de Ativos abre com o mesmo período e frequência e com esse ativo incluído na seleção; com dois ativos ou mais, a comparação já aparece feita. A barra lateral fica com o ativo e o botão de carregar. Se um atalho começa antes do primeiro dado do ativo, o início é ajustado automaticamente e um aviso explica o ajuste.
-- Frequência diária, semanal, mensal, semestral ou anual.
-- A análise só é refeita quando o usuário clica no botão de carregar ("consulta confirmada"); mudar um controle não altera a análise que está na tela.
+- O botão de carregar fica habilitado só com um ativo válido e datas válidas.
+
+### Período e frequência (faixa no topo da página)
+
+- Logo abaixo do título, numa linha só: **atalhos** em pílulas (1, 3, 5 e 10 anos e **série completa**, o padrão), as datas **"De" e "Até"**, sempre visíveis, e a **frequência** (diária, semanal, mensal, semestral ou anual). Em telas estreitas, datas e frequência descem juntas para baixo dos atalhos.
+- Um atalho preenche as datas; digitar outras datas forma um intervalo personalizado (nenhum atalho fica marcado). As datas digitadas são conferidas com mensagens em português: a inicial antes da final, a final não no futuro e a inicial não antes do primeiro dado do ativo.
+- Abaixo das datas, uma linha mostra só os **dados disponíveis** do ativo ("Dados disponíveis de … a …"). Se um atalho começa antes do primeiro dado, o início é ajustado e um aviso explica o ajuste.
+- **Análise sempre atualizada:**
+  - a primeira análise é carregada pelo botão da barra lateral, ou já aberta pelo mosaico da página inicial;
+  - com a análise carregada, trocar o período ou a frequência a refaz na hora, sem clicar no botão;
+  - a análise feita numa página de um ativo (ativo, período e frequência) já aparece carregada ao abrir as outras: Análise Individual, Indicadores Técnicos, Risco e Retorno e Simulação de Aportes;
+  - a **Comparação de Ativos** abre com o mesmo período e frequência e com esse ativo incluído na seleção; com dois ativos ou mais, a comparação já aparece feita;
+  - trocar o ativo na barra lateral continua pedindo o botão de carregar.
+- O quadro dos dados de cada análise mostra o **período disponível** (o que a fonte devolveu) e o número de observações; o período pedido não se repete ali, porque já está nas datas do topo.
+- O **Panorama do Catálogo** tem o próprio seletor de período (1, 3 ou 5 anos) na barra lateral.
 
 ### Página inicial
 
@@ -179,7 +190,7 @@ Organizada em quatro abas, com ícones (mais a aba Modo experimental, só onde o
 
 - **Padrões da análise:**
   - **referência de comparação padrão:** automática pela classe do ativo (o padrão), uma das quatro referências fixas, qualquer ativo do catálogo ou um ticker digitado, conferido na fonte;
-  - **período, frequência e taxa livre de risco padrão**, com que a barra lateral e os módulos Risco e Retorno e Comparação de Ativos abrem. Uma análise já carregada mantém a escolha feita na barra lateral, e o botão "Voltar aos padrões do Argos" restaura 5 anos, frequência diária e 0% (padrão diário desde 03/12/2026; antes, mensal).
+  - **período, frequência e taxa livre de risco padrão**, com que as análises abrem (período e frequência na faixa do topo; a taxa na barra lateral de Risco e Retorno e da Comparação de Ativos). Uma análise já carregada é refeita com os novos padrões ao voltar à página, e o botão "Voltar aos padrões do Argos" restaura a série completa, a frequência diária e 0% (série completa desde 10/12/2026, antes 5 anos; diário desde 03/12/2026, antes mensal).
 - **Catálogo de ativos:** resumo por grupo e **consulta** de todos os ativos, por grupo ou por busca de ticker ou nome. Na versão pública, o catálogo é fixo e somente leitura. Numa **instalação local** com `ARGOS_CATALOGO_EDITAVEL=on`, é possível criar grupos, acrescentar ativos (sempre conferidos na fonte antes de salvar), editar o nome e o grupo de um ativo, removê-lo e baixar os seus ativos em CSV.
 - **Instalação local e SQLite:** passo a passo para ligar a edição (PowerShell, Prompt de Comando, macOS e Linux) e explicação do arquivo SQLite: onde fica, quando é criado, as três tabelas (`grupos`, `ativos` e `preferencias`), como fazer cópia de segurança, levar para outro computador ou recomeçar do zero. Com a edição ligada, mostra o caminho, o tamanho e a última alteração do arquivo, o número de linhas por tabela, um botão para baixar a cópia de segurança e outro para apagar os grupos e ativos acrescentados, com confirmação.
 - **Ambiente:** o valor lido e o efeito de cada variável de ambiente do Argos nesta execução. Chaves de API não aparecem.
@@ -323,14 +334,15 @@ Detalhes em [`docs/fontes_e_tratamento_de_dados.md`](docs/fontes_e_tratamento_de
 A aplicação segue uma separação em camadas: as páginas em `app/` cuidam apenas da interface e delegam todos os cálculos ao pacote `core/`, que não depende do Streamlit e é integralmente testado.
 
 ```text
-Barra lateral "Parâmetros" (ativo, período limitado ao histórico, frequência)
-        │  botão habilitado só com ativo e datas válidos
+Barra lateral "Parâmetros" (ativo) + faixa no topo (período limitado ao histórico, frequência)
+        │  botão habilitado só com ativo e datas válidos; com a análise carregada,
+        │  trocar período ou frequência (ou abrir outra página com os mesmos parâmetros) recarrega
         ▼
 app/ui/data_cache       cache de 1 h sobre core/data_loader (dados diários do Yahoo Finance)
         ▼
 core/data_processor     limpeza, ordenação e agregação por frequência
         ▼
-core/data_availability  período solicitado × disponível
+core/data_availability  período disponível × pedido (aviso de histórico menor)
 core/data_quality       alertas de qualidade da série diária
         ▼
 core/analyzer, risk_metrics, indicators, comparison, seasonality, simulation, trend,

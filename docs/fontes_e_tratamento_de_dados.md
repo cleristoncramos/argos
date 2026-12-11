@@ -84,7 +84,8 @@ As tolerâncias de 10 e 7 dias evitam falsos avisos causados por fins de semana 
 
 ## 6. Datas e tickers informados pelo usuário
 
-- **Período personalizado** (`validate_date_range`): as duas datas são obrigatórias, a inicial deve ser anterior à final, e a final não pode estar no futuro. Com intervalo inválido, o botão de análise fica desabilitado e a mensagem de erro é exibida.
+- **Período personalizado** (`validate_date_range`, datas digitadas em "De" e "Até" na faixa do topo): as duas datas são obrigatórias, a inicial deve ser anterior à final, a final não pode estar no futuro e a inicial não pode ser anterior ao primeiro dado do ativo. Com intervalo inválido, o botão de análise fica desabilitado, a análise não é refeita e a mensagem de erro aparece na faixa.
+- **Série completa** (padrão desde 10/12/2026): o início é o primeiro dado do ativo, sem aviso de histórico menor; na Comparação, cada ativo começa no seu primeiro dado.
 - **Ticker digitado:** é normalizado e validado por uma consulta curta (cerca de 15 dias) ao Yahoo Finance. Ticker inexistente gera mensagem clara. Tickers fora do catálogo funcionam, mas sem metadados do catálogo, e a tela informa isso.
 
 ## 7. Dados ausentes e valores inválidos

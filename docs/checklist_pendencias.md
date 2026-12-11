@@ -2,7 +2,7 @@
 
 Lista consolidada das deliberações da reunião com o orientador, organizada por prioridade e fase de execução. Ver `docs/ata_reuniao_2026-09-30.md` para o contexto completo.
 
-**Última atualização:** 29/11/2026 (limpeza dos itens obsoletos; ver o adendo ao final) · **Testes:** 1.516 passando, cobertura de `core/` em 100%.
+**Última atualização:** 10/12/2026 (período e frequência no topo da página; ver a seção final) · **Testes:** 1.681 passando, cobertura de `core/` em 100%. Limpeza anterior dos itens obsoletos: 29/11/2026 (ver o adendo).
 
 ## Como usar este checklist
 
@@ -149,10 +149,10 @@ Decisões já tomadas (registro):
 
 ### 11. Interface
 - [ ] Padronizar títulos e subtítulos
-- [ ] Reduzir poluição visual
+- [~] Reduzir poluição visual — em 10/12/2026 saíram o "Período solicitado" do quadro dos dados e a repetição do período sob as datas
 - [~] Evitar DataFrames brutos sem interpretação
 - [~] Padronizar cores (retorno positivo/negativo) e casas decimais — separadores brasileiros nos gráficos entregues em 07/10; cores ainda duplicadas entre `core/visualizations.py` e `app/ui/colors.py`
-- [ ] Melhorar responsividade da sidebar
+- [~] Melhorar responsividade da sidebar — em 10/12/2026 o período e a frequência saíram da barra lateral para a faixa no topo, e a barra ficou mais curta; falta conferir em tela de celular
 
 ### 12. Componentização
 - [x] Card de métrica reutilizável
@@ -689,7 +689,22 @@ Onze itens já concluídos estavam abertos e foram fechados, cada um com o motiv
 
 ### Apresentação a colegas da universidade (10/12/2026)
 
-- [x] Período padrão passa a ser a **série completa** (da primeira à última data do ativo), no clique do mosaico, nas páginas e em Configurações; os atalhos de 1, 3, 5 e 10 anos e o Personalizado continuam para reduzir. Sugestão dos colegas, decidida pelo autor em 10/12/2026
-- [ ] **Levar ao orientador:** o clique no mosaico com 5 anos tinha sido pedido dele (16/11/2026); confirmar a troca pela série completa
-- [x] Seletor de período no topo da página, junto às datas, em vez da barra lateral: protótipo aprovado pelo autor e aplicado nas 5 páginas de análise em 10/12/2026 (atalhos em pílulas e datas "De"/"Até" sempre visíveis); a frequência foi junto para a mesma faixa, ao lado das datas, a pedido do autor no mesmo dia; com a análise carregada, trocar período ou frequência refaz a análise sem o botão (o botão "Comparar ativos" ficou quebrado entre os commits 4aada17 e a correção, por uma variável apagada); o item "Período solicitado" saiu do quadro dos dados, por repetir as datas "De" e "Até", e a linha sob as datas passou a mostrar só os dados disponíveis do ativo; atalhos, datas e frequência ficaram numa linha só; a análise feita numa página de um ativo já aparece carregada nas outras, sem clicar no botão, e a Comparação traz o mesmo ativo, período e frequência
-- [ ] **Levar ao orientador:** o plano de 10/11/2026 previa o período por ativo no menu lateral; confirmar a mudança para o topo da página
+Origem e decisões em `docs/pibiti/decisoes_orientador.md` ("Período e frequência no topo da página…").
+
+**Feito e conferido no navegador local (10/12/2026):**
+
+- [x] **Série completa como período padrão** (da primeira à última data do ativo) no clique do mosaico, nas páginas e em Configurações; os atalhos de 1, 3, 5 e 10 anos continuam para reduzir
+- [x] **Faixa de período no topo da página** nas 5 páginas de análise, depois de protótipo aprovado pelo autor: atalhos em pílulas, datas "De" e "Até" sempre visíveis e frequência, numa linha só (em telas estreitas, datas e frequência descem juntas); a barra lateral ficou com o ativo e o botão de carregar
+- [x] Textos das telas atualizados para apontar o período e a frequência no topo (Simulação, Indicadores, Risco e Retorno, Variação por prazo, eventos históricos, Configurações)
+- [x] Trocar período ou frequência refaz a análise carregada, sem o botão
+- [x] Análise feita numa página de um ativo aparece carregada nas outras; a Comparação traz o mesmo período, frequência e ativo, e compara sozinha com dois ativos ou mais
+- [x] Menos repetição: "Período solicitado" saiu do quadro dos dados; a linha sob as datas mostra só os dados disponíveis do ativo
+- [x] Corrigido o botão "Comparar ativos", quebrado entre os commits `4aada17` e `d7c2a0b` (variável apagada); agora há testes de fumaça que clicam nos botões da Comparação e da Análise Individual
+
+**Pendente:**
+
+- [ ] **Levar ao orientador:** confirmar a série completa no mosaico (o mosaico com 5 anos era pedido dele, de 16/11/2026)
+- [ ] **Levar ao orientador:** confirmar o período e a frequência no topo da página (o plano de 10/11/2026 previa o período por ativo no menu lateral)
+- [ ] Conferir no Streamlit Cloud a faixa do topo, a recarga automática e a Comparação (conferido só no navegador local)
+- [ ] Reaplicar os cenários S04–S06 do roteiro de conferência (`docs/roteiro_conferencia_navegador.md`), escritos para o período na barra lateral
+- [ ] Conferir a faixa do topo em tela de celular (testada em 1100 e 1440 px de largura)

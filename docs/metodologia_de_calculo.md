@@ -304,7 +304,7 @@ Sharpe         = média(excesso) / desvio-padrão(excesso, ddof=1) × √k
 
 Item A7 do plano de ampliação, aprovado em 24/10/2026. Os **3 episódios mais profundos** do período aparecem na página Risco e Retorno como botões logo abaixo do gráfico de drawdown (até 19/11/2026, numa tabela): ao escolher um, o período do pico à recuperação é destacado no gráfico e as datas e durações aparecem numa ficha e nos tooltips.
 
-- **Série usada.** A mesma do gráfico de drawdown: fechamentos na **frequência escolhida** na barra lateral. Com frequência mensal, as datas são fechamentos mensais e as durações ficam com a resolução de um mês.
+- **Série usada.** A mesma do gráfico de drawdown: fechamentos na **frequência escolhida** (na faixa do topo da página desde 10/12/2026; antes, na barra lateral). Com frequência mensal, as datas são fechamentos mensais e as durações ficam com a resolução de um mês.
 - **Episódio.**
   - Começa em um **pico**, o maior valor até então, quando o valor seguinte fica abaixo dele.
   - O **fundo** é o menor valor antes da recuperação; em caso de empate, vale a primeira data.

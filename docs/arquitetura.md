@@ -73,7 +73,8 @@ argos/
 │   │   ├── pages.py                 # Ordem oficial das páginas (menu, home e Get Started)
 │   │   ├── panorama_table.py        # Textos e tabela da página Panorama do Catálogo
 │   │   ├── season_explorer.py       # Frases e células do bloco "Explorar anos e meses"
-│   │   ├── sidebar.py               # Seleção de ativo, período e frequência
+│   │   ├── sidebar.py               # Seleção do ativo, botão de carregar e recarga automática
+│   │   ├── period_bar.py            # Faixa no topo: atalhos de período, datas De/Até e frequência
 │   │   ├── state.py                 # Estado inicial da sessão
 │   │   ├── tables.py                # Tabelas padronizadas
 │   │   ├── trailing_table.py        # Tabela "Variação por prazo" da Análise Individual
@@ -117,14 +118,14 @@ argos/
 | `asset_logos.py` | Resolução do logo do ativo (CoinCap e Financial Modeling Prep), com fallback para emoji; sem logos remotos no modo de demonstração |
 | `catalog_notice.py` | Aviso de que o catálogo é uma amostra inicial |
 | `config.py` | Frequências suportadas (diária, semanal, mensal, semestral e anual) e fatores de anualização |
-| `periods.py` | Atalhos de período (1, 3, 5 e 10 anos, personalizado) e cálculo da data inicial |
-| `period_bar.py` | Faixa de período no topo das páginas (10/12/2026): datas de cada atalho, atalho que coincide com datas digitadas, texto sob as datas (só o histórico disponível) e quando refazer a análise carregada (a tela fica em `app/ui/period_bar.py`) |
-| `date_validation.py` | Validação do intervalo de datas do período personalizado |
+| `periods.py` | Atalhos de período (1, 3, 5 e 10 anos, série completa, o padrão desde 10/12/2026, e personalizado) e cálculo da data inicial |
+| `period_bar.py` | Faixa de período no topo das páginas (10/12/2026): datas de cada atalho, atalho que coincide com datas digitadas, texto sob as datas (só o histórico disponível), quando refazer a análise carregada, quando abrir uma página já carregada com a análise de outra e o ativo que entra na seleção da Comparação (a tela fica em `app/ui/period_bar.py`) |
+| `date_validation.py` | Validação das datas digitadas em "De" e "Até" (período personalizado) |
 | `ticker_input.py` | Normalização e validação do ticker digitado livremente |
 | `data_loader.py` | Download no Yahoo Finance com repetições (`fetch_history`), normalização dos parâmetros e checagem básica de qualidade; desvia para os dados salvos no modo de demonstração. Puro: recebe por parâmetro as versões cacheadas da interface |
 | `demo_mode.py` | Modo de demonstração: leitura dos CSVs salvos, manifesto com hash SHA-256 e reamostragem por frequência |
 | `data_processor.py` | Preparação dos dados, agregação por frequência e seleção da variável principal |
-| `data_availability.py` | Período solicitado × período disponível, número de observações e avisos |
+| `data_availability.py` | Período disponível × período pedido, número de observações e avisos (o quadro na tela mostra o disponível; o pedido está nas datas do topo) |
 | `data_quality.py` | Alertas de qualidade da série diária (mudança de patamar desfeita, variação atípica, preço repetido, volume ausente, intervalos sem dados, histórico curto), com limiares por tipo de série |
 | `drawdown_episodes.py` | Episódios de queda (pico, fundo, recuperação) e durações; quedas não recuperadas sem estimativa |
 | `benchmark.py` | Referência de comparação sugerida por ativo (Ibovespa, S&P 500, Bitcoin, ouro), alinhamento em Base 100 nas datas comuns e avisos de moeda e calendário |
@@ -202,7 +203,8 @@ Todas as páginas de análise exibem, ao final, o aviso de catálogo e o rodapé
 Exemplo (página de Risco e Retorno); as demais páginas de análise seguem o mesmo esqueleto:
 
 ```text
-sidebar.render_asset_controls()      escolha de ativo, período, frequência
+sidebar.render_asset_controls()      ativo (barra lateral) + faixa do topo (período e
+                                      frequência, app/ui/period_bar.py)
         │  (botão habilitado só com ativo válido e datas válidas)
         ▼
 data_cache.download_active_data()    app/ui: cache de 1 h sobre core/data_loader
@@ -213,7 +215,7 @@ data_processor.prepare_dataframe()   OHLCV ordenado, datas válidas
         ▼
 data_processor.aggregate_by_frequency() + select_primary_variable("Close")
         ▼                             coluna Value = fechamento do período
-data_availability.assess_availability()   solicitado × disponível; barra se insuficiente
+data_availability.assess_availability()   disponível × pedido; barra se insuficiente
 data_quality.assess_data_quality()        alertas da série diária (não altera os dados)
         ▼
 analyzer.calculate_returns() → risk_metrics.calculate_drawdown() → build_risk_summary()
@@ -225,7 +227,12 @@ tabelas, cards e gráficos             renderização (app/ui + core/visualizati
 
 Os dados diários são baixados uma única vez; as frequências semanal, mensal, semestral e anual são derivadas localmente por agregação (`data_processor.aggregate_by_frequency`, com a chave `PeriodEnd` calculada por `period_end`) (ver `docs/fontes_e_tratamento_de_dados.md`). Falhas temporárias da fonte levantam `DataUnavailable` dentro da função cacheada, para que não fiquem guardadas em cache.
 
-**Estado da sessão: "consulta confirmada".** Cada página só recalcula quando o usuário clica no botão de análise. O resultado fica em `st.session_state` (`*_loaded`, `*_query`, `*_df` e afins) junto com os parâmetros usados. Alterar um controle na barra lateral **não muda a análise exibida** até um novo clique, e os textos da página usam os parâmetros da consulta confirmada, não os do widget. Falhas limpam o estado para evitar exibir resultados de uma consulta anterior.
+**Estado da sessão: "consulta confirmada".** O resultado de cada página fica em `st.session_state` (`*_loaded`, `*_query`, `*_df` e afins) junto com os parâmetros usados, e os textos da página usam os parâmetros da consulta confirmada, não os do widget. Falhas limpam o estado para evitar exibir resultados de uma consulta anterior. A consulta é confirmada:
+
+- pelo botão de análise da barra lateral (sempre necessário para trocar o ativo);
+- pelo clique numa logomarca do mosaico e pela gravação de novos padrões em Configurações;
+- desde 10/12/2026, sem clique, quando a análise já está carregada e o usuário troca o período ou a frequência na faixa do topo (`needs_reload`);
+- desde 10/12/2026, ao abrir uma página de um ativo que ainda não mostra a última análise feita em outra (`follows_last_analysis`, com os parâmetros em `asset_shared_params`); a Comparação de Ativos recebe o mesmo período e frequência e inclui o ativo na seleção, comparando quando houver dois ou mais.
 
 ## 8. Explicação assistida
 

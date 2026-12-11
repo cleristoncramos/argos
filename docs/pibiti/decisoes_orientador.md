@@ -3074,3 +3074,22 @@ Mensagem colada pelo autor (arquivar o texto original). Depois da análise das p
 - **Consequência para a escrita:** relatórios, o texto do SBBD e a página Sobre o Projeto tratam essas avaliações como controle de qualidade interno da camada. Não as apresentam como resultado de pesquisa com seres humanos.
 - **Próximos passos:** gerar os PDFs novos do protocolo e do TCLE dos avaliadores; submeter na Plataforma Brasil até 15/12/2026 e registrar o CAAE.
 - **Execução:** seção 11 do protocolo atualizada com a decisão (o `[?]` saiu) e quadro de ajustes em `cep/checklist_submissao_cep.md`.
+
+## Período e frequência no topo da página, depois da apresentação a colegas (10/12/2026)
+
+**Origem:** apresentação do Argos a colegas da universidade. Três observações:
+
+- o clique no mosaico abria com 5 anos, e quem queria o início da série precisava abrir "Personalizado";
+- as pessoas costumam querer o histórico completo;
+- o seletor de período da barra lateral era confuso.
+
+**Decisões do autor (10/12/2026), executadas no mesmo dia:**
+
+1. **Série completa como período padrão** (da primeira à última data do ativo), no mosaico, nas páginas e em Configurações; os atalhos de 1, 3, 5 e 10 anos continuam para reduzir. **Muda um pedido do orientador:** o mosaico com 5 anos era pedido de 16/11/2026.
+2. **Período e frequência no topo da página**, numa faixa logo abaixo do título, com atalhos em pílulas, datas "De" e "Até" sempre visíveis e a frequência, numa linha só. Decidido depois de um protótipo navegável. **Muda o plano de 10/11/2026**, que previa o período por ativo no menu lateral; a barra lateral ficou com o ativo e o botão de carregar.
+3. **Análise sempre atualizada:** com a análise carregada, trocar período ou frequência refaz a análise sem clique; a análise feita numa página de um ativo aparece carregada nas outras; a Comparação traz o mesmo período, frequência e ativo.
+4. **Menos repetição na tela:** o quadro dos dados deixou de mostrar "Período solicitado", e a linha sob as datas mostra só os dados disponíveis do ativo.
+
+**Erro encontrado e corrigido no mesmo dia:** ao levar o período para o topo, o botão "Comparar ativos" passou a falhar (variável apagada, commits `4aada17` a `d7c2a0b`). Agora há testes que clicam nos botões da Comparação e da Análise Individual com os dados da demonstração.
+
+**Levar ao orientador:** confirmar as mudanças 1 e 2, que alteram pedidos e planos dele.
