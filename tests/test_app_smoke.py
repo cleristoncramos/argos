@@ -72,6 +72,10 @@ def test_analise_individual_a_faixa_do_topo_refaz_a_analise_carregada(monkeypatc
     assert not at.exception, [e.message for e in at.exception]
     primeira = at.session_state["asset_query"]
     assert at.session_state["asset_loaded"] and primeira is not None
+    # O quadro dos dados não repete o "Período solicitado": as datas "De" e "Até" do topo já o mostram.
+    textos = [m.value for m in at.markdown]
+    assert any(t.startswith("**Período disponível**") for t in textos)
+    assert not any("Período solicitado" in t for t in textos)
 
     at.session_state["asset_load_button_period_pills"] = "1 ano"
     at.run()

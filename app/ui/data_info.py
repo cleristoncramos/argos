@@ -63,9 +63,10 @@ def render_data_availability(
     summary = availability_summary(availability)
 
     with st.container(border=True):
-        left, middle, right = st.columns(3)
-        left.markdown(f"**Período solicitado**  \n{summary['requested']}")
-        middle.markdown(available_period_markdown(summary, availability.shorter_history))
+        # "Período solicitado" saiu a pedido do autor (10/12/2026): as datas "De" e "Até" da faixa no topo
+        # da página já mostram o pedido; aqui fica o que a fonte devolveu.
+        left, right = st.columns(2)
+        left.markdown(available_period_markdown(summary, availability.shorter_history))
         right.markdown(f"**Observações**  \n{summary['observations']}")
 
         consulted = fetched_at.strftime("%d/%m/%Y às %H:%M") if fetched_at else "—"

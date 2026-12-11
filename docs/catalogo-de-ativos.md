@@ -574,7 +574,7 @@ Nem todos os tipos de ativo possuem volume confiável (por exemplo, índices e c
 
 O catálogo define **o que a aplicação oferece**; a fonte define **quais dados existem**. Para deixar essa diferença explícita ao usuário, as páginas de análise exibem:
 
-- **Período solicitado** × **período disponível** (primeira e última observação efetivamente recebidas);
+- **Período disponível** (primeira e última observação efetivamente recebidas), com destaque quando é menor que o solicitado nas datas "De" e "Até" do topo da página (o item "Período solicitado" saiu do quadro em 10/12/2026, por repetir essas datas);
 - quantidade de **observações diárias** e **no período agregado** pela frequência escolhida;
 - **fonte** (Yahoo Finance via `yfinance`) e **data/hora da consulta**.
 
