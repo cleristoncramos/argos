@@ -17,6 +17,10 @@ from typing import Optional
 from core.asset_range import AssetRange, clamp_period
 from core.periods import CUSTOM_PERIOD, FULL_PERIOD, PERIOD_OPTIONS, period_start_date
 
+# Limites dos campos "De" e "Até": largos para o Streamlit nunca recusar uma data realista por conta própria.
+FIELD_MIN = date(1900, 1, 1)
+FIELD_MAX = date(2100, 12, 31)
+
 SHORTCUTS = [p for p in PERIOD_OPTIONS if p != CUSTOM_PERIOD]
 
 

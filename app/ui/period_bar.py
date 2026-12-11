@@ -19,7 +19,7 @@ from core.clock import today_brasilia
 from core.config import config
 from core.date_validation import validate_date_range
 from core.periods import period_start_date
-from core.period_bar import SHORTCUTS, bar_caption, matching_shortcut, period_label, shortcut_dates
+from core.period_bar import FIELD_MAX, FIELD_MIN, SHORTCUTS, bar_caption, matching_shortcut, period_label, shortcut_dates
 
 PILLS, START, END, FREQUENCY = "_period_pills", "_start_date", "_end_date", "_frequency_select"
 
@@ -86,12 +86,19 @@ def render_period_bar(
         with col_campos:
             col_de, col_ate, col_freq = st.columns(3)
         args = (key, today, rng)
-        # Sem min_value/max_value: a recusa do próprio campo sai em inglês; os limites são conferidos
-        # por validate_date_range, com mensagem em português (roteiro de 03/12/2026, S05).
+        # Limites largos de propósito. Sem eles, o Streamlit só aceita datas até 10 anos antes ou depois do
+        # valor atual do campo e recusa o resto em inglês (achado ao reaplicar o S04, 10/12/2026). Os limites
+        # reais (data final no futuro, início antes do primeiro dado) são conferidos por validate_date_range,
+        # com mensagem em português (roteiro de 03/12/2026, S05).
+        limits = {"min_value": FIELD_MIN, "max_value": FIELD_MAX}
         with col_de:
-            start = st.date_input("De", key=key + START, format="DD/MM/YYYY", on_change=_on_date_change, args=args)
+            start = st.date_input(
+                "De", key=key + START, format="DD/MM/YYYY", on_change=_on_date_change, args=args, **limits
+            )
         with col_ate:
-            end = st.date_input("Até", key=key + END, format="DD/MM/YYYY", on_change=_on_date_change, args=args)
+            end = st.date_input(
+                "Até", key=key + END, format="DD/MM/YYYY", on_change=_on_date_change, args=args, **limits
+            )
         with col_freq:
             options = list(config.FREQUENCIES)
             chosen_frequency = st.selectbox(

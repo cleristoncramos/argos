@@ -70,5 +70,10 @@ def test_sidebar_date_fields_have_no_streamlit_limits():
 
     # Desde 10/12/2026 as datas ficam na faixa de período no topo da página (app/ui/period_bar.py).
     bar = (Path(__file__).resolve().parents[1] / "app/ui/period_bar.py").read_text(encoding="utf-8")
-    assert "max_value=" not in bar and "min_value=" not in bar
+    # Limites largos e fixos: sem eles, o Streamlit recusa datas a mais de 10 anos do valor atual, em inglês.
+    assert '"min_value": FIELD_MIN, "max_value": FIELD_MAX' in bar
+    assert bar.count("**limits") == 2
+    from core.period_bar import FIELD_MAX, FIELD_MIN
+
+    assert FIELD_MIN.year <= 1900 and FIELD_MAX.year >= 2100
     assert "validate_date_range(start, end, today, earliest=rng.first if rng is not None else None)" in bar
