@@ -203,11 +203,6 @@ def sync_comparison_end_date() -> None:
         COMPARISON_END_DATE_WIDGET_KEY
     ]
 
-def sync_comparison_frequency() -> None:
-    st.session_state[COMPARISON_FREQUENCY_STATE_KEY] = st.session_state[
-        COMPARISON_FREQUENCY_WIDGET_KEY
-    ]
-
 def sync_comparison_risk_free_rate() -> None:
     st.session_state[COMPARISON_RISK_FREE_RATE_STATE_KEY] = float(
         st.session_state[COMPARISON_RISK_FREE_RATE_WIDGET_KEY]
@@ -828,17 +823,13 @@ with st.sidebar:
             st.session_state[COMPARISON_START_DATE_STATE_KEY],
             st.session_state[COMPARISON_END_DATE_STATE_KEY],
             None,
+            st.session_state[COMPARISON_FREQUENCY_STATE_KEY],
+            COMPARISON_FREQUENCY_WIDGET_KEY,
         )
     st.session_state[COMPARISON_PERIOD_STATE_KEY] = chosen_period["period"]
     st.session_state[COMPARISON_START_DATE_STATE_KEY] = chosen_period["start_date"]
     st.session_state[COMPARISON_END_DATE_STATE_KEY] = chosen_period["end_date"]
-
-    st.selectbox(
-        "Frequência",
-        options=config.FREQUENCIES,
-        key=COMPARISON_FREQUENCY_WIDGET_KEY,
-        on_change=sync_comparison_frequency,
-    )
+    st.session_state[COMPARISON_FREQUENCY_STATE_KEY] = chosen_period["frequency"]
 
     st.checkbox(
         "Comparar apenas o período comum",

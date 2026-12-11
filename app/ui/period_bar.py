@@ -1,7 +1,7 @@
 """
 Faixa de período no topo das páginas de análise (pedido do autor, 10/12/2026): atalhos em pílulas e as
-datas "De" e "Até" lado a lado, logo abaixo do título. Substitui a lista "Período" da barra lateral, que
-ficou só com o ativo, a frequência e o botão de carregar. Regras em core/period_bar.py.
+datas "De" e "Até" lado a lado com a frequência, logo abaixo do título. Substitui as listas "Período" e
+"Frequência" da barra lateral, que ficou só com o ativo e o botão de carregar. Regras em core/period_bar.py.
 
 As datas seguem o atalho marcado a cada execução (trocar de ativo refaz a série completa, por exemplo);
 digitar uma data desmarca o atalho, a não ser que as datas coincidam com outro.
@@ -16,17 +16,19 @@ import streamlit as st
 
 from core.asset_range import AssetRange, adjusted_note
 from core.clock import today_brasilia
+from core.config import config
 from core.date_validation import validate_date_range
 from core.periods import period_start_date
 from core.period_bar import SHORTCUTS, bar_caption, matching_shortcut, period_label, shortcut_dates
 
-PILLS, START, END = "_period_pills", "_start_date", "_end_date"
+PILLS, START, END, FREQUENCY = "_period_pills", "_start_date", "_end_date", "_frequency_select"
 
 CSS = (
     "<style>"
     "div[class*='st-key-'][class*='_faixa_periodo']{background:#FAF9F6;padding:10px 16px 6px!important;"
     "gap:.35rem!important;}"
-    "div[class*='_faixa_periodo'] [data-testid='stDateInput']{max-width:180px;}"
+    "div[class*='_faixa_periodo'] [data-testid='stDateInput'],"
+    "div[class*='_faixa_periodo'] [data-testid='stSelectbox']{max-width:180px;}"
     "</style>"
 )
 
@@ -38,10 +40,19 @@ def _on_date_change(key: str, today: date, rng: Optional[AssetRange]) -> None:
     state[key + PILLS] = matching_shortcut(start, end, today, rng) if start and end else None
 
 
-def render_period_bar(key: str, period: str, start: date, end: date, rng: Optional[AssetRange]) -> dict:
+def render_period_bar(
+    key: str,
+    period: str,
+    start: date,
+    end: date,
+    rng: Optional[AssetRange],
+    frequency: str,
+    frequency_key: Optional[str] = None,
+) -> dict:
     """
     Desenha a faixa onde estiver o cursor (o chamador escolhe o contêiner, logo abaixo do cabeçalho).
-    `period`, `start` e `end` são os valores guardados da página; devolve os escolhidos agora.
+    `period`, `start`, `end` e `frequency` são os valores guardados da página; devolve os escolhidos agora.
+    A frequência acompanha o período no topo da página desde 10/12/2026 (pedido do autor).
     """
     state = st.session_state
     today = today_brasilia()
@@ -59,7 +70,7 @@ def render_period_bar(key: str, period: str, start: date, end: date, rng: Option
     with st.container(border=True, key=f"{key}_faixa_periodo"):
         st.markdown(CSS, unsafe_allow_html=True)
         st.pills("Período", SHORTCUTS, key=key + PILLS, selection_mode="single")
-        col_de, col_ate, _ = st.columns([1, 1, 2.2])
+        col_de, col_ate, col_freq, _ = st.columns([1, 1, 1, 1.2])
         args = (key, today, rng)
         # Sem min_value/max_value: a recusa do próprio campo sai em inglês; os limites são conferidos
         # por validate_date_range, com mensagem em português (roteiro de 03/12/2026, S05).
@@ -67,6 +78,14 @@ def render_period_bar(key: str, period: str, start: date, end: date, rng: Option
             start = st.date_input("De", key=key + START, format="DD/MM/YYYY", on_change=_on_date_change, args=args)
         with col_ate:
             end = st.date_input("Até", key=key + END, format="DD/MM/YYYY", on_change=_on_date_change, args=args)
+        with col_freq:
+            options = list(config.FREQUENCIES)
+            chosen_frequency = st.selectbox(
+                "Frequência",
+                options=options,
+                index=options.index(frequency) if frequency in options else 0,
+                key=frequency_key or key + FREQUENCY,
+            )
         st.caption(bar_caption(start, end, shortcut, rng))
         if adjusted:
             st.warning(adjusted_note(rng, period_start_date(shortcut, today)))
@@ -76,4 +95,10 @@ def render_period_bar(key: str, period: str, start: date, end: date, rng: Option
             if not check.ok:
                 dates_valid = False
                 st.error(check.message)
-    return {"period": period_label(shortcut), "start_date": start, "end_date": end, "dates_valid": dates_valid}
+    return {
+        "period": period_label(shortcut),
+        "start_date": start,
+        "end_date": end,
+        "frequency": chosen_frequency,
+        "dates_valid": dates_valid,
+    }

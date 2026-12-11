@@ -40,3 +40,15 @@ def test_texto_sob_as_datas():
     assert sem_ativo.startswith("Escolhido: período personalizado, de 02/01/2020")
     serie = bar_caption(date(1950, 1, 1), HOJE, FULL_PERIOD, None)
     assert "da primeira data disponível de cada ativo a 10/12/2026" in serie and "1950" not in serie
+
+
+def test_frequencia_acompanha_o_periodo_no_topo_e_sai_da_barra_lateral():
+    """Pedido do autor (10/12/2026): a frequência fica na faixa do topo, ao lado das datas."""
+    from pathlib import Path
+
+    raiz = Path(__file__).resolve().parents[1]
+    faixa = (raiz / "app/ui/period_bar.py").read_text(encoding="utf-8")
+    barra = (raiz / "app/ui/sidebar.py").read_text(encoding="utf-8")
+    comparacao = (raiz / "app/views/comparacao_ativos.py").read_text(encoding="utf-8")
+    assert '"Frequência"' in faixa and "config.FREQUENCIES" in faixa
+    assert '"Frequência"' not in barra and '"Frequência"' not in comparacao

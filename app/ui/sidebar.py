@@ -4,7 +4,6 @@ import streamlit as st
 import streamlit.components.v1 as components
 
 from core.clock import today_brasilia
-from core.config import config
 from app.ui.data_cache import asset_date_range, download_active_data
 from app.ui.period_bar import render_period_bar
 from core.demo_mode import is_demo_mode
@@ -260,7 +259,7 @@ def render_asset_controls(
     inject_compact_sidebar_css()
     inject_compact_dropdown_script()
     # Faixa de período no topo da página (10/12/2026): a página chama esta função logo depois do cabeçalho,
-    # então o contêiner fica entre o título e o conteúdo; a barra lateral fica com o ativo e a frequência.
+    # então o contêiner fica entre o título e o conteúdo; a frequência vai junto, e a barra lateral fica com o ativo.
     period_area = st.container()
 
     with st.sidebar:
@@ -388,33 +387,13 @@ def render_asset_controls(
                 st.session_state.get("asset_start_date", period_start_date(DEFAULT_PERIOD, today_brasilia())),
                 st.session_state.get("asset_end_date", today_brasilia()),
                 rng,
+                st.session_state.get("asset_frequency", "Diário"),
+                f"{button_key}_frequency_select",
             )
         selected_period = chosen["period"]
+        frequency = chosen["frequency"]
         start_date, end_date = chosen["start_date"], chosen["end_date"]
         dates_valid = chosen["dates_valid"]
-
-        frequency_options = getattr(
-            config,
-            "FREQUENCIES",
-            ["Diário", "Semanal", "Mensal", "Semestral", "Anual"],
-        )
-
-        current_frequency = st.session_state.get(
-            "asset_frequency",
-            "Diário",
-        )
-
-        frequency = st.selectbox(
-            "Frequência",
-            options=frequency_options,
-            index=(
-                frequency_options.index(current_frequency)
-                if current_frequency in frequency_options
-                else 0
-            ),
-            key=f"{button_key}_frequency_select",
-            width="stretch",
-        )
 
         # Botão desabilitado sem ativo válido ou com intervalo de datas inválido
         is_disabled = (symbol == "") or not dates_valid
