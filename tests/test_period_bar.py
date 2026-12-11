@@ -77,3 +77,12 @@ def test_pagina_abre_com_a_analise_feita_em_outra_pagina():
     assert not follows_last_analysis(feita, feita, feita)
     assert not follows_last_analysis(None, None, feita)
     assert not follows_last_analysis(feita, None, ("VALE3.SA", date(2000, 1, 3), HOJE, "Diário"))
+
+
+def test_ativo_da_ultima_analise_entra_na_selecao_da_comparacao():
+    from core.period_bar import symbols_with
+
+    assert symbols_with("PETR4.SA", [], 5) == ["PETR4.SA"]
+    assert symbols_with("PETR4.SA", ["VALE3.SA"], 5) == ["PETR4.SA", "VALE3.SA"]
+    assert symbols_with("VALE3.SA", ["PETR4.SA", "VALE3.SA"], 5) == ["PETR4.SA", "VALE3.SA"]
+    assert symbols_with("A", ["B", "C", "D", "E", "F"], 5) == ["A", "B", "C", "D", "E"]

@@ -114,3 +114,43 @@ def test_indicadores_abre_com_a_analise_feita_na_analise_individual(monkeypatch)
     assert indicadores.session_state["indicators_load_button_last_params"] == individual.session_state[
         "asset_shared_params"
     ]
+
+
+def _analise_individual_carregada(periodo: str) -> AppTest:
+    individual = AppTest.from_file(str(APP / "views" / "analise_individual.py"), default_timeout=120)
+    individual.session_state["asset_group"] = "br_stocks"
+    individual.session_state["asset_symbol"] = "PETR4.SA"
+    individual.run()
+    individual.session_state["asset_load_button_period_pills"] = periodo
+    individual.sidebar.button(key="asset_load_button").click().run()
+    assert not individual.exception and individual.session_state["asset_loaded"]
+    return individual
+
+
+def test_comparacao_traz_ativo_periodo_e_frequencia_da_ultima_analise(monkeypatch):
+    """
+    Pedido do autor (10/12/2026): a Comparação abre com o ativo da última análise na seleção e com o mesmo
+    período e frequência; com dois ativos ou mais, a comparação já aparece feita.
+    """
+    monkeypatch.setenv("ARGOS_DEMO_MODE", "on")
+    individual = _analise_individual_carregada("3 anos")
+    shared = individual.session_state["asset_shared_params"]
+
+    comparacao = AppTest.from_file(str(APP / "views" / "comparacao_ativos.py"), default_timeout=120)
+    for chave in ("asset_group", "asset_symbol", "asset_period", "asset_start_date", "asset_end_date",
+                  "asset_frequency", "asset_shared_params"):
+        comparacao.session_state[chave] = individual.session_state[chave]
+    comparacao.session_state["comparison_symbols_input"] = "VALE3.SA"
+    comparacao.session_state["comparison_symbols_widget"] = ["VALE3.SA"]
+    comparacao.run()
+    assert not comparacao.exception, [e.message for e in comparacao.exception]
+    assert comparacao.session_state["comparison_symbols_widget"] == ["PETR4.SA", "VALE3.SA"]
+    assert comparacao.session_state["comparison_bar_period_pills"] == "3 anos"
+    assert comparacao.session_state["comparison_start_date"] == shared[1]
+    assert comparacao.session_state["comparison_frequency"] == shared[3]
+    assert comparacao.session_state["comparison_loaded"]
+
+    # Mudanças feitas na própria Comparação não são desfeitas na execução seguinte.
+    comparacao.session_state["comparison_bar_period_pills"] = "1 ano"
+    comparacao.run()
+    assert comparacao.session_state["comparison_bar_period_pills"] == "1 ano"

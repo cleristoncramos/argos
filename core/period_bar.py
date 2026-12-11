@@ -78,3 +78,13 @@ def follows_last_analysis(shared: Optional[tuple], last: Optional[tuple], curren
     a página mostra exatamente os parâmetros compartilhados e ainda não os carregou.
     """
     return shared is not None and tuple(current) == tuple(shared) and (last is None or tuple(last) != tuple(shared))
+
+
+def symbols_with(symbol: str, symbols: list[str], limit: int) -> list[str]:
+    """
+    Seleção da Comparação com o ativo da última análise (pedido do autor, 10/12/2026): ele entra em
+    primeiro lugar, sem repetir; passando do limite, sai o último da seleção anterior.
+    """
+    if symbol in symbols:
+        return list(symbols)
+    return [symbol, *symbols][:limit]

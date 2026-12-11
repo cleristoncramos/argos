@@ -19,7 +19,8 @@ import streamlit as st
 from app.ui.brand import page_icon
 from app.ui.page_header import render_page_header
 from app.ui.period_bar import render_period_bar
-from core.period_bar import needs_reload
+from app.ui.sidebar import SHARED_PARAMS_KEY
+from core.period_bar import needs_reload, symbols_with
 from app.ui.charts import apply_custom_layout
 from app.ui.chart_guide import render_chart_guide
 from app.ui.asset_cards import render_selected_asset_cards
@@ -141,6 +142,7 @@ COMPARISON_GROUP_WIDGET_KEY = "comparison_group_widget"
 COMPARISON_SUBCLASS_WIDGET_KEY = "comparison_subclass_widget"
 COMPARISON_MARKET_WIDGET_KEY = "comparison_market_widget"
 COMPARISON_SYMBOLS_WIDGET_KEY = "comparison_symbols_widget"
+COMPARISON_BAR_KEY = "comparison_bar"
 COMPARISON_CUSTOM_INPUT_KEY = "comparison_custom_ticker_input"
 COMPARISON_COMMON_PERIOD_KEY = "comparison_common_period_widget"
 
@@ -304,6 +306,35 @@ def initialize_comparison_state() -> None:
     for key, value in defaults.items():
         if key not in st.session_state:
             st.session_state[key] = value
+
+
+def follow_asset_analysis() -> bool:
+    """
+    Ao abrir a Comparação depois de uma análise feita nas páginas de um ativo, traz o ativo (incluído na
+    seleção), o período e a frequência dela (pedido do autor, 10/12/2026). Só age uma vez por análise nova,
+    para não desfazer o que o usuário mudar aqui. Devolve True quando a seleção tem ativos para comparar.
+    """
+    state = st.session_state
+    shared = state.get(SHARED_PARAMS_KEY)
+    if shared is None or state.get("comparison_synced_shared") == shared:
+        return False
+    state["comparison_synced_shared"] = shared
+    symbol, start, end, frequency = shared
+    state[COMPARISON_PERIOD_STATE_KEY] = state.get("asset_period", state[COMPARISON_PERIOD_STATE_KEY])
+    state[COMPARISON_START_DATE_STATE_KEY] = start
+    state[COMPARISON_END_DATE_STATE_KEY] = end
+    state[COMPARISON_FREQUENCY_STATE_KEY] = frequency
+    state[COMPARISON_FREQUENCY_WIDGET_KEY] = frequency
+    # A faixa do topo refaz atalho e datas a partir do estado acima.
+    for suffix in ("_period_pills", "_start_date", "_end_date"):
+        state.pop(COMPARISON_BAR_KEY + suffix, None)
+    symbols = symbols_with(symbol, list(state.get(COMPARISON_SYMBOLS_WIDGET_KEY, [])), MAX_COMPARED)
+    state[COMPARISON_SYMBOLS_WIDGET_KEY] = symbols
+    state[COMPARISON_SYMBOLS_STATE_KEY] = ",".join(symbols)
+    if state.get(COMPARISON_GROUP_STATE_KEY) is None and state.get("asset_group"):
+        state[COMPARISON_GROUP_STATE_KEY] = state["asset_group"]
+        state[COMPARISON_GROUP_WIDGET_KEY] = state["asset_group"]
+    return len(symbols) >= 2
 
 
 # ==========================================================
@@ -657,6 +688,7 @@ st.set_page_config(
 
 initialize_asset_state()
 initialize_comparison_state()
+follow_load = follow_asset_analysis()
 
 render_page_header(
     "views/comparacao_ativos.py",
@@ -668,7 +700,6 @@ render_page_header(
 # Parâmetros da comparação
 # ==========================================================
 # Faixa de período logo abaixo do cabeçalho (10/12/2026); o resto dos parâmetros fica na barra lateral.
-COMPARISON_BAR_KEY = "comparison_bar"
 period_area = st.container()
 
 with st.sidebar:
@@ -860,7 +891,7 @@ with st.sidebar:
         use_container_width=True
     )
     # Depois de salvar novos padrões em Configurações, a comparação já feita é refeita.
-    if st.session_state.pop(COMPARISON_AUTOLOAD_KEY, False):
+    if st.session_state.pop(COMPARISON_AUTOLOAD_KEY, False) or follow_load:
         load_comparison = True
     # Período ou frequência trocados na faixa do topo refazem a comparação já feita (10/12/2026).
     comparison_params = (
