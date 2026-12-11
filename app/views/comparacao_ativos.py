@@ -18,6 +18,7 @@ import streamlit as st
 
 from app.ui.brand import page_icon
 from app.ui.page_header import render_page_header
+from app.ui.period_bar import render_period_bar
 from app.ui.charts import apply_custom_layout
 from app.ui.chart_guide import render_chart_guide
 from app.ui.asset_cards import render_selected_asset_cards
@@ -86,10 +87,7 @@ from core.disclaimers import NON_DETERMINISM_WARNING
 from core.exports import csv_filename, dataframe_to_csv_bytes, with_sharpe_parameters
 from core.llm_builders import comparison_context
 from core.formatters import format_number_br
-from core.periods import (
-    PERIOD_OPTIONS,
-    period_start_date,
-)
+from core.periods import period_start_date
 from core.risk_metrics import build_risk_summary, calculate_drawdown
 from core.seasonality import SEASONALITY_METHOD_TEXT, compare_monthly_averages, seasonal_source
 from core.trend import (
@@ -673,6 +671,10 @@ render_page_header(
 # ==========================================================
 # Parâmetros da comparação
 # ==========================================================
+# Faixa de período logo abaixo do cabeçalho (10/12/2026); o resto dos parâmetros fica na barra lateral.
+COMPARISON_BAR_KEY = "comparison_bar"
+period_area = st.container()
+
 with st.sidebar:
     inject_compact_sidebar_css()
     inject_compact_dropdown_script()
@@ -817,35 +819,19 @@ with st.sidebar:
 
     st.divider()
 
-    st.selectbox(
-        "Período",
-        options=PERIOD_OPTIONS,
-        key=COMPARISON_PERIOD_WIDGET_KEY,
-        on_change=sync_comparison_period,
-    )
-
-    selected_period = st.session_state[COMPARISON_PERIOD_STATE_KEY]
-    today = today_brasilia()
-
-    if selected_period == "Personalizado":
-        st.date_input(
-            "Data inicial",
-            format="DD/MM/YYYY",
-            key=COMPARISON_START_DATE_WIDGET_KEY,
-            on_change=sync_comparison_start_date,
+    # Faixa de período no topo da página (10/12/2026), sem limite por ativo: cada ativo comparado tem o
+    # seu histórico, e a opção "Comparar apenas o período comum" corta todos no intervalo em comum.
+    with period_area:
+        chosen_period = render_period_bar(
+            COMPARISON_BAR_KEY,
+            st.session_state[COMPARISON_PERIOD_STATE_KEY],
+            st.session_state[COMPARISON_START_DATE_STATE_KEY],
+            st.session_state[COMPARISON_END_DATE_STATE_KEY],
+            None,
         )
-
-        st.date_input(
-            "Data final",
-            format="DD/MM/YYYY",
-            key=COMPARISON_END_DATE_WIDGET_KEY,
-            on_change=sync_comparison_end_date,
-        )
-    else:
-        st.session_state[COMPARISON_START_DATE_STATE_KEY] = period_start_date(
-            selected_period, today
-        )
-        st.session_state[COMPARISON_END_DATE_STATE_KEY] = today
+    st.session_state[COMPARISON_PERIOD_STATE_KEY] = chosen_period["period"]
+    st.session_state[COMPARISON_START_DATE_STATE_KEY] = chosen_period["start_date"]
+    st.session_state[COMPARISON_END_DATE_STATE_KEY] = chosen_period["end_date"]
 
     st.selectbox(
         "Frequência",
@@ -878,6 +864,7 @@ with st.sidebar:
         "📊 Comparar ativos",
         type="primary",
         key="comparison_load_button",
+        disabled=not chosen_period["dates_valid"],
         use_container_width=True
     )
     # Depois de salvar novos padrões em Configurações, a comparação já feita é refeita.

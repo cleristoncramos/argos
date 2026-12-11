@@ -68,6 +68,7 @@ def test_start_before_asset_history_is_rejected_in_portuguese():
 def test_sidebar_date_fields_have_no_streamlit_limits():
     from pathlib import Path
 
-    sidebar = (Path(__file__).resolve().parents[1] / "app/ui/sidebar.py").read_text(encoding="utf-8")
-    assert "max_value=today" not in sidebar
-    assert "validate_date_range(start_date, end_date, today, earliest=min_date)" in sidebar
+    # Desde 10/12/2026 as datas ficam na faixa de período no topo da página (app/ui/period_bar.py).
+    bar = (Path(__file__).resolve().parents[1] / "app/ui/period_bar.py").read_text(encoding="utf-8")
+    assert "max_value=" not in bar and "min_value=" not in bar
+    assert "validate_date_range(start, end, today, earliest=rng.first if rng is not None else None)" in bar

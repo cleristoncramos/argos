@@ -151,7 +151,7 @@ Item A1 do plano de ampliação, aprovado em 24/10/2026. A tabela fica na Análi
   - Em "Neste ano", é 31/12 do ano anterior.
 - **Valor inicial.** É o último fechamento na data-alvo ou antes dela.
   - Se a base começa depois da data-alvo, mas até 31 dias depois (7 dias para janelas menores que 1 ano), usa o primeiro fechamento disponível e marca a data com **\***, de "início ajustado".
-  - Os atalhos de período da barra lateral começam no mesmo dia de hoje, N anos atrás (desde 03/12/2026; antes, no primeiro dia do mês seguinte, o que deixava quase um mês de fora). A tolerância de 31 dias cobre o início em fim de semana ou feriado e períodos personalizados próximos da data-alvo.
+  - Os atalhos de período (na barra lateral até 10/12/2026; desde então na faixa no topo da página) começam no mesmo dia de hoje, N anos atrás (desde 03/12/2026; antes, no primeiro dia do mês seguinte, o que deixava quase um mês de fora). A tolerância de 31 dias cobre o início em fim de semana ou feriado e períodos personalizados próximos da data-alvo.
   - Fora da tolerância, a janela fica indisponível ("—").
 - **Variação acumulada.** `valor final / valor inicial − 1`.
 - **Taxa equivalente ao ano.**

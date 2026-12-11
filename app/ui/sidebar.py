@@ -6,15 +6,9 @@ import streamlit.components.v1 as components
 from core.clock import today_brasilia
 from core.config import config
 from app.ui.data_cache import asset_date_range, download_active_data
-from core.asset_range import adjusted_note, clamp_period, range_caption
+from app.ui.period_bar import render_period_bar
 from core.demo_mode import is_demo_mode
-from core.date_validation import validate_date_range
-from core.periods import (
-    DEFAULT_PERIOD,
-    FULL_PERIOD,
-    PERIOD_OPTIONS,
-    period_start_date,
-)
+from core.periods import DEFAULT_PERIOD, period_start_date
 from core.ticker_input import validate_ticker
 from app.ui.catalog_state import active_catalog, find_asset, group_label
 from app.ui.state import AUTOLOAD_KEY, consume_reload
@@ -265,6 +259,9 @@ def render_asset_controls(
     """Renderiza os controles compactos da barra lateral."""
     inject_compact_sidebar_css()
     inject_compact_dropdown_script()
+    # Faixa de período no topo da página (10/12/2026): a página chama esta função logo depois do cabeçalho,
+    # então o contêiner fica entre o título e o conteúdo; a barra lateral fica com o ativo e a frequência.
+    period_area = st.container()
 
     with st.sidebar:
         st.header(title)
@@ -380,73 +377,21 @@ def render_asset_controls(
         else:
             symbol = _render_ticker_input(button_key)
 
-        # Período disponível do ativo, já na escolha (reunião de 10/11/2026, DL2-B).
+        # Período disponível do ativo, já na escolha (reunião de 10/11/2026, DL2-B). Ele limita as datas
+        # da faixa de período, que fica no topo da página desde 10/12/2026 (app/ui/period_bar.py).
         rng = asset_date_range(symbol) if symbol else None
-        if rng is not None:
-            st.caption(range_caption(rng))
 
-        st.divider()
-
-        current_period = st.session_state.get(
-            "asset_period",
-            DEFAULT_PERIOD,
-        )
-
-        selected_period = st.selectbox(
-            "Período",
-            options=PERIOD_OPTIONS,
-            index=(
-                PERIOD_OPTIONS.index(current_period)
-                if current_period in PERIOD_OPTIONS
-                else PERIOD_OPTIONS.index(DEFAULT_PERIOD)
-            ),
-            key=f"{button_key}_period_select",
-            width="stretch",
-        )
-
-        today = today_brasilia()
-
-        if selected_period == "Personalizado":
-            # Com o período do ativo conhecido, as datas ficam limitadas a ele.
-            min_date = rng.first if rng is not None else None
-            default_start = st.session_state.get(
-                "asset_start_date",
-                period_start_date(DEFAULT_PERIOD, today),
+        with period_area:
+            chosen = render_period_bar(
+                button_key,
+                st.session_state.get("asset_period", DEFAULT_PERIOD),
+                st.session_state.get("asset_start_date", period_start_date(DEFAULT_PERIOD, today_brasilia())),
+                st.session_state.get("asset_end_date", today_brasilia()),
+                rng,
             )
-            default_end = st.session_state.get("asset_end_date", today)
-            if min_date is not None:
-                default_start = min(max(default_start, min_date), today)
-                default_end = min(max(default_end, min_date), today)
-            # Sem min_value/max_value: a recusa do próprio campo aparece em inglês. Os limites são
-            # conferidos por validate_date_range, com mensagem em português e botão desabilitado (S05).
-            start_date = st.date_input(
-                "Data inicial",
-                value=default_start,
-                format="DD/MM/YYYY",
-                key=f"{button_key}_start_date",
-            )
-
-            end_date = st.date_input(
-                "Data final",
-                value=default_end,
-                format="DD/MM/YYYY",
-                key=f"{button_key}_end_date",
-            )
-        else:
-            end_date = today
-            requested_start = period_start_date(selected_period, today)
-            start_date, end_date, adjusted = clamp_period(requested_start, end_date, rng)
-            # Na série completa o início é o primeiro dado do ativo: não há o que avisar.
-            if adjusted and selected_period != FULL_PERIOD:
-                st.warning(adjusted_note(rng, requested_start))
-
-        # Valida o intervalo digitado; períodos predefinidos já são válidos
-        dates_valid = True
-        if selected_period == "Personalizado":
-            date_check = validate_date_range(start_date, end_date, today, earliest=min_date)
-            if not date_check.ok:
-                dates_valid = False
-                st.error(date_check.message)
+        selected_period = chosen["period"]
+        start_date, end_date = chosen["start_date"], chosen["end_date"]
+        dates_valid = chosen["dates_valid"]
 
         frequency_options = getattr(
             config,

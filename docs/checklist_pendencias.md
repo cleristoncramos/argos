@@ -691,4 +691,5 @@ Onze itens já concluídos estavam abertos e foram fechados, cada um com o motiv
 
 - [x] Período padrão passa a ser a **série completa** (da primeira à última data do ativo), no clique do mosaico, nas páginas e em Configurações; os atalhos de 1, 3, 5 e 10 anos e o Personalizado continuam para reduzir. Sugestão dos colegas, decidida pelo autor em 10/12/2026
 - [ ] **Levar ao orientador:** o clique no mosaico com 5 anos tinha sido pedido dele (16/11/2026); confirmar a troca pela série completa
-- [ ] Seletor de período no topo da página, junto às datas, em vez da barra lateral: protótipo para o autor e o orientador decidirem (o plano de 10/11/2026 previa o período por ativo no menu lateral)
+- [x] Seletor de período no topo da página, junto às datas, em vez da barra lateral: protótipo aprovado pelo autor e aplicado nas 5 páginas de análise em 10/12/2026 (atalhos em pílulas e datas "De"/"Até" sempre visíveis)
+- [ ] **Levar ao orientador:** o plano de 10/11/2026 previa o período por ativo no menu lateral; confirmar a mudança para o topo da página

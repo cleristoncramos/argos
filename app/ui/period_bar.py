@@ -1,0 +1,79 @@
+"""
+Faixa de período no topo das páginas de análise (pedido do autor, 10/12/2026): atalhos em pílulas e as
+datas "De" e "Até" lado a lado, logo abaixo do título. Substitui a lista "Período" da barra lateral, que
+ficou só com o ativo, a frequência e o botão de carregar. Regras em core/period_bar.py.
+
+As datas seguem o atalho marcado a cada execução (trocar de ativo refaz a série completa, por exemplo);
+digitar uma data desmarca o atalho, a não ser que as datas coincidam com outro.
+"""
+
+from __future__ import annotations
+
+from datetime import date
+from typing import Optional
+
+import streamlit as st
+
+from core.asset_range import AssetRange, adjusted_note
+from core.clock import today_brasilia
+from core.date_validation import validate_date_range
+from core.periods import period_start_date
+from core.period_bar import SHORTCUTS, bar_caption, matching_shortcut, period_label, shortcut_dates
+
+PILLS, START, END = "_period_pills", "_start_date", "_end_date"
+
+CSS = (
+    "<style>"
+    "div[class*='st-key-'][class*='_faixa_periodo']{background:#FAF9F6;padding:10px 16px 6px!important;"
+    "gap:.35rem!important;}"
+    "div[class*='_faixa_periodo'] [data-testid='stDateInput']{max-width:180px;}"
+    "</style>"
+)
+
+
+def _on_date_change(key: str, today: date, rng: Optional[AssetRange]) -> None:
+    """Data digitada: fica marcado o atalho que bate com as duas datas, ou nenhum (personalizado)."""
+    state = st.session_state
+    start, end = state.get(key + START), state.get(key + END)
+    state[key + PILLS] = matching_shortcut(start, end, today, rng) if start and end else None
+
+
+def render_period_bar(key: str, period: str, start: date, end: date, rng: Optional[AssetRange]) -> dict:
+    """
+    Desenha a faixa onde estiver o cursor (o chamador escolhe o contêiner, logo abaixo do cabeçalho).
+    `period`, `start` e `end` são os valores guardados da página; devolve os escolhidos agora.
+    """
+    state = st.session_state
+    today = today_brasilia()
+    if key + PILLS not in state:
+        state[key + PILLS] = period if period in SHORTCUTS else None
+    shortcut = state[key + PILLS]
+    adjusted = False
+    if shortcut:
+        start, end, adjusted = shortcut_dates(shortcut, today, rng)
+        state[key + START], state[key + END] = start, end
+    else:
+        state.setdefault(key + START, start)
+        state.setdefault(key + END, end)
+
+    with st.container(border=True, key=f"{key}_faixa_periodo"):
+        st.markdown(CSS, unsafe_allow_html=True)
+        st.pills("Período", SHORTCUTS, key=key + PILLS, selection_mode="single")
+        col_de, col_ate, _ = st.columns([1, 1, 2.2])
+        args = (key, today, rng)
+        # Sem min_value/max_value: a recusa do próprio campo sai em inglês; os limites são conferidos
+        # por validate_date_range, com mensagem em português (roteiro de 03/12/2026, S05).
+        with col_de:
+            start = st.date_input("De", key=key + START, format="DD/MM/YYYY", on_change=_on_date_change, args=args)
+        with col_ate:
+            end = st.date_input("Até", key=key + END, format="DD/MM/YYYY", on_change=_on_date_change, args=args)
+        st.caption(bar_caption(start, end, shortcut, rng))
+        if adjusted:
+            st.warning(adjusted_note(rng, period_start_date(shortcut, today)))
+        dates_valid = True
+        if not shortcut:
+            check = validate_date_range(start, end, today, earliest=rng.first if rng is not None else None)
+            if not check.ok:
+                dates_valid = False
+                st.error(check.message)
+    return {"period": period_label(shortcut), "start_date": start, "end_date": end, "dates_valid": dates_valid}

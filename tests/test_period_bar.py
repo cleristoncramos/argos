@@ -1,0 +1,42 @@
+"""Faixa de período no topo das páginas (10/12/2026): atalhos, datas e o texto sob elas."""
+
+from datetime import date
+
+from core.asset_range import AssetRange
+from core.period_bar import HINT, SHORTCUTS, bar_caption, matching_shortcut, period_label, shortcut_dates
+from core.periods import CUSTOM_PERIOD, FULL_PERIOD
+
+HOJE = date(2026, 12, 10)
+RNG = AssetRange(date(2014, 9, 17), date(2026, 12, 9))
+NOVO = AssetRange(date(2024, 6, 3), date(2026, 12, 9))
+
+
+def test_atalhos_sao_os_periodos_sem_o_personalizado():
+    assert SHORTCUTS == ["1 ano", "3 anos", "5 anos", "10 anos", FULL_PERIOD]
+    assert CUSTOM_PERIOD not in SHORTCUTS
+
+
+def test_atalho_preenche_as_datas_e_respeita_o_historico():
+    assert shortcut_dates("1 ano", HOJE, None) == (date(2025, 12, 10), HOJE, False)
+    inicio, fim, ajustado = shortcut_dates(FULL_PERIOD, HOJE, RNG)
+    assert inicio == RNG.first and not ajustado
+    inicio, _, ajustado = shortcut_dates("5 anos", HOJE, NOVO)
+    assert inicio == NOVO.first and ajustado
+
+
+def test_datas_digitadas_marcam_o_atalho_que_coincide_ou_nenhum():
+    inicio, fim, _ = shortcut_dates("3 anos", HOJE, RNG)
+    assert matching_shortcut(inicio, fim, HOJE, RNG) == "3 anos"
+    assert matching_shortcut(date(2020, 1, 2), fim, HOJE, RNG) is None
+    assert period_label("3 anos") == "3 anos"
+    assert period_label(None) == CUSTOM_PERIOD
+
+
+def test_texto_sob_as_datas():
+    texto = bar_caption(date(2023, 12, 10), HOJE, "3 anos", RNG)
+    assert texto.startswith("📅 Dados disponíveis de 17/09/2014 a 09/12/2026")
+    assert "escolhido: 3 anos, de 10/12/2023 a 10/12/2026" in texto and texto.endswith(HINT)
+    sem_ativo = bar_caption(date(2020, 1, 2), HOJE, None, None)
+    assert sem_ativo.startswith("Escolhido: período personalizado, de 02/01/2020")
+    serie = bar_caption(date(1950, 1, 1), HOJE, FULL_PERIOD, None)
+    assert "da primeira data disponível de cada ativo a 10/12/2026" in serie and "1950" not in serie

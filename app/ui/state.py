@@ -94,7 +94,9 @@ def initialize_comparison_state() -> None:
 # consome esta marca e carrega a análise como se o botão tivesse sido clicado.
 AUTOLOAD_KEY = "asset_autoload"
 INDIVIDUAL_BUTTON_KEY = "asset_load_button"
-_SIDEBAR_WIDGETS = ("_input_mode", "_group_select", "_asset_select", "_period_select", "_frequency_select")
+# "_period_pills", "_start_date" e "_end_date": faixa de período no topo da página (10/12/2026).
+_SIDEBAR_WIDGETS = ("_input_mode", "_group_select", "_asset_select", "_period_select", "_period_pills",
+                    "_start_date", "_end_date", "_frequency_select")
 
 
 def queue_individual_analysis(asset: dict, period: str, frequency: str) -> None:
@@ -125,10 +127,13 @@ ASSET_PAGES_LOADED = {
     "simulation_load_button": "simulation_loaded",
 }
 ASSET_BUTTON_KEYS = tuple(ASSET_PAGES_LOADED)
-_PERIOD_WIDGETS = ("_period_select", "_frequency_select", "_start_date", "_end_date")
+_PERIOD_WIDGETS = ("_period_select", "_period_pills", "_frequency_select", "_start_date", "_end_date")
 # Seletores da Comparação e campos de taxa que guardam o último valor digitado.
 _RATE_AND_COMPARISON_WIDGETS = (
     "comparison_period_widget",
+    "comparison_bar_period_pills",
+    "comparison_bar_start_date",
+    "comparison_bar_end_date",
     "comparison_start_date_widget",
     "comparison_end_date_widget",
     "comparison_frequency_widget",
