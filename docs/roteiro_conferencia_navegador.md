@@ -29,7 +29,7 @@ Anote a versão: **3.0.5**, com `[nan, nan, nan]` (conferido em 03/12/2026)
 
 Registre o resultado em cada linha. "Esperado" descreve o comportamento correto; qualquer diferença deve ser anotada como **Falhou**, com o que apareceu.
 
-**Nota (10/12/2026):** desde esta data, o período e a frequência ficam numa faixa no topo de cada página, e "Personalizado" corresponde a digitar as datas "De" e "Até" nessa faixa. Os cenários S04–S06 foram executados em 03/12/2026 com o período na barra lateral e reaplicados na faixa do topo em 10/12/2026 (BTC-USD, app local, 1440 px).
+**Nota (10/12/2026):** desde esta data, o período e a frequência ficam numa faixa no topo de cada página, e "Personalizado" corresponde a digitar as datas "De" e "Até" nessa faixa. Os cenários S04–S06 foram executados em 03/12/2026 com o período na barra lateral e reaplicados na faixa do topo em 10/12/2026 (BTC-USD, 1440 px), no app local e, depois da correção do S04, no Streamlit Cloud, com o mesmo resultado.
 
 | ID | Página | Passos | Esperado | Resultado |
 | --- | --- | --- | --- | --- |
