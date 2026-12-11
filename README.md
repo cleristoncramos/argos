@@ -107,7 +107,7 @@ O menu principal tem os seis módulos de análise. As páginas Configurações e
 
 - Escolha guiada por **grupo de ativos** ou digitação livre do **ticker**, com validação do formato e da existência na fonte.
 - Assim que o ativo é escolhido, a barra mostra o **período disponível** ("Dados disponíveis de … a …"), e o seletor de datas fica limitado a esse período.
-- **Faixa de período no topo da página**, logo abaixo do título: atalhos em pílulas (1, 3, 5 e 10 anos e série completa, o padrão) as datas "De" e "Até" sempre visíveis e, ao lado delas, a frequência; digitar outras datas forma um intervalo personalizado. Com a análise já carregada, trocar o período ou a frequência refaz a análise na hora, sem clicar no botão. A barra lateral fica com o ativo e o botão de carregar. Se um atalho começa antes do primeiro dado do ativo, o início é ajustado automaticamente e um aviso explica o ajuste.
+- **Faixa de período no topo da página**, logo abaixo do título: atalhos em pílulas (1, 3, 5 e 10 anos e série completa, o padrão) as datas "De" e "Até" sempre visíveis e a frequência, todos na mesma linha (em telas estreitas, datas e frequência descem juntas para baixo dos atalhos); digitar outras datas forma um intervalo personalizado. Com a análise já carregada, trocar o período ou a frequência refaz a análise na hora, sem clicar no botão. A barra lateral fica com o ativo e o botão de carregar. Se um atalho começa antes do primeiro dado do ativo, o início é ajustado automaticamente e um aviso explica o ajuste.
 - Frequência diária, semanal, mensal, semestral ou anual.
 - A análise só é refeita quando o usuário clica no botão de carregar ("consulta confirmada"); mudar um controle não altera a análise que está na tela.
 

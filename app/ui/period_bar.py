@@ -27,8 +27,14 @@ CSS = (
     "<style>"
     "div[class*='st-key-'][class*='_faixa_periodo']{background:#FAF9F6;padding:10px 16px 6px!important;"
     "gap:.35rem!important;}"
-    "div[class*='_faixa_periodo'] [data-testid='stDateInput'],"
-    "div[class*='_faixa_periodo'] [data-testid='stSelectbox']{max-width:180px;}"
+    # Uma linha quando cabe. Sem espaço, o bloco "De | Até | Frequência" desce inteiro para baixo dos atalhos,
+    # em vez de cobri-los ou de se partir ao meio. O bloco externo é o que contém outro bloco de colunas.
+    "div[class*='_faixa_periodo'] [data-testid='stHorizontalBlock']:has([data-testid='stHorizontalBlock'])"
+    "{flex-wrap:wrap;row-gap:.5rem;}"
+    "div[class*='_faixa_periodo'] [data-testid='stHorizontalBlock']:has([data-testid='stHorizontalBlock'])"
+    ">[data-testid='stColumn']:first-child{min-width:400px;}"
+    "div[class*='_faixa_periodo'] [data-testid='stHorizontalBlock']:has([data-testid='stHorizontalBlock'])"
+    ">[data-testid='stColumn']:last-child{min-width:390px;}"
     "</style>"
 )
 
@@ -69,8 +75,12 @@ def render_period_bar(
 
     with st.container(border=True, key=f"{key}_faixa_periodo"):
         st.markdown(CSS, unsafe_allow_html=True)
-        st.pills("Período", SHORTCUTS, key=key + PILLS, selection_mode="single")
-        col_de, col_ate, col_freq, _ = st.columns([1, 1, 1, 1.2])
+        # Uma linha só (pedido do autor, 10/12/2026): atalhos, "De", "Até" e frequência lado a lado.
+        col_pills, col_campos = st.columns([1.3, 1], vertical_alignment="bottom")
+        with col_pills:
+            st.pills("Período", SHORTCUTS, key=key + PILLS, selection_mode="single")
+        with col_campos:
+            col_de, col_ate, col_freq = st.columns(3)
         args = (key, today, rng)
         # Sem min_value/max_value: a recusa do próprio campo sai em inglês; os limites são conferidos
         # por validate_date_range, com mensagem em português (roteiro de 03/12/2026, S05).
