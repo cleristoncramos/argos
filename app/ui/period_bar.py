@@ -29,12 +29,16 @@ CSS = (
     "gap:.35rem!important;}"
     # Uma linha quando cabe. Sem espaço, o bloco "De | Até | Frequência" desce inteiro para baixo dos atalhos,
     # em vez de cobri-los ou de se partir ao meio. O bloco externo é o que contém outro bloco de colunas.
+    # As larguras mínimas usam min(…, 100%) para não passar da tela do celular, e as pílulas quebram
+    # linha em vez de rolar de lado (a rolagem escondia "1 ano" à esquerda).
     "div[class*='_faixa_periodo'] [data-testid='stHorizontalBlock']:has([data-testid='stHorizontalBlock'])"
     "{flex-wrap:wrap;row-gap:.5rem;}"
     "div[class*='_faixa_periodo'] [data-testid='stHorizontalBlock']:has([data-testid='stHorizontalBlock'])"
-    ">[data-testid='stColumn']:first-child{min-width:400px;}"
+    ">[data-testid='stColumn']:first-child{min-width:min(400px,100%);}"
     "div[class*='_faixa_periodo'] [data-testid='stHorizontalBlock']:has([data-testid='stHorizontalBlock'])"
-    ">[data-testid='stColumn']:last-child{min-width:390px;}"
+    ">[data-testid='stColumn']:last-child{min-width:min(390px,100%);}"
+    "div[class*='_faixa_periodo'] [data-testid='stButtonGroup']>div"
+    "{flex-wrap:wrap;overflow-x:visible;row-gap:.4rem;}"
     "</style>"
 )
 

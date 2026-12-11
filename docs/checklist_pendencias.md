@@ -152,7 +152,7 @@ Decisões já tomadas (registro):
 - [~] Reduzir poluição visual — em 10/12/2026 saíram o "Período solicitado" do quadro dos dados e a repetição do período sob as datas
 - [~] Evitar DataFrames brutos sem interpretação
 - [~] Padronizar cores (retorno positivo/negativo) e casas decimais — separadores brasileiros nos gráficos entregues em 07/10; cores ainda duplicadas entre `core/visualizations.py` e `app/ui/colors.py`
-- [~] Melhorar responsividade da sidebar — em 10/12/2026 o período e a frequência saíram da barra lateral para a faixa no topo, e a barra ficou mais curta; falta conferir em tela de celular
+- [x] Melhorar responsividade da sidebar — em 10/12/2026 o período e a frequência saíram da barra lateral para a faixa no topo, e a barra ficou mais curta; a faixa foi conferida e ajustada em tela de celular (375 px) no mesmo dia
 
 ### 12. Componentização
 - [x] Card de métrica reutilizável
@@ -707,4 +707,4 @@ Origem e decisões em `docs/pibiti/decisoes_orientador.md` ("Período e frequên
 - [ ] **Levar ao orientador:** confirmar o período e a frequência no topo da página (o plano de 10/11/2026 previa o período por ativo no menu lateral)
 - [x] Conferido no Streamlit Cloud (10/12/2026, 1440 px): mosaico abre a PETR4 na série completa; "3 anos" e "Mensal" refazem a análise na hora; Indicadores Técnicos, Risco e Retorno e Simulação de Aportes abrem já carregados com 3 anos e mensal; a Comparação abre com a PETR4, 3 anos e mensal, compara com a VALE3 e refaz ao trocar para 5 anos; sem erros
 - [ ] Reaplicar os cenários S04–S06 do roteiro de conferência (`docs/roteiro_conferencia_navegador.md`), escritos para o período na barra lateral
-- [ ] Conferir a faixa do topo em tela de celular (testada em 1100 e 1440 px de largura)
+- [x] Conferida em tela de celular (10/12/2026, 375 px): no Cloud, a pílula "Série completa" e os campos De, Até e Frequência passavam da borda da tela, e as pílulas rolavam de lado, escondendo "1 ano". Corrigido: as larguras mínimas não passam da tela e as pílulas quebram linha. Conferido também em 768, 1100 e 1440 px, e "3 anos" refaz a análise no celular

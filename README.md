@@ -110,7 +110,7 @@ O menu principal tem os seis módulos de análise. As páginas Configurações e
 
 ### Período e frequência (faixa no topo da página)
 
-- Logo abaixo do título, numa linha só: **atalhos** em pílulas (1, 3, 5 e 10 anos e **série completa**, o padrão), as datas **"De" e "Até"**, sempre visíveis, e a **frequência** (diária, semanal, mensal, semestral ou anual). Em telas estreitas, datas e frequência descem juntas para baixo dos atalhos.
+- Logo abaixo do título, numa linha só: **atalhos** em pílulas (1, 3, 5 e 10 anos e **série completa**, o padrão), as datas **"De" e "Até"**, sempre visíveis, e a **frequência** (diária, semanal, mensal, semestral ou anual). Em telas estreitas, datas e frequência descem juntas para baixo dos atalhos; no celular, as pílulas quebram linha e os campos ficam um embaixo do outro.
 - Um atalho preenche as datas; digitar outras datas forma um intervalo personalizado (nenhum atalho fica marcado). As datas digitadas são conferidas com mensagens em português: a inicial antes da final, a final não no futuro e a inicial não antes do primeiro dado do ativo.
 - Abaixo das datas, uma linha mostra só os **dados disponíveis** do ativo ("Dados disponíveis de … a …"). Se um atalho começa antes do primeiro dado, o início é ajustado e um aviso explica o ajuste.
 - **Análise sempre atualizada:**
