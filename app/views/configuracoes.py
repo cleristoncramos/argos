@@ -228,9 +228,9 @@ with tab_defaults:
         "Comparação de Ativos. Com 0,00, o Sharpe não desconta nenhum rendimento sem risco; para usar uma "
         "taxa de 10% ao ano, por exemplo, informe 10,00.\n\n"
         "**Salvar padrões** aplica os valores a todas as páginas: uma análise já carregada é refeita "
-        "com eles quando você volta a ela. **Voltar aos padrões do Argos** restaura 5 anos, frequência "
-        "diária e 0,00% ao ano. A logomarca clicada na página inicial abre sempre com 5 anos e "
-        "frequência diária."
+        "com eles quando você volta a ela. **Voltar aos padrões do Argos** restaura a série completa, "
+        "frequência diária e 0,00% ao ano. A logomarca clicada na página inicial abre sempre com a série "
+        "completa e frequência diária."
     )
     defaults = analysis_defaults()
     with st.form("form_padroes_analise"):

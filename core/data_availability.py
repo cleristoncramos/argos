@@ -10,6 +10,7 @@ import pandas as pd
 
 from core.config import LONG_FREQUENCIES
 from core.data_processor import period_end
+from core.periods import is_full_series
 
 MIN_OBSERVATIONS = 2            # abaixo disso não há como calcular retorno
 RECOMMENDED_OBSERVATIONS = 12   # abaixo disso as estatísticas são pouco estáveis
@@ -66,6 +67,9 @@ def assess_availability(
 
     first = series.min().date()
     last = series.max().date()
+    # Série completa (10/12/2026): o pedido é "desde o primeiro dado", então o período pedido começa nele.
+    if is_full_series(requested_start):
+        requested_start = first
 
     partial_end = None
     if frequency in LONG_FREQUENCIES:

@@ -3,7 +3,7 @@ Mosaico de ativos da página inicial (revisto em 16/11/2026).
 
 Componente st.components.v2, sem iframe: as logomarcas são botões, e o clique volta
 ao Python na mesma sessão, sem recarregar a página. A página inicial então abre a
-Análise Individual do ativo com 5 anos e frequência diária.
+Análise Individual do ativo com a série completa e frequência diária.
 
 - "Todos": quatro faixas que deslizam em sentidos alternados. Pausam com o mouse em cima ou com o
   botão "Pausar as faixas", que funciona também com toque (celular e tablet) e teclado.
@@ -138,7 +138,7 @@ export default function (component) {
     const btn = el("button", "tile");
     btn.type = "button";
     btn.style.setProperty("--c", tile.c);
-    const hint = `Abrir a Análise Individual de ${tile.n} (${tile.t}): ${data.period}, frequência ${data.frequency_text}`;
+    const hint = `Abrir a Análise Individual de ${tile.n} (${tile.t}): ${data.period_text}, frequência ${data.frequency_text}`;
     btn.title = tile.logo.note ? `${hint}\n${tile.logo.note}` : hint;
     btn.setAttribute("aria-label", hint);
     const txt = el("span", "txt");
@@ -211,7 +211,7 @@ export default function (component) {
   chips.setAttribute("aria-label", "Filtrar por categoria");
   const stage = el("div", "stage");
   const foot = el("div", "foot");
-  foot.append(el("span"), el("span", "", `Clique ou toque em um ativo para abrir a Análise Individual (${data.period}, frequência ${data.frequency_text}).`));
+  foot.append(el("span"), el("span", "", `Clique ou toque em um ativo para abrir a Análise Individual (${data.period_text}, frequência ${data.frequency_text}).`));
 
   for (const c of data.categories) {
     const chip = el("button", "chip", c.label);

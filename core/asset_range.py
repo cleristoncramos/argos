@@ -16,7 +16,7 @@ from typing import Callable, Optional
 
 import pandas as pd
 
-EARLIEST = "1950-01-01"
+EARLIEST = "1950-01-01"   # o mesmo de core.periods.SERIES_START (série completa)
 
 
 @dataclass(frozen=True)

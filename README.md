@@ -7,7 +7,7 @@
 [![Aplicação online](https://img.shields.io/badge/app-online-C8102E)](https://argos-datalab.streamlit.app)
 ![Python](https://img.shields.io/badge/Python-3.12%2B-3776AB?logo=python&logoColor=white)
 ![Streamlit](https://img.shields.io/badge/Streamlit-1.63-FF4B4B?logo=streamlit&logoColor=white)
-![Testes](https://img.shields.io/badge/testes-1.667%20aprovados-2E7D32)
+![Testes](https://img.shields.io/badge/testes-1.668%20aprovados-2E7D32)
 ![Cobertura](https://img.shields.io/badge/cobertura%20do%20core-100%25-2E7D32)
 ![PIBITI UFPI](https://img.shields.io/badge/PIBITI-UFPI%202026%E2%80%932027-1F1F1F)
 
@@ -116,7 +116,7 @@ O menu principal tem os seis módulos de análise. As páginas Configurações e
 - Nome, subtítulo e o botão **Get Started**, que abre a Análise Individual.
 - Texto de apresentação, quadro com os números do catálogo e cartões de "Primeiros passos" para os seis módulos de análise.
 - Vídeo com um tour pelos recursos.
-- **Mosaico do catálogo:** as logomarcas dos 148 ativos em faixas animadas, com filtro por categoria (ações, cripto, ETFs, imobiliário, índices, câmbio, commodities e juros) e busca por nome ou ticker. Fundos e ETFs sem logo próprio mostram a logomarca da gestora, índices, câmbio e juros mostram a bandeira do país, e as commodities mostram um emblema (por exemplo, Au para o ouro). **Clicar numa logomarca abre a Análise Individual do ativo, já carregada com 5 anos e frequência diária.**
+- **Mosaico do catálogo:** as logomarcas dos 148 ativos em faixas animadas, com filtro por categoria (ações, cripto, ETFs, imobiliário, índices, câmbio, commodities e juros) e busca por nome ou ticker. Fundos e ETFs sem logo próprio mostram a logomarca da gestora, índices, câmbio e juros mostram a bandeira do país, e as commodities mostram um emblema (por exemplo, Au para o ouro). **Clicar numa logomarca abre a Análise Individual do ativo, já carregada com a série completa (da primeira à última data do ativo) e frequência diária.**
 - Botão **Informações acadêmicas**, que abre um quadro com a identificação do trabalho, as instituições, as tecnologias e as bases de dados.
 
 ### Análise Individual
@@ -511,7 +511,7 @@ Estratégia completa em [`docs/demonstracao.md`](docs/demonstracao.md) e [`docs/
 
 ## Testes e qualidade
 
-A suíte possui **1.667 testes automatizados**, com **100% de cobertura no pacote `core/`**. Ela verifica, entre outros pontos:
+A suíte possui **1.668 testes automatizados**, com **100% de cobertura no pacote `core/`**. Ela verifica, entre outros pontos:
 
 - integridade do catálogo, do catálogo local e da base de eventos (inclusive a fonte de cada evento);
 - validação de tickers, datas e do período disponível de cada ativo;

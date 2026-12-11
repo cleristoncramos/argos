@@ -40,14 +40,14 @@ def clean_env(monkeypatch):
 
 
 def test_padroes_do_argos():
-    assert ARGOS_DEFAULTS == AnalysisDefaults("5 anos", "Diário", 0.0)  # diária desde 03/12/2026
+    assert ARGOS_DEFAULTS == AnalysisDefaults("Série completa", "Diário", 0.0)  # série completa desde 10/12/2026
     assert "Personalizado" not in DEFAULT_PERIOD_CHOICES
     assert DEFAULT_FREQUENCY_CHOICES == ("Diário", "Semanal", "Mensal", "Semestral", "Anual")
 
 
 def test_valores_invalidos_voltam_ao_padrao():
     assert clean_period("10 anos") == "10 anos"
-    assert clean_period("Personalizado") == "5 anos" and clean_period(None) == "5 anos"
+    assert clean_period("Personalizado") == "Série completa" and clean_period(None) == "Série completa"
     assert clean_frequency("Mensal") == "Mensal" and clean_frequency("Horária") == "Diário"
     assert frequency_text("Diário") == "diária" and frequency_text("Mensal") == "mensal"
     assert frequency_text("Outra") == "outra"

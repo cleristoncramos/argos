@@ -11,7 +11,7 @@ Mosaico de ativos da página inicial (revisto em 16/11/2026).
   - commodities e o HASH11 mostram um emblema desenhado: símbolo químico nos metais
     e código do contrato nos demais.
 - Categorias para filtrar o mosaico e a ordem das faixas animadas.
-- Clique numa logomarca: Análise Individual do ativo com 5 anos e frequência diária.
+- Clique numa logomarca: Análise Individual do ativo com a série completa e frequência diária.
 
 No modo de demonstração nenhuma imagem remota é usada: todos os ativos mostram o
 emblema desenhado, sem rede. Sem Streamlit.
@@ -24,11 +24,13 @@ from typing import Iterable, Mapping, Optional
 from core.asset_logos import STOCK_LOGO_BASE_URL, get_asset_logo_url
 from core.assets import ASSET_GROUPS
 from core.demo_mode import is_demo_mode
+from core.periods import FULL_PERIOD
 from core.settings_info import frequency_text
 
 # Destino do clique numa logomarca (pedido do orientador, 16/11/2026). Frequência diária desde
-# 03/12/2026, a pedido do autor (antes, mensal).
-TARGET_PERIOD = "5 anos"
+# 03/12/2026, a pedido do autor (antes, mensal). Série completa desde 10/12/2026, a pedido do autor depois
+# da apresentação a colegas (antes, 5 anos): quem quiser um recorte reduz o período.
+TARGET_PERIOD = FULL_PERIOD
 TARGET_FREQUENCY = "Diário"
 
 FLAG_URL = "https://flagcdn.com/w80/{code}.png"
@@ -196,5 +198,5 @@ def mosaic_data(assets: Iterable[Mapping[str, str]], lanes: int = 4, demo: Optio
         {"key": key, "label": label, "count": counts[key]} for key, label, _ in CATEGORIES if counts[key]
     ]
     return {"tiles": tiles, "categories": categories, "lanes": lanes,
-            "period": TARGET_PERIOD, "frequency": TARGET_FREQUENCY,
+            "period": TARGET_PERIOD, "period_text": TARGET_PERIOD.lower(), "frequency": TARGET_FREQUENCY,
             "frequency_text": frequency_text(TARGET_FREQUENCY)}

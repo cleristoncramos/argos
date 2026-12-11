@@ -67,4 +67,4 @@ def test_sem_analise_carregada_nada_e_refeito():
 
     state = _run(script)
     assert state["asset_reload_buttons"] == set() and state["comparison_autoload"] is False
-    assert state["reload"] is False and state["asset_period"] == "5 anos"
+    assert state["reload"] is False and state["asset_period"] == "Série completa"   # padrão do Argos desde 10/12/2026

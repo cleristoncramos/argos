@@ -65,3 +65,21 @@ def test_find_forbidden_language_detects_phrase(monkeypatch):
 
     found = glossary.find_forbidden_language()
     assert ("Este é o momento de comprar.", "momento de comprar") in found
+
+def test_serie_completa_e_o_padrao_e_nao_avisa_historico_menor():
+    """Pedido do autor (10/12/2026): o período padrão é a série inteira; quem quiser reduz."""
+    from datetime import date
+
+    from core.data_availability import assess_availability, availability_messages
+    from core.periods import (DEFAULT_PERIOD, FULL_PERIOD, PERIOD_OPTIONS, SERIES_START, is_full_series,
+                              period_start_date)
+    assert DEFAULT_PERIOD == FULL_PERIOD == "Série completa"
+    assert PERIOD_OPTIONS == ["1 ano", "3 anos", "5 anos", "10 anos", "Série completa", "Personalizado"]
+    assert period_start_date(FULL_PERIOD, date(2026, 12, 10)) == SERIES_START == date(1950, 1, 1)
+    assert is_full_series(SERIES_START) and not is_full_series(date(2021, 12, 10))
+    datas = ["2014-09-17", "2014-09-18", "2026-12-09"]
+    completa = assess_availability(datas, SERIES_START, date(2026, 12, 10), 140)
+    assert completa.requested_start == date(2014, 9, 17) and not completa.shorter_history
+    assert not any("menor que o solicitado" in texto for _, texto in availability_messages(completa))
+    # um recorte que pede antes do primeiro dado continua avisando
+    assert assess_availability(datas, date(2011, 12, 10), date(2026, 12, 10), 140).shorter_history

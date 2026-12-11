@@ -1,10 +1,22 @@
-"""Cálculo de períodos de análise (atalhos de 1, 3, 5, 10 anos)."""
+"""Cálculo de períodos de análise (atalhos de 1, 3, 5, 10 anos e a série completa)."""
 
 from datetime import date
 
 CUSTOM_PERIOD = "Personalizado"
-PERIOD_OPTIONS = ["1 ano", "3 anos", "5 anos", "10 anos", CUSTOM_PERIOD]
-DEFAULT_PERIOD = "5 anos"
+# Série completa (pedido do autor, 10/12/2026, depois da apresentação a colegas da universidade): o período
+# padrão passa a ser todo o histórico disponível do ativo, da primeira à última data, e quem quiser reduz.
+# Antes, o padrão era "5 anos" (e o clique no mosaico da página inicial, pedido do orientador de 16/11/2026).
+FULL_PERIOD = "Série completa"
+# Início pedido para a série completa: o mesmo limite da busca do período disponível (core/asset_range.py).
+# O menu lateral troca esta data pelo primeiro dado do ativo, quando ele é conhecido.
+SERIES_START = date(1950, 1, 1)
+PERIOD_OPTIONS = ["1 ano", "3 anos", "5 anos", "10 anos", FULL_PERIOD, CUSTOM_PERIOD]
+DEFAULT_PERIOD = FULL_PERIOD
+
+
+def is_full_series(start: date) -> bool:
+    """Início pedido que significa "desde o primeiro dado" (série completa)."""
+    return start <= SERIES_START
 
 
 def period_start_date(period_label: str, today: date) -> date:
@@ -21,6 +33,8 @@ def period_start_date(period_label: str, today: date) -> date:
     """
     if period_label == CUSTOM_PERIOD:
         raise ValueError("O período personalizado não tem data inicial calculável.")
+    if period_label == FULL_PERIOD:
+        return SERIES_START
 
     try:
         years = int(period_label.split()[0])

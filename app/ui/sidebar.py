@@ -11,6 +11,7 @@ from core.demo_mode import is_demo_mode
 from core.date_validation import validate_date_range
 from core.periods import (
     DEFAULT_PERIOD,
+    FULL_PERIOD,
     PERIOD_OPTIONS,
     period_start_date,
 )
@@ -435,7 +436,8 @@ def render_asset_controls(
             end_date = today
             requested_start = period_start_date(selected_period, today)
             start_date, end_date, adjusted = clamp_period(requested_start, end_date, rng)
-            if adjusted:
+            # Na série completa o início é o primeiro dado do ativo: não há o que avisar.
+            if adjusted and selected_period != FULL_PERIOD:
                 st.warning(adjusted_note(rng, requested_start))
 
         # Valida o intervalo digitado; períodos predefinidos já são válidos
