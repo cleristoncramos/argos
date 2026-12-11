@@ -118,7 +118,7 @@ argos/
 | `catalog_notice.py` | Aviso de que o catálogo é uma amostra inicial |
 | `config.py` | Frequências suportadas (diária, semanal, mensal, semestral e anual) e fatores de anualização |
 | `periods.py` | Atalhos de período (1, 3, 5 e 10 anos, personalizado) e cálculo da data inicial |
-| `period_bar.py` | Faixa de período no topo das páginas (10/12/2026): datas de cada atalho, atalho que coincide com datas digitadas e texto sob as datas (a tela fica em `app/ui/period_bar.py`) |
+| `period_bar.py` | Faixa de período no topo das páginas (10/12/2026): datas de cada atalho, atalho que coincide com datas digitadas, texto sob as datas (só o histórico disponível) e quando refazer a análise carregada (a tela fica em `app/ui/period_bar.py`) |
 | `date_validation.py` | Validação do intervalo de datas do período personalizado |
 | `ticker_input.py` | Normalização e validação do ticker digitado livremente |
 | `data_loader.py` | Download no Yahoo Finance com repetições (`fetch_history`), normalização dos parâmetros e checagem básica de qualidade; desvia para os dados salvos no modo de demonstração. Puro: recebe por parâmetro as versões cacheadas da interface |

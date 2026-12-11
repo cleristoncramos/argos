@@ -18,7 +18,6 @@ from core.asset_range import AssetRange, clamp_period
 from core.periods import CUSTOM_PERIOD, FULL_PERIOD, PERIOD_OPTIONS, period_start_date
 
 SHORTCUTS = [p for p in PERIOD_OPTIONS if p != CUSTOM_PERIOD]
-HINT = "Escolha um atalho ou digite as datas."
 
 
 def shortcut_dates(label: str, today: date, rng: Optional[AssetRange]) -> tuple[date, date, bool]:
@@ -42,20 +41,18 @@ def period_label(shortcut: Optional[str]) -> str:
     return shortcut if shortcut in SHORTCUTS else CUSTOM_PERIOD
 
 
-def bar_caption(start: date, end: date, shortcut: Optional[str], rng: Optional[AssetRange]) -> str:
-    """Linha sob as datas: o histórico disponível (quando conhecido) e o que está escolhido."""
-    escolhido = shortcut.lower() if shortcut else "período personalizado"
-    partes = []
+def bar_caption(shortcut: Optional[str], rng: Optional[AssetRange]) -> str:
+    """
+    Linha sob as datas, enxuta a pedido do autor (10/12/2026): as datas "De" e "Até" já mostram o período
+    escolhido, então a linha só diz o histórico disponível do ativo. Sem ativo conhecido (comparação, ou
+    ativo ainda não escolhido), só explica a série completa, cujo campo "De" mostra a data técnica de
+    01/01/1950. Nos demais casos devolve texto vazio (a linha não aparece).
+    """
     if rng is not None:
-        partes.append(f"📅 Dados disponíveis de {rng.first:%d/%m/%Y} a {rng.last:%d/%m/%Y}")
-    if shortcut == FULL_PERIOD and rng is None:
-        # Sem o histórico conhecido (comparação, ou ativo ainda não escolhido), a série começa no primeiro
-        # dado de cada ativo, e não na data técnica de 01/01/1950 que o campo "De" mostra.
-        partes.append(f"escolhido: série completa, da primeira data disponível de cada ativo a {end:%d/%m/%Y}")
-    else:
-        partes.append(f"escolhido: {escolhido}, de {start:%d/%m/%Y} a {end:%d/%m/%Y}")
-    texto = " · ".join(partes)
-    return f"{texto[0].upper()}{texto[1:]}. {HINT}"
+        return f"📅 Dados disponíveis de {rng.first:%d/%m/%Y} a {rng.last:%d/%m/%Y}."
+    if shortcut == FULL_PERIOD:
+        return "Série completa: cada ativo começa na sua primeira data disponível."
+    return ""
 
 
 def needs_reload(loaded: bool, last: Optional[tuple], current: tuple) -> bool:

@@ -3,7 +3,7 @@
 from datetime import date
 
 from core.asset_range import AssetRange
-from core.period_bar import HINT, SHORTCUTS, bar_caption, matching_shortcut, period_label, shortcut_dates
+from core.period_bar import SHORTCUTS, bar_caption, matching_shortcut, period_label, shortcut_dates
 from core.periods import CUSTOM_PERIOD, FULL_PERIOD
 
 HOJE = date(2026, 12, 10)
@@ -32,14 +32,12 @@ def test_datas_digitadas_marcam_o_atalho_que_coincide_ou_nenhum():
     assert period_label(None) == CUSTOM_PERIOD
 
 
-def test_texto_sob_as_datas():
-    texto = bar_caption(date(2023, 12, 10), HOJE, "3 anos", RNG)
-    assert texto.startswith("📅 Dados disponíveis de 17/09/2014 a 09/12/2026")
-    assert "escolhido: 3 anos, de 10/12/2023 a 10/12/2026" in texto and texto.endswith(HINT)
-    sem_ativo = bar_caption(date(2020, 1, 2), HOJE, None, None)
-    assert sem_ativo.startswith("Escolhido: período personalizado, de 02/01/2020")
-    serie = bar_caption(date(1950, 1, 1), HOJE, FULL_PERIOD, None)
-    assert "da primeira data disponível de cada ativo a 10/12/2026" in serie and "1950" not in serie
+def test_texto_sob_as_datas_so_mostra_o_historico_disponivel():
+    """Enxuto (10/12/2026): o período escolhido já aparece nas datas "De" e "Até"."""
+    assert bar_caption("3 anos", RNG) == "📅 Dados disponíveis de 17/09/2014 a 09/12/2026."
+    assert bar_caption(None, RNG) == bar_caption(FULL_PERIOD, RNG)
+    assert bar_caption(FULL_PERIOD, None) == "Série completa: cada ativo começa na sua primeira data disponível."
+    assert bar_caption("1 ano", None) == "" and bar_caption(None, None) == ""
 
 
 def test_frequencia_acompanha_o_periodo_no_topo_e_sai_da_barra_lateral():

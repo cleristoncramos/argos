@@ -86,7 +86,9 @@ def render_period_bar(
                 index=options.index(frequency) if frequency in options else 0,
                 key=frequency_key or key + FREQUENCY,
             )
-        st.caption(bar_caption(start, end, shortcut, rng))
+        caption = bar_caption(shortcut, rng)
+        if caption:
+            st.caption(caption)
         if adjusted:
             st.warning(adjusted_note(rng, period_start_date(shortcut, today)))
         dates_valid = True
