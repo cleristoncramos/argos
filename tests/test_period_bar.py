@@ -52,3 +52,17 @@ def test_frequencia_acompanha_o_periodo_no_topo_e_sai_da_barra_lateral():
     comparacao = (raiz / "app/views/comparacao_ativos.py").read_text(encoding="utf-8")
     assert '"Frequência"' in faixa and "config.FREQUENCIES" in faixa
     assert '"Frequência"' not in barra and '"Frequência"' not in comparacao
+
+
+def test_trocar_periodo_ou_frequencia_refaz_a_analise_carregada():
+    """Pedido do autor (10/12/2026): a faixa do topo muda os gráficos sem precisar do botão."""
+    from core.period_bar import needs_reload
+
+    antes = ("PETR4.SA", date(2000, 1, 3), HOJE, "Diário")
+    assert needs_reload(True, antes, ("PETR4.SA", date(2023, 12, 10), HOJE, "Diário"))
+    assert needs_reload(True, antes, ("PETR4.SA", date(2000, 1, 3), HOJE, "Mensal"))
+    assert not needs_reload(True, antes, antes)
+    # Sem análise carregada, sem registro anterior ou com outro ativo, continua valendo o botão.
+    assert not needs_reload(False, antes, ("PETR4.SA", date(2023, 12, 10), HOJE, "Diário"))
+    assert not needs_reload(True, None, antes)
+    assert not needs_reload(True, antes, ("VALE3.SA", date(2000, 1, 3), HOJE, "Mensal"))

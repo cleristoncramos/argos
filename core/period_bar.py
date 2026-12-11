@@ -56,3 +56,16 @@ def bar_caption(start: date, end: date, shortcut: Optional[str], rng: Optional[A
         partes.append(f"escolhido: {escolhido}, de {start:%d/%m/%Y} a {end:%d/%m/%Y}")
     texto = " · ".join(partes)
     return f"{texto[0].upper()}{texto[1:]}. {HINT}"
+
+
+def needs_reload(loaded: bool, last: Optional[tuple], current: tuple) -> bool:
+    """
+    A análise já carregada deve ser refeita sem clicar no botão? (pedido do autor, 10/12/2026: os gráficos
+    não mudavam ao trocar o período ou a frequência na faixa do topo.)
+
+    `last` e `current` são (ativo ou ativos, início, fim, frequência). Só refaz quando a análise está
+    carregada e o ativo é o mesmo: trocar o ativo na barra lateral continua pedindo o botão.
+    """
+    if not loaded or last is None or last[0] != current[0]:
+        return False
+    return tuple(last[1:]) != tuple(current[1:])

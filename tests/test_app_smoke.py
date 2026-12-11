@@ -36,3 +36,50 @@ def test_every_page_opens_in_its_initial_state(spec):
     at = AppTest.from_file(str(APP / spec.path), default_timeout=60)
     at.run()
     assert not at.exception, [e.message for e in at.exception]
+
+
+def test_comparacao_carrega_e_a_faixa_do_topo_refaz_a_comparacao(monkeypatch):
+    """
+    10/12/2026: a faixa de período no topo quebrou o botão "Comparar ativos" (NameError em `today`), e
+    nenhum teste clicava nele. Agora a comparação roda com os dados da demonstração (sem rede), e trocar
+    o atalho de período na faixa do topo refaz a comparação sem clicar no botão.
+    """
+    monkeypatch.setenv("ARGOS_DEMO_MODE", "on")
+    at = AppTest.from_file(str(APP / "views" / "comparacao_ativos.py"), default_timeout=120)
+    at.session_state["comparison_symbols_input"] = "PETR4.SA,VALE3.SA"
+    at.session_state["comparison_symbols_widget"] = ["PETR4.SA", "VALE3.SA"]
+    at.run()
+    at.sidebar.button(key="comparison_load_button").click().run()
+    assert not at.exception, [e.message for e in at.exception]
+    assert at.session_state["comparison_loaded"]
+    primeira = at.session_state["comparison_query"]
+
+    at.session_state["comparison_bar_period_pills"] = "1 ano"
+    at.run()
+    assert not at.exception, [e.message for e in at.exception]
+    assert at.session_state["comparison_loaded"]
+    assert at.session_state["comparison_query"] != primeira
+
+
+def test_analise_individual_a_faixa_do_topo_refaz_a_analise_carregada(monkeypatch):
+    """Pedido do autor (10/12/2026): trocar período ou frequência no topo muda os gráficos sem o botão."""
+    monkeypatch.setenv("ARGOS_DEMO_MODE", "on")
+    at = AppTest.from_file(str(APP / "views" / "analise_individual.py"), default_timeout=120)
+    at.session_state["asset_group"] = "br_stocks"
+    at.session_state["asset_symbol"] = "PETR4.SA"
+    at.run()
+    at.sidebar.button(key="asset_load_button").click().run()
+    assert not at.exception, [e.message for e in at.exception]
+    primeira = at.session_state["asset_query"]
+    assert at.session_state["asset_loaded"] and primeira is not None
+
+    at.session_state["asset_load_button_period_pills"] = "1 ano"
+    at.run()
+    segunda = at.session_state["asset_query"]
+    assert not at.exception and at.session_state["asset_loaded"]
+    assert segunda != primeira
+
+    at.selectbox(key="asset_load_button_frequency_select").set_value("Mensal").run()
+    assert not at.exception and at.session_state["asset_loaded"]
+    assert at.session_state["asset_query"] != segunda
+    assert at.session_state["asset_frequency"] == "Mensal"

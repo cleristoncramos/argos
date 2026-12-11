@@ -10,7 +10,8 @@ from core.demo_mode import is_demo_mode
 from core.periods import DEFAULT_PERIOD, period_start_date
 from core.ticker_input import validate_ticker
 from app.ui.catalog_state import active_catalog, find_asset, group_label
-from app.ui.state import AUTOLOAD_KEY, consume_reload
+from app.ui.state import ASSET_PAGES_LOADED, AUTOLOAD_KEY, consume_reload
+from core.period_bar import needs_reload
 
 
 GROUP_MAPPING = {
@@ -412,7 +413,14 @@ def render_asset_controls(
         if autoload and not is_disabled:
             submitted = True
 
+        # Período ou frequência trocados na faixa do topo refazem a análise já carregada (10/12/2026).
+        params = (symbol, start_date, end_date, frequency)
+        loaded = bool(st.session_state.get(ASSET_PAGES_LOADED.get(button_key, ""), False))
+        if not is_disabled and needs_reload(loaded, st.session_state.get(f"{button_key}_last_params"), params):
+            submitted = True
+
         if submitted:
+            st.session_state[f"{button_key}_last_params"] = params
             st.session_state["asset_symbol"] = symbol
             st.session_state["asset_period"] = selected_period
             st.session_state["asset_start_date"] = start_date

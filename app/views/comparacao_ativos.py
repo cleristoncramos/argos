@@ -19,6 +19,7 @@ import streamlit as st
 from app.ui.brand import page_icon
 from app.ui.page_header import render_page_header
 from app.ui.period_bar import render_period_bar
+from core.period_bar import needs_reload
 from app.ui.charts import apply_custom_layout
 from app.ui.chart_guide import render_chart_guide
 from app.ui.asset_cards import render_selected_asset_cards
@@ -861,6 +862,21 @@ with st.sidebar:
     # Depois de salvar novos padrões em Configurações, a comparação já feita é refeita.
     if st.session_state.pop(COMPARISON_AUTOLOAD_KEY, False):
         load_comparison = True
+    # Período ou frequência trocados na faixa do topo refazem a comparação já feita (10/12/2026).
+    comparison_params = (
+        st.session_state[COMPARISON_SYMBOLS_STATE_KEY],
+        chosen_period["start_date"],
+        chosen_period["end_date"],
+        chosen_period["frequency"],
+    )
+    if chosen_period["dates_valid"] and needs_reload(
+        bool(st.session_state.get("comparison_loaded")),
+        st.session_state.get("comparison_last_params"),
+        comparison_params,
+    ):
+        load_comparison = True
+    if load_comparison:
+        st.session_state["comparison_last_params"] = comparison_params
 
 start_date = st.session_state[COMPARISON_START_DATE_STATE_KEY]
 end_date = st.session_state[COMPARISON_END_DATE_STATE_KEY]
@@ -881,7 +897,7 @@ if load_comparison:
         st.sidebar.error("Selecione pelo menos dois ativos para comparar.")
         st.stop()
 
-    date_check = validate_date_range(start_date, end_date, today)
+    date_check = validate_date_range(start_date, end_date, today_brasilia())
     if not date_check.ok:
         st.sidebar.error(date_check.message)
         st.stop()
