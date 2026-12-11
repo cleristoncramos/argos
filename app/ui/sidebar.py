@@ -11,8 +11,11 @@ from core.periods import DEFAULT_PERIOD, period_start_date
 from core.ticker_input import validate_ticker
 from app.ui.catalog_state import active_catalog, find_asset, group_label
 from app.ui.state import ASSET_PAGES_LOADED, AUTOLOAD_KEY, consume_reload
-from core.period_bar import needs_reload
+from core.period_bar import follows_last_analysis, needs_reload
 
+
+# Última análise carregada em qualquer página de um ativo: (ativo, início, fim, frequência).
+SHARED_PARAMS_KEY = "asset_shared_params"
 
 GROUP_MAPPING = {
     "crypto": "₿ Criptomoedas",
@@ -416,11 +419,17 @@ def render_asset_controls(
         # Período ou frequência trocados na faixa do topo refazem a análise já carregada (10/12/2026).
         params = (symbol, start_date, end_date, frequency)
         loaded = bool(st.session_state.get(ASSET_PAGES_LOADED.get(button_key, ""), False))
-        if not is_disabled and needs_reload(loaded, st.session_state.get(f"{button_key}_last_params"), params):
+        last = st.session_state.get(f"{button_key}_last_params")
+        if not is_disabled and needs_reload(loaded, last, params):
+            submitted = True
+        # Ao abrir a página, a análise feita em outra página (mesmo ativo, período e frequência) já aparece
+        # carregada, sem clicar no botão (pedido do autor, 10/12/2026).
+        if not is_disabled and follows_last_analysis(st.session_state.get(SHARED_PARAMS_KEY), last, params):
             submitted = True
 
         if submitted:
             st.session_state[f"{button_key}_last_params"] = params
+            st.session_state[SHARED_PARAMS_KEY] = params
             st.session_state["asset_symbol"] = symbol
             st.session_state["asset_period"] = selected_period
             st.session_state["asset_start_date"] = start_date

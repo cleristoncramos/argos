@@ -64,3 +64,16 @@ def test_trocar_periodo_ou_frequencia_refaz_a_analise_carregada():
     assert not needs_reload(False, antes, ("PETR4.SA", date(2023, 12, 10), HOJE, "Diário"))
     assert not needs_reload(True, None, antes)
     assert not needs_reload(True, antes, ("VALE3.SA", date(2000, 1, 3), HOJE, "Mensal"))
+
+
+def test_pagina_abre_com_a_analise_feita_em_outra_pagina():
+    """Pedido do autor (10/12/2026): os parâmetros já carregados valem para as demais páginas, sem clique."""
+    from core.period_bar import follows_last_analysis
+
+    feita = ("PETR4.SA", date(2000, 1, 3), HOJE, "Diário")
+    assert follows_last_analysis(feita, None, feita)
+    assert follows_last_analysis(feita, ("PETR4.SA", date(2023, 12, 10), HOJE, "Diário"), feita)
+    # Já carregada com esses parâmetros, sem análise anterior, ou mostrando outros parâmetros: nada a fazer.
+    assert not follows_last_analysis(feita, feita, feita)
+    assert not follows_last_analysis(None, None, feita)
+    assert not follows_last_analysis(feita, None, ("VALE3.SA", date(2000, 1, 3), HOJE, "Diário"))

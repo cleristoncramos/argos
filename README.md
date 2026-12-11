@@ -7,7 +7,7 @@
 [![Aplicação online](https://img.shields.io/badge/app-online-C8102E)](https://argos-datalab.streamlit.app)
 ![Python](https://img.shields.io/badge/Python-3.12%2B-3776AB?logo=python&logoColor=white)
 ![Streamlit](https://img.shields.io/badge/Streamlit-1.63-FF4B4B?logo=streamlit&logoColor=white)
-![Testes](https://img.shields.io/badge/testes-1.677%20aprovados-2E7D32)
+![Testes](https://img.shields.io/badge/testes-1.679%20aprovados-2E7D32)
 ![Cobertura](https://img.shields.io/badge/cobertura%20do%20core-100%25-2E7D32)
 ![PIBITI UFPI](https://img.shields.io/badge/PIBITI-UFPI%202026%E2%80%932027-1F1F1F)
 
@@ -107,7 +107,7 @@ O menu principal tem os seis módulos de análise. As páginas Configurações e
 
 - Escolha guiada por **grupo de ativos** ou digitação livre do **ticker**, com validação do formato e da existência na fonte.
 - Assim que o ativo é escolhido, a barra mostra o **período disponível** ("Dados disponíveis de … a …"), e o seletor de datas fica limitado a esse período.
-- **Faixa de período no topo da página**, logo abaixo do título: atalhos em pílulas (1, 3, 5 e 10 anos e série completa, o padrão) as datas "De" e "Até" sempre visíveis e a frequência, todos na mesma linha (em telas estreitas, datas e frequência descem juntas para baixo dos atalhos); digitar outras datas forma um intervalo personalizado. Com a análise já carregada, trocar o período ou a frequência refaz a análise na hora, sem clicar no botão. A barra lateral fica com o ativo e o botão de carregar. Se um atalho começa antes do primeiro dado do ativo, o início é ajustado automaticamente e um aviso explica o ajuste.
+- **Faixa de período no topo da página**, logo abaixo do título: atalhos em pílulas (1, 3, 5 e 10 anos e série completa, o padrão) as datas "De" e "Até" sempre visíveis e a frequência, todos na mesma linha (em telas estreitas, datas e frequência descem juntas para baixo dos atalhos); digitar outras datas forma um intervalo personalizado. Com a análise já carregada, trocar o período ou a frequência refaz a análise na hora, sem clicar no botão. A análise feita numa página de um ativo (ativo, período e frequência) já aparece carregada ao abrir as outras: Análise Individual, Indicadores Técnicos, Risco e Retorno e Simulação de Aportes. A barra lateral fica com o ativo e o botão de carregar. Se um atalho começa antes do primeiro dado do ativo, o início é ajustado automaticamente e um aviso explica o ajuste.
 - Frequência diária, semanal, mensal, semestral ou anual.
 - A análise só é refeita quando o usuário clica no botão de carregar ("consulta confirmada"); mudar um controle não altera a análise que está na tela.
 
@@ -511,7 +511,7 @@ Estratégia completa em [`docs/demonstracao.md`](docs/demonstracao.md) e [`docs/
 
 ## Testes e qualidade
 
-A suíte possui **1.677 testes automatizados**, com **100% de cobertura no pacote `core/`**. Ela verifica, entre outros pontos:
+A suíte possui **1.679 testes automatizados**, com **100% de cobertura no pacote `core/`**. Ela verifica, entre outros pontos:
 
 - integridade do catálogo, do catálogo local e da base de eventos (inclusive a fonte de cada evento);
 - validação de tickers, datas e do período disponível de cada ativo;

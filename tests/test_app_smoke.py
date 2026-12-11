@@ -87,3 +87,30 @@ def test_analise_individual_a_faixa_do_topo_refaz_a_analise_carregada(monkeypatc
     assert not at.exception and at.session_state["asset_loaded"]
     assert at.session_state["asset_query"] != segunda
     assert at.session_state["asset_frequency"] == "Mensal"
+
+
+def test_indicadores_abre_com_a_analise_feita_na_analise_individual(monkeypatch):
+    """
+    Pedido do autor (10/12/2026): quem carregou a Análise Individual e abre Indicadores Técnicos vê a análise
+    pronta, com o mesmo ativo, período e frequência, sem clicar em "Gerar análise técnica".
+    """
+    monkeypatch.setenv("ARGOS_DEMO_MODE", "on")
+    individual = AppTest.from_file(str(APP / "views" / "analise_individual.py"), default_timeout=120)
+    individual.session_state["asset_group"] = "br_stocks"
+    individual.session_state["asset_symbol"] = "PETR4.SA"
+    individual.run()
+    individual.session_state["asset_load_button_period_pills"] = "3 anos"
+    individual.sidebar.button(key="asset_load_button").click().run()
+    assert not individual.exception and individual.session_state["asset_loaded"]
+
+    # O estado da sessão vale para todas as páginas; aqui ele é levado para a página de Indicadores.
+    indicadores = AppTest.from_file(str(APP / "views" / "indicadores_tecnicos.py"), default_timeout=120)
+    for chave in ("asset_group", "asset_symbol", "asset_period", "asset_start_date", "asset_end_date",
+                  "asset_frequency", "asset_shared_params"):
+        indicadores.session_state[chave] = individual.session_state[chave]
+    indicadores.run()
+    assert not indicadores.exception, [e.message for e in indicadores.exception]
+    assert indicadores.session_state["indicators_loaded"]
+    assert indicadores.session_state["indicators_load_button_last_params"] == individual.session_state[
+        "asset_shared_params"
+    ]

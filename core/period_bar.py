@@ -66,3 +66,15 @@ def needs_reload(loaded: bool, last: Optional[tuple], current: tuple) -> bool:
     if not loaded or last is None or last[0] != current[0]:
         return False
     return tuple(last[1:]) != tuple(current[1:])
+
+
+def follows_last_analysis(shared: Optional[tuple], last: Optional[tuple], current: tuple) -> bool:
+    """
+    A página deve abrir já carregada com a análise feita em outra página? (pedido do autor, 10/12/2026:
+    quem carregou a Análise Individual e abre Indicadores Técnicos vê a análise pronta, sem clicar.)
+
+    `shared` é (ativo, início, fim, frequência) da última análise carregada em qualquer página de um ativo;
+    `last` é o que esta página carregou por último; `current` é o que a página mostra agora. Carrega quando
+    a página mostra exatamente os parâmetros compartilhados e ainda não os carregou.
+    """
+    return shared is not None and tuple(current) == tuple(shared) and (last is None or tuple(last) != tuple(shared))
